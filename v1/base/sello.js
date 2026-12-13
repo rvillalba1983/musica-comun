@@ -8,7 +8,8 @@
  * 1. Página de carga: pantalla de papel con el sello estampándose mientras la app carga.
  *    Una vez por visita (sessionStorage); dura lo que tarde en cargar, mínimo ~1,3 s y máximo 4 s;
  *    un toque o una tecla la quita. ?sello=1 la fuerza; ?sello=0 la salta.
- * 2. Pie: un sello pequeño con «Creada por Lito» al final del <footer> de la página (siempre).
+ * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito (lista APPS,
+ *    común a todas: una app nueva se añade solo aquí), al final del <footer> de la página (siempre).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
 (function () {
@@ -34,6 +35,15 @@
     ro: 'Creată de {n}', he: 'נוצר על ידי {n}'
   };
   const CLAVE = 'musica-sello-visto';
+  // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
+  // La app actual no sale en su pie.
+  const APPS = [
+    ['metronomo-flamenco', 'Metrónomo flamenco', 'Flamenco metronome'],
+    ['metronomo-latino', 'Metrónomo latino', 'Latin metronome'],
+    ['metronomo-cancion-autor', 'Metrónomo de canción de autor', 'Singer-songwriter metronome'],
+    ['metronomo-estilos', 'Metrónomo de estilos', 'Styles metronome'],
+    ['afina', 'Afina', 'Afina']
+  ];
   const q = new URLSearchParams(location.search).get('sello');
   const lang = (window.I18N && I18N.lang) || document.documentElement.lang || 'es';
   const frase = FRASE[lang] ? FRASE[lang].replace('{n}', NOMBRE) : '';
@@ -132,8 +142,11 @@
 @keyframes sello-frase{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sello-carga.estampa .sello-cera,.sello-carga.estampa .sello-frase{animation:none;opacity:1}
   .sello-carga .sello-cera{transform:rotate(-8deg)}}
-.sello-pie{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 6px;clear:both;
-  text-decoration:none;color:inherit}
+.sello-firma{margin:18px auto 6px;clear:both;text-align:center}
+.sello-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:8px 0 0}
+.sello-apps a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+.sello-apps a:hover{opacity:1}
+.sello-pie{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;text-decoration:none;color:inherit}
 .sello-pie .sello-cera{width:64px;height:64px;flex:none;transform:rotate(-8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .sello-pie span{font:italic 600 15px/1.2 Georgia,'Times New Roman',serif;opacity:.85}`;
   const estilo = document.createElement('style');
@@ -177,14 +190,28 @@
 
   // 2. Sello pequeño al pie de la página
   function pie() {
-    if (document.querySelector('.sello-pie')) return;
+    if (document.querySelector('.sello-firma')) return;
     const f = document.querySelector('footer');
     const sitio = (f && (f.querySelector('.pie') || f)) || document.body;
+    const caja = document.createElement('div');
+    caja.className = 'sello-firma';
     const d = document.createElement('p');
     d.className = 'sello-pie';
     d.innerHTML = '<span class="sello-cera" aria-hidden="true">' + sello('slp') + '</span><span dir="auto"></span>';
     d.lastChild.textContent = frasePie;
-    sitio.appendChild(d);
+    caja.appendChild(d);
+    const aqui = location.pathname.split('/').filter(Boolean)[0] || '';
+    const nav = document.createElement('nav');
+    nav.className = 'sello-apps';
+    nav.setAttribute('aria-label', frasePie);
+    APPS.filter(a => a[0] !== aqui).forEach(a => {
+      const e = document.createElement('a');
+      e.href = '/' + a[0] + '/';
+      e.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];   // en España, el nombre en español
+      nav.appendChild(e);
+    });
+    caja.appendChild(nav);
+    sitio.appendChild(caja);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie, { once: true });
   else pie();
