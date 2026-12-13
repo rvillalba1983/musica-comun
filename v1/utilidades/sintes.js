@@ -12,51 +12,64 @@ window.Sintes = (function () {
   const M = window.Musica;
   const cache = new Map();
 
-  // Cuerda pulsada precalculada (se guarda por frecuencia y brillo)
-  function bufferCuerda(ctx, f, dur, brillo) {
-    const k = Math.round(f * 10) + ':' + dur + ':' + brillo;
-    if (cache.has(k)) return cache.get(k);
-    const sr = ctx.sampleRate, n = Math.floor(sr * dur);
-    const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
-    const per = sr / f, L = Math.floor(per), frac = per - L;
-    const lin = new Float32Array(L + 2);
-    // excitación: ruido filtrado según el brillo
-    let prev = 0;
-    for (let i = 0; i < lin.length; i++) { const r = Math.random() * 2 - 1; prev = prev + brillo * (r - prev); lin[i] = prev; }
-    let p = 0;
-    // pérdida por vuelta: los graves duran más
-    const perdida = Math.pow(0.001, 1 / (f * Math.min(dur, 2.5 + 160 / f)));
-    let ult = 0;
-    for (let i = 0; i < n; i++) {
-      const a = lin[p], bb = lin[(p + 1) % L];
-      const s = a * (1 - frac) + bb * frac;
-      const nuevo = perdida * 0.5 * (s + ult);
-      ult = s;
-      lin[p] = nuevo;
-      d[i] = a;
-      p = (p + 1) % L;
+  // Cuerda pulsada (Karplus-Strong). El lazo dura N + 0,5 muestras (el filtro de media añade media muestra),
+  // así que suena exactamente a sr / (N + 0,5); la nota pedida se consigue con playbackRate.
+  // Las notas agudas se generan una o varias octavas más abajo (lazo de 40 muestras o más) y se suben al
+  // reproducir: así no pierden afinación ni se apagan de golpe.
+  function cuerda(ctx, f, dur, brillo) {
+    const sr = ctx.sampleRate;
+    let base = f, oct = 0;
+    while (sr / base - 0.5 < 40) { base /= 2; oct++; }
+    const N = Math.max(2, Math.round(sr / base - 0.5));
+    const f0 = sr / (N + 0.5);
+    const rate = f / f0;
+    const largo = dur * rate;                        // al subir la velocidad, el sonido se acorta
+    const k = N + ':' + largo.toFixed(2) + ':' + brillo;
+    let buf = cache.get(k);
+    if (!buf) {
+      const n = Math.floor(sr * largo);
+      buf = ctx.createBuffer(1, n, sr);
+      const d = buf.getChannelData(0), lin = new Float32Array(N);
+      let prev = 0;
+      for (let i = 0; i < N; i++) { const r = Math.random() * 2 - 1; prev += brillo * (r - prev); lin[i] = prev; }
+      // pérdida por vuelta: los graves duran más; las octavas subidas también se acortan solas
+      const vueltas = f0 * Math.min(largo, (2.5 + 160 / f) * rate);
+      const g = Math.pow(0.001, 1 / Math.max(1, vueltas));
+      let p = 0, ult = lin[N - 1];
+      for (let i = 0; i < n; i++) {
+        const x = lin[p];
+        d[i] = x;
+        lin[p] = g * 0.5 * (x + ult);
+        ult = x;
+        p = p + 1 === N ? 0 : p + 1;
+      }
+      let media = 0; for (let i = 0; i < n; i++) media += d[i]; media /= n;
+      let pico = 0;
+      for (let i = 0; i < n; i++) { d[i] -= media; pico = Math.max(pico, Math.abs(d[i])); }
+      const fin = Math.floor(sr * 0.08 * rate);
+      for (let i = 0; i < n; i++) {
+        let gg = 1 / (pico || 1);
+        if (i < 32) gg *= i / 32;
+        if (i > n - fin) gg *= (n - i) / fin;
+        d[i] *= gg;
+      }
+      if (cache.size > 80) cache.delete(cache.keys().next().value);
+      cache.set(k, buf);
     }
-    // quitar continua y suavizar principio y final
-    let media = 0; for (let i = 0; i < n; i++) media += d[i]; media /= n;
-    let pico = 0;
-    for (let i = 0; i < n; i++) { d[i] -= media; pico = Math.max(pico, Math.abs(d[i])); }
-    const fin = Math.floor(sr * 0.08);
-    for (let i = 0; i < n; i++) {
-      let g = 1 / (pico || 1);
-      if (i < 32) g *= i / 32;
-      if (i > n - fin) g *= (n - i) / fin;
-      d[i] *= g;
-    }
-    if (cache.size > 80) cache.delete(cache.keys().next().value);
-    cache.set(k, b);
-    return b;
+    return { buf, rate };
+  }
+  function fuenteCuerda(ctx, f, dur, brillo) {
+    const c = cuerda(ctx, f, dur, brillo);
+    const src = ctx.createBufferSource();
+    src.buffer = c.buf;
+    src.playbackRate.value = c.rate;
+    return src;
   }
 
   function pulsar(f, o) {
     o = o || {};
     const ctx = M.ctx();
-    const src = ctx.createBufferSource();
-    src.buffer = bufferCuerda(ctx, f, o.dur || 3, o.brillo || 0.6);
+    const src = fuenteCuerda(ctx, f, o.dur || 3, o.brillo || 0.6);
     const g = ctx.createGain(); g.gain.value = o.vol == null ? 0.5 : o.vol;
     src.connect(g); g.connect(o.destino || M.salida);
     src.start(o.t || ctx.currentTime);
@@ -138,8 +151,7 @@ window.Sintes = (function () {
       if (!vivo) return;
       while (siguiente < ctx.currentTime + 0.4) {
         const f = frecs[i % frecs.length];
-        const src = ctx.createBufferSource();
-        src.buffer = bufferCuerda(ctx, f, 5, 0.85);
+        const src = fuenteCuerda(ctx, f, 5, 0.85);
         const gv = ctx.createGain(); gv.gain.value = i % frecs.length === 0 ? 0.9 : 0.7;
         src.connect(gv); gv.connect(g);
         src.start(siguiente);
@@ -161,5 +173,5 @@ window.Sintes = (function () {
     };
   }
 
-  return { pulsar, sostener, tanpura };
+  return { pulsar, sostener, tanpura, _cuerda: (f, dur, brillo) => cuerda(M.ctx(), f, dur || 3, brillo || 0.6) };
 })();
