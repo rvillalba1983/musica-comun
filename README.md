@@ -11,7 +11,7 @@ de cada web lo guarda para funcionar sin conexión).
 
 | Nivel | Dónde | Qué |
 | --- | --- | --- |
-| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito» al arrancar) |
+| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito»: página de carga y pie) |
 | 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js`, `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
 | 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura) |
 | 3. Propio de cada app | repo de la app | `js/config.js`, sonidos, marcajes, plantillas, `app.js`, diseño, traducciones |
@@ -83,5 +83,6 @@ Todas las apps cargan en `<head>`, justo después de `i18n.js`:
 <script src="/musica-comun/v1/base/sello.js"></script>
 ```
 
-Sale una vez por visita (~2 s), no recoge toques y se quita con cualquier toque o tecla.
-`?sello=1` lo fuerza y `?sello=0` lo salta.
+Pone una página de carga de papel con el sello estampándose (una vez por visita, mientras carga:
+mínimo ~1,3 s, máximo 4 s; un toque la quita) y un sello pequeño con «Creada por Lito» al final del
+`<footer>` (en su `.pie` si lo hay). `?sello=1` fuerza la página de carga y `?sello=0` la salta.
