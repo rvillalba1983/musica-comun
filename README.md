@@ -11,8 +11,9 @@ de cada web lo guarda para funcionar sin conexión).
 
 | Nivel | Dónde | Qué |
 | --- | --- | --- |
-| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz) |
+| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico) |
 | 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js`, `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
+| 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura) |
 | 3. Propio de cada app | repo de la app | `js/config.js`, sonidos, marcajes, plantillas, `app.js`, diseño, traducciones |
 
 Webs que lo usan: [flamenco](https://rvillalba1983.github.io/metronomo-flamenco/),
@@ -42,6 +43,28 @@ cuenta de entrada), `palabras {Palo, palo, cante, voces}`, `usos {estudio, cante
 `voces {uno, varios}`, `bpmLargo`, `bpmCorto`, `compasEn`, `notaGrabar`, `editorFilas` ('todas' |
 'usadas' | [ids]). Los sonidos de la web exponen `FlamencoSonidos.CATALOGO` [{id, nombre, familia, largo}].
 Los objetos globales conservan el nombre `Flamenco*` (FlamencoMotor, FlamencoSonidos, FlamencoMarcajes).
+
+### Apps de utilidades (Afina, Practica…)
+
+```html
+<script src="js/config.js?v=N"></script>               <!-- window.MusicaApp -->
+<script src="/musica-comun/v1/base/i18n.js"></script>
+...
+<script src="/musica-comun/v1/base/nucleo.js"></script>   <!-- window.Musica -->
+<script src="/musica-comun/v1/base/movil.js"></script>
+<script src="/musica-comun/v1/utilidades/tono.js"></script>
+<script src="/musica-comun/v1/utilidades/sintes.js"></script>
+<script src="js/afinador.js?v=N"></script>                <!-- cada utilidad: Musica.registrar({...}) -->
+<script src="/musica-comun/v1/utilidades/montar.js"></script>
+<script src="/musica-comun/v1/base/pwa.js"></script>
+```
+
+`window.MusicaApp` en una app de utilidades: `web`, `nombre`, `prefijo` (claves `<prefijo>:*` del
+navegador e IndexedDB `<prefijo>`), `herramientas` (ids de las utilidades, en orden), `laDefecto`,
+`notacion` ('latina' | 'anglo' | null = según idioma), `hermanas` [{nombre, url}] para el pie,
+`instalarTitulo`, y lo que necesite cada utilidad. `window.Musica` (nucleo.js): `ctx()`, `salida`,
+`microfono.pedir/soltar(quien)`, `notas`, `ajustes.get/set`, `on/emitir/enviar`, `registrar`,
+`aviso`, `despierto`, `db`, `aWav`.
 
 ## Versiones y cambios
 
