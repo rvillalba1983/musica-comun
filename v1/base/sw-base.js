@@ -1,0 +1,119 @@
+/*
+ * sw-base.js — Service worker común de las webs (PWA). Cada web tiene su sw.js, que solo dice:
+ *   self.MUSICA_SW = { cache: 'compas-', fijos: [...] };   // prefijo de sus cachés y archivos fijos
+ *   importScripts('/musica-comun/v1/base/sw-base.js');
+ * - El código común (/musica-comun/…) se sirve desde la caché y se refresca por detrás: un arreglo
+ *   en musica-comun llega a todas las webs en la siguiente visita sin tocarlas.
+ * - La página (index.html) va primero a la red para recoger siempre la última versión;
+ *   sin conexión se sirve la guardada.
+ * - Los recursos propios (js, css, img, con su ?v=N) se guardan al instalar leyendo index.html,
+ *   y se sirven desde la caché; al cambiar de versión se borran los que ya no usa la página.
+ * - Fuentes de Google y la librería de Supabase: caché y se refrescan por detrás.
+ * - Grabaciones públicas de Supabase (jaleos y sonidos): caché para que suenen sin conexión.
+ * - El resto de Supabase (login, base de datos) nunca pasa por la caché.
+ * - Las voces que cuentan (…/voz/*.json) van a la caché de audio: no se borran al cambiar de versión.
+ */
+const CFG = self.MUSICA_SW || {};
+const PREFIJO = CFG.cache || 'musica-';
+const ESTATICO = PREFIJO + 'estatico-v1';
+const EXTERNO = PREFIJO + 'externo-v1';
+const AUDIO = PREFIJO + 'audio-v1';
+const BASE = new URL('./', self.location).href;
+const COMUN = new URL('/musica-comun/', self.location).href;
+const FIJOS = ['./', 'manifest.webmanifest', 'img/iconos/icono-192.png', 'img/iconos/icono-512.png',
+  'img/iconos/icono-maskable-512.png', 'img/iconos/apple-touch-icon.png'].concat(CFG.fijos || []);
+
+// Rutas locales (con su ?v=) que pide index.html
+function recursosDe(html) {
+  const out = new Set();
+  const re = /(?:src|href)="([^"#]+)"/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const u = new URL(m[1], BASE);
+    if ((u.href.startsWith(BASE) || u.href.startsWith(COMUN)) && !u.pathname.endsWith('/')) out.add(u.href);
+  }
+  return [...out];
+}
+
+async function guardarVersion(html) {
+  const c = await caches.open(ESTATICO);
+  const urls = recursosDe(html).concat(FIJOS.map(f => new URL(f, BASE).href));
+  await Promise.all(urls.map(u => c.match(u).then(h => h || c.add(u)).catch(() => {})));
+  // Quitar lo que ya no usa esta versión de la página
+  const vivos = new Set(urls);
+  // Los diccionarios de idioma (i18n/xx.js) no salen en index.html: se guardan los de la versión actual
+  // (la de js/config.js, o la de js/i18n.js en las webs sin config)
+  const vi = (urls.find(u => /\/js\/(config|i18n)\.js\?/.test(u)) || '').split('?')[1];
+  for (const req of await c.keys()) {
+    if (vivos.has(req.url) || req.url.startsWith(COMUN)) continue;   // lo común se refresca solo
+    if (vi && /\/i18n\/[\w-]+\.js\?/.test(req.url) && req.url.split('?')[1] === vi) continue;
+    await c.delete(req);
+  }
+}
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const r = await fetch(new Request(BASE, { cache: 'reload' }));
+    const html = await r.clone().text();
+    await (await caches.open(ESTATICO)).put(BASE, r);
+    await guardarVersion(html);
+    self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    const validas = [ESTATICO, EXTERNO, AUDIO];
+    for (const k of await caches.keys()) if (k.startsWith(PREFIJO) && !validas.includes(k)) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+async function pagina(req) {
+  try {
+    const r = await fetch(req);
+    if (r.ok) {
+      const html = await r.clone().text();
+      const c = await caches.open(ESTATICO);
+      await c.put(BASE, r.clone());
+      guardarVersion(html); // en segundo plano
+    }
+    return r;
+  } catch (e) {
+    return (await caches.match(BASE)) || Response.error();
+  }
+}
+
+async function primeroCache(req, nombre) {
+  const c = await caches.open(nombre);
+  const h = await c.match(req);
+  if (h) return h;
+  const r = await fetch(req);
+  if (r.ok || r.type === 'opaque') c.put(req, r.clone());
+  return r;
+}
+
+async function cacheYRefresca(req, nombre) {
+  const c = await caches.open(nombre);
+  const h = await c.match(req);
+  const red = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => h);
+  return h || red;
+}
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+
+  if (req.mode === 'navigate' && u.href.startsWith(BASE)) { e.respondWith(pagina(req)); return; }
+  if (/\/voz\/[\w-]+\.json$/.test(u.pathname)) { e.respondWith(primeroCache(req, AUDIO)); return; }
+  if (u.href.startsWith(COMUN)) { e.respondWith(cacheYRefresca(req, ESTATICO)); return; }
+  if (u.href.startsWith(BASE)) { e.respondWith(primeroCache(req, ESTATICO)); return; }
+  if (u.hostname.endsWith('.supabase.co')) {
+    if (u.pathname.includes('/storage/v1/object/public/')) e.respondWith(primeroCache(req, AUDIO));
+    return; // login, base de datos y API: siempre a la red
+  }
+  if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(u.hostname)) {
+    e.respondWith(cacheYRefresca(req, EXTERNO));
+  }
+});

@@ -1,0 +1,47 @@
+.sec { margin: 1.5rem 0; }
+.sec-ayuda { opacity: .75; font-size: .9em; }
+.sec-barra, .sec-controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+.sec-lista { padding-left: 1.5rem; }
+.sec-lista li { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .4rem; margin: .3rem 0; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); }
+.sec-lista li.activo { border-color: #c0392b; background: rgba(192,57,43,.12); }
+.sec-lista input[type=number] { width: 4.5em; }
+.sec-lista .f-nombre { flex: 1 1 8em; min-width: 6em; }
+.f-botones button { padding: .1rem .45rem; }
+.sec-total { font-size: .9em; opacity: .8; margin: .4rem 0; }
+.sec-estado { padding: .8rem; border-radius: 10px; background: rgba(128,128,128,.12); }
+.sec-reloj { font-size: 1.4em; font-variant-numeric: tabular-nums; margin: .3rem 0; }
+.sec-prog { height: 6px; background: rgba(128,128,128,.3); border-radius: 3px; overflow: hidden; }
+.sec-prog div { height: 100%; width: 0; background: #c0392b; transition: width .25s linear; }
+.sec-luego { font-size: .9em; opacity: .8; margin-top: .3rem; }
+.sec-donde { font-size: .85em; opacity: .7; }
+.sec-desc { font-size: .9em; margin: .2rem 0 .4rem; padding: .5rem .75rem; border-left: 3px solid currentColor; opacity: .85; }
+.sec-vacia { font-size: .92em; opacity: .75; margin: .6rem 0; font-style: italic; }
+
+/* Estado de la secuencia dentro del panel del compás */
+.sec-estado.en-panel { background: #fff; border: 1.5px solid var(--almagra, #c0392b); border-radius: 14px; padding: .7rem .9rem; display: grid; gap: .45rem; }
+.sec-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .95rem; }
+.sec-etiqueta { background: var(--almagra, #c0392b); color: #fff; border-radius: 999px; padding: .1rem .6rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.sec-ahora { flex: 1 1 14rem; }
+.sec-mini { display: flex; gap: .3rem; margin-left: auto; }
+.sec-mini button { border: 1px solid var(--linea, #ccc); background: var(--cal-2, #f4f4f4); border-radius: 999px; padding: .25rem .7rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.sec-mini .sec-p-parar { background: var(--almagra, #c0392b); border-color: var(--almagra, #c0392b); color: #fff; }
+.sec-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
+.sec-cifras small { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.sec-cifras b { font: 400 clamp(1.3rem, 4vw, 1.9rem)/1.1 var(--display, Georgia, serif); font-variant-numeric: tabular-nums; }
+.sec-cifras div:first-child b { color: var(--almagra, #c0392b); }
+.sec-prog { position: relative; }
+.sec-prog-tramo div { background: var(--ocre, #d49a2a) !important; }
+.sec-prog-total { height: 8px; }
+.sec-marcas i { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+@media (max-width: 560px) { .sec-mini { margin-left: 0; } .sec-cifras b { font-size: 1.2rem; } }
+
+/* Secuencia en pausa o terminada: se queda en el visor, más apagada */
+.sec-estado.pausada .sec-etiqueta { background: var(--ocre, #c8902f); }
+.sec-estado.pausada .sec-prog div { opacity: .55; }
+.sec-mini .sec-p-cerrar { padding: .25rem .55rem; }
+.sec-mini button:disabled { opacity: .4; cursor: default; }
+
+/* Nombre de la sección (Salida, Llamada, Escobilla…) grande en el visor */
+.sec-ahora { display: flex; flex-direction: column; gap: 2px; }
+.sec-seccion { font-family: var(--display, Georgia, serif); font-size: 1.6rem; line-height: 1.1; color: var(--almagra, #A8321F); }
+.sec-detalle { font-size: .9rem; }
