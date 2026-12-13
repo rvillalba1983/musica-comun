@@ -13,7 +13,7 @@
   boton.className = 'instalar-app';
   boton.hidden = true;
   boton.innerHTML = '<img src="img/iconos/icono-192.png" alt="" width="22" height="22"> Instalar app';
-  boton.title = 'Instala el metrónomo en tu ordenador o móvil; funciona sin conexión';
+  boton.title = (window.MusicaApp && window.MusicaApp.instalarTitulo) || 'Instala el metrónomo en tu ordenador o móvil; funciona sin conexión';
   document.addEventListener('DOMContentLoaded', () => {
     const sitio = document.querySelector('.hero-texto') || document.body;
     sitio.appendChild(boton);
