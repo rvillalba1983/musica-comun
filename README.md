@@ -11,7 +11,7 @@ de cada web lo guarda para funcionar sin conexión).
 
 | Nivel | Dónde | Qué |
 | --- | --- | --- |
-| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico) |
+| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito» al arrancar) |
 | 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js`, `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
 | 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura) |
 | 3. Propio de cada app | repo de la app | `js/config.js`, sonidos, marcajes, plantillas, `app.js`, diseño, traducciones |
@@ -74,3 +74,14 @@ navegador e IndexedDB `<prefijo>`), `herramientas` (ids de las utilidades, en or
   pasa a `v2` cuando se ha probado. `v1` no se rompe.
 - Antes de fusionar un cambio aquí, probar las cuatro webs: servir la carpeta que contiene este repo y
   los de las webs (`python3 -m http.server 8765`) y abrir `http://localhost:8765/metronomo-flamenco/`, etc.
+
+### Sello «Creada por Lito»
+
+Todas las apps cargan en `<head>`, justo después de `i18n.js`:
+
+```html
+<script src="/musica-comun/v1/base/sello.js"></script>
+```
+
+Sale una vez por visita (~2 s), no recoge toques y se quita con cualquier toque o tecla.
+`?sello=1` lo fuerza y `?sello=0` lo salta.
