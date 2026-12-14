@@ -436,6 +436,7 @@
       b.setAttribute('aria-pressed', b.dataset.id === actual);
     });
     caja.querySelector('.frase').hidden = actual !== 'jaleo';
+    caja.querySelector('.publico').hidden = !yo;
     avisarCambio();
     document.dispatchEvent(new CustomEvent('jaleos-cambiados', { detail: { total: tomasDe('jaleo').length } }));
   }
@@ -451,6 +452,7 @@
       <label class="subir">⬆ Subir<input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.aac,.amr,.3gp" multiple hidden></label>
     </div>
     <p class="aviso" role="status"></p>
+    <p class="nota publico" hidden>Lo que subas a la web será público, con tu nombre de pila. Sube solo lo que sea tuyo.</p>
     <ul class="tomas"></ul>`;
 
   const sel = caja.querySelector('.frase');

@@ -89,6 +89,13 @@
 
   let idsAdmin = null, listaAdmin = [];
   const registros = {};
+  // Privacidad: lo que se sube es público, así que solo se guarda el nombre de pila (nunca el completo ni el correo).
+  function nombrePila(u, siNo = 'Anónimo') {
+    const m = (u && u.user_metadata) || {};
+    const n = String(m.given_name || m.full_name || m.name || '').trim().split(/\s+/)[0];
+    return n ? n.slice(0, 40) : siNo;
+  }
+
   const API = {
     disponible: !!sb,
     async listar() {
@@ -126,7 +133,7 @@
     async yo() {
       const u = await API.sesion().catch(() => null);
       if (!u) return null;
-      const nombre = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || '').split('@')[0] || 'Anónimo';
+      const nombre = nombrePila(u);
       if ((await API.registro()) === 'lleno') return null;
       return { id: u.id, nombre, admin: await API.esAdmin() };
     },
@@ -135,7 +142,7 @@
       const u = await API.sesion().catch(() => null);
       if (!u) return null;
       if (registros[u.id]) return registros[u.id];
-      const nombre = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || null;
+      const nombre = nombrePila(u, null);
       return registros[u.id] = sb.rpc('metronomo_entrar', { p_nombre: nombre })
         .then(r => r.error ? 'ok' : r.data, () => 'ok');   // sin limites.sql todavía: como antes
     },
@@ -195,6 +202,26 @@
       }
       if (sobran.length) { const rm = await sb.storage.from(BUCKET).remove(sobran); if (rm.error) throw rm.error; }
       return sobran;
+    },
+    // «Borrar mis datos»: quita de las webs del metrónomo todo lo que subió quien ha entrado (sonidos, marcajes,
+    // secuencias y su alta) y cierra la sesión. Ver supabase/privacidad.sql (metronomo-flamenco).
+    async borrarMisDatos() {
+      const u = await API.sesion();
+      if (!u) throw new Error('No has entrado');
+      if (await API.esAdmin()) throw new Error('La cuenta del autor no se borra desde aquí');
+      const { data: mias, error } = await sb.from('jaleos').select('ruta').eq('autor', u.id);   // todas las webs
+      if (error) throw error;
+      const rutas = (mias || []).map(f => f.ruta).filter(Boolean);
+      if (rutas.length) {
+        const rm = await sb.storage.from(BUCKET).remove(rutas);
+        if (rm.error) console.warn('Algunos audios no se borraron del almacén', rm.error);
+      }
+      const r = await sb.rpc('metronomo_borrar_mis_datos');
+      if (r.error) throw new Error(/function|does not exist|PGRST202/i.test(r.error.message || r.error.code || '')
+        ? 'El borrado aún no está preparado en la web. Escribe al contacto de la página de privacidad.' : (r.error.message || r.error));
+      delete registros[u.id];
+      await sb.auth.signOut();
+      return r.data;
     },
     _aWav: aWav, _encoger: encoger, MAX_BYTES, WEB
   };
