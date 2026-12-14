@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Ṣàyẹ̀wò ìlù rẹ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Pàtẹ́wọ́ tàbí lu kajón pẹ̀lú mẹtironomu, yóò sọ fún ọ ní ìlù kọ̀ọ̀kan bóyá o ń ṣáájú tàbí o ń pẹ́.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Àkọ́kọ́ ìwọ̀n kíkà kan yóò dún: má ṣe lù síbẹ̀, ó ń wọn ìdádúró máíkírófóònù. Yẹra fún agbekọ́rí Bluetooth.",
+"Compases": "Àwọn ìwọ̀n",
+"Empezar": "Bẹ̀rẹ̀",
+"Cancelar": "Fagilé",
+"Compás de entrada: no toques todavía": "Ìwọ̀n kíkà: má ṣe lù síbẹ̀",
+"¡Toca ahora!": "Lù báyìí!",
+"Analizando…": "Ń ṣe àyẹ̀wò…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "A kò gbọ́ mẹtironomu nínú ìgbàsílẹ̀. Gbìyànjú lẹ́ẹ̀kan sí i.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "A kò gbọ́ ìlù rẹ. Lù ú ní agbára sí i tàbí dín ohùn mẹtironomu kù.",
+"De media vas a tiempo.": "Ní àpapọ̀ o wà ní àkókò.",
+"De media vas {0} ms adelantado.": "Ní àpapọ̀ o ṣáájú ní {0} ms.",
+"De media vas {0} ms retrasado.": "Ní àpapọ̀ o pẹ́ ní {0} ms.",
+"Pero vas irregular.": "Ṣùgbọ́n o kò dọ́gba.",
+"Donde más te adelantas": "Ibi tí o ti ń yára jù",
+"Donde más te retrasas": "Ibi tí o ti ń pẹ́ jù",
+"Golpes": "Ìlù",
+"A tiempo": "Ní àkókò",
+"Adelantados": "Ṣáájú",
+"Retrasados": "Pẹ́",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Ìlà: ìwọ̀n. Òpó: ìlù (+ ni ìlù àárín). Ní mìlísẹ́kọ́ńdì.",
+"Retraso del micrófono medido: {0} ms.": "Ìdádúró máíkírófóònù tí a wọ̀n: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A kò gbọ́ mẹtironomu láti inú máíkírófóònù: a ń lo ìdádúró tí aṣàwákiri fún wa.",
+"Otra vez": "Lẹ́ẹ̀kan sí i"
+});

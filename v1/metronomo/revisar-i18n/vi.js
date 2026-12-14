@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Kiểm tra nhịp của bạn",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Vỗ tay hoặc chơi cajón cùng máy đếm nhịp, nó sẽ cho bạn biết từng phách bạn nhanh hay chậm.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Trước tiên có một ô nhịp đếm vào: đừng chơi vội, nó dùng để đo độ trễ của micrô. Tránh tai nghe Bluetooth.",
+"Compases": "Ô nhịp",
+"Empezar": "Bắt đầu",
+"Cancelar": "Hủy",
+"Compás de entrada: no toques todavía": "Ô nhịp đếm vào: đừng chơi vội",
+"¡Toca ahora!": "Chơi ngay!",
+"Analizando…": "Đang phân tích…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Không nghe thấy máy đếm nhịp trong bản ghi. Hãy thử lại.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Không nghe thấy tiếng gõ của bạn. Chơi mạnh hơn hoặc giảm âm lượng máy đếm nhịp.",
+"De media vas a tiempo.": "Trung bình bạn đúng nhịp.",
+"De media vas {0} ms adelantado.": "Trung bình bạn nhanh {0} ms.",
+"De media vas {0} ms retrasado.": "Trung bình bạn chậm {0} ms.",
+"Pero vas irregular.": "Nhưng bạn chưa đều.",
+"Donde más te adelantas": "Chỗ bạn nhanh nhất",
+"Donde más te retrasas": "Chỗ bạn chậm nhất",
+"Golpes": "Tiếng gõ",
+"A tiempo": "Đúng nhịp",
+"Adelantados": "Nhanh",
+"Retrasados": "Chậm",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Hàng: ô nhịp. Cột: phách (+ là phách nghịch). Tính bằng mili giây.",
+"Retraso del micrófono medido: {0} ms.": "Độ trễ micrô đo được: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Không nghe thấy máy đếm nhịp qua micrô: dùng độ trễ trình duyệt báo.",
+"Otra vez": "Lần nữa"
+});

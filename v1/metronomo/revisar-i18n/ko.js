@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "박자 확인",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "메트로놈에 맞춰 박수나 카혼을 치면 한 타씩 빠른지 느린지 알려 줍니다.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "먼저 카운트 1마디가 울립니다. 아직 치지 마세요. 마이크 지연을 잽니다. 블루투스 이어폰은 피하세요.",
+"Compases": "마디 수",
+"Empezar": "시작",
+"Cancelar": "취소",
+"Compás de entrada: no toques todavía": "카운트 마디: 아직 치지 마세요",
+"¡Toca ahora!": "지금 치세요!",
+"Analizando…": "분석 중…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "녹음에서 메트로놈이 들리지 않았습니다. 다시 해 보세요.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "타격음이 들리지 않았습니다. 더 세게 치거나 메트로놈 소리를 줄이세요.",
+"De media vas a tiempo.": "평균적으로 박자가 맞습니다.",
+"De media vas {0} ms adelantado.": "평균 {0} ms 빠릅니다.",
+"De media vas {0} ms retrasado.": "평균 {0} ms 느립니다.",
+"Pero vas irregular.": "하지만 고르지 않습니다.",
+"Donde más te adelantas": "가장 서두르는 곳",
+"Donde más te retrasas": "가장 늦는 곳",
+"Golpes": "타수",
+"A tiempo": "정박",
+"Adelantados": "빠름",
+"Retrasados": "느림",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "행: 마디. 열: 박 (+는 엇박). 단위는 밀리초.",
+"Retraso del micrófono medido: {0} ms.": "측정한 마이크 지연: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "마이크로 메트로놈이 들리지 않았습니다: 브라우저가 알려 주는 지연을 사용합니다.",
+"Otra vez": "다시"
+});

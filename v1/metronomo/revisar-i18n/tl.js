@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Suriin ang tiyempo mo",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Tumugtog ng palakpak o cajón kasabay ng metronome at sasabihin nito, bawat palo, kung nauuna ka o nahuhuli.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Una, tutunog ang isang bar ng bilang-pasok: huwag munang tumugtog, sinusukat nito ang delay ng mikropono. Iwasan ang Bluetooth na headphones.",
+"Compases": "Mga bar",
+"Empezar": "Simulan",
+"Cancelar": "Kanselahin",
+"Compás de entrada: no toques todavía": "Bar ng bilang-pasok: huwag munang tumugtog",
+"¡Toca ahora!": "Tumugtog na!",
+"Analizando…": "Sinusuri…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Hindi narinig ang metronome sa recording. Subukan ulit.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Hindi narinig ang mga palo mo. Lakasan ang tugtog o hinaan ang metronome.",
+"De media vas a tiempo.": "Sa karaniwan, nasa tiyempo ka.",
+"De media vas {0} ms adelantado.": "Sa karaniwan, nauuna ka nang {0} ms.",
+"De media vas {0} ms retrasado.": "Sa karaniwan, nahuhuli ka nang {0} ms.",
+"Pero vas irregular.": "Pero hindi ka pantay.",
+"Donde más te adelantas": "Kung saan ka pinakanagmamadali",
+"Donde más te retrasas": "Kung saan ka pinakanahuhuli",
+"Golpes": "Mga palo",
+"A tiempo": "Nasa tiyempo",
+"Adelantados": "Nauna",
+"Retrasados": "Nahuli",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Mga hanay: bar. Mga kolum: kumpas (+ ang offbeat). Sa millisecond.",
+"Retraso del micrófono medido: {0} ms.": "Nasukat na delay ng mikropono: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Hindi narinig ang metronome sa mikropono: ginagamit ang delay mula sa browser.",
+"Otra vez": "Ulit"
+});

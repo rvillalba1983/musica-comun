@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Hlola isigqi sakho",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Shaya izandla noma i-cajón nemethronomu, izokutshela, ngokushaya ngakunye, ukuthi uphambili noma usemuva.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Kuqala kuzwakala ibha yokubala: ungashayi okwamanje, ilinganisa ukubambezeleka kwemakrofoni. Gwema ama-headphone e-Bluetooth.",
+"Compases": "Amabha",
+"Empezar": "Qala",
+"Cancelar": "Khansela",
+"Compás de entrada: no toques todavía": "Ibha yokubala: ungashayi okwamanje",
+"¡Toca ahora!": "Shaya manje!",
+"Analizando…": "Iyahlaziya…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Imethronomu ayizwakalanga ekuqopheni. Zama futhi.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Ukushaya kwakho akuzwakalanga. Shaya kakhulu noma wehlise umsindo wemethronomu.",
+"De media vas a tiempo.": "Ngokwesilinganiso usesigqini.",
+"De media vas {0} ms adelantado.": "Ngokwesilinganiso uphambili ngo-{0} ms.",
+"De media vas {0} ms retrasado.": "Ngokwesilinganiso usemuva ngo-{0} ms.",
+"Pero vas irregular.": "Kodwa awulingani.",
+"Donde más te adelantas": "Lapho uphuthuma khona kakhulu",
+"Donde más te retrasas": "Lapho usala khona kakhulu",
+"Golpes": "Ukushaya",
+"A tiempo": "Esigqini",
+"Adelantados": "Phambili",
+"Retrasados": "Emuva",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Imigqa: amabha. Amakholomu: izigqi (+ yisigqi esiphakathi). Ngama-millisecond.",
+"Retraso del micrófono medido: {0} ms.": "Ukubambezeleka kwemakrofoni okulinganisiwe: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Imethronomu ayizwakalanga emakrofonini: kusetshenziswa ukubambezeleka okunikezwa yisiphequluli.",
+"Otra vez": "Futhi"
+});

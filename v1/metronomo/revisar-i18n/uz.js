@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Ritmingni tekshir",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Metronom bilan chapak yoki kaxon chal, u har bir zarbada shoshilyapsanmi yoki orqada qolyapsanmi aytadi.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Avval kirish takti chalinadi: hali chalma, u mikrofon kechikishini o'lchaydi. Bluetooth quloqchinlardan foydalanma.",
+"Compases": "Taktlar",
+"Empezar": "Boshlash",
+"Cancelar": "Bekor qilish",
+"Compás de entrada: no toques todavía": "Kirish takti: hali chalma",
+"¡Toca ahora!": "Endi chal!",
+"Analizando…": "Tahlil qilinmoqda…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Yozuvda metronom eshitilmadi. Qayta urinib ko'r.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Zarbalaring eshitilmadi. Kuchliroq chal yoki metronom ovozini pasaytir.",
+"De media vas a tiempo.": "O'rtacha vaqtida chalyapsan.",
+"De media vas {0} ms adelantado.": "O'rtacha {0} ms shoshilyapsan.",
+"De media vas {0} ms retrasado.": "O'rtacha {0} ms kechikyapsan.",
+"Pero vas irregular.": "Lekin notekis chalyapsan.",
+"Donde más te adelantas": "Eng ko'p shoshiladigan joying",
+"Donde más te retrasas": "Eng ko'p kechikadigan joying",
+"Golpes": "Zarbalar",
+"A tiempo": "Vaqtida",
+"Adelantados": "Erta",
+"Retrasados": "Kech",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Qatorlar: taktlar. Ustunlar: zarbalar (+ oraliq zarba). Millisoniyalarda.",
+"Retraso del micrófono medido: {0} ms.": "O'lchangan mikrofon kechikishi: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Mikrofonda metronom eshitilmadi: brauzer bergan kechikish ishlatiladi.",
+"Otra vez": "Yana"
+});

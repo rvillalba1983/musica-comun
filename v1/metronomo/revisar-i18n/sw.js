@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Kagua mdundo wako",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Piga makofi au kajón pamoja na metronomu na itakuambia, pigo kwa pigo, kama umetangulia au umechelewa.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Kwanza inalia kipimo kimoja cha kuhesabu: usipige bado, kinapima ucheleweshaji wa maikrofoni. Epuka vipokea sauti vya Bluetooth.",
+"Compases": "Vipimo",
+"Empezar": "Anza",
+"Cancelar": "Ghairi",
+"Compás de entrada: no toques todavía": "Kipimo cha kuhesabu: usipige bado",
+"¡Toca ahora!": "Piga sasa!",
+"Analizando…": "Inachambua…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Metronomu haikusikika kwenye rekodi. Jaribu tena.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Mapigo yako hayakusikika. Piga kwa nguvu zaidi au punguza sauti ya metronomu.",
+"De media vas a tiempo.": "Kwa wastani uko kwenye mdundo.",
+"De media vas {0} ms adelantado.": "Kwa wastani umetangulia kwa {0} ms.",
+"De media vas {0} ms retrasado.": "Kwa wastani umechelewa kwa {0} ms.",
+"Pero vas irregular.": "Lakini huko sawa.",
+"Donde más te adelantas": "Unapoharakisha zaidi",
+"Donde más te retrasas": "Unapochelewa zaidi",
+"Golpes": "Mapigo",
+"A tiempo": "Sawa",
+"Adelantados": "Mapema",
+"Retrasados": "Kuchelewa",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Safu: vipimo. Safuwima: mipigo (+ ni pigo la katikati). Kwa milisekunde.",
+"Retraso del micrófono medido: {0} ms.": "Ucheleweshaji wa maikrofoni uliopimwa: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomu haikusikika kupitia maikrofoni: ucheleweshaji wa kivinjari unatumika.",
+"Otra vez": "Tena"
+});

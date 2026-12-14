@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Ritmini yoxla",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Metronomla əl çalma və ya kaxon çal, o sənə zərbə-zərbə tələsdiyini və ya geri qaldığını deyəcək.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Əvvəlcə giriş taktı səslənir: hələ çalma, o mikrofonun gecikməsini ölçür. Bluetooth qulaqcıqlardan istifadə etmə.",
+"Compases": "Taktlar",
+"Empezar": "Başla",
+"Cancelar": "Ləğv et",
+"Compás de entrada: no toques todavía": "Giriş taktı: hələ çalma",
+"¡Toca ahora!": "İndi çal!",
+"Analizando…": "Təhlil edilir…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Yazıda metronom eşidilmədi. Yenidən cəhd et.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Zərbələrin eşidilmədi. Daha güclü çal və ya metronomun səsini azalt.",
+"De media vas a tiempo.": "Orta hesabla vaxtında çalırsan.",
+"De media vas {0} ms adelantado.": "Orta hesabla {0} ms tələsirsən.",
+"De media vas {0} ms retrasado.": "Orta hesabla {0} ms gecikirsən.",
+"Pero vas irregular.": "Amma qeyri-bərabər çalırsan.",
+"Donde más te adelantas": "Ən çox tələsdiyin yer",
+"Donde más te retrasas": "Ən çox geciktiyin yer",
+"Golpes": "Zərbələr",
+"A tiempo": "Vaxtında",
+"Adelantados": "Tez",
+"Retrasados": "Gec",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Sətirlər: taktlar. Sütunlar: zərbələr (+ aralıq zərbədir). Millisaniyə ilə.",
+"Retraso del micrófono medido: {0} ms.": "Ölçülmüş mikrofon gecikməsi: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom mikrofonda eşidilmədi: brauzerin bildirdiyi gecikmə istifadə olunur.",
+"Otra vez": "Yenə"
+});

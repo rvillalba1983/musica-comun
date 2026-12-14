@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "ምትህን ፈትሽ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "ከሜትሮኖሙ ጋር ጭብጨባ ወይም ካሆን ተጫወት፤ በእያንዳንዱ ምት ቀድመህ ወይም ዘግይተህ እንደሆነ ይነግርሃል።",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "መጀመሪያ የመቁጠሪያ ባር ይሰማል፦ ገና አትጫወት፣ የማይክሮፎኑን መዘግየት ይለካል። የብሉቱዝ የጆሮ ማዳመጫ አትጠቀም።",
+"Compases": "ባሮች",
+"Empezar": "ጀምር",
+"Cancelar": "ሰርዝ",
+"Compás de entrada: no toques todavía": "የመቁጠሪያ ባር፦ ገና አትጫወት",
+"¡Toca ahora!": "አሁን ተጫወት!",
+"Analizando…": "በመተንተን ላይ…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "በቀረጻው ውስጥ ሜትሮኖሙ አልተሰማም። እንደገና ሞክር።",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "ምቶችህ አልተሰሙም። በኃይል ተጫወት ወይም የሜትሮኖሙን ድምፅ ቀንስ።",
+"De media vas a tiempo.": "በአማካይ በምቱ ላይ ነህ።",
+"De media vas {0} ms adelantado.": "በአማካይ {0} ms ቀድመሃል።",
+"De media vas {0} ms retrasado.": "በአማካይ {0} ms ዘግይተሃል።",
+"Pero vas irregular.": "ግን ወጥ አይደለህም።",
+"Donde más te adelantas": "በጣም የምትቸኩልበት",
+"Donde más te retrasas": "በጣም የምትዘገይበት",
+"Golpes": "ምቶች",
+"A tiempo": "በምቱ ላይ",
+"Adelantados": "ቀድሞ",
+"Retrasados": "ዘግይቶ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ረድፎች፦ ባሮች። አምዶች፦ ምቶች (+ መካከለኛው ምት ነው)። በሚሊሰከንድ።",
+"Retraso del micrófono medido: {0} ms.": "የተለካ የማይክሮፎን መዘግየት፦ {0} ms።",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "በማይክሮፎኑ ሜትሮኖሙ አልተሰማም፦ አሳሹ የሚሰጠው መዘግየት ጥቅም ላይ ይውላል።",
+"Otra vez": "እንደገና"
+});

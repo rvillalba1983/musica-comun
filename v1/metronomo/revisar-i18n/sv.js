@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Kolla din timing",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Spela handklapp eller cajón med metronomen så säger den, slag för slag, om du ligger före eller efter.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Först spelas en inräkningstakt: spela inte än, den mäter mikrofonens fördröjning. Undvik Bluetooth-hörlurar.",
+"Compases": "Takter",
+"Empezar": "Starta",
+"Cancelar": "Avbryt",
+"Compás de entrada: no toques todavía": "Inräkningstakt: spela inte än",
+"¡Toca ahora!": "Spela nu!",
+"Analizando…": "Analyserar…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Metronomen hördes inte i inspelningen. Försök igen.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Dina slag hördes inte. Spela starkare eller sänk metronomen.",
+"De media vas a tiempo.": "I snitt ligger du rätt.",
+"De media vas {0} ms adelantado.": "I snitt ligger du {0} ms före.",
+"De media vas {0} ms retrasado.": "I snitt ligger du {0} ms efter.",
+"Pero vas irregular.": "Men du är ojämn.",
+"Donde más te adelantas": "Där du rusar mest",
+"Donde más te retrasas": "Där du släpar mest",
+"Golpes": "Slag",
+"A tiempo": "I tid",
+"Adelantados": "Före",
+"Retrasados": "Efter",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rader: takter. Kolumner: taktslag (+ är offbeat). I millisekunder.",
+"Retraso del micrófono medido: {0} ms.": "Uppmätt mikrofonfördröjning: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomen hördes inte i mikrofonen: webbläsarens fördröjning används.",
+"Otra vez": "Igen"
+});

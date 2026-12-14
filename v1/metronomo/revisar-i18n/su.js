@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Pariksa ketukan anjeun",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Maénkeun keprok atawa cajón jeung métronom sarta bakal ngabéjaan, ketukan demi ketukan, naha anjeun gancang teuing atawa telat.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Mimiti disada hiji birama itungan asup: ulah maén heula, ieu pikeun ngukur tunda mikropon. Hindarkeun headphone Bluetooth.",
+"Compases": "Birama",
+"Empezar": "Mimitian",
+"Cancelar": "Bolay",
+"Compás de entrada: no toques todavía": "Birama itungan asup: ulah maén heula",
+"¡Toca ahora!": "Maén ayeuna!",
+"Analizando…": "Nganalisis…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Métronom teu kadéngé dina rékaman. Cobian deui.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Ketukan anjeun teu kadéngé. Maén leuwih tarik atawa leutikan métronom.",
+"De media vas a tiempo.": "Rata-rata anjeun pas waktuna.",
+"De media vas {0} ms adelantado.": "Rata-rata anjeun gancang teuing {0} ms.",
+"De media vas {0} ms retrasado.": "Rata-rata anjeun telat {0} ms.",
+"Pero vas irregular.": "Tapi anjeun teu ajeg.",
+"Donde más te adelantas": "Tempat anjeun panggancangna",
+"Donde más te retrasas": "Tempat anjeun pangtelatna",
+"Golpes": "Ketukan",
+"A tiempo": "Pas",
+"Adelantados": "Gancang teuing",
+"Retrasados": "Telat",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Baris: birama. Kolom: ketukan (+ nyaéta ketukan sela). Dina milidetik.",
+"Retraso del micrófono medido: {0} ms.": "Tunda mikropon nu diukur: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Métronom teu kadéngé ngaliwatan mikropon: dipaké tunda ti panyungsi.",
+"Otra vez": "Deui"
+});

@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "בדוק את הקצב שלך",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "נגן מחיאות כפיים או קחון עם המטרונום, והוא יגיד לך, מכה אחר מכה, אם אתה מקדים או מאחר.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "קודם נשמעת תיבת ספירה: אל תנגן עדיין, היא מודדת את השהיית המיקרופון. הימנע מאוזניות Bluetooth.",
+"Compases": "תיבות",
+"Empezar": "התחל",
+"Cancelar": "ביטול",
+"Compás de entrada: no toques todavía": "תיבת ספירה: אל תנגן עדיין",
+"¡Toca ahora!": "נגן עכשיו!",
+"Analizando…": "מנתח…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "המטרונום לא נשמע בהקלטה. נסה שוב.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "המכות שלך לא נשמעו. נגן חזק יותר או הנמך את המטרונום.",
+"De media vas a tiempo.": "בממוצע אתה בזמן.",
+"De media vas {0} ms adelantado.": "בממוצע אתה מקדים ב-{0} ms.",
+"De media vas {0} ms retrasado.": "בממוצע אתה מאחר ב-{0} ms.",
+"Pero vas irregular.": "אבל אתה לא אחיד.",
+"Donde más te adelantas": "איפה אתה ממהר הכי הרבה",
+"Donde más te retrasas": "איפה אתה מאחר הכי הרבה",
+"Golpes": "מכות",
+"A tiempo": "בזמן",
+"Adelantados": "מקדימות",
+"Retrasados": "מאחרות",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "שורות: תיבות. עמודות: פעמות (+ הוא האוף-ביט). במילישניות.",
+"Retraso del micrófono medido: {0} ms.": "השהיית מיקרופון שנמדדה: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "המטרונום לא נשמע במיקרופון: משתמשים בהשהיה שהדפדפן מדווח.",
+"Otra vez": "שוב"
+});

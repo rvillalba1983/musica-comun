@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "మీ లయను తనిఖీ చేయండి",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "మెట్రోనోమ్‌తో చప్పట్లు లేదా కహోన్ వాయించండి, ప్రతి దెబ్బకు మీరు ముందున్నారా వెనుకున్నారా చెబుతుంది.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "ముందుగా లెక్కింపు బార్ ఒకటి మోగుతుంది: ఇంకా వాయించకండి, ఇది మైక్రోఫోన్ ఆలస్యాన్ని కొలుస్తుంది. బ్లూటూత్ హెడ్‌ఫోన్లు వద్దు.",
+"Compases": "బార్లు",
+"Empezar": "ప్రారంభించు",
+"Cancelar": "రద్దు చేయి",
+"Compás de entrada: no toques todavía": "లెక్కింపు బార్: ఇంకా వాయించకండి",
+"¡Toca ahora!": "ఇప్పుడు వాయించండి!",
+"Analizando…": "విశ్లేషిస్తోంది…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "రికార్డింగ్‌లో మెట్రోనోమ్ వినిపించలేదు. మళ్లీ ప్రయత్నించండి.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "మీ దెబ్బలు వినిపించలేదు. గట్టిగా వాయించండి లేదా మెట్రోనోమ్ శబ్దం తగ్గించండి.",
+"De media vas a tiempo.": "సగటున మీరు లయలో ఉన్నారు.",
+"De media vas {0} ms adelantado.": "సగటున మీరు {0} ms ముందున్నారు.",
+"De media vas {0} ms retrasado.": "సగటున మీరు {0} ms వెనుకున్నారు.",
+"Pero vas irregular.": "కానీ మీరు సమంగా లేరు.",
+"Donde más te adelantas": "మీరు ఎక్కువగా తొందరపడే చోటు",
+"Donde más te retrasas": "మీరు ఎక్కువగా వెనుకబడే చోటు",
+"Golpes": "దెబ్బలు",
+"A tiempo": "లయలో",
+"Adelantados": "ముందు",
+"Retrasados": "వెనుక",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "వరుసలు: బార్లు. నిలువు వరుసలు: తాళాలు (+ మధ్య తాళం). మిల్లీసెకన్లలో.",
+"Retraso del micrófono medido: {0} ms.": "కొలిచిన మైక్రోఫోన్ ఆలస్యం: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "మైక్రోఫోన్‌లో మెట్రోనోమ్ వినిపించలేదు: బ్రౌజర్ ఇచ్చిన ఆలస్యం వాడుతున్నాం.",
+"Otra vez": "మళ్లీ"
+});

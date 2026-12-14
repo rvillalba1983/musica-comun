@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "檢查你的節奏",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "跟著節拍器拍手或打木箱鼓，它會逐拍告訴你是搶拍還是拖拍。",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "先響一小節預備拍：先別打，用來測量麥克風延遲。避免使用藍牙耳機。",
+"Compases": "小節數",
+"Empezar": "開始",
+"Cancelar": "取消",
+"Compás de entrada: no toques todavía": "預備小節：先別打",
+"¡Toca ahora!": "現在打！",
+"Analizando…": "分析中…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "錄音裡聽不到節拍器。請再試一次。",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "沒有聽到你的擊打聲。打得更響一些，或調低節拍器音量。",
+"De media vas a tiempo.": "平均來說你在拍子上。",
+"De media vas {0} ms adelantado.": "平均搶拍 {0} 毫秒。",
+"De media vas {0} ms retrasado.": "平均拖拍 {0} 毫秒。",
+"Pero vas irregular.": "但你不太穩定。",
+"Donde más te adelantas": "最常搶拍的位置",
+"Donde más te retrasas": "最常拖拍的位置",
+"Golpes": "擊打",
+"A tiempo": "準",
+"Adelantados": "搶拍",
+"Retrasados": "拖拍",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "列：小節。欄：拍（+ 為反拍）。單位為毫秒。",
+"Retraso del micrófono medido: {0} ms.": "測得的麥克風延遲：{0} 毫秒。",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "麥克風裡聽不到節拍器：使用瀏覽器回報的延遲。",
+"Otra vez": "再來一次"
+});

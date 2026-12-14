@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Prüfe dein Timing",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Spiel Palmas oder Cajón zum Metronom – es zeigt dir Schlag für Schlag, ob du zu früh oder zu spät bist.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Zuerst ertönt ein Einzähltakt: noch nicht spielen, damit wird die Mikrofonverzögerung gemessen. Keine Bluetooth-Kopfhörer verwenden.",
+"Compases": "Takte",
+"Empezar": "Start",
+"Cancelar": "Abbrechen",
+"Compás de entrada: no toques todavía": "Einzähltakt: noch nicht spielen",
+"¡Toca ahora!": "Jetzt spielen!",
+"Analizando…": "Wird ausgewertet…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Das Metronom ist in der Aufnahme nicht zu hören. Versuch es noch einmal.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Deine Schläge waren nicht zu hören. Spiel lauter oder stell das Metronom leiser.",
+"De media vas a tiempo.": "Im Schnitt bist du im Timing.",
+"De media vas {0} ms adelantado.": "Im Schnitt bist du {0} ms zu früh.",
+"De media vas {0} ms retrasado.": "Im Schnitt bist du {0} ms zu spät.",
+"Pero vas irregular.": "Aber du spielst ungleichmäßig.",
+"Donde más te adelantas": "Wo du am meisten eilst",
+"Donde más te retrasas": "Wo du am meisten schleppst",
+"Golpes": "Schläge",
+"A tiempo": "Im Timing",
+"Adelantados": "Zu früh",
+"Retrasados": "Zu spät",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Zeilen: Takte. Spalten: Zählzeiten (+ ist der Offbeat). In Millisekunden.",
+"Retraso del micrófono medido: {0} ms.": "Gemessene Mikrofonverzögerung: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Das Metronom war im Mikrofon nicht zu hören: es wird die Verzögerung des Browsers verwendet.",
+"Otra vez": "Noch einmal"
+});

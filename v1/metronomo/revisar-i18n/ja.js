@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "リズムをチェック",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "メトロノームに合わせて手拍子やカホンを叩くと、一打ごとに走っているか遅れているかを教えてくれます。",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "最初にカウントの1小節が鳴ります。まだ叩かないでください。マイクの遅れを測ります。Bluetoothイヤホンは避けてください。",
+"Compases": "小節数",
+"Empezar": "開始",
+"Cancelar": "キャンセル",
+"Compás de entrada: no toques todavía": "カウント小節：まだ叩かないで",
+"¡Toca ahora!": "今叩いて！",
+"Analizando…": "分析中…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "録音にメトロノームが聞こえませんでした。もう一度試してください。",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "あなたの打音が聞こえませんでした。強く叩くか、メトロノームの音量を下げてください。",
+"De media vas a tiempo.": "平均してタイミングは合っています。",
+"De media vas {0} ms adelantado.": "平均して {0} ms 走っています。",
+"De media vas {0} ms retrasado.": "平均して {0} ms 遅れています。",
+"Pero vas irregular.": "ただしばらつきがあります。",
+"Donde más te adelantas": "一番走っている所",
+"Donde más te retrasas": "一番遅れている所",
+"Golpes": "打数",
+"A tiempo": "ジャスト",
+"Adelantados": "早い",
+"Retrasados": "遅い",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "行：小節。列：拍（+ は裏拍）。単位はミリ秒。",
+"Retraso del micrófono medido: {0} ms.": "測定したマイクの遅れ：{0} ms。",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "マイクでメトロノームが聞こえませんでした：ブラウザーが示す遅れを使います。",
+"Otra vez": "もう一度"
+});

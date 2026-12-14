@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Controlla il tuo tempo",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Suona palmas o cajón con il metronomo e ti dice, colpo per colpo, se sei in anticipo o in ritardo.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Prima suona una battuta di attacco: non suonare ancora, serve a misurare il ritardo del microfono. Evita le cuffie Bluetooth.",
+"Compases": "Battute",
+"Empezar": "Inizia",
+"Cancelar": "Annulla",
+"Compás de entrada: no toques todavía": "Battuta di attacco: non suonare ancora",
+"¡Toca ahora!": "Suona ora!",
+"Analizando…": "Analisi in corso…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Il metronomo non si sente nella registrazione. Riprova.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "I tuoi colpi non si sentono. Suona più forte o abbassa il metronomo.",
+"De media vas a tiempo.": "In media sei a tempo.",
+"De media vas {0} ms adelantado.": "In media sei in anticipo di {0} ms.",
+"De media vas {0} ms retrasado.": "In media sei in ritardo di {0} ms.",
+"Pero vas irregular.": "Ma sei irregolare.",
+"Donde más te adelantas": "Dove anticipi di più",
+"Donde más te retrasas": "Dove ritardi di più",
+"Golpes": "Colpi",
+"A tiempo": "A tempo",
+"Adelantados": "In anticipo",
+"Retrasados": "In ritardo",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Righe: battute. Colonne: tempi (+ è il controtempo). In millisecondi.",
+"Retraso del micrófono medido: {0} ms.": "Ritardo del microfono misurato: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Il metronomo non si sente nel microfono: si usa il ritardo indicato dal browser.",
+"Otra vez": "Ancora"
+});

@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Zamanlamanı kontrol et",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Metronomla alkış ya da cajón çal; vuruş vuruş erken mi geç mi kaldığını söyler.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Önce bir giriş ölçüsü çalar: henüz çalma, mikrofon gecikmesini ölçer. Bluetooth kulaklık kullanma.",
+"Compases": "Ölçüler",
+"Empezar": "Başla",
+"Cancelar": "İptal",
+"Compás de entrada: no toques todavía": "Giriş ölçüsü: henüz çalma",
+"¡Toca ahora!": "Şimdi çal!",
+"Analizando…": "Analiz ediliyor…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Kayıtta metronom duyulmadı. Tekrar dene.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Vuruşların duyulmadı. Daha güçlü çal ya da metronomun sesini kıs.",
+"De media vas a tiempo.": "Ortalamada tam zamanındasın.",
+"De media vas {0} ms adelantado.": "Ortalamada {0} ms erkensin.",
+"De media vas {0} ms retrasado.": "Ortalamada {0} ms geçsin.",
+"Pero vas irregular.": "Ama düzensizsin.",
+"Donde más te adelantas": "En çok acele ettiğin yer",
+"Donde más te retrasas": "En çok geciktiğin yer",
+"Golpes": "Vuruşlar",
+"A tiempo": "Zamanında",
+"Adelantados": "Erken",
+"Retrasados": "Geç",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Satırlar: ölçüler. Sütunlar: vuruşlar (+ ara vuruştur). Milisaniye cinsinden.",
+"Retraso del micrófono medido: {0} ms.": "Ölçülen mikrofon gecikmesi: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom mikrofondan duyulmadı: tarayıcının bildirdiği gecikme kullanılıyor.",
+"Otra vez": "Tekrar"
+});

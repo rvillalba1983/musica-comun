@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Verifică-ți tempoul",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Cântă palme sau cajón cu metronomul și îți spune, lovitură cu lovitură, dacă ești înainte sau în urmă.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Întâi sună o măsură de numărătoare: nu cânta încă, servește la măsurarea întârzierii microfonului. Evită căștile Bluetooth.",
+"Compases": "Măsuri",
+"Empezar": "Începe",
+"Cancelar": "Anulează",
+"Compás de entrada: no toques todavía": "Măsură de numărătoare: nu cânta încă",
+"¡Toca ahora!": "Cântă acum!",
+"Analizando…": "Se analizează…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Metronomul nu s-a auzit în înregistrare. Încearcă din nou.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Loviturile tale nu s-au auzit. Cântă mai tare sau dă mai încet metronomul.",
+"De media vas a tiempo.": "În medie ești în tempo.",
+"De media vas {0} ms adelantado.": "În medie ești cu {0} ms înainte.",
+"De media vas {0} ms retrasado.": "În medie ești cu {0} ms în urmă.",
+"Pero vas irregular.": "Dar ești neregulat.",
+"Donde más te adelantas": "Unde te grăbești cel mai mult",
+"Donde más te retrasas": "Unde întârzii cel mai mult",
+"Golpes": "Lovituri",
+"A tiempo": "În tempo",
+"Adelantados": "Înainte",
+"Retrasados": "În urmă",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rânduri: măsuri. Coloane: timpi (+ e contratimpul). În milisecunde.",
+"Retraso del micrófono medido: {0} ms.": "Întârzierea măsurată a microfonului: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomul nu s-a auzit în microfon: se folosește întârzierea dată de browser.",
+"Otra vez": "Din nou"
+});
