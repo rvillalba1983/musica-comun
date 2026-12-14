@@ -320,6 +320,69 @@
     },
   };
 
+
+  /* ---------- Fondos: uno por web ---------- */
+  const tablas = (c, o) => { const t = []; for (let i = 1; i < 7; i++) { const y = SUELO_A + (BORDE - SUELO_A) * (i * i) / 49; t.push(`M0,${r1(y)} H${W}`); } return `<path d="${t.join(' ')}" stroke="${c}" stroke-opacity="${o}" stroke-width="1" fill="none"/>`; };
+  const suelo = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const piso = id => `<path d="M0,${SUELO_A} H${W} V${BORDE} H0 Z" fill="url(#${id})"/>`;
+  const FONDOS = {
+    // Tablao: pared encalada, zócalo de azulejos, mantones rojos a los lados, dos faroles y tarima
+    flamenco: { borde: '#2a1d14', tx: 54, svg: u => {
+      let azulejos = '';
+      for (let x = 0; x < W; x += 16) azulejos += `<rect x="${x}" y="104" width="16" height="16" fill="#f7f1e3" stroke="#c9bfa8" stroke-width=".6"/><path d="M${x + 8},106 L${x + 14},112 L${x + 8},118 L${x + 2},112 Z" fill="#2f5d9a"/><circle cx="${x + 8}" cy="112" r="2" fill="#d9a441"/>`;
+      const farol = x => `<line x1="${x}" y1="0" x2="${x}" y2="26" stroke="#2b2b2b" stroke-width="1.5"/><path d="M${x - 7},26 H${x + 7} L${x + 9},30 L${x + 6},48 H${x - 6} L${x - 9},30 Z" fill="#ffd77a" stroke="#2b2b2b" stroke-width="1.8"/><path d="M${x},30 V48 M${x - 9},30 H${x + 9}" stroke="#2b2b2b" stroke-width="1"/><circle cx="${x}" cy="38" r="22" fill="#ffe7a3" opacity=".22"/>`;
+      const manton = l => { const x = l ? 0 : W, s = l ? 1 : -1; return `<path d="M${x},0 H${x + s * 46} Q${x + s * 30},60 ${x + s * 38},132 H${x} Z" fill="#8e1b1f"/><path d="M${x + s * 14},0 Q${x + s * 8},66 ${x + s * 16},132 M${x + s * 30},0 Q${x + s * 20},66 ${x + s * 28},132" stroke="#5c0f13" stroke-width="2" fill="none"/><path d="M${x + s * 38},132 l${-s * 3},-10 l${-s * 3},10 l${-s * 3},-10 l${-s * 3},10" stroke="#d9a441" stroke-width="1.2" fill="none"/>`; };
+      return `<defs>${suelo(u + 'piso', '#5e3b20', '#9a6738')}</defs>
+<rect x="0" y="0" width="${W}" height="${SUELO_A + 4}" fill="#efe6d2"/>
+${azulejos}<rect x="0" y="120" width="${W}" height="12" fill="#8a3b22"/>
+${farol(130)}${farol(270)}${manton(true)}${manton(false)}
+${piso(u + 'piso')}${tablas('#3f2614', '.55')}`;
+    } },
+    // Caribe: atardecer, mar, palmeras y una guirnalda de bombillas de colores sobre una tarima de playa
+    latino: { borde: '#2a1830', svg: u => {
+      const col = ['#ff5a5f', '#ffd23f', '#3ec1d3', '#7bd389', '#ff8c42'];
+      let bombillas = '';
+      for (let i = 0; i <= 16; i++) { const x = i * 25, y = 10 + 18 * Math.sin((i % 8) / 8 * Math.PI); bombillas += `<circle cx="${x}" cy="${r1(y + 4)}" r="3.2" fill="${col[i % 5]}"/><circle cx="${x}" cy="${r1(y + 4)}" r="7" fill="${col[i % 5]}" opacity=".25"/>`; }
+      const palmera = (x, s) => `<g transform="translate(${x} ${SUELO_A}) scale(${s} 1)"><path d="M0,0 Q6,-50 22,-92" stroke="#1d1133" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1d1133"><path d="M22,-92 Q50,-104 72,-84 Q46,-92 22,-90 Z"/><path d="M22,-92 Q34,-122 58,-124 Q38,-110 22,-90 Z"/><path d="M22,-92 Q0,-118 -24,-110 Q2,-104 22,-90 Z"/><path d="M22,-92 Q-6,-90 -22,-70 Q2,-84 22,-90 Z"/><path d="M22,-92 Q40,-80 46,-56 Q32,-78 22,-90 Z"/></g></g>`;
+      return `<defs><linearGradient id="${u}cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b5a"/><stop offset=".55" stop-color="#c2457a"/><stop offset="1" stop-color="#f6a04d"/></linearGradient>${suelo(u + 'piso', '#7a4a26', '#c08a4f')}</defs>
+<rect x="0" y="0" width="${W}" height="${SUELO_A + 4}" fill="url(#${u}cielo)"/>
+<circle cx="${W / 2}" cy="112" r="38" fill="#ffd36b" opacity=".85"/>
+<rect x="0" y="106" width="${W}" height="${SUELO_A - 104}" fill="#24607e"/>
+<path d="M150,112 H250 M165,118 H235 M180,124 H220" stroke="#ffd36b" stroke-width="1.5" opacity=".7"/>
+${palmera(14, 1)}${palmera(W - 14, -1)}
+<path d="${Array.from({ length: 2 }, (_, k) => `M${k * 200},10 Q${k * 200 + 100},${46} ${k * 200 + 200},10`).join(' ')}" stroke="#1d1133" stroke-width="1" fill="none"/>
+${bombillas}${piso(u + 'piso')}${tablas('#4a2c14', '.5')}`;
+    } },
+    // Canción de autor: rincón pequeño, pared de ladrillo, bombillas colgando y una alfombra
+    autor: { borde: '#1f1712', svg: u => {
+      const bombilla = (x, y) => `<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#1a1310" stroke-width="1"/><rect x="${x - 2.5}" y="${y}" width="5" height="5" fill="#3a2f28"/><ellipse cx="${x}" cy="${y + 11}" rx="5" ry="7" fill="#ffd98a"/><circle cx="${x}" cy="${y + 11}" r="24" fill="url(#${u}brillo)"/>`;
+      return `<defs><pattern id="${u}lad" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#7a3f2b"/><path d="M0,0.5 H36 M0,8.5 H36 M0.5,0 V8 M18.5,8 V16" stroke="#4a2519" stroke-width="1.6"/></pattern>
+<radialGradient id="${u}vin" cx=".5" cy=".45" r=".7"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+<radialGradient id="${u}brillo"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>${suelo(u + 'piso', '#3a271b', '#6b4a30')}</defs>
+<rect x="0" y="0" width="${W}" height="${SUELO_A + 4}" fill="url(#${u}lad)"/>
+<rect x="0" y="0" width="${W}" height="${SUELO_A + 4}" fill="url(#${u}vin)"/>
+${bombilla(70, 18)}${bombilla(150, 34)}${bombilla(250, 26)}${bombilla(330, 40)}
+${piso(u + 'piso')}${tablas('#24170f', '.6')}
+<ellipse cx="${W / 2}" cy="228" rx="160" ry="26" fill="#8c3b2f"/><ellipse cx="${W / 2}" cy="228" rx="150" ry="21" fill="none" stroke="#d9a441" stroke-width="2" stroke-dasharray="6 4"/>`;
+    } },
+    // Estilos: sala de ensayo, paneles de espuma, neones magenta y azul, altavoces y suelo de goma
+    estilos: { borde: '#141418', tx: 60, svg: u => {
+      let espuma = '';
+      [[60, 18], [150, 18], [240, 18]].forEach(([x, y]) => {
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { const a = x + i * 18 + 10, b = y + j * 18; espuma += `<path d="M${a},${b} h18 v18 Z" fill="#33343c"/><path d="M${a},${b} v18 h18 Z" fill="#25262c"/>`; }
+      });
+      const altavoz = x => `<rect x="${x}" y="52" width="44" height="80" rx="3" fill="#151519" stroke="#3b3c44" stroke-width="1.5"/><circle cx="${x + 22}" cy="74" r="9" fill="#2b2c33" stroke="#4a4b55"/><circle cx="${x + 22}" cy="74" r="3" fill="#4a4b55"/><circle cx="${x + 22}" cy="108" r="15" fill="#2b2c33" stroke="#4a4b55"/><circle cx="${x + 22}" cy="108" r="5" fill="#4a4b55"/>`;
+      return `<defs>${suelo(u + 'piso', '#2f3037', '#4a4b53')}</defs>
+<rect x="0" y="0" width="${W}" height="${SUELO_A + 4}" fill="#1f2026"/>
+${espuma}
+<path d="M14,10 H386" stroke="#D81B60" stroke-width="8" opacity=".25"/><path d="M14,10 H386" stroke="#ff5c9a" stroke-width="2.5"/>
+<path d="M14,124 H386" stroke="#2340C7" stroke-width="8" opacity=".3"/><path d="M14,124 H386" stroke="#6f86ff" stroke-width="2.5"/>
+${altavoz(6)}${altavoz(W - 50)}
+${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c2a44" opacity=".55"/>
+<path d="M0,180 H${W} M0,214 H${W}" stroke="#25262c" stroke-width="1" opacity=".6"/>`;
+    } },
+  };
+
   /* ---------- Estilos (van con la pieza: la misma en las cuatro webs) ---------- */
   function estilos() {
     if (document.getElementById('estilo-escenario')) return;
@@ -357,6 +420,7 @@
 .escenario .e-foco{opacity:0;pointer-events:none}
 .escenario .e-tit{font:600 9px var(--body,sans-serif);letter-spacing:1.5px;fill:#f6e9d2;opacity:.75}
 .escenario .e-n{font-size:17px;fill:#f6e9d2;font-variant-numeric:tabular-nums}
+.escenario.e-flamenco .e-tit,.escenario.e-flamenco .e-n{fill:#5a2a1a;opacity:1}
 .escenario .e-bombilla{fill:#3d3328;stroke:#140f0b;stroke-width:1}
 .escenario .e-bombilla.fuerte{stroke:#ffe46b;stroke-width:1.6}
 .escenario .e-num text{font-size:11px;fill:#b9a88c;text-anchor:middle;font-variant-numeric:tabular-nums}
@@ -397,16 +461,14 @@
 <linearGradient id="${uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4424"/><stop offset="1" stop-color="#a8733f"/></linearGradient>
 <linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></linearGradient>
 <radialGradient id="${uid}c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>`;
-    mk('rect', { x: 0, y: 0, width: W, height: H, fill: '#1c1418' });
-    mk('rect', { x: 0, y: 0, width: W, height: SUELO_A + 4, fill: `url(#${uid}t)` });
-    const pl = []; for (let x = 14; x < W; x += 22) pl.push(`M${x},0 L${x},${SUELO_A}`);
-    mk('path', { d: pl.join(' '), stroke: '#2a070a', 'stroke-opacity': '.45', 'stroke-width': 2, fill: 'none' });
-    mk('path', { d: `M0,0 H${W} V18 ${Array.from({ length: 10 }, (_, i) => `Q${W - i * 40 - 20},34 ${W - (i + 1) * 40},18`).join(' ')} Z`, fill: '#5e1218' });
-    mk('path', { d: `M0,${SUELO_A} H${W} L${W},${BORDE} H0 Z`, fill: `url(#${uid}s)` });
-    const tablas = []; for (let i = 1; i < 7; i++) { const y = SUELO_A + (BORDE - SUELO_A) * (i * i) / 49; tablas.push(`M0,${r1(y)} H${W}`); }
-    mk('path', { d: tablas.join(' '), stroke: '#5a3519', 'stroke-opacity': '.5', 'stroke-width': 1, fill: 'none' });
-    mk('rect', { x: 0, y: BORDE, width: W, height: H - BORDE, fill: '#2a1d14' });
-    mk('rect', { x: 0, y: BORDE, width: W, height: 3, fill: '#140f0b' });
+    // Cada web con su escenario (14-dic, Lito: «los fondos más específicos a cada app»)
+    const web = (window.MusicaApp && window.MusicaApp.web) || '';
+    const fondo = FONDOS[web] || FONDOS.flamenco;
+    const fd = mk('g', { class: 'e-fondo' });
+    fd.innerHTML = fondo.svg(uid);
+    svg.classList.add('e-' + (FONDOS[web] ? web : 'flamenco'));
+    mk('rect', { x: 0, y: BORDE, width: W, height: H - BORDE, fill: fondo.borde });
+    mk('rect', { x: 0, y: BORDE, width: W, height: 3, fill: '#0e0b0a' });
 
     // Instrumentos: un grupo por instrumento, con solo las pistas de este marcaje
     const grupos = [], porGrupo = {};
@@ -493,8 +555,8 @@
     if (filas.length > 1) filas[1].forEach(it => capa.appendChild(it.g));
 
     // Compás y candilejas (los números del compás en el borde del escenario)
-    const tc = mk('text', { x: 12, y: 46, class: 'e-tit' }); tc.textContent = t('Compás').toUpperCase();
-    const nc = mk('text', { x: 12, y: 66, class: 'e-n' }); nc.textContent = o.compas != null ? o.compas : '0';
+    const tc = mk('text', { x: fondo.tx || 12, y: 46, class: 'e-tit' }); tc.textContent = t('Compás').toUpperCase();
+    const nc = mk('text', { x: fondo.tx || 12, y: 66, class: 'e-n' }); nc.textContent = o.compas != null ? o.compas : '0';
     const nums = [], paso = (W - 24) / nT, rb = Math.min(8, paso / 2 - 3);
     for (let i = 0; i < nT; i++) {
       const n = etiqueta(i), x = 12 + paso * (i + 0.5), y = BORDE + 13;
@@ -506,7 +568,7 @@
       nums.push(g);
     }
     svg.setAttribute('viewBox', `0 0 ${W} ${H + 10}`);
-    mk('rect', { x: 0, y: H, width: W, height: 10, fill: '#2a1d14' });
+    mk('rect', { x: 0, y: H, width: W, height: 10, fill: fondo.borde });
 
     // Leyenda: un botón por pista (abre el ajuste de sonido, como en las otras vistas) que se enciende al sonar
     const caja = document.createElement('div'); caja.className = 'vista-escenario';
