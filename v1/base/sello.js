@@ -83,7 +83,8 @@
     ['metronomo-cancion-autor', 'Metrónomo de canción de autor', 'Singer-songwriter metronome'],
     ['metronomo-estilos', 'Metrónomo de estilos', 'Styles metronome'],
     ['afina', 'Afina', 'Afina'],
-    ['practica', 'Practica', 'Practica']
+    ['practica', 'Practica', 'Practica'],
+    ['directo', 'Directo', 'Directo']
   ];
   const q = new URLSearchParams(location.search).get('sello');
   const lang = (window.I18N && I18N.lang) || document.documentElement.lang || 'es';

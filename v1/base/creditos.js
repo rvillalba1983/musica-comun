@@ -34,7 +34,8 @@
     'metronomo-cancion-autor': [['Fraunces', 'Títulos'], ['Figtree', 'Texto']],
     'metronomo-estilos': [['Bricolage Grotesque', 'Títulos'], ['DM Sans', 'Texto']],
     afina: [['Young Serif', 'Títulos'], ['Atkinson Hyperlegible', 'Texto']],
-    practica: [['Bricolage Grotesque', 'Títulos'], ['Instrument Sans', 'Texto'], ['DM Mono', 'Números']]
+    practica: [['Bricolage Grotesque', 'Títulos'], ['Instrument Sans', 'Texto'], ['DM Mono', 'Números']],
+    directo: [['Anton', 'Títulos'], ['Figtree', 'Texto'], ['DM Mono', 'Números']]
   };
 
   // Voz que cuenta (metrónomos): la voz de cada idioma (musica-comun/v1/metronomo/voz/<idioma>.json)
@@ -92,7 +93,7 @@
       });
       L.push(['Sonidos', 'Lito', 'El resto de sonidos se crean en el propio navegador, sin grabaciones', '', '', met]);
     }
-    L.push(['Sonidos', 'Lito', 'Los sonidos de la app se crean en el propio navegador, sin grabaciones', '', '', ['afina']]);
+    L.push(['Sonidos', 'Lito', 'Los sonidos de la app se crean en el propio navegador, sin grabaciones', '', '', ['afina', 'directo']]);
     // Tipografías
     (LETRAS[APP] || []).forEach(([f, uso]) =>
       L.push(['Tipografías', f, uso, 'ofl', 'https://fonts.google.com/specimen/' + f.replace(/ /g, '+')]));
@@ -107,7 +108,7 @@
     L.push(['Ideas y métodos', 'Philip McLeod, Geoff Wyvill · MPM', 'Detectar la nota que suena', '',
       'https://www.cs.otago.ac.nz/research/publications/oucs-2008-03.pdf', ['afina']]);
     L.push(['Ideas y métodos', 'Kevin Karplus, Alex Strong', 'Sonido de cuerda pulsada', '',
-      'https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis', ['afina']]);
+      'https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis', ['afina', 'directo']]);
     // Servicios
     L.push(['Servicios', 'GitHub Pages', 'Alojamiento de la web', '', 'https://pages.github.com/']);
     // Google Fonts solo si la página carga de verdad sus tipografías de allí
