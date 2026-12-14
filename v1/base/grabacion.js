@@ -1,0 +1,721 @@
+/*
+ * grabacion.js — Grabar lo que suena en la app y el micrófono a la vez, y compartir el archivo.
+ *
+ * Nivel 1 (todas las apps). Lo usan los metrónomos (v1/metronomo/grabar.js) y sirve igual para
+ * Practica (grabar encima de la canción) o cualquier app con un AudioContext.
+ *
+ * Todo con Web Audio (AudioWorklet, o ScriptProcessor si no hay): MediaRecorder falla en iPhone al
+ * reabrir la PWA. Cada pista se guarda aparte (lo que suena y el micrófono) para poder, después,
+ * cuadrar el desfase del micro (lo que se toca se oye tarde y entra tarde) y el volumen de cada una.
+ *
+ * window.Grabacion:
+ *   microfono()                        -> MediaStream sin filtros (eco, ruido y ganancia apagados)
+ *   grabar({ctx, fuente, flujo, maxSeg, alLimite})
+ *                                      -> grabador {segundos(), parar() -> Promise<toma>, cancelar()}
+ *        fuente: AudioNode con lo que suena (se le engancha, no se corta nada); flujo: MediaStream
+ *        (si falta: Musica.microfono si existe, si no se pide). El micro se apaga al parar.
+ *   toma = {sr, fuente: Float32Array, mic: Float32Array, latencia}  (latencia: s que se adelanta el micro)
+ *   mezclar(toma, {volFuente, volMic, desfaseMs}) -> Float32Array mono (sin pasar de 0,95)
+ *   codificar(pcm, sr)                 -> Promise<{blob, ext}>  Opus en .ogg (WebCodecs; lo abre WhatsApp),
+ *                                         si no MP3 (lib/lame.min.js en un Worker), si no WAV
+ *   compartir(blob, nombre, texto)     -> 'compartido' | 'cancelado' | 'descargado'
+ *   descargar(blob, nombre)
+ *   panel(toma, {titulo, fuenteNombre, nombre, texto, id, datos, clave, volFuente})
+ *        ventana con escuchar, volumen de lo que suena, «Ajustar a tiempo», Compartir, Guardar en el
+ *        dispositivo y Borrar. La mezcla se guarda sola en «Mis grabaciones» (id: la toma ya guardada;
+ *        toma.mic null = una sola pista, sin ajustes).
+ *
+ * «Mis grabaciones», compartidas por TODAS las apps (mismo origen rvillalba1983.github.io = misma
+ * IndexedDB 'musica-grabaciones'): se graba el ritmo en un metrónomo y se canta encima en Afina.
+ *   biblioteca.guardar({id?, nombre, app, pcm, sr, datos}) -> id   lista() -> [{id, nombre, app, fecha, seg, datos}]
+ *        datos: lo que la app quiera dejar para las demás (metrónomos: {palo, marcaje, bpm})
+ *   biblioteca.cargar(id) -> {…, pcm: Float32Array}   borrar(id)   renombrar(id, nombre)
+ *   biblioteca.importar(File) -> id   (cualquier audio que el navegador sepa abrir)
+ *   ajustes.get() / ajustes.set({desfaseMs})  ajustes comunes a todas las apps (localStorage 'musica-comun:grabacion')
+ *   biblioteca.on('cambio', fn)   avisa al guardar o borrar (también desde otras pestañas)
+ *   grabarEncima(id, {ctx, salida, texto})  suena esa grabación, se graba el micro encima y sale el panel
+ *                                      (id null: graba solo el micrófono). ctx puede ser una función
+ *   lista(contenedor, {ctx, texto, conGrabar})  la lista (conGrabar: botón «Grabar» solo con el micro arriba) con Escuchar, Grabar encima, Compartir, Borrar y «Abrir un audio»
+ */
+(function () {
+  'use strict';
+  if (window.Grabacion) return;
+  const tr = t => (window.I18N && t ? window.I18N.t(t) : t);
+  const BASE = (document.currentScript && document.currentScript.src) || (location.origin + '/musica-comun/v1/base/grabacion.js');
+  const LAME = new URL('lib/lame.min.js', BASE).href;
+
+  // ---------- textos en otros idiomas: grabacion-i18n/<idioma>.js (inglés a mano; el resto, traducción
+  // automática desde el inglés). Se carga mientras se lee la página, como los diccionarios de i18n.js.
+  if (window.I18N && window.I18N.lang !== 'es' && document.readyState === 'loading') {
+    document.write('<script charset="utf-8" src="' + new URL('grabacion-i18n/' + window.I18N.lang + '.js', BASE).href + '"><\/script>');
+  }
+
+  // ---------- micrófono ----------
+  async function microfono() {
+    if (window.Musica && window.Musica.microfono) return window.Musica.microfono.pedir('grabacion');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error(tr('Este navegador no deja usar el micrófono.'));
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
+      });
+    } catch (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw new Error(tr('No hay permiso para el micrófono. Actívalo en los ajustes del navegador para esta web.'));
+      if (e && e.name === 'NotFoundError') throw new Error(tr('No se encuentra ningún micrófono.'));
+      throw e;
+    }
+  }
+  function soltarMicro(flujo, propio) {
+    if (window.Musica && window.Musica.microfono && !propio) { window.Musica.microfono.soltar('grabacion'); return; }
+    if (flujo) flujo.getTracks().forEach(t => t.stop());
+  }
+
+  // ---------- captura ----------
+  // Dos canales: 0 = lo que suena, 1 = micrófono. Se guardan en Int16 (la mitad de memoria).
+  const TROZO = 8192;
+  const WORKLET = `
+    const a16 = x => (x > 1 ? 32767 : x < -1 ? -32768 : (x * 32767) | 0);
+    class GrabacionCaptura extends AudioWorkletProcessor {
+      constructor() { super(); this.n = 0; this.vivo = true; this.nuevo();
+        this.port.onmessage = e => { if (e.data === 'fin') { this.enviar(); this.vivo = false; this.port.postMessage('fin'); } }; }
+      nuevo() { this.a = new Int16Array(${TROZO}); this.b = new Int16Array(${TROZO}); }
+      enviar() { if (!this.n) return; this.port.postMessage([this.a.subarray(0, this.n), this.b.subarray(0, this.n)], [this.a.buffer, this.b.buffer]); this.n = 0; this.nuevo(); }
+      process(ins) {
+        if (!this.vivo) return false;
+        const i = ins[0], c0 = i && i[0], c1 = i && i[1];
+        const len = c0 ? c0.length : 128;          // sin entrada activa: silencio, para no perder el paso
+        for (let k = 0; k < len; k++) {
+          this.a[this.n] = c0 ? a16(c0[k]) : 0;
+          this.b[this.n] = c1 ? a16(c1[k]) : 0;
+          if (++this.n === ${TROZO}) this.enviar();
+        }
+        return true;
+      }
+    }
+    registerProcessor('grabacion-captura', GrabacionCaptura);`;
+  const cargados = new WeakSet();
+
+  async function nodoCaptura(ctx, alTrozo) {
+    if (ctx.audioWorklet && window.AudioWorkletNode) {
+      try {
+        if (!cargados.has(ctx)) {
+          const url = URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' }));
+          await ctx.audioWorklet.addModule(url);
+          cargados.add(ctx);
+        }
+        const n = new AudioWorkletNode(ctx, 'grabacion-captura', {
+          numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1],
+          channelCount: 2, channelCountMode: 'explicit', channelInterpretation: 'discrete'
+        });
+        let finOk = null;
+        n.port.onmessage = e => { if (e.data === 'fin') { if (finOk) finOk(); } else alTrozo(e.data[0], e.data[1]); };
+        return { nodo: n, fin: () => new Promise(ok => { finOk = ok; n.port.postMessage('fin'); setTimeout(ok, 500); }) };
+      } catch (e) { console.warn('Grabacion: sin AudioWorklet', e); }
+    }
+    // Navegadores viejos: ScriptProcessor (obsoleto pero universal)
+    const n = ctx.createScriptProcessor(4096, 2, 1);
+    n.channelCountMode = 'explicit'; n.channelInterpretation = 'discrete';
+    const a16 = x => (x > 1 ? 32767 : x < -1 ? -32768 : (x * 32767) | 0);
+    n.onaudioprocess = e => {
+      const c0 = e.inputBuffer.getChannelData(0), c1 = e.inputBuffer.getChannelData(1);
+      const a = new Int16Array(c0.length), b = new Int16Array(c0.length);
+      for (let k = 0; k < c0.length; k++) { a[k] = a16(c0[k]); b[k] = a16(c1[k]); }
+      alTrozo(a, b);
+    };
+    return { nodo: n, fin: () => Promise.resolve() };
+  }
+
+  async function grabar(o) {
+    const ctx = o.ctx, propio = !o.flujo && !(window.Musica && window.Musica.microfono);
+    const flujo = o.flujo || await microfono();
+    if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
+    const trozosA = [], trozosB = [];
+    let muestras = 0, parado = false;
+    const maxSeg = o.maxSeg || 600;
+    const cap = await nodoCaptura(ctx, (a, b) => {
+      if (parado) return;
+      trozosA.push(a); trozosB.push(b); muestras += a.length;
+      if (muestras >= maxSeg * ctx.sampleRate && o.alLimite) { const f = o.alLimite; o.alLimite = null; f(); }
+    });
+    // Cada pista a mono por separado y luego juntas en dos canales
+    const mono = () => { const g = ctx.createGain(); g.channelCount = 1; g.channelCountMode = 'explicit'; g.channelInterpretation = 'speakers'; return g; };
+    const mA = mono(), mB = mono(), junta = ctx.createChannelMerger(2), mudo = ctx.createGain();
+    mudo.gain.value = 0;
+    const mic = ctx.createMediaStreamSource(flujo);
+    if (o.fuente) o.fuente.connect(mA);
+    mic.connect(mB);
+    mA.connect(junta, 0, 0); mB.connect(junta, 0, 1);
+    junta.connect(cap.nodo); cap.nodo.connect(mudo); mudo.connect(ctx.destination);   // sin conectar no avanza; el micro no se oye
+
+    // latencia de entrada del micro (si el navegador la da)
+    const pista = flujo.getAudioTracks()[0];
+    const ajustes = pista && pista.getSettings ? pista.getSettings() : {};
+    const entrada = typeof ajustes.latency === 'number' ? ajustes.latency : 0.02;
+
+    function desmontar() {
+      try { if (o.fuente) o.fuente.disconnect(mA); } catch (e) {}
+      [mic, mA, mB, junta, cap.nodo, mudo].forEach(n => { try { n.disconnect(); } catch (e) {} });
+      soltarMicro(flujo, propio);
+    }
+    const unir = l => {
+      const n = l.reduce((s, x) => s + x.length, 0), f = new Float32Array(n);
+      let p = 0;
+      for (const x of l) { for (let k = 0; k < x.length; k++) f[p + k] = x[k] / 32768; p += x.length; }
+      return f;
+    };
+    return {
+      segundos: () => muestras / ctx.sampleRate,
+      async parar(latenciaSalida) {
+        await cap.fin();
+        parado = true;
+        desmontar();
+        return { sr: ctx.sampleRate, fuente: unir(trozosA), mic: unir(trozosB),
+                 latencia: Math.max(0, (latenciaSalida || 0) + entrada) };
+      },
+      cancelar() { parado = true; desmontar(); trozosA.length = trozosB.length = 0; }
+    };
+  }
+
+  // ---------- mezcla ----------
+  function pico(x) { let m = 0; for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > m) m = v; } return m; }
+  function mezclar(toma, op) {
+    op = op || {};
+    const volF = op.volFuente == null ? 0.6 : op.volFuente;
+    const volM = op.volMic == null ? 1 : op.volMic;
+    if (!toma.mic) return toma.fuente.slice();
+    // El micro se iguala (pico 0,9, como mucho x8): en el móvil entra flojo
+    const pm = pico(toma.mic), gM = volM * (pm > 0.001 ? Math.min(8, 0.9 / pm) : 1);
+    // Lo que se toca entra tarde (salida + entrada): el micro se adelanta
+    const d = Math.round((toma.latencia + (op.desfaseMs || 0) / 1000) * toma.sr);
+    const n = Math.max(0, Math.min(toma.fuente.length, toma.mic.length - d));
+    const out = new Float32Array(n);
+    const F = toma.fuente, Mi = toma.mic;
+    for (let i = 0; i < n; i++) {
+      const j = i + d;
+      out[i] = volF * F[i] + (j >= 0 && j < Mi.length ? gM * Mi[j] : 0);
+    }
+    const p = pico(out);
+    if (p > 0.95) { const k = 0.95 / p; for (let i = 0; i < n; i++) out[i] *= k; }
+    // fundido de 10 ms al principio y al final (sin chasquidos)
+    const f = Math.min(n >> 1, Math.round(toma.sr * 0.01));
+    for (let i = 0; i < f; i++) { const k = i / f; out[i] *= k; out[n - 1 - i] *= k; }
+    return out;
+  }
+
+  // ---------- codificar ----------
+  async function a48k(pcm, sr) {
+    if (sr === 48000) return pcm;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const n = Math.ceil(pcm.length * 48000 / sr);
+    const oc = new OAC(1, n, 48000);
+    const b = oc.createBuffer(1, pcm.length, sr);
+    b.getChannelData(0).set(pcm);
+    const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start();
+    return (await oc.startRendering()).getChannelData(0);
+  }
+
+  // Ogg (RFC 3533) con Opus (RFC 7845)
+  const CRC = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) { let r = i << 24; for (let k = 0; k < 8; k++) r = r & 0x80000000 ? (r << 1) ^ 0x04c11db7 : r << 1; t[i] = r >>> 0; }
+    return t;
+  })();
+  function paginaOgg(paquetes, tipo, granulo, serie, num) {
+    const lazos = [];
+    paquetes.forEach(p => { let l = p.length; while (l >= 255) { lazos.push(255); l -= 255; } lazos.push(l); });
+    const cuerpo = paquetes.reduce((s, p) => s + p.length, 0);
+    const b = new Uint8Array(27 + lazos.length + cuerpo), v = new DataView(b.buffer);
+    b.set([0x4f, 0x67, 0x67, 0x53]); b[4] = 0; b[5] = tipo;
+    v.setUint32(6, granulo % 4294967296, true); v.setUint32(10, Math.floor(granulo / 4294967296), true);
+    v.setUint32(14, serie, true); v.setUint32(18, num, true); v.setUint32(22, 0, true);
+    b[26] = lazos.length; b.set(lazos, 27);
+    let p = 27 + lazos.length;
+    paquetes.forEach(q => { b.set(q, p); p += q.length; });
+    let c = 0;
+    for (let i = 0; i < b.length; i++) c = ((c << 8) ^ CRC[((c >>> 24) ^ b[i]) & 255]) >>> 0;
+    v.setUint32(22, c, true);
+    return b;
+  }
+  function ogg(paquetes, preSkip, total) {
+    const serie = (Math.random() * 0xffffffff) >>> 0, txt = new TextEncoder();
+    const cab = new Uint8Array(19), cv = new DataView(cab.buffer);
+    cab.set(txt.encode('OpusHead')); cab[8] = 1; cab[9] = 1;
+    cv.setUint16(10, preSkip, true); cv.setUint32(12, 48000, true); cv.setInt16(16, 0, true); cab[18] = 0;
+    const vendedor = txt.encode('musica-comun');
+    const tags = new Uint8Array(8 + 4 + vendedor.length + 4), tv = new DataView(tags.buffer);
+    tags.set(txt.encode('OpusTags')); tv.setUint32(8, vendedor.length, true); tags.set(vendedor, 12); tv.setUint32(12 + vendedor.length, 0, true);
+    const paginas = [paginaOgg([cab], 2, 0, serie, 0), paginaOgg([tags], 0, 0, serie, 1)];
+    const fin = preSkip + total;
+    let g = 0, num = 2, grupo = [], seg = 0;
+    paquetes.forEach((p, i) => {
+      const s = Math.floor(p.datos.length / 255) + 1;
+      if (seg + s > 255 || grupo.length >= 50) { paginas.push(paginaOgg(grupo, 0, Math.min(g, fin), serie, num++)); grupo = []; seg = 0; }
+      grupo.push(p.datos); seg += s; g += p.muestras;
+      if (i === paquetes.length - 1) paginas.push(paginaOgg(grupo, 4, Math.min(g, fin), serie, num++));
+    });
+    return new Blob(paginas, { type: 'audio/ogg' });
+  }
+
+  async function opus(pcm, sr) {
+    if (!window.AudioEncoder || !window.AudioData) return null;
+    const conf = { codec: 'opus', sampleRate: 48000, numberOfChannels: 1, bitrate: 96000 };
+    try { if (!(await AudioEncoder.isConfigSupported(conf)).supported) return null; } catch (e) { return null; }
+    const x = await a48k(pcm, sr);
+    const paquetes = [];
+    let preSkip = 312, fallo = null;
+    const enc = new AudioEncoder({
+      output(chunk, meta) {
+        const d = meta && meta.decoderConfig && meta.decoderConfig.description;
+        if (d && d.byteLength >= 12) {
+          const u = new Uint8Array(d.buffer ? d.buffer : d, d.byteOffset || 0, d.byteLength);
+          if (String.fromCharCode.apply(null, u.subarray(0, 8)) === 'OpusHead') preSkip = u[10] | (u[11] << 8);
+        }
+        const datos = new Uint8Array(chunk.byteLength); chunk.copyTo(datos);
+        paquetes.push({ datos, muestras: chunk.duration ? Math.round(chunk.duration * 48000 / 1e6) : 960 });
+      },
+      error(e) { fallo = e; }
+    });
+    enc.configure(conf);
+    const PASO = 48000;
+    for (let i = 0; i < x.length; i += PASO) {
+      const trozo = x.slice(i, Math.min(x.length, i + PASO));
+      const ad = new AudioData({ format: 'f32', sampleRate: 48000, numberOfFrames: trozo.length, numberOfChannels: 1,
+                                 timestamp: Math.round(i * 1e6 / 48000), data: trozo });
+      enc.encode(ad); ad.close();
+    }
+    await enc.flush(); enc.close();
+    if (fallo || !paquetes.length) return null;
+    return ogg(paquetes, preSkip, x.length);
+  }
+
+  function mp3(pcm, sr) {
+    if (!window.Worker || [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000].indexOf(sr) < 0) return Promise.resolve(null);
+    const src = `importScripts(${JSON.stringify(LAME)});
+      onmessage = e => {
+        const x = e.data.pcm, enc = new lamejs.Mp3Encoder(1, e.data.sr, 96), out = [], b = new Int16Array(1152);
+        for (let i = 0; i < x.length; i += 1152) {
+          const n = Math.min(1152, x.length - i);
+          for (let k = 0; k < n; k++) { const v = x[i + k]; b[k] = v > 1 ? 32767 : v < -1 ? -32768 : v * 32767; }
+          const r = enc.encodeBuffer(n === 1152 ? b : b.subarray(0, n)); if (r.length) out.push(new Uint8Array(r));
+        }
+        const r = enc.flush(); if (r.length) out.push(new Uint8Array(r));
+        postMessage(out);
+      };`;
+    return new Promise(ok => {
+      let w;
+      try { w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); } catch (e) { ok(null); return; }
+      w.onmessage = e => { w.terminate(); ok(new Blob(e.data, { type: 'audio/mpeg' })); };
+      w.onerror = () => { w.terminate(); ok(null); };
+      w.postMessage({ pcm, sr });
+    });
+  }
+
+  function wav(pcm, sr) {
+    const n = pcm.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+    const e = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    e(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); e(8, 'WAVE'); e(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    e(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) { const x = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(44 + i * 2, x * 32767, true); }
+    return new Blob([b], { type: 'audio/wav' });
+  }
+
+  async function codificar(pcm, sr) {
+    let b = null;
+    try { b = await opus(pcm, sr); } catch (e) { console.warn('Grabacion: Opus', e); }
+    if (b) return { blob: b, ext: 'ogg' };
+    try { b = await mp3(pcm, sr); } catch (e) { console.warn('Grabacion: MP3', e); }
+    if (b) return { blob: b, ext: 'mp3' };
+    return { blob: wav(pcm, sr), ext: 'wav' };
+  }
+
+  // ---------- compartir ----------
+  function descargar(blob, nombre) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  function puedeCompartir(blob, nombre) {
+    try {
+      const f = new File([blob], nombre, { type: blob.type });
+      return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] }));
+    } catch (e) { return false; }
+  }
+  async function compartir(blob, nombre, texto) {
+    const f = new File([blob], nombre, { type: blob.type });
+    if (puedeCompartir(blob, nombre)) {
+      try { await navigator.share({ files: [f], title: nombre, text: texto || '' }); return 'compartido'; }
+      catch (e) { if (e && e.name === 'AbortError') return 'cancelado'; }
+    }
+    descargar(blob, nombre);
+    return 'descargado';
+  }
+
+  // ---------- biblioteca (compartida por todas las apps del mismo origen) ----------
+  const DBN = 'musica-grabaciones';
+  let dbp = null;
+  function abrirDB() {
+    dbp = dbp || new Promise((ok, mal) => {
+      const r = indexedDB.open(DBN, 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('meta', { keyPath: 'id' }); d.createObjectStore('audio', { keyPath: 'id' }); };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => mal(r.error);
+    });
+    return dbp;
+  }
+  function txDB(modo, fn) {
+    return abrirDB().then(d => new Promise((ok, mal) => {
+      const t = d.transaction(['meta', 'audio'], modo);
+      const r = fn(t.objectStore('meta'), t.objectStore('audio'));
+      t.oncomplete = () => ok(r instanceof IDBRequest ? r.result : r);
+      t.onerror = () => mal(t.error); t.onabort = () => mal(t.error);
+    }));
+  }
+  const oyentes = [];
+  let canal = null;
+  try { canal = new BroadcastChannel(DBN); canal.onmessage = () => oyentes.forEach(f => f()); } catch (e) {}
+  function avisarCambio() { oyentes.forEach(f => { try { f(); } catch (e) {} }); if (canal) canal.postMessage(1); }
+  const aI16 = x => { const r = new Int16Array(x.length); for (let i = 0; i < x.length; i++) { const v = x[i]; r[i] = v > 1 ? 32767 : v < -1 ? -32768 : v * 32767; } return r; };
+  const deI16 = x => { const r = new Float32Array(x.length); for (let i = 0; i < x.length; i++) r[i] = x[i] / 32768; return r; };
+  const APPN = () => (window.MusicaApp && window.MusicaApp.nombre) || document.title;
+
+  const biblioteca = {
+    async guardar(o) {
+      const id = o.id || ('g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      const previo = o.id ? await txDB('readonly', m => m.get(o.id)) : null;
+      const meta = { id, nombre: o.nombre || tr('Grabación'), app: o.app || APPN(), fecha: (previo && previo.fecha) || Date.now(),
+                     seg: o.pcm.length / o.sr, sr: o.sr, datos: o.datos || (previo && previo.datos) || null };
+      const pcm = aI16(o.pcm);
+      await txDB('readwrite', (m, a) => { m.put(meta); a.put({ id, sr: o.sr, pcm: pcm.buffer }); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      avisarCambio();
+      return id;
+    },
+    async lista() { const l = await txDB('readonly', m => m.getAll()); return (l || []).sort((x, y) => y.fecha - x.fecha); },
+    async cargar(id) {
+      const r = await txDB('readonly', (m, a) => ({ m: m.get(id), a: a.get(id) }));
+      if (!r.m.result || !r.a.result) return null;
+      return Object.assign({}, r.m.result, { sr: r.a.result.sr, pcm: deI16(new Int16Array(r.a.result.pcm)) });
+    },
+    async borrar(id) { await txDB('readwrite', (m, a) => { m.delete(id); a.delete(id); }); avisarCambio(); },
+    async renombrar(id, nombre) {
+      const m0 = await txDB('readonly', m => m.get(id));
+      if (!m0) return;
+      m0.nombre = nombre; await txDB('readwrite', m => m.put(m0)); avisarCambio();
+    },
+    async importar(file) {
+      const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+      try {
+        const b = await ac.decodeAudioData(await file.arrayBuffer());
+        const pcm = new Float32Array(b.length);
+        for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) pcm[i] += d[i] / b.numberOfChannels; }
+        return await biblioteca.guardar({ nombre: file.name.replace(/\.[^.]+$/, ''), app: tr('Archivo'), pcm, sr: b.sampleRate });
+      } finally { ac.close().catch(() => {}); }
+    },
+    on(ev, fn) { if (ev === 'cambio') oyentes.push(fn); }
+  };
+
+  // ---------- escuchar ----------
+  let oido = null;
+  function oir(pcm, sr, alFin) {
+    callar();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    const b = ac.createBuffer(1, pcm.length, sr);
+    b.getChannelData(0).set(pcm);
+    const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination);
+    const yo = { ac, s, alFin };
+    s.onended = () => { if (oido === yo) callar(); };
+    s.start(); oido = yo;
+    return yo;
+  }
+  function callar() {
+    if (!oido) return;
+    const o = oido; oido = null;
+    try { o.s.stop(); } catch (e) {}
+    o.ac.close().catch(() => {});
+    if (o.alFin) o.alFin();
+  }
+
+  // ---------- estilos ----------
+  const CSS = `
+  .gr-panel{border:0;border-radius:18px;padding:0;max-width:min(440px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);
+    background:var(--cal,var(--tarjeta,#fff));color:var(--tinta,#222);box-shadow:0 20px 60px rgba(0,0,0,.35);font:inherit}
+  .gr-panel::backdrop{background:rgba(20,12,8,.55)}
+  .gr-panel form{padding:20px 20px 16px;display:grid;gap:14px}
+  .gr-panel h2{margin:0;font-family:var(--display,var(--titulo,inherit));font-weight:400;font-size:1.45rem;line-height:1.2}
+  .gr-panel .gr-dur{margin:-8px 0 0;color:var(--polvo,var(--tinta-2,#666));font-size:.92rem}
+  .gr-panel label{display:grid;gap:4px;font-size:.95rem}
+  .gr-panel label span{display:flex;justify-content:space-between;gap:8px}
+  .gr-panel output{color:var(--polvo,var(--tinta-2,#666));font-variant-numeric:tabular-nums}
+  .gr-panel input[type=range]{width:100%;accent-color:var(--almagra,var(--rojo,#b33))}
+  .gr-panel input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--linea,var(--borde,#ccc));background:#fff;color:inherit}
+  .gr-panel .gr-ayuda{margin:-8px 0 0;font-size:.82rem;color:var(--polvo,var(--tinta-2,#666))}
+  .gr-panel button,.gr-lista button,.gr-lista .gr-abrir{min-height:44px;border-radius:999px;border:1.5px solid var(--linea,var(--borde,#ccc));background:var(--cal-2,var(--boton,#f4f4f4));
+    padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:inherit}
+  .gr-panel button:disabled{opacity:.55;cursor:progress}
+  .gr-panel .gr-principal{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
+  .gr-panel .gr-botones{display:grid;gap:8px}
+  .gr-panel .gr-estado{margin:0;font-size:.88rem;color:var(--polvo,var(--tinta-2,#666));min-height:1.3em}
+  .gr-panel .gr-fila{display:flex;gap:8px;flex-wrap:wrap}.gr-panel .gr-fila>*{flex:1}
+  .gr-panel .gr-suave{background:transparent;border-color:transparent;font-weight:500}
+  .gr-vivo{text-align:center}
+  .gr-vivo .gr-reloj{font-size:3rem;font-variant-numeric:tabular-nums;margin:0;line-height:1.1}
+  .gr-vivo .gr-reloj::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#d22;margin-right:.3em;vertical-align:.12em;animation:gr-late 1s infinite}
+  @keyframes gr-late{50%{opacity:.25}}
+  .gr-lista{display:grid;gap:12px}
+  .gr-lista ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .gr-lista li{border:1.5px solid var(--linea,var(--raya,#ddd));border-radius:14px;padding:10px 12px;display:grid;gap:8px;background:rgba(255,255,255,.5)}
+  .gr-lista li b{display:block;overflow-wrap:anywhere}
+  .gr-lista li small{color:var(--polvo,var(--tinta-2,#666))}
+  .gr-lista .gr-acc{display:flex;gap:6px;flex-wrap:wrap}
+  .gr-lista .gr-acc button{min-height:38px;padding:5px 12px;font-size:.9rem}
+  .gr-lista .gr-nueva{justify-self:start;background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
+  .gr-lista .gr-acc .gr-encima{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
+  .gr-lista .gr-vacia{margin:0;color:var(--polvo,var(--tinta-2,#666))}
+  .gr-lista .gr-abrir{display:inline-flex;align-items:center;justify-self:start;gap:6px}
+  .gr-lista .gr-abrir input{display:none}
+  .gr-lista .gr-nota{margin:0;font-size:.85rem;color:var(--polvo,var(--tinta-2,#666))}`;
+  // El «Ajustar a tiempo» depende del móvil/ordenador, no de la app: se recuerda uno para todas
+  const COMUN = 'musica-comun:grabacion';
+  // Ajustes de grabación comunes a todas las apps de este móvil/ordenador (mismo origen).
+  // desfaseMs: «Ajustar a tiempo»; Practica o quien mida el retraso del micro puede escribirlo aquí.
+  const ajustes = {
+    get() { try { return JSON.parse(localStorage.getItem(COMUN)) || {}; } catch (e) { return {}; } },
+    set(o) { try { localStorage.setItem(COMUN, JSON.stringify(Object.assign(ajustes.get(), o))); } catch (e) {} }
+  };
+  let estilo = false;
+  function ponerEstilo() { if (estilo) return; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); estilo = true; }
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const fechaCorta = t => { try { return new Date(t).toLocaleString(document.documentElement.lang || undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  const aArchivo = n => (String(n).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'grabacion').slice(0, 60);
+  function dialogo(clase, html) {
+    ponerEstilo();
+    const d = document.createElement('dialog');
+    d.className = 'gr-panel ' + (clase || '');
+    d.innerHTML = '<form method="dialog">' + html + '</form>';
+    document.body.appendChild(d);
+    d.addEventListener('close', () => d.remove());
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    return d;
+  }
+
+  // ---------- ventana mientras se graba (para «Grabar encima») ----------
+  function ventanaGrabando(titulo, subtitulo, alParar) {
+    const d = dialogo('gr-vivo', `<h2></h2><p class="gr-dur"></p><p class="gr-reloj">0:00</p>
+      <button type="button" class="gr-principal">■ ${tr('Parar')}</button>`);
+    d.querySelector('h2').textContent = titulo;
+    d.querySelector('.gr-dur').textContent = subtitulo || '';
+    const parar = () => { if (alParar) { const f = alParar; alParar = null; f(); } };
+    d.querySelector('button').onclick = parar;
+    d.addEventListener('cancel', e => { e.preventDefault(); parar(); });
+    return { tick: s => { d.querySelector('.gr-reloj').textContent = mmss(s); }, cerrar: () => d.close() };
+  }
+
+  // ---------- panel con el resultado ----------
+  function panel(toma, op) {
+    op = op || {};
+    const doble = !!toma.mic;
+    const clave = (op.clave || (window.MusicaApp && window.MusicaApp.prefijo) || 'musica') + ':grabacion';
+    let guardado = {}, comun = {};
+    try { guardado = JSON.parse(localStorage.getItem(clave)) || {}; } catch (e) {}
+    comun = ajustes.get();
+    const aj = { volFuente: guardado.volFuente == null ? (op.volFuente == null ? 0.6 : op.volFuente) : guardado.volFuente,
+                 desfaseMs: comun.desfaseMs || 0 };
+    const d = dialogo('', `
+      <h2></h2>
+      <p class="gr-dur"></p>
+      <label><span><b>${tr('Nombre')}</b></span><input type="text" class="gr-nombre" maxlength="80"></label>
+      <button type="button" class="gr-escuchar" autofocus>▶ ${tr('Escuchar')}</button>
+      <div class="gr-ajustes"${doble ? '' : ' hidden'}>
+      <label><span><b class="gr-vf"></b><output class="gr-vfo"></output></span>
+        <input type="range" class="gr-vol" min="0" max="150" step="5"></label>
+      <label style="margin-top:12px"><span><b>${tr('Ajustar a tiempo')}</b><output class="gr-dso"></output></span>
+        <input type="range" class="gr-des" min="-400" max="400" step="10"></label>
+      <p class="gr-ayuda" style="margin-top:4px">${tr('Si lo que tocas o cantas va adelantado o atrasado, mueve esto hasta que cuadre.')}</p>
+      </div>
+      <p class="gr-estado" role="status"></p>
+      <div class="gr-botones">
+        <button type="button" class="gr-principal gr-compartir" hidden>${tr('Compartir (WhatsApp, Drive…)')}</button>
+        <button type="button" class="gr-guardar">${tr('Guardar en el dispositivo')}</button>
+        <div class="gr-fila"><button type="button" class="gr-borrar gr-suave">🗑 ${tr('Borrar')}</button>
+        <button type="button" class="gr-cerrar">${tr('Listo')}</button></div>
+      </div>`);
+    const $ = s => d.querySelector(s);
+    $('h2').textContent = op.titulo || tr('Tu grabación');
+    $('.gr-vf').textContent = tr('Volumen') + ' · ' + (op.fuenteNombre || tr('Metrónomo'));
+    const vol = $('.gr-vol'), des = $('.gr-des'), estado = $('.gr-estado'), nombre = $('.gr-nombre');
+    vol.value = Math.round(aj.volFuente * 100); des.value = aj.desfaseMs;
+    nombre.value = op.nombre || tr('Grabación');
+    const pintar = () => { $('.gr-vfo').textContent = vol.value + ' %'; $('.gr-dso').textContent = (des.value > 0 ? '+' : '') + des.value + ' ms'; };
+    pintar();
+
+    let pcm = null, archivo = null, version = 0, temporizador = null, id = op.id || null, borrado = false;
+    const btnC = $('.gr-compartir'), btnG = $('.gr-guardar'), btnO = $('.gr-escuchar');
+    const nota = () => tr('Guardada en Mis grabaciones: ábrela en cualquier app (metrónomos, Afina…) para grabar encima.');
+    function rehacer() { pcm = mezclar(toma, aj); $('.gr-dur').textContent = mmss(pcm.length / toma.sr); }
+    async function preparar() {
+      const v = ++version;
+      archivo = null; btnC.disabled = btnG.disabled = true;
+      estado.textContent = tr('Preparando el archivo…');
+      if ((doble || op.nueva) && !borrado) {
+        try { id = await biblioteca.guardar({ id, nombre: nombre.value.trim() || tr('Grabación'), pcm, sr: toma.sr, datos: op.datos }); }
+        catch (e) { console.warn('Grabacion: no se pudo guardar', e); }
+      }
+      const r = await codificar(pcm, toma.sr);
+      if (v !== version) return;
+      archivo = { blob: r.blob, ext: r.ext };
+      btnC.hidden = !puedeCompartir(r.blob, 'a.' + r.ext);
+      btnC.disabled = btnG.disabled = false;
+      const kb = r.blob.size / 1024, tam = kb < 1000 ? Math.max(1, Math.round(kb)) + ' KB' : (kb / 1024).toFixed(1).replace('.', ',') + ' MB';
+      estado.textContent = (id && !borrado ? nota() + ' ' : '') + '(' + tam + ')';
+    }
+    const nombreArchivo = () => aArchivo(nombre.value) + '.' + archivo.ext;
+    function pararOir() { callar(); }
+    function cambiado() {
+      aj.volFuente = vol.value / 100; aj.desfaseMs = +des.value; pintar();
+      try { localStorage.setItem(clave, JSON.stringify({ volFuente: aj.volFuente })); } catch (e) {}
+      ajustes.set({ desfaseMs: aj.desfaseMs });
+      clearTimeout(temporizador);
+      const oyendo = !!oido;
+      temporizador = setTimeout(() => { rehacer(); if (oyendo) escuchar(); preparar(); }, 350);
+    }
+    function escuchar() {
+      oir(pcm, toma.sr, () => { btnO.textContent = '▶ ' + tr('Escuchar'); });
+      btnO.textContent = '■ ' + tr('Parar');
+    }
+    btnO.onclick = () => (oido ? pararOir() : escuchar());
+    vol.oninput = cambiado; des.oninput = cambiado;
+    nombre.onchange = () => { if (id && !borrado) biblioteca.renombrar(id, nombre.value.trim() || tr('Grabación')); };
+    btnC.onclick = async () => {
+      if (!archivo) return;
+      const r = await compartir(archivo.blob, nombreArchivo(), op.texto);
+      if (r === 'descargado') estado.textContent = tr('Guardado en Descargas.');
+    };
+    btnG.onclick = () => { if (archivo) { descargar(archivo.blob, nombreArchivo()); estado.textContent = tr('Guardado en Descargas.'); } };
+    const btnB = $('.gr-borrar');
+    btnB.hidden = !(doble || id || op.nueva);
+    btnB.onclick = async () => {
+      if (!btnB.dataset.seguro) { btnB.dataset.seguro = 1; btnB.textContent = '🗑 ' + tr('¿Seguro? Pulsa otra vez'); setTimeout(() => { delete btnB.dataset.seguro; btnB.textContent = '🗑 ' + tr('Borrar'); }, 3000); return; }
+      borrado = true; version++;
+      if (id) await biblioteca.borrar(id);
+      d.close();
+    };
+    $('.gr-cerrar').onclick = () => d.close();
+    d.addEventListener('close', () => { pararOir(); if (op.alCerrar) op.alCerrar(); });
+    rehacer();
+    preparar();
+    return d;
+  }
+
+  // ---------- grabar encima de una grabación ----------
+  async function grabarEncima(idOToma, op) {
+    op = op || {};
+    const AC = window.AudioContext || window.webkitAudioContext;
+    // el contexto se crea/reanuda ya, dentro del toque
+    const ctx = (typeof op.ctx === 'function' ? op.ctx() : op.ctx) || (window.Musica && window.Musica.ctx ? window.Musica.ctx() : new AC({ latencyHint: 'interactive' }));
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    callar();
+    // sin base (null): solo el micrófono
+    const sola = idOToma == null;
+    const base = sola ? { nombre: tr('Grabación') + ' ' + fechaCorta(Date.now()), pcm: new Float32Array(1), sr: ctx.sampleRate }
+      : typeof idOToma === 'string' ? await biblioteca.cargar(idOToma) : idOToma;
+    if (!base) throw new Error(tr('No se encuentra esa grabación.'));
+    const flujo = await microfono();
+    const b = ctx.createBuffer(1, base.pcm.length, base.sr);
+    b.getChannelData(0).set(base.pcm);
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = b; src.connect(g); g.connect(op.salida || (window.Musica && window.Musica.salida) || ctx.destination);
+    let rec = null, reloj = 0, acabado = false;
+    const terminar = async () => {
+      if (acabado) return; acabado = true;
+      clearInterval(reloj);
+      if (!rec) { v.cerrar(); return; }
+      try { src.stop(); } catch (e) {}
+      const lat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+      const toma = await rec.parar(lat);
+      try { g.disconnect(); } catch (e) {}
+      v.cerrar();
+      // fuera el silencio de antes de arrancar (se deja un poco)
+      const n0 = Math.round(0.3 * toma.sr);
+      toma.fuente = toma.fuente.subarray(n0); toma.mic = toma.mic.subarray(n0);
+      if (sola) { panel({ sr: toma.sr, fuente: toma.mic, mic: null }, { nueva: true, nombre: base.nombre, texto: op.texto, alCerrar: op.alCerrar }); return; }
+      panel(toma, { fuenteNombre: base.nombre, nombre: base.nombre + ' + 🎙', clave: 'musica-encima', volFuente: 0.8,
+                    texto: op.texto, alCerrar: op.alCerrar });
+    };
+    const v = ventanaGrabando(sola ? tr('Grabando') : tr('Grabando encima'), sola ? '' : base.nombre + ' · ' + tr('Con auriculares queda más limpio.'), terminar);
+    try {
+      rec = await grabar({ ctx, fuente: g, flujo, maxSeg: base.pcm.length / base.sr + 60, alLimite: terminar });
+    } catch (e) { v.cerrar(); try { src.disconnect(); } catch (e2) {} throw e; }
+    if (!sola) src.onended = () => setTimeout(terminar, 700);
+    src.start(ctx.currentTime + 0.4);
+    reloj = setInterval(() => v.tick(Math.max(0, rec.segundos() - 0.4)), 250);
+  }
+
+  // ---------- lista «Mis grabaciones» ----------
+  function lista(caja, op) {
+    op = op || {};
+    ponerEstilo();
+    caja.classList.add('gr-lista');
+    caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.')}</p>
+      <p class="gr-vacia" hidden>${tr('Aún no hay grabaciones.')}</p><ul></ul>
+      <label class="gr-abrir">📂 ${tr('Abrir un audio…')}<input type="file" accept="audio/*"></label>
+      <p class="gr-estado gr-nota" role="status"></p>`;
+    const ul = caja.querySelector('ul'), estado = caja.querySelector('.gr-estado');
+    const error = e => { estado.textContent = (e && e.message) || String(e); };
+    const nueva = caja.querySelector('.gr-nueva');
+    if (nueva) nueva.onclick = () => { estado.textContent = ''; callar(); grabarEncima(null, op).catch(error); };
+    async function pintar() {
+      const l = await biblioteca.lista().catch(() => []);
+      caja.querySelector('.gr-vacia').hidden = l.length > 0;
+      ul.innerHTML = '';
+      l.forEach(m => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div><b></b><small></small></div><div class="gr-acc">
+          <button type="button" class="gr-oir">▶ ${tr('Escuchar')}</button>
+          <button type="button" class="gr-encima">🎙 ${tr('Grabar encima')}</button>
+          <button type="button" class="gr-comp">⤴ ${tr('Compartir')}</button>
+          <button type="button" class="gr-del" aria-label="${tr('Borrar')}">🗑</button></div>`;
+        li.querySelector('b').textContent = m.nombre;
+        li.querySelector('small').textContent = [m.app, fechaCorta(m.fecha), mmss(m.seg)].filter(Boolean).join(' · ');
+        const bo = li.querySelector('.gr-oir');
+        bo.onclick = async () => {
+          if (bo.dataset.on) { callar(); return; }
+          const t = await biblioteca.cargar(m.id); if (!t) return;
+          caja.querySelectorAll('.gr-oir').forEach(x => { delete x.dataset.on; x.textContent = '▶ ' + tr('Escuchar'); });
+          oir(t.pcm, t.sr, () => { delete bo.dataset.on; bo.textContent = '▶ ' + tr('Escuchar'); });
+          bo.dataset.on = 1; bo.textContent = '■ ' + tr('Parar');
+        };
+        li.querySelector('.gr-encima').onclick = () => {
+          estado.textContent = '';
+          if (op.antesDeGrabar) op.antesDeGrabar();
+          grabarEncima(m.id, op).catch(error);
+        };
+        li.querySelector('.gr-comp').onclick = async () => {
+          const t = await biblioteca.cargar(m.id); if (!t) return;
+          panel({ sr: t.sr, fuente: t.pcm, mic: null }, { id: m.id, nombre: m.nombre, titulo: m.nombre, texto: op.texto });
+        };
+        const bd = li.querySelector('.gr-del');
+        bd.onclick = () => {
+          if (!bd.dataset.seguro) { bd.dataset.seguro = 1; bd.textContent = '🗑 ' + tr('¿Seguro? Pulsa otra vez'); setTimeout(() => { delete bd.dataset.seguro; bd.textContent = '🗑'; }, 3000); return; }
+          biblioteca.borrar(m.id);
+        };
+        ul.appendChild(li);
+      });
+    }
+    caja.querySelector('input[type=file]').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      estado.textContent = tr('Abriendo…');
+      try { await biblioteca.importar(f); estado.textContent = ''; }
+      catch (err) { estado.textContent = tr('No se pudo abrir ese audio.'); }
+    };
+    biblioteca.on('cambio', pintar);
+    pintar();
+    return { pintar };
+  }
+
+  window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
+                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss };
+})();

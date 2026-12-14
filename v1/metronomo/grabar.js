@@ -1,0 +1,100 @@
+/*
+ * grabar.js — Botones «Grabar» y «Mis grabaciones» de los metrónomos (nivel 2).
+ *
+ * Graba a la vez el metrónomo (Motor.salida: todo lo que suena, voz que cuenta incluida) y el
+ * micrófono, con la pieza común v1/base/grabacion.js (Web Audio, sin MediaRecorder). Al parar sale
+ * el panel para cuadrar y compartir (WhatsApp, Drive…) o guardar; la toma queda en «Mis grabaciones»,
+ * que comparten todas las apps (se puede abrir en Afina y cantar encima).
+ * Los botones se ponen detrás de #contarVoz (o al final de .opciones-visual).
+ */
+(function () {
+  'use strict';
+  const Motor = window.FlamencoMotor, G = window.Grabacion;
+  if (!Motor || !G) return;
+  const tr = t => (window.I18N && t ? window.I18N.t(t) : t);
+  const App = window.MusicaApp || {};
+
+  const css = document.createElement('style');
+  css.textContent = `.conmutar.grabar-toma .punto{color:#d22}
+    .conmutar.grabar-toma.grabando{background:#c62020!important;border-color:#c62020!important;color:#fff!important;font-variant-numeric:tabular-nums}
+
+    .gr-mis .gr-lista{margin-top:4px}`;
+  document.head.appendChild(css);
+
+  function montar() {
+    const ref = document.getElementById('contarVoz');
+    const zona = ref ? ref.parentNode : document.querySelector('.opciones-visual');
+    if (!zona) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'conmutar grabar-toma'; b.id = 'grabarToma';
+    b.title = tr('Graba el metrónomo y lo que tocas o cantas por el micrófono, para compartirlo o guardarlo');
+    const mis = document.createElement('button');
+    mis.type = 'button'; mis.className = 'conmutar'; mis.id = 'misGrabaciones';
+    mis.textContent = '🎧 ' + tr('Mis grabaciones');
+    mis.title = tr('Lo que has grabado en esta app y en las demás (Afina…): escuchar, compartir o grabar encima');
+    if (ref) { ref.after(b); b.after(mis); } else { zona.appendChild(b); zona.appendChild(mis); }
+
+    let rec = null, arrancado = false, reloj = 0, ocupado = false;
+    const reposo = () => { b.classList.remove('grabando'); b.innerHTML = '<span class="punto">●</span> '; b.append(tr('Grabar')); b.setAttribute('aria-pressed', 'false'); };
+    reposo();
+
+    function nombreToma() {
+      const e = Motor.estado(), M = window.FlamencoMarcajes;
+      const info = M && M.info && M.info[e.palo];
+      const palo = (info && info.nombre) || e.palo || '';
+      return [palo ? tr(palo) : App.nombre, e.bpm ? Math.round(e.bpm) + ' bpm' : ''].filter(Boolean).join(' · ');
+    }
+
+    async function empezar() {
+      ocupado = true;
+      b.textContent = '⏺ ' + tr('Pidiendo el micrófono…');
+      try {
+        const listo = Motor.preparar();             // dentro del toque
+        const flujo = await G.microfono();
+        await listo;
+        rec = await G.grabar({ ctx: Motor.ctx, fuente: Motor.salida, flujo, maxSeg: 600, alLimite: () => parar() });
+      } catch (e) {
+        ocupado = false; reposo();
+        alert((e && e.message) || e);
+        return;
+      }
+      ocupado = false;
+      b.classList.add('grabando'); b.setAttribute('aria-pressed', 'true');
+      b.textContent = '■ 0:00';
+      reloj = setInterval(() => { if (rec) b.textContent = '■ ' + G.mmss(rec.segundos()); }, 250);
+      arrancado = !Motor.estado().sonando;
+      if (arrancado) await Motor.start();
+    }
+
+    async function parar() {
+      if (!rec || ocupado) return;
+      ocupado = true;
+      clearInterval(reloj);
+      const r = rec; rec = null;
+      // un poco más de cola para que entre el último golpe
+      await new Promise(ok => setTimeout(ok, 300));
+      const toma = await r.parar(Motor.latencia ? Motor.latencia() : 0);
+      if (arrancado && Motor.estado().sonando) Motor.stop();
+      arrancado = false; ocupado = false; reposo();
+      const e = Motor.estado();
+      G.panel(toma, { nombre: nombreToma(), datos: { palo: e.palo, marcaje: e.marcaje, bpm: e.bpm }, fuenteNombre: tr('Metrónomo'), clave: App.prefijo,
+                      texto: (App.nombre || '') + ' · ' + location.origin + location.pathname });
+    }
+    b.onclick = () => { if (ocupado) return; if (rec) parar(); else empezar(); };
+
+    mis.onclick = () => {
+      const d = document.createElement('dialog');
+      d.className = 'gr-panel gr-mis';
+      d.innerHTML = `<form method="dialog"><h2>🎧 ${tr('Mis grabaciones')}</h2><div></div>
+        <button type="submit" class="gr-suave">${tr('Cerrar')}</button></form>`;
+      document.body.appendChild(d);
+      d.addEventListener('close', () => { G.callar(); d.remove(); });
+      G.lista(d.querySelector('div'), {
+        ctx: () => { if (Motor.estado().sonando) Motor.stop(); Motor.preparar(); return Motor.ctx; },
+        texto: (App.nombre || '') + ' · ' + location.origin + location.pathname
+      });
+      d.showModal ? d.showModal() : d.setAttribute('open', '');
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
+})();

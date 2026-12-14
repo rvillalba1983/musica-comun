@@ -11,9 +11,9 @@ de cada web lo guarda para funcionar sin conexión).
 
 | Nivel | Dónde | Qué |
 | --- | --- | --- |
-| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito»: página de carga y pie) |
-| 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js`, `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
-| 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura) |
+| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito»: página de carga y pie), `grabacion.js` (grabar lo que suena + micrófono con Web Audio, cuadrar, Opus/MP3, compartir; «Mis grabaciones» comunes a todas las apps y «Grabar encima»; `lib/lame.min.js` para MP3 donde no hay WebCodecs) |
+| 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js` (tus sonidos), `grabar.js` (botones «Grabar» y «Mis grabaciones»), `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
+| 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura), `grabaciones.js` (utilidad «Grabaciones»: Mis grabaciones, Grabar y Grabar encima) |
 | 3. Propio de cada app | repo de la app | `js/config.js`, sonidos, marcajes, plantillas, `app.js`, diseño, traducciones |
 
 Webs que lo usan: [flamenco](https://rvillalba1983.github.io/metronomo-flamenco/),
@@ -86,3 +86,11 @@ Todas las apps cargan en `<head>`, justo después de `i18n.js`:
 Pone una página de carga de papel con el sello estampándose (una vez por visita, mientras carga:
 mínimo ~1,3 s, máximo 4 s; un toque la quita) y un sello pequeño con «Creada por Lito» al final del
 `<footer>` (en su `.pie` si lo hay). `?sello=1` fuerza la página de carga y `?sello=0` la salta.
+
+## Grabaciones compartidas entre apps
+
+Todas las webs están en el mismo origen (rvillalba1983.github.io), así que la IndexedDB
+`musica-grabaciones` de `v1/base/grabacion.js` es la misma para todas: lo que se graba en un metrónomo
+aparece en «Mis grabaciones» de Afina (o Practica) y se puede grabar encima. En iPhone cada PWA
+instalada guarda aparte: ahí se pasa con «Guardar en el dispositivo» y «Abrir un audio…».
+El «Ajustar a tiempo» se recuerda en `localStorage['musica-comun:grabacion']`, uno para todas las apps.

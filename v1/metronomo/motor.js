@@ -5,7 +5,9 @@
      on('compas', fn(n, tiempoAudio))  al empezar cada compás (n desde 0); se puede llamar a configurar() dentro
      on('paso', fn({paso, pulso, compas}))  sincronizado con lo que suena, para la parte visual
      on('stop', fn)
-     ctx  AudioContext (se crea en el primer start)
+     ctx  AudioContext (se crea en el primer start o con preparar())
+     salida  GainNode por el que pasa todo lo que suena, antes de los altavoces (para grabar)
+     preparar()  crea y reanuda el audio sin empezar (dentro de un toque)
      jaleos  true/false, humano  0..1 (variación de tiempo y fuerza)
      avisar(texto)  voz de aviso inmediata (si avisos es true)
      cuentaEntrada  0 | 'mitad' | 1: antes del primer compás suena MusicaApp.cuenta (nudillos, clave…) en los últimos pulsos
@@ -163,17 +165,24 @@
       else Object.assign(actual, limpio);
       return Motor;
     },
-    async start(opciones) {
-      opciones = opciones || {};
-      if (sonando) return;
+    // Crea y reanuda el audio (llamar dentro de un toque). Todo lo que suena pasa por Motor.salida
+    // antes de los altavoces: de ahí se engancha la grabación (grabar.js).
+    preparar() {
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
         Motor.ctx = ctx;
-        window.FlamencoSonidos.init(ctx, ctx.destination);
+        Motor.salida = ctx.createGain();
+        Motor.salida.connect(ctx.destination);
+        window.FlamencoSonidos.init(ctx, Motor.salida);
         if (Motor.alIniciarAudio) Motor.alIniciarAudio(ctx);
         reloj = crearReloj();
       }
-      if (ctx.state !== 'running') await ctx.resume();
+      return ctx.state !== 'running' ? ctx.resume() : Promise.resolve();
+    },
+    async start(opciones) {
+      opciones = opciones || {};
+      if (sonando) return;
+      await Motor.preparar();
       if (pendiente) { Object.assign(actual, pendiente); pendiente = null; }
       sonando = true; paso = 0; compas = 0; cola.length = 0;
       if (jalear) jalear.reiniciar();
