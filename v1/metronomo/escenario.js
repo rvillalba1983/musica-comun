@@ -1,0 +1,590 @@
+/* Vista del compás en escenario (14-dic, Lito: «una tercera visualización en la que se vea un escenario
+ * con los instrumentos colocados, solo los que se usan, y que se iluminen cada vez que suenan»).
+ * Un tablao con telón y suelo de madera; encima, solo los instrumentos de las pistas del marcaje (el cajón
+ * grave y el agudo son el mismo cajón, las piezas de batería forman una batería con solo las piezas que
+ * suenan, cada palma es un palmero…). Cada golpe enciende la parte que suena con la fuerza del golpe y un
+ * foco cae sobre el instrumento. Abajo, las candilejas llevan los números del compás.
+ * Mismo contrato que CompasCirculo:
+ * window.CompasEscenario.crear(m, { pulsos, nombres, compas }) → { el, marcar(paso, pulso), compas(n), apagar(), mudos(fn) }
+ * Cada web puede cambiar a qué instrumento va una pista con MusicaApp.escenario = { pista: 'instrumento' }
+ * (canción de autor: el «nudillo» es el golpe en la tapa de la guitarra). */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 400, H = 300, SUELO_A = 128, BORDE = 258;
+  const t = s => (window.I18N && window.I18N.t ? window.I18N.t(s) : s);
+  const r1 = v => Math.round(v * 10) / 10;
+
+  // Pista → instrumento del escenario
+  const GRUPO = {
+    bombo: 'bateria', caja: 'bateria', aro: 'bateria', escobilla: 'bateria', charles: 'bateria', charlesAbierto: 'bateria',
+    charlesPie: 'bateria', ride: 'bateria', crash: 'bateria', tomAgudo: 'bateria', tomGrave: 'bateria',
+    bombo808: 'cajaRitmos', clap: 'cajaRitmos',
+    cajonBajo: 'cajon', cajonAgudo: 'cajon',
+    palmaClara: 'palmas', palmaSorda: 'palmas',
+    rasgueoAbajo: 'guitarra', rasgueoArriba: 'guitarra', rasgueoApagado: 'guitarra', bordon: 'guitarra', bordonAlto: 'guitarra',
+    congaAbierta: 'congas', congaSlap: 'congas', tumbadora: 'congas',
+    bongoMacho: 'bongos', bongoHembra: 'bongos', timbal: 'timbales', cascara: 'timbales',
+    nudillo: 'nudillo', campana: 'cencerro', cencerro: 'cencerro',
+  };
+  // Los grandes van al fondo del escenario, como en un directo
+  const FONDO = { bateria: 3, congas: 2, timbales: 2, bajo: 2, guitarra: 1, cajaRitmos: 1, surdo: 1, bongos: 1 };
+
+  /* ---------- Dibujos: coordenadas propias, suelo en y=0, x centrada ---------- */
+  // Cada dibujo recibe (d, usa, luz): d(tag, attrs, clase) dibuja; usa(pista) dice si esa pista suena en el marcaje;
+  // luz(pista, tag, attrs) pone la parte que se enciende. Devuelve [ancho, alto].
+  function pie(d, y) { // pie de soporte pequeño (para lo que se toca a media altura)
+    d('line', { x1: 0, y1: y, x2: 0, y2: -3 }, 'e-palo');
+    d('path', { d: 'M-12,0 L0,-6 L12,0' }, 'e-palo');
+  }
+  function persona(d, x, ropa) {
+    d('rect', { x: x - 9, y: -36, width: 7, height: 36, rx: 2 }, 'e-ne');
+    d('rect', { x: x + 2, y: -36, width: 7, height: 36, rx: 2 }, 'e-ne');
+    d('path', { d: `M${x - 13},-34 L${x - 11},-68 Q${x},-75 ${x + 11},-68 L${x + 13},-34 Z` }, ropa);
+    d('circle', { cx: x, cy: -82, r: 9 }, 'e-ca');
+    d('path', { d: `M${x - 9},-83 Q${x - 9},-93 ${x},-93 Q${x + 9},-93 ${x + 9},-83 Q${x},-88 ${x - 9},-83 Z` }, 'e-ne');
+  }
+  const mano = (x, y, giro) => `<g transform="translate(${x} ${y}) rotate(${giro}) scale(.72)"><path d="M-5,0 L-5,-13 Q-5,-19 0,-19 Q5,-19 5,-13 L5,0 Z"/><path d="M-5,-4 L-9,-10 Q-10,-13 -7,-13 L-4,-9"/></g>`;
+  function estallido(luz, p, x, y, r) {
+    luz(p, 'path', { d: `M${x},${y - r} L${x},${y - r - 6} M${x - r},${y - r * 0.4} L${x - r - 5},${y - r * 0.7} M${x + r},${y - r * 0.4} L${x + r + 5},${y - r * 0.7}`, class: 'e-rayos' });
+  }
+  function tamborVertical(d, luz, p, x, rx, alto, clase) { // conga / tumbadora
+    d('path', { d: `M${x - rx},${-alto} Q${x - rx - 5},${-alto / 2} ${x - rx + 3},0 L${x + rx - 3},0 Q${x + rx + 5},${-alto / 2} ${x + rx},${-alto} Z` }, clase);
+    d('path', { d: `M${x - rx - 2},${-alto * 0.55} L${x + rx + 2},${-alto * 0.55}` }, 'e-aro');
+    d('ellipse', { cx: x, cy: -alto, rx, ry: 3.5 }, 'e-pi');
+    luz(p, 'ellipse', { cx: x, cy: -alto, rx: rx + 1, ry: 4.5 });
+  }
+  const DIBUJOS = {
+    cajon(d, usa, luz) {
+      d('rect', { x: -27, y: -70, width: 54, height: 70, rx: 3 }, 'e-ma');
+      d('rect', { x: -23, y: -66, width: 46, height: 62, rx: 2 }, 'e-mc');
+      d('circle', { cx: 0, cy: -24, r: 3 }, 'e-ne');
+      luz('cajonBajo', 'ellipse', { cx: 0, cy: -30, rx: 17, ry: 17 });
+      luz('cajonAgudo', 'rect', { x: -23, y: -66, width: 46, height: 12, rx: 2 });
+      return [60, 72];
+    },
+    palmas(d, usa, luz) {
+      const ps = ['palmaClara', 'palmaSorda'].filter(usa);
+      const w = ps.length * 44;
+      ps.forEach((p, i) => {
+        const x = -w / 2 + 22 + i * 44, sorda = p === 'palmaSorda';
+        persona(d, x, sorda ? 'e-az' : 'e-ro');
+        // brazos de los hombros a las manos, y las manos juntas delante del pecho
+        d('path', { d: sorda ? `M${x - 11},-66 L${x - 13},-54 L${x - 5},-56 M${x + 11},-66 L${x + 13},-54 L${x + 5},-56` : `M${x - 11},-66 L${x - 14},-55 L${x - 5},-58 M${x + 11},-66 L${x + 14},-55 L${x + 5},-58` }, 'e-manga');
+        const g = d('g', {}, 'e-ca');
+        g.innerHTML = sorda ? mano(x - 2, -56, 60) + mano(x + 2, -56, -60) : mano(x - 3, -57, 22) + mano(x + 3, -57, -22);
+        luz(p, 'circle', { cx: x, cy: sorda ? -60 : -66, r: 9 });
+        estallido(luz, p, x, sorda ? -62 : -70, 9);
+      });
+      return [w, 95];
+    },
+    chasquido(d, usa, luz) {
+      persona(d, 0, 'e-ve');
+      d('path', { d: 'M-11,-64 L-22,-84 M11,-64 L22,-84' }, 'e-brazo');
+      d('circle', { cx: -23, cy: -87, r: 5 }, 'e-ca'); d('circle', { cx: 23, cy: -87, r: 5 }, 'e-ca');
+      luz('chasquido', 'circle', { cx: -23, cy: -87, r: 7 }); luz('chasquido', 'circle', { cx: 23, cy: -87, r: 7 });
+      estallido(luz, 'chasquido', -23, -89, 6); estallido(luz, 'chasquido', 23, -89, 6);
+      return [60, 100];
+    },
+    nudillo(d, usa, luz) {
+      d('rect', { x: -26, y: -34, width: 5, height: 34 }, 'e-mo'); d('rect', { x: 21, y: -34, width: 5, height: 34 }, 'e-mo');
+      d('rect', { x: -32, y: -41, width: 64, height: 8, rx: 2 }, 'e-ma');
+      d('path', { d: 'M8,-52 L30,-80' }, 'e-brazo');
+      d('rect', { x: -6, y: -58, width: 18, height: 15, rx: 5 }, 'e-ca');
+      d('path', { d: 'M-1,-58 L-1,-52 M4,-58 L4,-52' }, 'e-linea');
+      luz('nudillo', 'ellipse', { cx: 3, cy: -41, rx: 15, ry: 4 });
+      estallido(luz, 'nudillo', 3, -44, 10);
+      return [68, 82];
+    },
+    guitarra(d, usa, luz) {
+      d('path', { d: 'M-14,-10 L0,-20 L14,-10 M0,-20 L0,0' }, 'e-palo');
+      d('path', { d: 'M0,-80 C-14,-80 -17,-68 -12,-58 C-24,-52 -26,-16 0,-14 C26,-16 24,-52 12,-58 C17,-68 14,-80 0,-80 Z' }, 'e-ma');
+      d('rect', { x: -3.5, y: -128, width: 7, height: 50 }, 'e-mo');
+      d('rect', { x: -5.5, y: -140, width: 11, height: 13, rx: 2 }, 'e-mo');
+      d('circle', { cx: 0, cy: -52, r: 6.5 }, 'e-ne');
+      d('rect', { x: -9, y: -28, width: 18, height: 3.5, rx: 1 }, 'e-mo');
+      for (let i = 0; i < 6; i++) d('line', { x1: -2.5 + i, y1: -135, x2: -2.5 + i, y2: -27 }, 'e-cuerda');
+      luz('rasgueoAbajo', 'path', { d: 'M18,-70 L18,-44 M13,-50 L18,-43 L23,-50', class: 'e-flecha' });
+      luz('rasgueoArriba', 'path', { d: 'M-18,-44 L-18,-70 M-23,-64 L-18,-71 L-13,-64', class: 'e-flecha' });
+      ['rasgueoAbajo', 'rasgueoArriba'].forEach(p => luz(p, 'rect', { x: -8, y: -64, width: 16, height: 26, rx: 4 }));
+      luz('rasgueoApagado', 'ellipse', { cx: 0, cy: -27, rx: 13, ry: 6 });
+      luz('bordon', 'line', { x1: -2.5, y1: -135, x2: -2.5, y2: -27, class: 'e-cuerda-luz' });
+      luz('bordonAlto', 'line', { x1: -0.5, y1: -135, x2: -0.5, y2: -27, class: 'e-cuerda-luz' });
+      luz('nudillo', 'ellipse', { cx: 13, cy: -24, rx: 8, ry: 6 });
+      return [56, 142];
+    },
+    bajo(d, usa, luz) {
+      d('path', { d: 'M-14,-10 L0,-20 L14,-10 M0,-20 L0,0' }, 'e-palo');
+      d('path', { d: 'M-4,-70 C-14,-78 -22,-70 -18,-56 C-24,-44 -22,-18 0,-16 C22,-18 24,-44 16,-54 C20,-64 26,-80 12,-72 L4,-70 Z' }, 'e-ro');
+      d('rect', { x: -3, y: -146, width: 6, height: 78 }, 'e-mo');
+      d('rect', { x: -5, y: -158, width: 10, height: 13, rx: 2 }, 'e-mo');
+      d('rect', { x: -8, y: -50, width: 16, height: 5, rx: 1 }, 'e-ne');
+      d('rect', { x: -8, y: -30, width: 16, height: 4, rx: 1 }, 'e-ne');
+      for (let i = 0; i < 4; i++) d('line', { x1: -1.8 + i * 1.2, y1: -152, x2: -1.8 + i * 1.2, y2: -28 }, 'e-cuerda');
+      luz('bajo', 'rect', { x: -9, y: -54, width: 18, height: 30, rx: 4 });
+      return [52, 160];
+    },
+    bateria(d, usa, luz) {
+      const caja = usa('caja') || usa('aro') || usa('escobilla'), charles = usa('charles') || usa('charlesAbierto') || usa('charlesPie');
+      const piezas = [
+        [usa('crash'), -58, -14, () => {
+          d('line', { x1: -30, y1: 0, x2: -36, y2: -100 }, 'e-palo');
+          d('ellipse', { cx: -36, cy: -102, rx: 19, ry: 3.5, transform: 'rotate(-12 -36 -102)' }, 'e-me');
+          luz('crash', 'ellipse', { cx: -36, cy: -102, rx: 21, ry: 5, transform: 'rotate(-12 -36 -102)' });
+        }],
+        [usa('ride'), 48, 96, () => {
+          d('line', { x1: 74, y1: 0, x2: 72, y2: -84 }, 'e-palo');
+          d('ellipse', { cx: 72, cy: -86, rx: 23, ry: 4, transform: 'rotate(8 72 -86)' }, 'e-me');
+          luz('ride', 'ellipse', { cx: 72, cy: -86, rx: 25, ry: 5.5, transform: 'rotate(8 72 -86)' });
+        }],
+        [charles, -92, -56, () => {
+          d('path', { d: 'M-74,-78 L-74,-6 M-84,0 L-74,-14 L-64,0' }, 'e-palo');
+          d('rect', { x: -82, y: -4, width: 14, height: 4, rx: 1 }, 'e-mt');
+          d('ellipse', { cx: -74, cy: -74, rx: 17, ry: 3 }, 'e-me');
+          d('ellipse', { cx: -74, cy: usa('charlesAbierto') ? -81 : -78, rx: 17, ry: 3 }, 'e-me');
+          luz('charles', 'ellipse', { cx: -74, cy: -77, rx: 19, ry: 5 });
+          luz('charlesAbierto', 'ellipse', { cx: -74, cy: -81, rx: 19, ry: 5 });
+          luz('charlesAbierto', 'ellipse', { cx: -74, cy: -74, rx: 19, ry: 4 });
+          luz('charlesPie', 'rect', { x: -83, y: -6, width: 16, height: 7, rx: 2 });
+          luz('charlesPie', 'ellipse', { cx: -74, cy: -76, rx: 18, ry: 4 });
+        }],
+        [usa('tomAgudo'), -26, 2, () => {
+          d('line', { x1: -10, y1: -62, x2: -2, y2: -52 }, 'e-palo');
+          d('rect', { x: -25, y: -76, width: 26, height: 14, rx: 2 }, 'e-ro');
+          d('ellipse', { cx: -12, cy: -76, rx: 13, ry: 3.5 }, 'e-pi');
+          luz('tomAgudo', 'ellipse', { cx: -12, cy: -76, rx: 14, ry: 4.5 });
+        }],
+        [usa('bombo') || caja || usa('tomAgudo'), -30, 30, () => {
+          d('circle', { cx: 0, cy: -29, r: 28 }, 'e-ro');
+          d('circle', { cx: 0, cy: -29, r: 23 }, 'e-pi');
+          d('circle', { cx: 0, cy: -29, r: 7 }, 'e-pi2');
+          luz('bombo', 'circle', { cx: 0, cy: -29, r: 24 });
+        }],
+        [usa('tomGrave'), 30, 66, () => {
+          d('path', { d: 'M34,-30 L32,0 M62,-30 L64,0' }, 'e-palo');
+          d('rect', { x: 32, y: -46, width: 32, height: 30, rx: 2 }, 'e-ro');
+          d('ellipse', { cx: 48, cy: -46, rx: 16, ry: 4.5 }, 'e-pi');
+          luz('tomGrave', 'ellipse', { cx: 48, cy: -46, rx: 17, ry: 5.5 });
+        }],
+        [caja, -62, -26, () => {
+          d('path', { d: 'M-44,-40 L-44,-12 M-54,0 L-44,-12 L-34,0' }, 'e-palo');
+          d('rect', { x: -60, y: -52, width: 32, height: 12, rx: 2 }, 'e-me');
+          d('ellipse', { cx: -44, cy: -52, rx: 16, ry: 4 }, 'e-pi');
+          luz('caja', 'ellipse', { cx: -44, cy: -52, rx: 17, ry: 5 });
+          luz('escobilla', 'ellipse', { cx: -44, cy: -52, rx: 17, ry: 5 });
+          luz('aro', 'ellipse', { cx: -44, cy: -52, rx: 17, ry: 5, class: 'e-anillo' });
+          luz('aro', 'rect', { x: -61, y: -53, width: 34, height: 14, rx: 2, class: 'e-anillo' });
+        }],
+      ].filter(p => p[0]);
+      const x0 = Math.min(...piezas.map(p => p[1])), x1 = Math.max(...piezas.map(p => p[2]));
+      piezas.forEach(p => p[3]());
+      return [x1 - x0 + 4, 108, (x0 + x1) / 2];
+    },
+    cajaRitmos(d, usa, luz) {
+      d('path', { d: 'M-24,-36 L-26,0 M24,-36 L26,0' }, 'e-palo');
+      d('rect', { x: -36, y: -50, width: 72, height: 16, rx: 3 }, 'e-ne');
+      d('rect', { x: -30, y: -47, width: 26, height: 10, rx: 2 }, 'e-ro');
+      d('rect', { x: 4, y: -47, width: 26, height: 10, rx: 2 }, 'e-az');
+      luz('bombo808', 'rect', { x: -31, y: -48, width: 28, height: 12, rx: 2 });
+      luz('clap', 'rect', { x: 3, y: -48, width: 28, height: 12, rx: 2 });
+      return [76, 52];
+    },
+    congas(d, usa, luz) {
+      const c = usa('congaAbierta') || usa('congaSlap'), tu = usa('tumbadora');
+      const w = (c ? 30 : 0) + (tu ? 36 : 0);
+      let x = -w / 2;
+      if (c) {
+        x += 15; tamborVertical(d, luz, 'congaAbierta', x, 11, 72, 'e-ma');
+        luz('congaSlap', 'ellipse', { cx: x, cy: -72, rx: 12, ry: 4.5 }); estallido(luz, 'congaSlap', x, -74, 8); x += 15;
+      }
+      if (tu) { x += 18; tamborVertical(d, luz, 'tumbadora', x, 14, 66, 'e-mo'); }
+      return [w + 6, 80];
+    },
+    bongos(d, usa, luz) {
+      pie(d, -46);
+      d('rect', { x: -6, y: -50, width: 12, height: 5 }, 'e-mo');
+      d('path', { d: 'M-22,-62 L-20,-46 L-6,-46 L-4,-62 Z' }, 'e-ma');
+      d('path', { d: 'M4,-64 L6,-46 L22,-46 L25,-64 Z' }, 'e-ma');
+      d('ellipse', { cx: -13, cy: -62, rx: 9, ry: 2.5 }, 'e-pi'); d('ellipse', { cx: 14.5, cy: -64, rx: 10.5, ry: 3 }, 'e-pi');
+      luz('bongoMacho', 'ellipse', { cx: -13, cy: -62, rx: 10, ry: 3.5 });
+      luz('bongoHembra', 'ellipse', { cx: 14.5, cy: -64, rx: 11.5, ry: 4 });
+      return [54, 70];
+    },
+    timbales(d, usa, luz) {
+      d('path', { d: 'M0,-44 L0,-6 M-14,0 L0,-8 L14,0' }, 'e-palo');
+      d('rect', { x: -31, y: -60, width: 27, height: 16, rx: 2 }, 'e-me'); d('rect', { x: 3, y: -58, width: 30, height: 18, rx: 2 }, 'e-me');
+      d('ellipse', { cx: -17.5, cy: -60, rx: 13.5, ry: 3.5 }, 'e-pi'); d('ellipse', { cx: 18, cy: -58, rx: 15, ry: 4 }, 'e-pi');
+      luz('timbal', 'ellipse', { cx: -17.5, cy: -60, rx: 14.5, ry: 4.5 }); luz('timbal', 'ellipse', { cx: 18, cy: -58, rx: 16, ry: 5 });
+      luz('cascara', 'rect', { x: -32, y: -60, width: 29, height: 17, rx: 2, class: 'e-anillo' });
+      luz('cascara', 'rect', { x: 2, y: -58, width: 32, height: 19, rx: 2, class: 'e-anillo' });
+      return [70, 66];
+    },
+    shaker(d, usa, luz) {
+      pie(d, -46); d('ellipse', { cx: 0, cy: -46, rx: 12, ry: 3 }, 'e-mo');
+      d('ellipse', { cx: 0, cy: -58, rx: 7, ry: 10 }, 'e-am');
+      luz('shaker', 'ellipse', { cx: 0, cy: -58, rx: 8.5, ry: 11.5 });
+      luz('shaker', 'path', { d: 'M-13,-64 L-13,-52 M13,-64 L13,-52', class: 'e-rayos' });
+      return [34, 70];
+    },
+    maracas(d, usa, luz) {
+      pie(d, -46); d('ellipse', { cx: 0, cy: -46, rx: 14, ry: 3 }, 'e-mo');
+      d('path', { d: 'M-4,-48 L-8,-60 M4,-48 L8,-60' }, 'e-palo');
+      d('ellipse', { cx: -9, cy: -66, rx: 7, ry: 8.5 }, 'e-ro'); d('ellipse', { cx: 9, cy: -66, rx: 7, ry: 8.5 }, 'e-am');
+      luz('maracas', 'ellipse', { cx: -9, cy: -66, rx: 8.5, ry: 10 }); luz('maracas', 'ellipse', { cx: 9, cy: -66, rx: 8.5, ry: 10 });
+      return [38, 78];
+    },
+    pandero(d, usa, luz) {
+      d('path', { d: 'M0,-50 L0,-4 M-12,0 L0,-8 L12,0' }, 'e-palo');
+      d('circle', { cx: 0, cy: -66, r: 16 }, 'e-pandero');
+      [0, 90, 180, 270].forEach(a => { const x = 16 * Math.cos(a * Math.PI / 180), y = -66 + 16 * Math.sin(a * Math.PI / 180); d('rect', { x: r1(x - 3), y: r1(y - 2), width: 6, height: 4, rx: 1 }, 'e-me'); });
+      luz('pandero', 'circle', { cx: 0, cy: -66, r: 18 });
+      return [42, 84];
+    },
+    cencerro(d, usa, luz) {
+      d('path', { d: 'M0,-50 L0,-4 M-12,0 L0,-8 L12,0' }, 'e-palo');
+      d('path', { d: 'M-12,-52 L12,-52 L8,-76 L-8,-76 Z' }, 'e-mt');
+      d('ellipse', { cx: 0, cy: -52, rx: 12, ry: 3 }, 'e-ne');
+      ['cencerro', 'campana'].forEach(p => luz(p, 'path', { d: 'M-13,-51 L13,-51 L9,-77 L-9,-77 Z' }));
+      return [32, 80];
+    },
+    triangulo(d, usa, luz) {
+      d('path', { d: 'M0,0 L0,-92 L14,-92 L14,-86' }, 'e-palo');
+      d('path', { d: 'M14,-86 L2,-60 L26,-60 Z' }, 'e-triangulo');
+      luz('triangulo', 'path', { d: 'M14,-86 L2,-60 L26,-60 Z', class: 'e-triangulo-luz' });
+      return [36, 94, 10];
+    },
+    guiro(d, usa, luz) {
+      pie(d, -48); d('ellipse', { cx: 0, cy: -48, rx: 14, ry: 3 }, 'e-mo');
+      d('ellipse', { cx: 0, cy: -60, rx: 20, ry: 9 }, 'e-am');
+      d('path', { d: 'M-12,-66 L-12,-55 M-7,-68 L-7,-53 M-2,-69 L-2,-52 M3,-69 L3,-52 M8,-68 L8,-53 M13,-66 L13,-55' }, 'e-linea');
+      d('line', { x1: 14, y1: -78, x2: 26, y2: -64 }, 'e-palo');
+      luz('guiro', 'ellipse', { cx: 0, cy: -60, rx: 21.5, ry: 10.5 });
+      return [52, 80];
+    },
+    guira(d, usa, luz) {
+      pie(d, -48); d('ellipse', { cx: 0, cy: -48, rx: 14, ry: 3 }, 'e-mo');
+      d('rect', { x: -18, y: -68, width: 36, height: 16, rx: 7 }, 'e-me');
+      d('path', { d: 'M-11,-63 h1 M-5,-63 h1 M1,-63 h1 M7,-63 h1 M-8,-57 h1 M-2,-57 h1 M4,-57 h1 M10,-57 h1' }, 'e-linea');
+      luz('guira', 'rect', { x: -19.5, y: -69.5, width: 39, height: 19, rx: 8 });
+      return [44, 72];
+    },
+    clave(d, usa, luz) {
+      pie(d, -46); d('ellipse', { cx: 0, cy: -46, rx: 12, ry: 3 }, 'e-mo');
+      d('path', { d: 'M-18,-60 L14,-74' }, 'e-baqueta'); d('path', { d: 'M-14,-78 L18,-58' }, 'e-baqueta');
+      luz('clave', 'circle', { cx: 0, cy: -67, r: 8 }); estallido(luz, 'clave', 0, -70, 9);
+      return [44, 88];
+    },
+    tambora(d, usa, luz) {
+      d('path', { d: 'M-12,0 L0,-34 L12,0' }, 'e-palo');
+      d('rect', { x: -22, y: -60, width: 44, height: 24, rx: 3 }, 'e-ro');
+      d('path', { d: 'M-18,-60 L-10,-36 L-2,-60 L6,-36 L14,-60' }, 'e-linea');
+      d('ellipse', { cx: -22, cy: -48, rx: 4, ry: 12 }, 'e-pi'); d('ellipse', { cx: 22, cy: -48, rx: 4, ry: 12 }, 'e-pi');
+      luz('tambora', 'ellipse', { cx: -22, cy: -48, rx: 5.5, ry: 13.5 }); luz('tambora', 'ellipse', { cx: 22, cy: -48, rx: 5.5, ry: 13.5 });
+      return [56, 64];
+    },
+    tamborim(d, usa, luz) {
+      d('path', { d: 'M0,-52 L0,-4 M-12,0 L0,-8 L12,0' }, 'e-palo');
+      d('circle', { cx: 0, cy: -64, r: 12 }, 'e-pi'); d('circle', { cx: 0, cy: -64, r: 12 }, 'e-borde');
+      d('line', { x1: 8, y1: -84, x2: 22, y2: -70 }, 'e-palo');
+      luz('tamborim', 'circle', { cx: 0, cy: -64, r: 13.5 });
+      return [44, 86];
+    },
+    surdo(d, usa, luz) {
+      d('rect', { x: -22, y: -52, width: 44, height: 44, rx: 3 }, 'e-me');
+      d('path', { d: 'M-18,-8 L-20,0 M18,-8 L20,0' }, 'e-palo');
+      d('path', { d: 'M-22,-30 L22,-30' }, 'e-aro');
+      d('ellipse', { cx: 0, cy: -52, rx: 22, ry: 5.5 }, 'e-pi');
+      luz('surdo', 'ellipse', { cx: 0, cy: -52, rx: 23.5, ry: 7 });
+      return [50, 60];
+    },
+    bomboLeguero(d, usa, luz) {
+      d('path', { d: 'M-14,0 L-12,-16 M14,0 L12,-16' }, 'e-palo');
+      d('rect', { x: -17, y: -62, width: 34, height: 46, rx: 3 }, 'e-ma');
+      d('path', { d: 'M-15,-60 L-7,-18 L1,-60 L9,-18 L15,-58' }, 'e-linea');
+      d('ellipse', { cx: 0, cy: -62, rx: 17, ry: 4.5 }, 'e-pi2');
+      luz('bomboLeguero', 'ellipse', { cx: 0, cy: -62, rx: 18.5, ry: 6 });
+      return [42, 68];
+    },
+    jaleo(d, usa, luz) {
+      d('path', { d: 'M0,-78 L0,-6 M-12,0 L0,-8 L12,0' }, 'e-palo');
+      d('rect', { x: -4, y: -92, width: 8, height: 13, rx: 4 }, 'e-ne');
+      luz('jaleo', 'rect', { x: -5, y: -93, width: 10, height: 15, rx: 5 });
+      luz('jaleo', 'path', { d: 'M-10,-95 Q-15,-86 -10,-77 M10,-95 Q15,-86 10,-77 M-16,-99 Q-23,-86 -16,-73 M16,-99 Q23,-86 16,-73', class: 'e-rayos' });
+      return [40, 100];
+    },
+    tambor(d, usa, luz, ps) { // por si una web trae una pista sin dibujo: un tambor genérico
+      d('rect', { x: -18, y: -44, width: 36, height: 34, rx: 3 }, 'e-ro');
+      d('path', { d: 'M-15,-10 L-17,0 M15,-10 L17,0' }, 'e-palo');
+      d('ellipse', { cx: 0, cy: -44, rx: 18, ry: 4.5 }, 'e-pi');
+      ps.forEach(p => luz(p, 'ellipse', { cx: 0, cy: -44, rx: 19.5, ry: 6 }));
+      return [44, 50];
+    },
+  };
+
+  /* ---------- Estilos (van con la pieza: la misma en las cuatro webs) ---------- */
+  function estilos() {
+    if (document.getElementById('estilo-escenario')) return;
+    const s = document.createElement('style'); s.id = 'estilo-escenario';
+    s.textContent = `
+#escenario{display:none}
+.en-escenario #escenario{display:block}
+.en-escenario .rejilla,.en-escenario .leyenda-pulsos,.en-escenario #circulo{display:none}
+.vista-escenario{display:grid;justify-items:center;gap:6px;margin-bottom:10px}
+.escenario{direction:ltr;width:min(100%,560px);height:auto;display:block;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:var(--display,inherit)}
+.escenario *{stroke-linejoin:round;stroke-linecap:round}
+.escenario .e-dib *{stroke:#2a1d14;stroke-width:1.1}
+.escenario .e-ma{fill:#c98b4f}.escenario .e-mc{fill:#dba66b}.escenario .e-mo{fill:#7f5129}
+.escenario .e-me{fill:#d3d7dc}.escenario .e-mt{fill:#8d939b}.escenario .e-pi{fill:#f3ead6}.escenario .e-pi2{fill:#e4d3ae}
+.escenario .e-ne{fill:#26232b}.escenario .e-ca{fill:#e2b48c}.escenario .e-ro{fill:#b8352a}.escenario .e-az{fill:#2f5d9a}
+.escenario .e-ve{fill:#3f7d52}.escenario .e-am{fill:#e7b53c}
+.escenario .e-dib .e-palo{fill:none;stroke:#55565c;stroke-width:2.2}
+.escenario .e-dib .e-linea{fill:none;stroke:#2a1d14;stroke-width:1}
+.escenario .e-dib .e-aro{fill:none;stroke:#3a2a20;stroke-width:1.6}
+.escenario .e-dib .e-cuerda{stroke:#f4f0e6;stroke-width:.45}
+.escenario .e-dib .e-brazo{fill:none;stroke:#e2b48c;stroke-width:7}
+.escenario .e-dib .e-manga{fill:none;stroke:#2a1d14;stroke-width:4.5}
+.escenario .e-dib .e-baqueta{fill:none;stroke:#a86a35;stroke-width:5}
+.escenario .e-dib .e-pandero{fill:#f3ead6;stroke:#c98b4f;stroke-width:4}
+.escenario .e-dib .e-borde{fill:none;stroke:#26232b;stroke-width:2.5}
+.escenario .e-dib .e-triangulo{fill:none;stroke:#c3c8ce;stroke-width:3}
+.escenario .e-dib .e-luz{fill:#ffe46b;stroke:#fff6c2;stroke-width:3;stroke-opacity:.6;opacity:0;pointer-events:none}
+.escenario .e-dib .e-luz.e-anillo{fill:none;stroke:#ffe46b;stroke-width:3.5;stroke-opacity:1}
+.escenario .e-dib .e-luz.e-rayos,.escenario .e-dib .e-luz.e-flecha{fill:none;stroke:#ffe46b;stroke-width:2.6;stroke-opacity:1}
+.escenario .e-dib .e-luz.e-cuerda-luz{stroke:#ffe46b;stroke-width:2.2;stroke-opacity:1}
+.escenario .e-dib .e-luz.e-triangulo-luz{fill:none;stroke:#ffe46b;stroke-width:4.5;stroke-opacity:1}
+.escenario .e-grupo{cursor:pointer}
+.escenario .e-grupo.mudo .e-dib{opacity:.35}
+.escenario .e-parte.mudo{opacity:.3}
+.escenario .e-foco{opacity:0;pointer-events:none}
+.escenario .e-tit{font:600 9px var(--body,sans-serif);letter-spacing:1.5px;fill:#f6e9d2;opacity:.75}
+.escenario .e-n{font-size:17px;fill:#f6e9d2;font-variant-numeric:tabular-nums}
+.escenario .e-bombilla{fill:#3d3328;stroke:#140f0b;stroke-width:1}
+.escenario .e-bombilla.fuerte{stroke:#ffe46b;stroke-width:1.6}
+.escenario .e-num text{font-size:11px;fill:#b9a88c;text-anchor:middle;font-variant-numeric:tabular-nums}
+.escenario .e-num.fuerte text{fill:#f6e9d2;font-weight:700}
+.escenario .e-num.on .e-bombilla{fill:#ffd23f}
+.escenario .e-num.on[data-f="fuerte"] .e-bombilla{fill:#fff1a8;stroke:#ff9d2e;stroke-width:2.2}
+.escenario .e-num.on[data-f="suave"] .e-bombilla{fill:#c9a24a}
+.escenario .e-num.on[data-f="silencio"] .e-bombilla{fill:#3d3328;stroke:#ffd23f;stroke-dasharray:3 2}
+.escenario .e-num.on text{fill:#fff}
+.escenario .e-num.on .e-halo{opacity:.5}
+.escenario .e-halo{fill:#ffd23f;opacity:0}
+.anillos.e-ley .inst i{background:#bba98f;transition:background .15s}
+.anillos.e-ley .inst.suena i{background:#f2b21b;box-shadow:0 0 0 3px rgba(242,178,27,.35);transition:none}
+@media (prefers-reduced-motion:reduce){.anillos.e-ley .inst i{transition:none}}`;
+    document.head.appendChild(s);
+  }
+
+  function crear(m, o) {
+    o = o || {};
+    estilos();
+    const nT = m.pulsosPorCompas, sub = m.subdivision, total = nT * sub;
+    const acentos = m.acentos || [1];
+    const etiqueta = i => (m.etiquetas ? m.etiquetas[i] : i + 1);
+    const pistas = Object.keys(m.pistas || {});
+    const propio = (window.MusicaApp && window.MusicaApp.escenario) || {};
+    const grupoDe = p => propio[p] || GRUPO[p] || (DIBUJOS[p] ? p : 'tambor');
+    const uid = 'esc' + Math.random().toString(36).slice(2, 7);
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('class', 'escenario');
+    svg.setAttribute('role', 'img');
+    const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+
+    // Fondo: telón, bambalina y suelo de tablas
+    const defs = mk('defs', {});
+    defs.innerHTML = `<linearGradient id="${uid}t" x1="0" x2="1"><stop offset="0" stop-color="#4a0f14"/><stop offset=".5" stop-color="#7d1a20"/><stop offset="1" stop-color="#4a0f14"/></linearGradient>
+<linearGradient id="${uid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4424"/><stop offset="1" stop-color="#a8733f"/></linearGradient>
+<linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></linearGradient>
+<radialGradient id="${uid}c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>`;
+    mk('rect', { x: 0, y: 0, width: W, height: H, fill: '#1c1418' });
+    mk('rect', { x: 0, y: 0, width: W, height: SUELO_A + 4, fill: `url(#${uid}t)` });
+    const pl = []; for (let x = 14; x < W; x += 22) pl.push(`M${x},0 L${x},${SUELO_A}`);
+    mk('path', { d: pl.join(' '), stroke: '#2a070a', 'stroke-opacity': '.45', 'stroke-width': 2, fill: 'none' });
+    mk('path', { d: `M0,0 H${W} V18 ${Array.from({ length: 10 }, (_, i) => `Q${W - i * 40 - 20},34 ${W - (i + 1) * 40},18`).join(' ')} Z`, fill: '#5e1218' });
+    mk('path', { d: `M0,${SUELO_A} H${W} L${W},${BORDE} H0 Z`, fill: `url(#${uid}s)` });
+    const tablas = []; for (let i = 1; i < 7; i++) { const y = SUELO_A + (BORDE - SUELO_A) * (i * i) / 49; tablas.push(`M0,${r1(y)} H${W}`); }
+    mk('path', { d: tablas.join(' '), stroke: '#5a3519', 'stroke-opacity': '.5', 'stroke-width': 1, fill: 'none' });
+    mk('rect', { x: 0, y: BORDE, width: W, height: H - BORDE, fill: '#2a1d14' });
+    mk('rect', { x: 0, y: BORDE, width: W, height: 3, fill: '#140f0b' });
+
+    // Instrumentos: un grupo por instrumento, con solo las pistas de este marcaje
+    const grupos = [], porGrupo = {};
+    pistas.forEach(p => { const g = grupoDe(p); if (!porGrupo[g]) { porGrupo[g] = []; grupos.push(g); } porGrupo[g].push(p); });
+    const luces = {};      // pista → [elementos que se encienden]
+    const focos = {};      // pista → foco de su instrumento
+    const gruposEl = {};   // instrumento → <g>
+    const partes = {};     // pista → elementos que se apagan al silenciarla
+    const capa = mk('g', {});
+    const dibujados = grupos.map(gid => {
+      const ps = porGrupo[gid], g = mk('g', { class: 'e-grupo', 'data-grupo': gid }, capa);
+      const tit = mk('title', {}, g); tit.textContent = ps.map(p => t((o.nombres && o.nombres[p]) || p)).join(' · ');
+      const foco = mk('ellipse', { class: 'e-foco', fill: `url(#${uid}c)` }, g);
+      const cono = mk('path', { class: 'e-foco', fill: `url(#${uid}f)` }, g);
+      const dib = mk('g', { class: 'e-dib' }, g);
+      const d = (tag, a, cl) => { const e = mk(tag, a, dib); if (cl) e.setAttribute('class', cl); return e; };
+      const luz = (p, tag, a) => {
+        if (!ps.includes(p)) return;
+        const e = mk(tag, a, dib); e.setAttribute('class', 'e-luz' + (a.class ? ' ' + a.class : ''));
+        (luces[p] = luces[p] || []).push(e);
+      };
+      const res = (DIBUJOS[gid] || DIBUJOS.tambor)(d, p => ps.includes(p), luz, ps);
+      ps.forEach(p => { focos[p] = [foco, cono]; });
+      gruposEl[gid] = g;
+      return { gid, g, dib, foco, cono, w: res[0], h: res[1], cx: res[2] || 0, fondo: FONDO[gid] || 0, ps };
+    });
+
+    // Colocación: una fila si caben; si no, los grandes al fondo (más pequeños) y el resto delante
+    const HUECO = 16, ANCHO = W - 24;
+    const ancho = fila => fila.reduce((s, x) => s + x.w, 0) + HUECO * Math.max(0, fila.length - 1);
+    let filas;
+    if (dibujados.length < 4 || (dibujados.length === 4 && ancho(dibujados) * 0.9 <= ANCHO)) filas = [dibujados];
+    else {
+      const orden = dibujados.slice().sort((a, b) => b.fondo - a.fondo || b.h - a.h);
+      const fondo = [], delante = [], mitad = ancho(dibujados) / 2;
+      orden.forEach(x => ((ancho(fondo) < mitad && (x.fondo || !fondo.length)) ? fondo : delante).push(x));
+      if (!delante.length) delante.push(fondo.pop());
+      filas = [fondo, delante];
+    }
+    const situar = (it, cx, base, esc) => {
+      it.x = cx;
+      it.dib.setAttribute('transform', `translate(${r1(cx - it.cx * esc)} ${base}) scale(${r1(esc * 100) / 100})`);
+      const ancho2 = it.w * esc * 0.62;
+      it.foco.setAttribute('cx', r1(cx)); it.foco.setAttribute('cy', r1(base - 2));
+      it.foco.setAttribute('rx', r1(Math.max(26, it.w * esc * 0.7))); it.foco.setAttribute('ry', r1(Math.max(8, 10 * esc)));
+      it.cono.setAttribute('d', `M${r1(cx - 7)},0 L${r1(cx + 7)},0 L${r1(cx + ancho2)},${r1(base - 2)} L${r1(cx - ancho2)},${r1(base - 2)} Z`);
+    };
+    // Fila juntita y centrada, lo más ancho en el centro; devuelve dónde quedó cada uno
+    const colocar = (fila, base, escMax, altoMax) => {
+      const o2 = fila.slice().sort((a, b) => b.w - a.w), centrada = [];
+      o2.forEach((x, i) => (i % 2 ? centrada.unshift(x) : centrada.push(x)));
+      const hMax = Math.max(...fila.map(x => x.h));
+      const esc = Math.min(escMax, ANCHO / ancho(fila), altoMax / hMax);
+      let x = W / 2 - (ancho(fila) * esc) / 2;
+      return centrada.map(it => {
+        const cx = x + (it.w * esc) / 2;
+        situar(it, cx, base, esc);
+        x += (it.w + HUECO) * esc;
+        return [cx - (it.w * esc) / 2, cx + (it.w * esc) / 2];
+      });
+    };
+    if (filas.length === 1) colocar(filas[0], BORDE - 14, 1.6, BORDE - 14 - 26);
+    else {
+      // Los de delante, en los huecos que dejan los del fondo (así no se tapan), y si no caben, repartidos
+      const sitios = colocar(filas[0], SUELO_A + 50, 1.15, SUELO_A + 50 - 22);
+      const fila = filas[1], base = BORDE - 10;
+      const hMax = Math.max(...fila.map(x => x.h)), wMax = Math.max(...fila.map(x => x.w));
+      const huecos = [];
+      for (let i = 0; i <= sitios.length; i++) {
+        const a = i ? sitios[i - 1][1] : 12, b = i < sitios.length ? sitios[i][0] : W - 12;
+        huecos.push([(a + b) / 2, b - a]);
+      }
+      let xs;
+      if (fila.length <= huecos.length) {
+        xs = huecos.slice().sort((a, b) => b[1] - a[1]).slice(0, fila.length).map(h => h[0]).sort((a, b) => a - b);
+        // que no se pisen entre ellos
+        for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + wMax);
+      } else xs = fila.map((_, i) => 12 + (ANCHO / fila.length) * (i + 0.5));
+      const sep = xs.length > 1 ? Math.min(...xs.slice(1).map((x, i) => x - xs[i])) : ANCHO;
+      const esc = Math.min(1.25, 110 / hMax, (sep - 8) / wMax);
+      fila.forEach((it, i) => situar(it, Math.min(W - 12 - it.w * esc / 2, Math.max(12 + it.w * esc / 2, xs[i])), base, esc));
+    }
+    // Los de delante se dibujan encima de los del fondo
+    if (filas.length > 1) filas[1].forEach(it => capa.appendChild(it.g));
+
+    // Compás y candilejas (los números del compás en el borde del escenario)
+    const tc = mk('text', { x: 12, y: 46, class: 'e-tit' }); tc.textContent = t('Compás').toUpperCase();
+    const nc = mk('text', { x: 12, y: 66, class: 'e-n' }); nc.textContent = o.compas != null ? o.compas : '0';
+    const nums = [], paso = (W - 24) / nT, rb = Math.min(8, paso / 2 - 3);
+    for (let i = 0; i < nT; i++) {
+      const n = etiqueta(i), x = 12 + paso * (i + 0.5), y = BORDE + 13;
+      const p = o.pulsos && o.pulsos[i];
+      const g = mk('g', { class: 'e-num' + (acentos.includes(n) ? ' fuerte' : ''), 'data-f': (p && p.dataset.f) || 'medio' });
+      mk('circle', { cx: r1(x), cy: y - 2, r: rb + 6, class: 'e-halo' }, g);
+      mk('circle', { cx: r1(x), cy: y - 2, r: rb, class: 'e-bombilla' + (acentos.includes(n) ? ' fuerte' : '') }, g);
+      const tx = mk('text', { x: r1(x), y: y + 25 }, g); tx.textContent = n;
+      nums.push(g);
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H + 10}`);
+    mk('rect', { x: 0, y: H, width: W, height: 10, fill: '#2a1d14' });
+
+    // Leyenda: un botón por pista (abre el ajuste de sonido, como en las otras vistas) que se enciende al sonar
+    const caja = document.createElement('div'); caja.className = 'vista-escenario';
+    caja.appendChild(svg);
+    const botones = {};
+    const orden = []; dibujados.slice().sort((a, b) => a.x - b.x).forEach(it => orden.push(...it.ps));
+    if (orden.length) {
+      const ley = document.createElement('div'); ley.className = 'anillos e-ley';
+      orden.forEach(inst => {
+        const bt = document.createElement('button'); bt.type = 'button';
+        bt.className = 'inst'; bt.dataset.inst = inst;
+        bt.setAttribute('aria-haspopup', 'dialog');
+        bt.innerHTML = '<i aria-hidden="true"></i>';
+        bt.append((o.nombres && o.nombres[inst]) || inst);
+        bt.appendChild(document.createElement('small'));
+        ley.appendChild(bt); botones[inst] = bt;
+      });
+      caja.appendChild(ley);
+    }
+    svg.setAttribute('aria-label', orden.map(p => t((o.nombres && o.nombres[p]) || p)).join(', '));
+    // Tocar un instrumento del escenario = tocar su botón
+    dibujados.forEach(it => it.g.addEventListener('click', e => { const b = botones[it.ps[0]]; if (b) { e.stopPropagation(); b.click(); } }));
+
+    const mudo = {}, anims = new Map();
+    const fundido = (el, pico, dur) => {
+      const a0 = anims.get(el); if (a0) a0.cancel();
+      if (!el.animate) return;
+      anims.set(el, el.animate([{ opacity: pico }, { opacity: 0 }], { duration: dur, easing: 'ease-out' }));
+    };
+    const destellos = {};
+    let ultPulso = null;
+    return {
+      el: caja,
+      marcar(pasoN, pulso) {
+        if (pasoN != null && pasoN >= 0 && pasoN < total && caja.offsetParent !== null) {
+          const vistos = new Set();
+          pistas.forEach(p => {
+            const v = m.pistas[p][pasoN];
+            if (!(v > 0) || mudo[p]) return;
+            const pico = Math.min(1, 0.35 + v * 0.65);
+            (luces[p] || []).forEach(e => fundido(e, pico, 160 + v * 200));
+            const f = focos[p];
+            if (f && !vistos.has(f)) { vistos.add(f); fundido(f[0], pico, 320); fundido(f[1], pico * 0.8, 320); }
+            const b = botones[p];
+            if (b) { b.classList.add('suena'); clearTimeout(destellos[p]); destellos[p] = setTimeout(() => b.classList.remove('suena'), 120); }
+          });
+        }
+        if (pulso !== ultPulso) { nums.forEach((g, i) => g.classList.toggle('on', i === pulso)); ultPulso = pulso; }
+      },
+      compas(n) { nc.textContent = n; },
+      apagar() {
+        anims.forEach(a => a.cancel()); anims.clear();
+        nums.forEach(g => g.classList.remove('on')); ultPulso = null;
+        Object.values(botones).forEach(b => b.classList.remove('suena'));
+      },
+      mudos(estaMudo) {
+        pistas.forEach(p => { mudo[p] = !!estaMudo(p); (luces[p] || []).forEach(e => e.classList.toggle('mudo', mudo[p])); });
+        dibujados.forEach(it => it.g.classList.toggle('mudo', it.ps.every(p => mudo[p])));
+      },
+    };
+  }
+
+  window.CompasEscenario = { crear };
+
+  // Texto nuevo («En escenario», el botón de la vista) en los 62 idiomas
+  const TEXTOS = {
+    en: 'On stage', zh: '舞台', 'zh-TW': '舞台', hi: 'मंच पर', ar: 'على المسرح', fr: 'Sur scène', bn: 'মঞ্চে', pt: 'No palco',
+    ru: 'На сцене', ur: 'اسٹیج پر', id: 'Di panggung', de: 'Auf der Bühne', ja: 'ステージ', mr: 'मंचावर', te: 'వేదికపై',
+    tr: 'Sahnede', ta: 'மேடையில்', vi: 'Trên sân khấu', ko: '무대', tl: 'Sa entablado', fa: 'روی صحنه', ha: 'A kan dandamali',
+    sw: 'Jukwaani', jv: 'Ing panggung', it: 'Sul palco', pa: 'ਸਟੇਜ ਉੱਤੇ', gu: 'મંચ પર', th: 'บนเวที', kn: 'ವೇದಿಕೆಯಲ್ಲಿ',
+    bho: 'मंच पर', am: 'በመድረክ', yo: 'Lórí ìtàgé', ms: 'Di pentas', ps: 'په سټېج', my: 'စင်ပေါ်', or: 'ମଞ୍ଚରେ',
+    pl: 'Na scenie', ml: 'വേദിയിൽ', mai: 'मंचपर', uz: 'Sahnada', sd: 'اسٽيج تي', uk: 'На сцені', su: 'Di panggung',
+    ig: 'N’ihu ogbo', ne: 'मञ्चमा', az: 'Səhnədə', zu: 'Esiteji', ceb: 'Sa entablado', nl: 'Op het podium',
+    ca: 'A l’escenari', eu: 'Agertokian', gl: 'No escenario', sv: 'På scen', fi: 'Lavalla', da: 'På scenen', no: 'På scenen',
+    el: 'Στη σκηνή', cs: 'Na pódiu', hu: 'Színpadon', ro: 'Pe scenă', he: 'על הבמה',
+  };
+  (function traducir() {
+    const I = window.I18N, tx = I && TEXTOS[I.lang];
+    if (tx && I.add) I.add({ 'En escenario': tx });
+  })();
+})();
