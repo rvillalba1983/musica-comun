@@ -193,8 +193,12 @@
       const t = texto || `${datosDe(inst).nombre} ${tomasDe(inst).length + 1}`;
       if (yo) {
         const lim = (N.LIMITES || {}).audios || 2;
-        if (!yo.admin && nube.filter(j => j.instrumento === inst && j.autor === yo.id).length >= lim) {
-          throw new Error(`Límite: puedes tener ${lim} audios de ${datosDe(inst).nombre.toLowerCase()} en la web. Borra uno de los tuyos para subir otro.`);
+        // 2 por cada sonido; en jaleos (coros), 2 por cada frase (supabase/limites-jaleos.sql hace lo mismo)
+        const esVoz = inst === 'jaleo';
+        if (!yo.admin && nube.filter(j => j.instrumento === inst && j.autor === yo.id && (!esVoz || j.texto === t)).length >= lim) {
+          throw new Error(esVoz
+            ? `Límite: puedes tener ${lim} audios de cada ${VOZ.uno} en la web y ya tienes ${lim} de «${t}». Borra uno de los tuyos o elige otra frase.`
+            : `Límite: puedes tener ${lim} audios de ${datosDe(inst).nombre.toLowerCase()} en la web. Borra uno de los tuyos para subir otro.`);
         }
         aviso('Subiendo a la web…');
         await N.subir({ instrumento: inst, texto: t, sr: limpio.sr, pcm: limpio.pcm });
