@@ -11,7 +11,8 @@ de cada web lo guarda para funcionar sin conexión).
 
 | Nivel | Dónde | Qué |
 | --- | --- | --- |
-| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito»: página de carga y pie), `grabacion.js` (grabar lo que suena + micrófono con Web Audio, cuadrar, Opus/MP3, compartir; «Mis grabaciones» comunes a todas las apps y «Grabar encima»; `lib/lame.min.js` para MP3 donde no hay WebCodecs) |
+| 1. General, todas las apps | `v1/base/` | `i18n.js` (62 idiomas), `pwa.js`, `sw-base.js` (service worker), `sesion.js` (entrar/salir), `calibrar.js` (retraso de la luz), `nucleo.js` (`window.Musica`: audio, micrófono, notas, ajustes, eventos, utilidades), `movil.js` (sonido con la pantalla bloqueada, genérico), `sello.js` (sello de cera «Creada por Lito»: página de carga y pie con los iconos de las demás apps), `creditos.js` + `creditos-i18n/` (créditos de cada app; lo carga sello.js al abrirlo), `grabacion.js` (grabar lo que suena + micrófono con Web Audio, cuadrar, Opus/MP3, compartir; «Mis grabaciones» comunes a todas las apps y «Grabar encima»; `lib/lame.min.js` para MP3 donde no hay WebCodecs) |
+| Privacidad y fuentes | `v1/base/legal.html`, `v1/base/legal-i18n/`, `v1/fuentes/` | Política de privacidad, aviso legal y términos (español e inglés; responsable y correo en una sola línea al principio). `sesion.js` avisa antes de «Entrar» y abre «Mis datos» (Borrar mis datos) al pulsar el nombre. Tipografías servidas desde aquí (SIL OFL, cada carpeta con su OFL.txt): cada web enlaza `/musica-comun/v1/fuentes/<familia>/<familia>.css`, nunca Google Fonts |
 | 2. Tipo «metrónomo» | `v1/metronomo/` | `motor.js`, `voz.js` + `voz/` (voz que cuenta), `circulo.js`, `secuencia.js` + `secuencia.css`, `editor-marcajes.js`, `marcajes-propios.js`, `grabador.js` (tus sonidos), `grabar.js` (botones «Grabar» y «Mis grabaciones»), `nube.js` (Supabase), `movil.js` (pantalla bloqueada) |
 | 2b. Tipo «utilidades» | `v1/utilidades/` | `montar.js` (página con las utilidades de `MusicaApp.herramientas`), `tono.js` (detector de nota), `sintes.js` (notas de referencia: cuerda pulsada, sostenidas, tanpura), `grabaciones.js` (utilidad «Grabaciones»: Mis grabaciones, Grabar y Grabar encima) |
 | 3. Propio de cada app | repo de la app | `js/config.js`, sonidos, marcajes, plantillas, `app.js`, diseño, traducciones |
@@ -86,6 +87,9 @@ Todas las apps cargan en `<head>`, justo después de `i18n.js`:
 Pone una página de carga de papel con el sello estampándose (una vez por visita, mientras carga:
 mínimo ~1,3 s, máximo 4 s; un toque la quita) y un sello pequeño con «Creada por Lito» al final del
 `<footer>` (en su `.pie` si lo hay). `?sello=1` fuerza la página de carga y `?sello=0` la salta.
+En el pie van también las demás apps (con su `img/iconos/icono-192.png`) y el enlace «Créditos» (`#creditos`):
+abre `creditos.js` encima de la app, con sus colores y letras, y solo con lo que usa esa app. **Al añadir a una
+app una librería, tipografía, sonido o servicio, añádelo en `creditos.js`.**
 
 ## Grabaciones compartidas entre apps
 

@@ -8,8 +8,10 @@
  * 1. Página de carga: pantalla de papel con el sello estampándose mientras la app carga.
  *    Una vez por visita (sessionStorage); dura lo que tarde en cargar, mínimo ~1,3 s y máximo 4 s;
  *    un toque o una tecla la quita. ?sello=1 la fuerza; ?sello=0 la salta.
- * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito (lista APPS,
- *    común a todas: una app nueva se añade solo aquí), al final del <footer> de la página (siempre).
+ * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito con su icono
+ *    (img/iconos/icono-192.png de cada app; lista APPS, común a todas: una app nueva se añade solo aquí)
+ *    y los enlaces «Créditos» y «Privacidad y aviso legal», al final del <footer> de la página (siempre).
+ * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
 (function () {
@@ -33,6 +35,43 @@
     gl: 'Creada por {n}', sv: 'Skapad av {n}', fi: 'Tekijä: {n}', da: 'Skabt af {n}',
     no: 'Laget av {n}', el: 'Δημιουργία: {n}', cs: 'Vytvořil {n}', hu: 'Készítette: {n}',
     ro: 'Creată de {n}', he: 'נוצר על ידי {n}'
+  };
+  // [«Créditos», «Privacidad y aviso legal»] en los 62 idiomas
+  const PIE = {
+    es: ['Créditos', 'Privacidad y aviso legal'], am: ['ምስጋና', 'ግላዊነት እና ሕጋዊ ማስታወቂያ'],
+    ar: ['الشكر والتراخيص', 'الخصوصية والإشعار القانوني'], az: ['Təşəkkürlər', 'Məxfilik və hüquqi bildiriş'],
+    bho: ['श्रेय', 'गोपनीयता आ कानूनी सूचना'], bn: ['কৃতজ্ঞতা', 'গোপনীয়তা ও আইনি বিজ্ঞপ্তি'],
+    ca: ['Crèdits', 'Privacitat i avís legal'], ceb: ['Mga kredito', 'Privacy ug legal nga pahibalo'],
+    cs: ['Poděkování a licence', 'Soukromí a právní upozornění'],
+    da: ['Kreditering', 'Privatliv og juridisk meddelelse'], de: ['Credits', 'Datenschutz und Impressum'],
+    el: ['Συντελεστές', 'Απόρρητο και νομική σημείωση'], en: ['Credits', 'Privacy and legal notice'],
+    eu: ['Kredituak', 'Pribatutasuna eta lege-oharra'], fa: ['دست‌اندرکاران', 'حریم خصوصی و اطلاعیهٔ حقوقی'],
+    fi: ['Tekijät', 'Tietosuoja ja oikeudelliset tiedot'],
+    fr: ['Crédits', 'Confidentialité et mentions légales'], gl: ['Créditos', 'Privacidade e aviso legal'],
+    gu: ['શ્રેય', 'ગોપનીયતા અને કાનૂની સૂચના'], ha: ['Godiya', 'Sirri da sanarwar doka'],
+    he: ['קרדיטים', 'פרטיות והודעה משפטית'], hi: ['श्रेय', 'गोपनीयता और कानूनी सूचना'],
+    hu: ['Közreműködők', 'Adatvédelem és jogi nyilatkozat'], id: ['Kredit', 'Privasi dan pemberitahuan hukum'],
+    ig: ['Ekele', 'Nzuzo na ọkwa iwu'], it: ['Crediti', 'Privacy e note legali'], ja: ['クレジット', 'プライバシーと法的通知'],
+    jv: ['Kredit', 'Privasi lan pemberitahuan hukum'], kn: ['ಕೃತಜ್ಞತೆಗಳು', 'ಗೌಪ್ಯತೆ ಮತ್ತು ಕಾನೂನು ಸೂಚನೆ'],
+    ko: ['크레딧', '개인정보 및 법적 고지'], mai: ['श्रेय', 'गोपनीयता आ कानूनी सूचना'],
+    ml: ['കടപ്പാട്', 'സ്വകാര്യതയും നിയമ അറിയിപ്പും'], mr: ['श्रेय', 'गोपनीयता आणि कायदेशीर सूचना'],
+    ms: ['Kredit', 'Privasi dan notis undang-undang'],
+    my: ['ကျေးဇူးတင်လွှာ', 'ကိုယ်ရေးအချက်အလက်နှင့် ဥပဒေဆိုင်ရာ အသိပေးချက်'],
+    ne: ['श्रेय', 'गोपनीयता र कानुनी सूचना'], nl: ['Credits', 'Privacy en juridische kennisgeving'],
+    no: ['Kreditering', 'Personvern og juridisk informasjon'], or: ['ଶ୍ରେୟ', 'ଗୋପନୀୟତା ଓ ଆଇନଗତ ସୂଚନା'],
+    pa: ['ਸਿਹਰਾ', 'ਪਰਦੇਦਾਰੀ ਅਤੇ ਕਾਨੂੰਨੀ ਨੋਟਿਸ'], pl: ['Twórcy i licencje', 'Prywatność i nota prawna'],
+    ps: ['کرېډټونه', 'محرمیت او قانوني خبرتیا'], pt: ['Créditos', 'Privacidade e aviso legal'],
+    ro: ['Credite', 'Confidențialitate și aviz juridic'],
+    ru: ['Авторы и лицензии', 'Конфиденциальность и правовая информация'],
+    sd: ['ڪريڊٽس', 'رازداري ۽ قانوني نوٽيس'], su: ['Kredit', 'Privasi sareng béwara hukum'],
+    sv: ['Medverkande', 'Integritet och juridisk information'],
+    sw: ['Shukrani', 'Faragha na ilani ya kisheria'], ta: ['நன்றிகள்', 'தனியுரிமை மற்றும் சட்ட அறிவிப்பு'],
+    te: ['క్రెడిట్స్', 'గోప్యత మరియు చట్టపరమైన నోటీసు'], th: ['เครดิต', 'ความเป็นส่วนตัวและประกาศทางกฎหมาย'],
+    tl: ['Mga kredito', 'Privacy at legal na abiso'], tr: ['Emeği geçenler', 'Gizlilik ve yasal uyarı'],
+    uk: ['Автори та ліцензії', 'Конфіденційність і правова інформація'],
+    ur: ['کریڈٹس', 'رازداری اور قانونی نوٹس'], uz: ['Mualliflar', 'Maxfiylik va huquqiy ma’lumot'],
+    vi: ['Ghi công', 'Quyền riêng tư và thông báo pháp lý'], yo: ['Ìmoore', 'Àṣírí àti àkíyèsí òfin'],
+    zh: ['致谢', '隐私与法律声明'], 'zh-TW': ['致謝', '隱私與法律聲明'], zu: ['Ukubonga', 'Ubumfihlo nesaziso somthetho']
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -144,9 +183,17 @@
 @media (prefers-reduced-motion:reduce){.sello-carga.estampa .sello-cera,.sello-carga.estampa .sello-frase{animation:none;opacity:1}
   .sello-carga .sello-cera{transform:rotate(-8deg)}}
 .sello-firma{margin:18px auto 6px;clear:both;text-align:center}
-.sello-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:8px 0 0}
-.sello-apps a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+.sello-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:12px 0 0;padding:0 8px}
+.sello-apps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font-weight:700;
+  text-decoration:none;opacity:.9;line-height:1.15;text-align:start}
+.sello-apps a span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .sello-apps a:hover{opacity:1}
+.sello-apps img{width:32px;height:32px;flex:none;border-radius:23%;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 1px 3px rgba(0,0,0,.28)}
+@media (max-width:520px){.sello-apps{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;justify-items:start;
+  max-width:440px;margin-inline:auto}.sello-apps a{font-size:.92em}}
+.sello-creditos{margin:10px 0 0;font-size:.92em}
+.sello-creditos a{color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.sello-creditos a:hover{opacity:1}
 .sello-pie{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;text-decoration:none;color:inherit}
 .sello-pie .sello-cera{width:64px;height:64px;flex:none;transform:rotate(-8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .sello-pie span{font:italic 600 15px/1.2 Georgia,'Times New Roman',serif;opacity:.85}`;
@@ -208,12 +255,52 @@
     APPS.filter(a => a[0] !== aqui).forEach(a => {
       const e = document.createElement('a');
       e.href = '/' + a[0] + '/';
-      e.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];   // en España, el nombre en español
+      // El icono de cada app (el mismo de su manifest) y su nombre; en España, el nombre en español
+      const icono = document.createElement('img');
+      icono.src = '/' + a[0] + '/img/iconos/icono-192.png';
+      icono.alt = '';
+      icono.width = icono.height = 32;
+      icono.loading = 'lazy';
+      icono.decoding = 'async';
+      const nombre = document.createElement('span');
+      nombre.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];
+      e.append(icono, nombre);
       nav.appendChild(e);
     });
     caja.appendChild(nav);
+    // Créditos: todo lo que usa la app (creditos.js, se carga al abrirlo)
+    const c = document.createElement('p');
+    c.className = 'sello-creditos';
+    // y la página legal común (legal.html, en español o inglés según el idioma)
+    const txt = PIE[lang] || PIE.es;
+    c.innerHTML = '<a href="#creditos"></a> · <a></a>';
+    c.firstChild.textContent = txt[0];
+    c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
+    c.lastChild.textContent = txt[1];
+    caja.appendChild(c);
     sitio.appendChild(caja);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie, { once: true });
   else pie();
+
+  // 3. Créditos (#creditos): carga creditos.js la primera vez. Si este sello.js llega sin creditos.js, el
+  //    enlace solo pone #creditos en la dirección; nada falla.
+  const DIR = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+  let cargando = false;
+  function creditos(historia) {
+    if (window.Creditos) return window.Creditos.abrir(historia);
+    if (cargando || !DIR) return;
+    cargando = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'creditos.js';
+    s.onload = () => { if (window.Creditos && location.hash === '#creditos') window.Creditos.abrir(historia); };
+    s.onerror = () => { cargando = false; };
+    document.head.appendChild(s);
+  }
+  addEventListener('hashchange', () => { if (location.hash === '#creditos' && !window.Creditos) creditos(true); });
+  if (location.hash === '#creditos') {
+    if (document.readyState === 'complete') creditos(false);
+    else addEventListener('load', () => creditos(false), { once: true });
+  }
 })();
