@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Righe: battute. Colonne: tempi (+ è il controtempo). In millisecondi.",
 "Retraso del micrófono medido: {0} ms.": "Ritardo del microfono misurato: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Il metronomo non si sente nel microfono: si usa il ritardo indicato dal browser.",
-"Otra vez": "Ancora"
+"Otra vez": "Ancora",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Suona lo schema che hai scelto: suona insieme a lui. Va bene lo stesso schema o solo i battiti; ogni colpo viene confrontato con il battito o controtempo più vicino."
 });

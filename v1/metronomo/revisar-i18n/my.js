@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "အတန်း- အပိုင်းများ။ ကော်လံ- စည်းချက်များ (+ သည် ကြားချက်)။ မီလီစက္ကန့်ဖြင့်။",
 "Retraso del micrófono medido: {0} ms.": "တိုင်းထားသော မိုက်ခရိုဖုန်း နှောင့်နှေးမှု- {0} ms။",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "မိုက်ခရိုဖုန်းမှ မက်ထရိုနုမ်း မကြားရပါ- ဘရောက်ဆာ ပေးသော နှောင့်နှေးမှုကို သုံးသည်။",
-"Otra vez": "ထပ်မံ"
+"Otra vez": "ထပ်မံ",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "သင်ရွေးထားသော ပုံစံ မြည်ပါမည်- ၎င်းနှင့်အတူ တီးပါ။ တူညီသောပုံစံ သို့မဟုတ် စည်းချက်သာ နှစ်မျိုးလုံးရသည်။ တီးချက်တိုင်းကို အနီးဆုံး စည်းချက် သို့မဟုတ် တစ်ဝက်စည်းချက်နှင့် နှိုင်းယှဉ်သည်။"
 });

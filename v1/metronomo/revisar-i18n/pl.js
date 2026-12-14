@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Wiersze: takty. Kolumny: miary (+ to przedtakt/offbeat). W milisekundach.",
 "Retraso del micrófono medido: {0} ms.": "Zmierzone opóźnienie mikrofonu: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomu nie słychać w mikrofonie: używane jest opóźnienie podane przez przeglądarkę.",
-"Otra vez": "Jeszcze raz"
+"Otra vez": "Jeszcze raz",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Gra wybrany przez ciebie wzór: graj razem z nim. Może być ten sam wzór albo same miary; każde uderzenie porównuje się z najbliższą miarą lub półmiarą."
 });

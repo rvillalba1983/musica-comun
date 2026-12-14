@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "שורות: תיבות. עמודות: פעמות (+ הוא האוף-ביט). במילישניות.",
 "Retraso del micrófono medido: {0} ms.": "השהיית מיקרופון שנמדדה: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "המטרונום לא נשמע במיקרופון: משתמשים בהשהיה שהדפדפן מדווח.",
-"Otra vez": "שוב"
+"Otra vez": "שוב",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "מתנגנת התבנית שבחרת: נגן יחד איתה. אפשר אותה תבנית או רק את הפעמות; כל מכה מושווית לפעמה או לחצי הפעמה הקרובים ביותר."
 });

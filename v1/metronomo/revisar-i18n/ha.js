@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Layuka: ma'auni. Ginshiƙai: bugun (+ shi ne bugun tsakiya). A milisakan.",
 "Retraso del micrófono medido: {0} ms.": "Jinkirin makirufo da aka auna: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ba a ji metronome ta makirufo ba: ana amfani da jinkirin da burauza ya bayar.",
-"Otra vez": "Kuma"
+"Otra vez": "Kuma",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Salon da ka zaɓa ne ke kaɗawa: kaɗa tare da shi. Salon iri ɗaya ko bugun kawai, duka ya yi; ana kwatanta kowane bugu da bugun ko rabin bugun da ya fi kusa."
 });

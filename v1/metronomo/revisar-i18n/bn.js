@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "সারি: বার। কলাম: মাত্রা (+ মাঝের মাত্রা)। মিলিসেকেন্ডে।",
 "Retraso del micrófono medido: {0} ms.": "মাপা মাইক্রোফোন দেরি: {0} ms।",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "মাইক্রোফোনে মেট্রোনোম শোনা যায়নি: ব্রাউজারের দেওয়া দেরি ব্যবহার করা হচ্ছে।",
-"Otra vez": "আবার"
+"Otra vez": "আবার",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "আপনার বেছে নেওয়া প্যাটার্নটি বাজে: তার সঙ্গে বাজান। একই প্যাটার্ন বা শুধু তাল, দুটোই চলবে; প্রতিটি আঘাত সবচেয়ে কাছের তাল বা আধা তালের সঙ্গে মেলানো হয়।"
 });

@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Qatorlar: taktlar. Ustunlar: zarbalar (+ oraliq zarba). Millisoniyalarda.",
 "Retraso del micrófono medido: {0} ms.": "O'lchangan mikrofon kechikishi: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Mikrofonda metronom eshitilmadi: brauzer bergan kechikish ishlatiladi.",
-"Otra vez": "Yana"
+"Otra vez": "Yana",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Siz tanlagan ritm namunasi yangraydi: u bilan birga chaling. Xuddi shu namuna yoki faqat zarblar bo'ladi; har bir urish eng yaqin zarb yoki oraliq zarb bilan solishtiriladi."
 });

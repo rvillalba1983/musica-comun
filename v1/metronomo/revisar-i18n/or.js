@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ଧାଡି: ବାର। ସ୍ତମ୍ଭ: ତାଳ (+ ମଝି ତାଳ)। ମିଲିସେକେଣ୍ଡରେ।",
 "Retraso del micrófono medido: {0} ms.": "ମାପିଥିବା ମାଇକ୍ରୋଫୋନ ବିଳମ୍ବ: {0} ms।",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "ମାଇକ୍ରୋଫୋନରେ ମେଟ୍ରୋନୋମ ଶୁଣାଗଲା ନାହିଁ: ବ୍ରାଉଜରର ବିଳମ୍ବ ବ୍ୟବହାର ହେଉଛି।",
-"Otra vez": "ପୁଣି"
+"Otra vez": "ପୁଣି",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "ଆପଣ ବାଛିଥିବା ପ୍ୟାଟର୍ନ ବାଜେ: ତା ସହିତ ବଜାନ୍ତୁ। ସେହି ପ୍ୟାଟର୍ନ କିମ୍ବା କେବଳ ତାଳ, ଦୁଇଟି ଚଳିବ; ପ୍ରତ୍ୟେକ ଆଘାତକୁ ସବୁଠାରୁ ପାଖ ତାଳ କିମ୍ବା ଅଧା ତାଳ ସହ ତୁଳନା କରାଯାଏ।"
 });

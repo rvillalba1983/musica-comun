@@ -30,6 +30,8 @@
     document.write('<script charset="utf-8" src="' + new URL('revisar-i18n/' + window.I18N.lang + '.js', yo.src).href + '"><\/script>');
   }
 
+  // Lito, 14-dic: dudaba si tocar «lo que oye» o el marcaje elegido (son lo mismo: suena el marcaje elegido)
+  const CLAVE = 'Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.';
   const A_TIEMPO = 0.02;     // ±20 ms: a tiempo
   const MUCHO = 0.05;        // más de 50 ms: mucho
 
@@ -157,6 +159,7 @@
 .rv-panel h2{margin:0;font-family:var(--display,var(--titulo,inherit));font-weight:400;font-size:1.45rem;line-height:1.2}
 .rv-panel p{margin:0}
 .rv-panel .rv-nota{font-size:.9rem;color:var(--polvo,var(--tinta-2,#666))}
+.rv-panel .rv-que{border-left:3px solid currentColor;padding-left:.6rem;font-weight:600}
 .rv-panel button{min-height:44px;border-radius:999px;border:1.5px solid var(--linea,var(--borde,#ccc));background:var(--cal-2,var(--boton,#f4f4f4));
   color:inherit;font:inherit;font-weight:600;padding:8px 18px;cursor:pointer}
 .rv-panel .rv-principal{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
@@ -220,6 +223,7 @@
       f.innerHTML = `<h2>🎯 ${tr('Revisa tu compás')}</h2>
         ${aviso ? '<p class="rv-veredicto"></p>' : ''}
         <p>${tr('Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.')}</p>
+        <p class="rv-que">${tr(CLAVE)}</p>
         <p class="rv-nota">${tr('Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.')}</p>
         <div class="rv-compases" role="group"><span>${tr('Compases')}:</span></div>
         <div class="rv-fila"><button type="button" class="rv-principal rv-ir">${tr('Empezar')}</button><button type="submit" class="rv-suave">${tr('Cerrar')}</button></div>`;

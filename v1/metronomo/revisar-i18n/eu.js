@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Errenkadak: konpasak. Zutabeak: denborak (+ kontratenpoa da). Milisegundotan.",
 "Retraso del micrófono medido: {0} ms.": "Mikrofonoaren atzerapena neurtuta: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ez da metronomoa mikrofonoan entzun: nabigatzailearen atzerapena erabiltzen da.",
-"Otra vez": "Berriro"
+"Otra vez": "Berriro",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Aukeratu duzun markaketa entzuten da: jo harekin batera. Markaketa bera edo taupadak bakarrik, biak balio dute; kolpe bakoitza hurbilen dagoen taupada edo kontratenporekin alderatzen da."
 });

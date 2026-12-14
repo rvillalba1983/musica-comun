@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Hàng: ô nhịp. Cột: phách (+ là phách nghịch). Tính bằng mili giây.",
 "Retraso del micrófono medido: {0} ms.": "Độ trễ micrô đo được: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Không nghe thấy máy đếm nhịp qua micrô: dùng độ trễ trình duyệt báo.",
-"Otra vez": "Lần nữa"
+"Otra vez": "Lần nữa",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Mẫu nhịp bạn đã chọn sẽ phát: hãy chơi theo nó. Chơi đúng mẫu đó hay chỉ gõ phách đều được; mỗi cú gõ được so với phách hoặc nửa phách gần nhất."
 });

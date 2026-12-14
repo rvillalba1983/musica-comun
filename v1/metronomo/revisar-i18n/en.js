@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rows: bars. Columns: beats (+ is the offbeat). In milliseconds.",
 "Retraso del micrófono medido: {0} ms.": "Measured microphone delay: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "The metronome was not heard through the microphone: the browser's delay is used.",
-"Otra vez": "Again"
+"Otra vez": "Again",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "The pattern you have selected is what plays: play along with it. The same pattern or just the beats both work; each hit is compared with the nearest beat or off-beat."
 });

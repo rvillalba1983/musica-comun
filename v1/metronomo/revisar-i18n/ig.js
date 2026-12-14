@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Ahịrị: ogwe. Kọlụm: ụda (+ bụ ụda etiti). Na millisekọnd.",
 "Retraso del micrófono medido: {0} ms.": "Oge igwe okwu a tụrụ: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A nụghị metronome site na igwe okwu: a na-eji oge ihe nchọgharị nyere.",
-"Otra vez": "Ọzọ"
+"Otra vez": "Ọzọ",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Ụdị ọkụkụ ị họọrọ na-akpọ: kụọ ya na ya. Otu ụdị ahụ ma ọ bụ naanị ụda, ha abụọ dị mma; a na-atụnyere ọkụkụ ọ bụla na ụda ma ọ bụ ọkara ụda kacha nso."
 });

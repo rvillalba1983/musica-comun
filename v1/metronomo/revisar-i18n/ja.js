@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "行：小節。列：拍（+ は裏拍）。単位はミリ秒。",
 "Retraso del micrófono medido: {0} ms.": "測定したマイクの遅れ：{0} ms。",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "マイクでメトロノームが聞こえませんでした：ブラウザーが示す遅れを使います。",
-"Otra vez": "もう一度"
+"Otra vez": "もう一度",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "選んだパターンが鳴ります。それに合わせて演奏してください。同じパターンでも拍だけでもかまいません。一打ごとに一番近い拍か裏拍と比べます。"
 });

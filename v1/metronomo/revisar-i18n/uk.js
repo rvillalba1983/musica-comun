@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Рядки: такти. Стовпці: долі (+ — слабка доля між ними). У мілісекундах.",
 "Retraso del micrófono medido: {0} ms.": "Виміряна затримка мікрофона: {0} мс.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Метроном не чути в мікрофоні: використовується затримка, яку повідомляє браузер.",
-"Otra vez": "Ще раз"
+"Otra vez": "Ще раз",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Звучить обраний вами малюнок: грайте разом із ним. Підходить той самий малюнок або лише долі; кожен удар порівнюється з найближчою долею чи слабкою долею між ними."
 });

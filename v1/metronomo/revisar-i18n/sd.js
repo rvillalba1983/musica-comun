@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "قطارون: بار. ڪالم: ضربون (+ وچين ضرب آهي). ملي سيڪنڊن ۾.",
 "Retraso del micrófono medido: {0} ms.": "ماپيل مائڪروفون دير: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "مائڪروفون ۾ ميٽرونوم نه ٻڌو ويو: برائوزر جي ٻڌايل دير استعمال ٿي رهي آهي.",
-"Otra vez": "ٻيهر"
+"Otra vez": "ٻيهر",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "توهان جو چونڊيل نمونو وڄي ٿو: ان سان گڏ وڄايو. ساڳيو نمونو يا رڳو ٿاپون، ٻئي ٺيڪ آهن؛ هر ضرب کي ويجهي ٿاپ يا اڌ ٿاپ سان ڀيٽيو وڃي ٿو."
 });

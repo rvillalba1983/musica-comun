@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rækker: takter. Kolonner: taktslag (+ er offbeat). I millisekunder.",
 "Retraso del micrófono medido: {0} ms.": "Målt mikrofonforsinkelse: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomen kunne ikke høres i mikrofonen: browserens forsinkelse bruges.",
-"Otra vez": "Igen"
+"Otra vez": "Igen",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Det mønster, du har valgt, er det, der spiller: spil med. Samme mønster eller kun slagene, begge dele går; hvert slag sammenlignes med nærmeste slag eller offbeat."
 });

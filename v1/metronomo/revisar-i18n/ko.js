@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "행: 마디. 열: 박 (+는 엇박). 단위는 밀리초.",
 "Retraso del micrófono medido: {0} ms.": "측정한 마이크 지연: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "마이크로 메트로놈이 들리지 않았습니다: 브라우저가 알려 주는 지연을 사용합니다.",
-"Otra vez": "다시"
+"Otra vez": "다시",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "선택한 패턴이 울립니다: 그에 맞춰 연주하세요. 같은 패턴이든 박만 치든 괜찮습니다. 한 타마다 가장 가까운 박이나 엇박과 비교합니다."
 });

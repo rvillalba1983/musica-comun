@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "પંક્તિઓ: બાર. સ્તંભ: તાલ (+ વચ્ચેનો તાલ છે). મિલિસેકન્ડમાં.",
 "Retraso del micrófono medido: {0} ms.": "માપેલો માઇક્રોફોન વિલંબ: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "માઇક્રોફોનમાં મેટ્રોનોમ સંભળાયો નહીં: બ્રાઉઝરે આપેલો વિલંબ વપરાય છે.",
-"Otra vez": "ફરીથી"
+"Otra vez": "ફરીથી",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "તમે પસંદ કરેલી પેટર્ન વાગે છે: તેની સાથે વગાડો. એ જ પેટર્ન અથવા ફક્ત તાલ, બંને ચાલશે; દરેક ઠોકને સૌથી નજીકના તાલ અથવા અડધા તાલ સાથે સરખાવાય છે."
 });

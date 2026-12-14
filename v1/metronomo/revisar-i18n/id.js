@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Baris: birama. Kolom: ketukan (+ adalah ketukan sela). Dalam milidetik.",
 "Retraso del micrófono medido: {0} ms.": "Jeda mikrofon terukur: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom tidak terdengar lewat mikrofon: dipakai jeda yang diberikan peramban.",
-"Otra vez": "Lagi"
+"Otra vez": "Lagi",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Yang berbunyi adalah pola yang kamu pilih: mainkan bersamanya. Pola yang sama atau hanya ketukan, keduanya boleh; setiap pukulan dibandingkan dengan ketukan atau ketukan sela terdekat."
 });

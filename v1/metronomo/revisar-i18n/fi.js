@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rivit: tahdit. Sarakkeet: iskut (+ on välitahti). Millisekunteina.",
 "Retraso del micrófono medido: {0} ms.": "Mitattu mikrofonin viive: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomia ei kuulunut mikrofonissa: käytetään selaimen ilmoittamaa viivettä.",
-"Otra vez": "Uudelleen"
+"Otra vez": "Uudelleen",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Valitsemasi kuvio soi: soita sen mukana. Sama kuvio tai pelkät iskut käyvät; jokaista lyöntiä verrataan lähimpään iskuun tai välitahtiin."
 });

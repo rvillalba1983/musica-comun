@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Ìlà: ìwọ̀n. Òpó: ìlù (+ ni ìlù àárín). Ní mìlísẹ́kọ́ńdì.",
 "Retraso del micrófono medido: {0} ms.": "Ìdádúró máíkírófóònù tí a wọ̀n: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A kò gbọ́ mẹtironomu láti inú máíkírófóònù: a ń lo ìdádúró tí aṣàwákiri fún wa.",
-"Otra vez": "Lẹ́ẹ̀kan sí i"
+"Otra vez": "Lẹ́ẹ̀kan sí i",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Àpẹẹrẹ tí o yàn ló ń dún: lù ú pọ̀ mọ́ ọn. Àpẹẹrẹ kan náà tàbí ìlù nìkan, méjèèjì dára; a ń fi ìlù kọ̀ọ̀kan wé ìlù tàbí ààbọ̀ ìlù tó súnmọ́ jùlọ."
 });

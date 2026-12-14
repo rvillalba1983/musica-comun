@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "แถว: ห้อง คอลัมน์: จังหวะ (+ คือจังหวะยก) หน่วยเป็นมิลลิวินาที",
 "Retraso del micrófono medido: {0} ms.": "ความหน่วงของไมโครโฟนที่วัดได้: {0} ms",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "ไม่ได้ยินเมโทรนอมผ่านไมโครโฟน: ใช้ความหน่วงที่เบราว์เซอร์แจ้ง",
-"Otra vez": "อีกครั้ง"
+"Otra vez": "อีกครั้ง",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "รูปแบบจังหวะที่คุณเลือกจะเล่น: เล่นตามไปด้วย จะเล่นรูปแบบเดียวกันหรือแค่จังหวะหลักก็ได้ ทุกการตีจะเทียบกับจังหวะหรือจังหวะยกที่ใกล้ที่สุด"
 });

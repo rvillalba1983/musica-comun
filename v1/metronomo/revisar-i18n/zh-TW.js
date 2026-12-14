@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "列：小節。欄：拍（+ 為反拍）。單位為毫秒。",
 "Retraso del micrófono medido: {0} ms.": "測得的麥克風延遲：{0} 毫秒。",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "麥克風裡聽不到節拍器：使用瀏覽器回報的延遲。",
-"Otra vez": "再來一次"
+"Otra vez": "再來一次",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "播放的是你選中的節奏型：跟著它演奏。同樣的節奏型或只打拍子都可以；每一擊都會與最近的拍或反拍比較。"
 });

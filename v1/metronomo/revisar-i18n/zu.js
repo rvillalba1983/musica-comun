@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Imigqa: amabha. Amakholomu: izigqi (+ yisigqi esiphakathi). Ngama-millisecond.",
 "Retraso del micrófono medido: {0} ms.": "Ukubambezeleka kwemakrofoni okulinganisiwe: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Imethronomu ayizwakalanga emakrofonini: kusetshenziswa ukubambezeleka okunikezwa yisiphequluli.",
-"Otra vez": "Futhi"
+"Otra vez": "Futhi",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Iphethini oyikhethile iyadlala: shaya kanye nayo. Iphethini efanayo noma izigqi kuphela, kokubili kulungile; ukushaya ngakunye kuqhathaniswa nesigqi noma uhhafu wesigqi oseduze kakhulu."
 });

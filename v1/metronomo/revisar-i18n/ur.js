@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "قطاریں: بار۔ کالم: ضربیں (+ درمیانی ضرب ہے)۔ ملی سیکنڈ میں۔",
 "Retraso del micrófono medido: {0} ms.": "ناپی گئی مائیکروفون تاخیر: {0} ms۔",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "مائیکروفون میں میٹرونوم سنائی نہیں دیا: براؤزر کی بتائی گئی تاخیر استعمال ہو رہی ہے۔",
-"Otra vez": "دوبارہ"
+"Otra vez": "دوبارہ",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "آپ کا منتخب کردہ پیٹرن بجتا ہے: اس کے ساتھ بجائیں۔ وہی پیٹرن یا صرف تھاپیں، دونوں چلیں گی؛ ہر ضرب کو قریب ترین تھاپ یا آدھی تھاپ سے ملایا جاتا ہے۔"
 });

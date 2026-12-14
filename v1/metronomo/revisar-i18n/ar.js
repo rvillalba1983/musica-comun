@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "الصفوف: المازورات. الأعمدة: النبضات (+ هي النبضة المعاكسة). بالمللي ثانية.",
 "Retraso del micrófono medido: {0} ms.": "تأخر الميكروفون المقاس: {0} مللي ثانية.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "لم يُسمع المترونوم في الميكروفون: يُستخدم التأخر الذي يذكره المتصفح.",
-"Otra vez": "مرة أخرى"
+"Otra vez": "مرة أخرى",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "يعزف النمط الذي اخترته: اعزف معه. يصلح النمط نفسه أو النبضات فقط؛ تُقارن كل ضربة بأقرب نبضة أو نصف نبضة."
 });
