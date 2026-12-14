@@ -193,8 +193,12 @@
       const t = texto || `${datosDe(inst).nombre} ${tomasDe(inst).length + 1}`;
       if (yo) {
         const lim = (N.LIMITES || {}).audios || 2;
-        if (!yo.admin && nube.filter(j => j.instrumento === inst && j.autor === yo.id).length >= lim) {
-          throw new Error(`Límite: puedes tener ${lim} audios de ${datosDe(inst).nombre.toLowerCase()} en la web. Borra uno de los tuyos para subir otro.`);
+        // 2 por cada sonido; en jaleos (coros), 2 por cada frase (supabase/limites-jaleos.sql hace lo mismo)
+        const esVoz = inst === 'jaleo';
+        if (!yo.admin && nube.filter(j => j.instrumento === inst && j.autor === yo.id && (!esVoz || j.texto === t)).length >= lim) {
+          throw new Error(esVoz
+            ? `Límite: puedes tener ${lim} audios de cada ${VOZ.uno} en la web y ya tienes ${lim} de «${t}». Borra uno de los tuyos o elige otra frase.`
+            : `Límite: puedes tener ${lim} audios de ${datosDe(inst).nombre.toLowerCase()} en la web. Borra uno de los tuyos para subir otro.`);
         }
         aviso('Subiendo a la web…');
         await N.subir({ instrumento: inst, texto: t, sr: limpio.sr, pcm: limpio.pcm });
@@ -259,6 +263,12 @@
   // ---------- Escuchar ----------
   let ctxEscucha = null;
   function escuchar(j) {
+    if (j.sintetico) {                 // sonido de serie hecho por síntesis: lo toca sonidos.js
+      const Mo = window.FlamencoMotor;
+      if (Mo && Mo.preparar) Mo.preparar();
+      S.probarDeSerie(j.instrumento);
+      return;
+    }
     ctxEscucha = ctxEscucha || new (window.AudioContext || window.webkitAudioContext)();
     ctxEscucha.resume();
     const b = ctxEscucha.createBuffer(1, j.pcm.length, j.sr);
@@ -339,7 +349,12 @@
   function serieDe(inst) {
     if (serieCache[inst]) return serieCache[inst];
     const R = window.FlamencoSonidosReales, lista = R && R.sonidos && R.sonidos[inst];
-    if (!lista) return [];
+    if (!lista) {
+      // Sin grabación de serie suena la síntesis: también se puede escuchar (si sonidos.js lo permite)
+      if (inst === 'jaleo' || typeof S.probarDeSerie !== 'function') return [];
+      const c = S.CATALOGO.find(x => x.id === inst);
+      return (serieCache[inst] = [{ serie: true, sintetico: true, instrumento: inst, texto: 'Sonido de serie', largo: (c && c.largo) || 0.2 }]);
+    }
     return (serieCache[inst] = lista.map((b64, k) => {
       const bin = atob(b64), n = bin.length, pcm = new Float32Array(n);
       for (let i = 0; i < n; i++) {
@@ -353,7 +368,7 @@
   function fila(j, quitar) {
     const li = document.createElement('li');
     if (j.serie) li.className = 'serie';
-    const dur = (j.pcm.length / j.sr).toFixed(j.pcm.length / j.sr < 1 ? 2 : 1);
+    const seg = j.sintetico ? j.largo : j.pcm.length / j.sr, dur = seg.toFixed(seg < 1 ? 2 : 1);
     const palos = j.instrumento === 'jaleo' ? PALOS_DE(j.texto) : '';
     const donde = j.serie ? 'viene con la web' : deQuien(j);
     li.innerHTML = `<button class="oir" title="Escuchar">▶</button>
