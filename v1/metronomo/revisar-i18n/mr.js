@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ओळी: बार. स्तंभ: मात्रा (+ मधली मात्रा). मिलिसेकंदांत.",
 "Retraso del micrófono medido: {0} ms.": "मोजलेला मायक्रोफोन विलंब: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "मायक्रोफोनमध्ये मेट्रोनोम ऐकू आला नाही: ब्राउझरने दिलेला विलंब वापरला जातो.",
-"Otra vez": "पुन्हा"
+"Otra vez": "पुन्हा",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "तुम्ही निवडलेला पॅटर्न वाजतो: त्याच्यासोबत वाजवा. तोच पॅटर्न किंवा फक्त ठेके, दोन्ही चालतील; प्रत्येक ठोका सर्वात जवळच्या ठेक्याशी किंवा अर्ध्या ठेक्याशी तुलना केला जातो."
 });

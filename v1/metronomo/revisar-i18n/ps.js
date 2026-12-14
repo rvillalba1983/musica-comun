@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "قطارونه: بارونه. ستنې: ضربې (+ منځنۍ ضربه ده). په ملي ثانیو کې.",
 "Retraso del micrófono medido: {0} ms.": "اندازه شوی د مایکروفون ځنډ: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "په مایکروفون کې میترونوم وانه ورېدل شو: د براوزر ځنډ کارول کېږي.",
-"Otra vez": "بیا"
+"Otra vez": "بیا",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "هغه بڼه چې تا غوره کړې غږېږي: ورسره یوځای وغږوه. همدا بڼه یا یوازې ضربې دواړه سمې دي؛ هره ګوزار له تر ټولو نږدې ضربې یا نیمې ضربې سره پرتله کېږي."
 });

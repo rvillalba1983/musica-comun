@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "వరుసలు: బార్లు. నిలువు వరుసలు: తాళాలు (+ మధ్య తాళం). మిల్లీసెకన్లలో.",
 "Retraso del micrófono medido: {0} ms.": "కొలిచిన మైక్రోఫోన్ ఆలస్యం: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "మైక్రోఫోన్‌లో మెట్రోనోమ్ వినిపించలేదు: బ్రౌజర్ ఇచ్చిన ఆలస్యం వాడుతున్నాం.",
-"Otra vez": "మళ్లీ"
+"Otra vez": "మళ్లీ",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "మీరు ఎంచుకున్న నమూనా వినిపిస్తుంది: దానితో కలిసి వాయించండి. అదే నమూనా లేదా తాళాలు మాత్రమే, రెండూ సరే; ప్రతి దెబ్బను దగ్గరి తాళం లేదా అర తాళంతో పోలుస్తారు."
 });

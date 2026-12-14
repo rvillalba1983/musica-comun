@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Sorok: ütemek. Oszlopok: ütésrészek (+ az ellenütés). Ezredmásodpercben.",
 "Retraso del micrófono medido: {0} ms.": "Mért mikrofonkésés: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A metronóm nem hallatszott a mikrofonban: a böngésző által megadott késést használjuk.",
-"Otra vez": "Újra"
+"Otra vez": "Újra",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "A kiválasztott minta szól: játssz vele együtt. Ugyanaz a minta vagy csak az ütések is jó; minden ütést a legközelebbi ütéssel vagy felütéssel hasonlít össze."
 });

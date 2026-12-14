@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Γραμμές: μέτρα. Στήλες: χρόνοι (+ είναι το αντίχρονο). Σε χιλιοστά του δευτερολέπτου.",
 "Retraso del micrófono medido: {0} ms.": "Μετρημένη καθυστέρηση μικροφώνου: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ο μετρονόμος δεν ακούστηκε στο μικρόφωνο: χρησιμοποιείται η καθυστέρηση του προγράμματος περιήγησης.",
-"Otra vez": "Ξανά"
+"Otra vez": "Ξανά",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Παίζει το μοτίβο που έχεις επιλέξει: παίξε μαζί του. Κάνει το ίδιο μοτίβο ή μόνο οι χρόνοι· κάθε χτύπημα συγκρίνεται με τον πιο κοντινό χρόνο ή αντίχρονο."
 });

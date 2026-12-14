@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Safu: vipimo. Safuwima: mipigo (+ ni pigo la katikati). Kwa milisekunde.",
 "Retraso del micrófono medido: {0} ms.": "Ucheleweshaji wa maikrofoni uliopimwa: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomu haikusikika kupitia maikrofoni: ucheleweshaji wa kivinjari unatumika.",
-"Otra vez": "Tena"
+"Otra vez": "Tena",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Kinacheza ni mtindo uliouchagua: piga pamoja nao. Mtindo uleule au mapigo tu, vyote vinafaa; kila pigo linalinganishwa na pigo au nusu pigo lililo karibu zaidi."
 });

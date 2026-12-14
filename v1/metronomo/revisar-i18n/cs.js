@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Řádky: takty. Sloupce: doby (+ je mezidoba). V milisekundách.",
 "Retraso del micrófono medido: {0} ms.": "Naměřené zpoždění mikrofonu: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom nebyl slyšet v mikrofonu: použije se zpoždění, které udává prohlížeč.",
-"Otra vez": "Znovu"
+"Otra vez": "Znovu",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Hraje vzor, který máš vybraný: hraj s ním. Platí stejný vzor i jen doby; každý úder se porovná s nejbližší dobou nebo mezidobou."
 });

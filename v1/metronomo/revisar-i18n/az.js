@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Sətirlər: taktlar. Sütunlar: zərbələr (+ aralıq zərbədir). Millisaniyə ilə.",
 "Retraso del micrófono medido: {0} ms.": "Ölçülmüş mikrofon gecikməsi: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom mikrofonda eşidilmədi: brauzerin bildirdiyi gecikmə istifadə olunur.",
-"Otra vez": "Yenə"
+"Otra vez": "Yenə",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Seçdiyin ritm nümunəsi səslənir: onunla birlikdə çal. Eyni nümunə və ya yalnız zərbələr olar; hər vuruş ən yaxın zərbə və ya ara zərbə ilə müqayisə edilir."
 });

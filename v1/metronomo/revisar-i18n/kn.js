@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ಸಾಲುಗಳು: ಬಾರ್‌ಗಳು. ಕಾಲಮ್‌ಗಳು: ತಾಳಗಳು (+ ಮಧ್ಯದ ತಾಳ). ಮಿಲಿಸೆಕೆಂಡುಗಳಲ್ಲಿ.",
 "Retraso del micrófono medido: {0} ms.": "ಅಳೆದ ಮೈಕ್ರೊಫೋನ್ ವಿಳಂಬ: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "ಮೈಕ್ರೊಫೋನ್‌ನಲ್ಲಿ ಮೆಟ್ರೋನೋಮ್ ಕೇಳಿಸಲಿಲ್ಲ: ಬ್ರೌಸರ್ ನೀಡಿದ ವಿಳಂಬ ಬಳಸಲಾಗುತ್ತದೆ.",
-"Otra vez": "ಮತ್ತೆ"
+"Otra vez": "ಮತ್ತೆ",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "ನೀವು ಆರಿಸಿದ ಮಾದರಿ ಕೇಳಿಸುತ್ತದೆ: ಅದರೊಂದಿಗೆ ನುಡಿಸಿ. ಅದೇ ಮಾದರಿ ಅಥವಾ ತಾಳಗಳು ಮಾತ್ರ, ಎರಡೂ ಸರಿ; ಪ್ರತಿ ಹೊಡೆತವನ್ನು ಹತ್ತಿರದ ತಾಳ ಅಥವಾ ಅರ್ಧ ತಾಳದೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ."
 });

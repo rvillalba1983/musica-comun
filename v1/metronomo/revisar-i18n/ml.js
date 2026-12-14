@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "വരികൾ: ബാറുകൾ. നിരകൾ: താളങ്ങൾ (+ ഇടത്താളം). മില്ലിസെക്കൻഡിൽ.",
 "Retraso del micrófono medido: {0} ms.": "അളന്ന മൈക്രോഫോൺ കാലതാമസം: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "മൈക്രോഫോണിൽ മെട്രോനോം കേട്ടില്ല: ബ്രൗസർ നൽകുന്ന കാലതാമസം ഉപയോഗിക്കുന്നു.",
-"Otra vez": "വീണ്ടും"
+"Otra vez": "വീണ്ടും",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "നിങ്ങൾ തിരഞ്ഞെടുത്ത പാറ്റേൺ കേൾക്കും: അതിനൊപ്പം വായിക്കുക. അതേ പാറ്റേണോ താളങ്ങൾ മാത്രമോ, രണ്ടും മതി; ഓരോ അടിയും ഏറ്റവും അടുത്ത താളവുമായോ അര താളവുമായോ താരതമ്യം ചെയ്യുന്നു."
 });

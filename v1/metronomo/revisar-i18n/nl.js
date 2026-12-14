@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rijen: maten. Kolommen: tellen (+ is de offbeat). In milliseconden.",
 "Retraso del micrófono medido: {0} ms.": "Gemeten microfoonvertraging: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "De metronoom was niet te horen via de microfoon: de vertraging van de browser wordt gebruikt.",
-"Otra vez": "Opnieuw"
+"Otra vez": "Opnieuw",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Het patroon dat je hebt gekozen speelt: speel mee. Hetzelfde patroon of alleen de tellen, allebei goed; elke slag wordt vergeleken met de dichtstbijzijnde tel of tussentel."
 });

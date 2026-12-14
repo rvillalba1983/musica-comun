@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rânduri: măsuri. Coloane: timpi (+ e contratimpul). În milisecunde.",
 "Retraso del micrófono medido: {0} ms.": "Întârzierea măsurată a microfonului: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomul nu s-a auzit în microfon: se folosește întârzierea dată de browser.",
-"Otra vez": "Din nou"
+"Otra vez": "Din nou",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Se aude modelul pe care l-ai ales: cântă împreună cu el. Merge același model sau doar timpii; fiecare lovitură e comparată cu timpul sau contratimpul cel mai apropiat."
 });

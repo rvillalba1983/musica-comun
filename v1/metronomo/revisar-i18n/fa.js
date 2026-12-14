@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "سطرها: میزان‌ها. ستون‌ها: ضرب‌ها (+ ضرب وسط است). به میلی‌ثانیه.",
 "Retraso del micrófono medido: {0} ms.": "تأخیر اندازه‌گیری‌شده میکروفون: {0} میلی‌ثانیه.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "مترونوم در میکروفون شنیده نشد: تأخیری که مرورگر می‌دهد استفاده می‌شود.",
-"Otra vez": "دوباره"
+"Otra vez": "دوباره",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "الگویی که انتخاب کرده‌ای پخش می‌شود: همراه آن بنواز. همان الگو یا فقط ضرب‌ها هر دو درست است؛ هر ضربه با نزدیک‌ترین ضرب یا نیم‌ضرب مقایسه می‌شود."
 });

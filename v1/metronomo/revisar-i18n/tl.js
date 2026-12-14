@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Mga hanay: bar. Mga kolum: kumpas (+ ang offbeat). Sa millisecond.",
 "Retraso del micrófono medido: {0} ms.": "Nasukat na delay ng mikropono: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Hindi narinig ang metronome sa mikropono: ginagamit ang delay mula sa browser.",
-"Otra vez": "Ulit"
+"Otra vez": "Ulit",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Ang tumutunog ay ang pattern na pinili mo: tumugtog kasabay nito. Puwede ang parehong pattern o ang mga kumpas lang; bawat palo ay ikinukumpara sa pinakamalapit na kumpas o pagitan ng kumpas."
 });

@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Baris: birama. Kolom: ketukan (+ iku ketukan sela). Ing milidetik.",
 "Retraso del micrófono medido: {0} ms.": "Tundha mikrofon sing diukur: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom ora keprungu liwat mikrofon: nganggo tundha saka browser.",
-"Otra vez": "Maneh"
+"Otra vez": "Maneh",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Sing muni pola sing kok pilih: tabuhen bebarengan. Pola sing padha utawa mung ketukan, kabeh oleh; saben pukulan dibandhingake karo ketukan utawa ketukan sela sing paling cedhak."
 });

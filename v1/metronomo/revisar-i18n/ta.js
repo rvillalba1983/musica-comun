@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "வரிசைகள்: அளவுகள். நெடுவரிசைகள்: துடிப்புகள் (+ இடைத் துடிப்பு). மில்லிவினாடிகளில்.",
 "Retraso del micrófono medido: {0} ms.": "அளந்த மைக்ரோஃபோன் தாமதம்: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "மைக்ரோஃபோனில் மெட்ரோனோம் கேட்கவில்லை: உலாவி தரும் தாமதம் பயன்படுத்தப்படுகிறது.",
-"Otra vez": "மீண்டும்"
+"Otra vez": "மீண்டும்",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "நீங்கள் தேர்ந்தெடுத்த தாளமுறை ஒலிக்கும்: அதனுடன் வாசியுங்கள். அதே முறையோ தாளங்கள் மட்டுமோ, இரண்டும் சரி; ஒவ்வொரு அடியும் அருகிலுள்ள தாளம் அல்லது அரைத் தாளத்துடன் ஒப்பிடப்படும்."
 });

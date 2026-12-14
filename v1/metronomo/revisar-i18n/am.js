@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ረድፎች፦ ባሮች። አምዶች፦ ምቶች (+ መካከለኛው ምት ነው)። በሚሊሰከንድ።",
 "Retraso del micrófono medido: {0} ms.": "የተለካ የማይክሮፎን መዘግየት፦ {0} ms።",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "በማይክሮፎኑ ሜትሮኖሙ አልተሰማም፦ አሳሹ የሚሰጠው መዘግየት ጥቅም ላይ ይውላል።",
-"Otra vez": "እንደገና"
+"Otra vez": "እንደገና",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "የመረጥከው ስልት ይጫወታል፦ አብረኸው ተጫወት። ያው ስልት ወይም ምቶቹ ብቻ ሁለቱም ይሆናሉ፤ እያንዳንዱ ምት ከቅርብ ምት ወይም ግማሽ ምት ጋር ይነጻጸራል።"
 });

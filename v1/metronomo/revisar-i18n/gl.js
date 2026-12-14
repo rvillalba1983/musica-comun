@@ -24,5 +24,6 @@ window.I18N && I18N.add({
 "Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Filas: compases. Columnas: tempos (+ é o contratempo). En milisegundos.",
 "Retraso del micrófono medido: {0} ms.": "Atraso do micrófono medido: {0} ms.",
 "No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Non se oíu o metrónomo polo micrófono: úsase o atraso que dá o navegador.",
-"Otra vez": "Outra vez"
+"Otra vez": "Outra vez",
+"Suena el marcaje que tienes elegido: toca con él. Vale el mismo marcaje o solo los tiempos; cada golpe se compara con el tiempo o contratiempo más cercano.": "Soa o marcaxe que tes escollido: toca con el. Vale o mesmo marcaxe ou só os tempos; cada golpe compárase co tempo ou contratempo máis próximo."
 });
