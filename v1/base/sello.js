@@ -8,8 +8,10 @@
  * 1. Página de carga: pantalla de papel con el sello estampándose mientras la app carga.
  *    Una vez por visita (sessionStorage); dura lo que tarde en cargar, mínimo ~1,3 s y máximo 4 s;
  *    un toque o una tecla la quita. ?sello=1 la fuerza; ?sello=0 la salta.
- * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito (lista APPS,
- *    común a todas: una app nueva se añade solo aquí), al final del <footer> de la página (siempre).
+ * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito con su icono
+ *    (img/iconos/icono-192.png de cada app; lista APPS, común a todas: una app nueva se añade solo aquí)
+ *    y el enlace «Créditos», al final del <footer> de la página (siempre).
+ * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
 (function () {
@@ -33,6 +35,20 @@
     gl: 'Creada por {n}', sv: 'Skapad av {n}', fi: 'Tekijä: {n}', da: 'Skabt af {n}',
     no: 'Laget av {n}', el: 'Δημιουργία: {n}', cs: 'Vytvořil {n}', hu: 'Készítette: {n}',
     ro: 'Creată de {n}', he: 'נוצר על ידי {n}'
+  };
+  // «Créditos» en los 62 idiomas
+  const CREDITOS = {
+    es: 'Créditos', am: 'ምስጋና', ar: 'الشكر والتراخيص', az: 'Təşəkkürlər', bho: 'श्रेय', bn: 'কৃতজ্ঞতা',
+    ca: 'Crèdits', ceb: 'Mga kredito', cs: 'Poděkování a licence', da: 'Kreditering', de: 'Credits',
+    el: 'Συντελεστές', en: 'Credits', eu: 'Kredituak', fa: 'دست‌اندرکاران', fi: 'Tekijät', fr: 'Crédits',
+    gl: 'Créditos', gu: 'શ્રેય', ha: 'Godiya', he: 'קרדיטים', hi: 'श्रेय', hu: 'Közreműködők', id: 'Kredit',
+    ig: 'Ekele', it: 'Crediti', ja: 'クレジット', jv: 'Kredit', kn: 'ಕೃತಜ್ಞತೆಗಳು', ko: '크레딧', mai: 'श्रेय',
+    ml: 'കടപ്പാട്', mr: 'श्रेय', ms: 'Kredit', my: 'ကျေးဇူးတင်လွှာ', ne: 'श्रेय', nl: 'Credits',
+    no: 'Kreditering', or: 'ଶ୍ରେୟ', pa: 'ਸਿਹਰਾ', pl: 'Twórcy i licencje', ps: 'کرېډټونه', pt: 'Créditos',
+    ro: 'Credite', ru: 'Авторы и лицензии', sd: 'ڪريڊٽس', su: 'Kredit', sv: 'Medverkande', sw: 'Shukrani',
+    ta: 'நன்றிகள்', te: 'క్రెడిట్స్', th: 'เครดิต', tl: 'Mga kredito', tr: 'Emeği geçenler',
+    uk: 'Автори та ліцензії', ur: 'کریڈٹس', uz: 'Mualliflar', vi: 'Ghi công', yo: 'Ìmoore', zh: '致谢',
+    'zh-TW': '致謝', zu: 'Ukubonga'
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -144,9 +160,17 @@
 @media (prefers-reduced-motion:reduce){.sello-carga.estampa .sello-cera,.sello-carga.estampa .sello-frase{animation:none;opacity:1}
   .sello-carga .sello-cera{transform:rotate(-8deg)}}
 .sello-firma{margin:18px auto 6px;clear:both;text-align:center}
-.sello-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:8px 0 0}
-.sello-apps a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+.sello-apps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:12px 0 0;padding:0 8px}
+.sello-apps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font-weight:700;
+  text-decoration:none;opacity:.9;line-height:1.15;text-align:start}
+.sello-apps a span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .sello-apps a:hover{opacity:1}
+.sello-apps img{width:32px;height:32px;flex:none;border-radius:23%;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 1px 3px rgba(0,0,0,.28)}
+@media (max-width:520px){.sello-apps{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;justify-items:start;
+  max-width:440px;margin-inline:auto}.sello-apps a{font-size:.92em}}
+.sello-creditos{margin:10px 0 0;font-size:.92em}
+.sello-creditos a{color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.sello-creditos a:hover{opacity:1}
 .sello-pie{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;text-decoration:none;color:inherit}
 .sello-pie .sello-cera{width:64px;height:64px;flex:none;transform:rotate(-8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .sello-pie span{font:italic 600 15px/1.2 Georgia,'Times New Roman',serif;opacity:.85}`;
@@ -208,12 +232,48 @@
     APPS.filter(a => a[0] !== aqui).forEach(a => {
       const e = document.createElement('a');
       e.href = '/' + a[0] + '/';
-      e.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];   // en España, el nombre en español
+      // El icono de cada app (el mismo de su manifest) y su nombre; en España, el nombre en español
+      const icono = document.createElement('img');
+      icono.src = '/' + a[0] + '/img/iconos/icono-192.png';
+      icono.alt = '';
+      icono.width = icono.height = 32;
+      icono.loading = 'lazy';
+      icono.decoding = 'async';
+      const nombre = document.createElement('span');
+      nombre.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];
+      e.append(icono, nombre);
       nav.appendChild(e);
     });
     caja.appendChild(nav);
+    // Créditos: todo lo que usa la app (creditos.js, se carga al abrirlo)
+    const c = document.createElement('p');
+    c.className = 'sello-creditos';
+    c.innerHTML = '<a href="#creditos"></a>';
+    c.firstChild.textContent = CREDITOS[lang] || CREDITOS.es;
+    caja.appendChild(c);
     sitio.appendChild(caja);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie, { once: true });
   else pie();
+
+  // 3. Créditos (#creditos): carga creditos.js la primera vez. Si este sello.js llega sin creditos.js, el
+  //    enlace solo pone #creditos en la dirección; nada falla.
+  const DIR = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+  let cargando = false;
+  function creditos(historia) {
+    if (window.Creditos) return window.Creditos.abrir(historia);
+    if (cargando || !DIR) return;
+    cargando = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'creditos.js';
+    s.onload = () => { if (window.Creditos && location.hash === '#creditos') window.Creditos.abrir(historia); };
+    s.onerror = () => { cargando = false; };
+    document.head.appendChild(s);
+  }
+  addEventListener('hashchange', () => { if (location.hash === '#creditos' && !window.Creditos) creditos(true); });
+  if (location.hash === '#creditos') {
+    if (document.readyState === 'complete') creditos(false);
+    else addEventListener('load', () => creditos(false), { once: true });
+  }
 })();
