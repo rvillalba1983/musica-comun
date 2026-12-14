@@ -1,0 +1,10 @@
+lame.min.js = lamejs 1.2.1 (codificador MP3 en JavaScript, derivado de LAME 3.98.4).
+Copia exacta, sin modificar, de https://github.com/zhuker/lamejs (archivo lame.min.js).
+Licencia: GNU Lesser General Public License v3 (LGPL-3.0), texto completo en LGPL-3.0.txt,
+que se apoya en la GPL-3.0 (GPL-3.0.txt).
+
+Código fuente completo: https://github.com/zhuker/lamejs (paquete npm "lamejs" 1.2.1).
+Proyecto LAME: https://lame.sourceforge.io/
+
+Se carga como archivo aparte en un Worker (grabacion.js), así que cualquiera puede sustituirlo por
+otra versión de la librería. LICENSE-lamejs.txt es la nota de licencia que acompaña al proyecto original.
