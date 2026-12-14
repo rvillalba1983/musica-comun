@@ -128,7 +128,7 @@
     if (lleno) quien.textContent += ' · solo en tu navegador';
     quien.title = 'Mis datos · ' + (u.email || '') + (admin ? ' — autor: puedes borrar lo de todos'
       : lleno ? ' — el metrónomo ha llegado al máximo de 200 usuarios: lo que guardes se queda en este navegador'
-      : ' — lo que guardes va a la web y lo ve todo el mundo (hasta 20 marcajes, 20 secuencias y 2 audios de cada sonido)');
+      : ' — lo que guardes va a la web y lo ve todo el mundo (hasta 20 marcajes, 20 secuencias y 2 audios de cada sonido; de jaleos o coros, 2 de cada frase)');
     btn.textContent = 'Salir';
     btn.title = 'Cerrar sesión';
     btn.disabled = false;
