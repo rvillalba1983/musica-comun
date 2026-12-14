@@ -21,6 +21,7 @@
 
   const estilo = document.createElement('style');
   estilo.textContent = `
+.sesion-quien:empty,.sesion-quien[hidden]{display:none!important}
 .sesion-quien.boton{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit}
 .sesion-panel{position:fixed;z-index:51;top:calc(max(22px,env(safe-area-inset-top,0px)) + 46px);right:max(12px,env(safe-area-inset-right,0px));
   width:min(330px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#fffdf8;color:#2a211c;
@@ -104,6 +105,7 @@
     if (!u) {
       caja.classList.remove('dentro', 'autor');
       quien.textContent = '';
+      quien.hidden = true;            // sin sesión no hay nombre: no dejar un botón vacío que parece pulsable
       quien.title = '';
       quien.classList.remove('boton');
       quien.onclick = null;
@@ -115,6 +117,7 @@
     }
     const admin = await N.esAdmin().catch(() => false);
     const nombre = (u.user_metadata && (u.user_metadata.given_name || u.user_metadata.full_name || u.user_metadata.name)) || 'Tú';
+    quien.hidden = false;
     caja.classList.add('dentro');
     caja.classList.toggle('autor', admin);
     quien.textContent = (admin ? '● Autor · ' : '● ') + nombre.split(' ')[0];
