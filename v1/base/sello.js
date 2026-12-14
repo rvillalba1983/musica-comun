@@ -12,6 +12,7 @@
  *    (img/iconos/icono-192.png de cada app; lista APPS, común a todas: una app nueva se añade solo aquí)
  *    y los enlaces «Créditos» y «Privacidad y aviso legal», al final del <footer> de la página (siempre).
  * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
+ * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
 (function () {
@@ -303,4 +304,16 @@
     if (document.readyState === 'complete') creditos(false);
     else addEventListener('load', () => creditos(false), { once: true });
   }
+
+  // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
+  //    archivo o el SQL en Supabase, no pasa nada.
+  function metricas() {
+    if (!DIR || window.Metricas) return;
+    const s = document.createElement('script');
+    s.src = DIR + 'metricas.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') metricas();
+  else addEventListener('load', metricas, { once: true });
 })();

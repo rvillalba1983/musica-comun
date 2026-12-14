@@ -24,6 +24,9 @@ nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 4px;font-size:.95rem}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:6px 0 12px}
 th,td{border:1px solid var(--linea);padding:6px 8px;text-align:start;vertical-align:top}
 th{background:rgba(42,33,28,.05)}
+.no-contar{font:inherit;font-size:.92rem;border:1px solid var(--acento);color:var(--acento);background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+.no-contar[aria-pressed="true"]{background:var(--acento);color:#fff}
+.no-contar-estado{color:var(--polvo);font-size:.92rem}
 [data-l]{display:none}
 html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 </style>
@@ -47,9 +50,9 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <!-- ===================================================== ESPAÑOL -->
 <div data-l="es">
 <h1>Privacidad, aviso legal y términos de uso</h1>
-<p class="fecha">Última actualización: 14 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 14 de diciembre de 2026 (estadísticas de uso anónimas)</p>
 <nav><a href="#privacidad">Política de privacidad</a><a href="#aviso">Aviso legal</a><a href="#terminos">Términos de uso</a></nav>
-<p>Estas apps (Metrónomo flamenco, Metrónomo latino, Metrónomo de canción de autor, Metrónomo de estilos, Afina y Practica) son un proyecto personal y gratuito, sin anuncios ni estadísticas de visitas.</p>
+<p>Estas apps (Metrónomo flamenco, Metrónomo latino, Metrónomo de canción de autor, Metrónomo de estilos, Afina y Practica) son un proyecto personal y gratuito, sin anuncios. Solo contamos, de forma anónima, cuánto se usan (más abajo, «Estadísticas de uso»).</p>
 
 <h2 id="privacidad">Política de privacidad</h2>
 <h3>Quién es el responsable</h3>
@@ -63,7 +66,16 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <li>Los audios que abres en Practica.</li>
 <li>Tus ajustes, idioma, marcajes y secuencias si no has entrado con Google.</li>
 </ul>
-<p>Se guardan en el almacenamiento de tu navegador para que la app funcione y recuerde tus preferencias, también sin conexión. No usamos cookies de publicidad ni de análisis, así que no hace falta pedirte permiso para ello. Puedes borrarlo todo desde los ajustes de tu navegador. Si compartes o descargas una grabación, eres tú quien decide adónde va.</p>
+<p>Se guardan en el almacenamiento de tu navegador para que la app funcione y recuerde tus preferencias, también sin conexión. No usamos cookies de publicidad ni herramientas de análisis de terceros. Puedes borrarlo todo desde los ajustes de tu navegador. Si compartes o descargas una grabación, eres tú quien decide adónde va.</p>
+
+<h3 id="estadisticas">Estadísticas de uso</h3>
+<p>Para saber cuánta gente usa las apps y qué partes sirven más, cada app cuenta de forma anónima:</p>
+<ul>
+<li>Un número al azar que se crea en tu navegador y se cambia por otro cada 13 meses. No va unido a tu nombre, a tu correo ni a tu cuenta de Google, y no se usa en ninguna otra web.</li>
+<li>Qué app abres y qué herramientas usas (por ejemplo, el palo, el marcaje o el afinador), cuántas veces, y cuánto tiempo, sumado por día.</li>
+</ul>
+<p>No guardamos tu dirección IP (Supabase la ve al recibir los datos, como cualquier servidor, pero no se guarda con ellos) ni el aparato que usas, no se comparte con nadie y no sirve para publicidad ni para seguirte. Solo el autor ve los totales. Se borra a los 25 meses. Si tu navegador pide no ser rastreado (Global Privacy Control o «Do Not Track»), no se cuenta nada.</p>
+<p><b>Puedes pedir que no se cuente tu uso:</b> <button type="button" class="no-contar" data-es="1"></button> <span class="no-contar-estado" data-es="1"></span></p>
 
 <h3>Lo que se guarda si entras con Google (solo en los metrónomos)</h3>
 <p>Entrar es opcional y solo sirve para guardar en la web y compartir con otras personas. Si entras:</p>
@@ -79,12 +91,13 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <tr><td>Darte cuenta y guardar lo que subes</td><td>Lo pides al aceptar los términos de uso (art. 6.1.b)</td><td rowspan="3">Hasta que lo borres. Si pasas un mes sin entrar, se borra solo, con todo lo que subiste.</td></tr>
 <tr><td>Mostrar públicamente lo que subes con tu nombre de pila</td><td>Tu consentimiento al subirlo (art. 6.1.a); lo retiras borrándolo</td></tr>
 <tr><td>Límites de usuarios y archivos, y evitar abusos</td><td>Interés legítimo en que el servicio funcione (art. 6.1.f)</td></tr>
+<tr><td>Estadísticas de uso anónimas</td><td>Interés legítimo en saber qué se usa para mejorar las apps (art. 6.1.f); puedes oponerte con el botón de arriba</td><td>25 meses</td></tr>
 </table>
 <p>No vendemos tus datos, no los usamos para publicidad y no tomamos decisiones automatizadas sobre ti. El registro de inicio de sesión con Google se borra cuando lo pidas.</p>
 
 <h3>Quién más trata tus datos</h3>
 <ul>
-<li><b>Supabase</b> (Supabase, Inc., EE. UU.): base de datos, inicio de sesión y archivos de audio, como encargado del tratamiento. Las transferencias fuera de la UE se protegen con las cláusulas contractuales tipo de la Comisión Europea.</li>
+<li><b>Supabase</b> (Supabase, Inc., EE. UU.): base de datos, inicio de sesión, archivos de audio y estadísticas de uso, como encargado del tratamiento. Las transferencias fuera de la UE se protegen con las cláusulas contractuales tipo de la Comisión Europea.</li>
 <li><b>Google</b>: el inicio de sesión con Google.</li>
 <li><b>GitHub</b> (Microsoft): aloja las webs y, como cualquier servidor, recibe tu dirección IP.</li>
 <li><b>jsDelivr</b>: sirve una librería de los metrónomos y recibe tu dirección IP.</li>
@@ -124,9 +137,9 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <!-- ===================================================== ENGLISH -->
 <div data-l="en">
 <h1>Privacy, legal notice and terms of use</h1>
-<p class="fecha">Last updated: 14 December 2026</p>
+<p class="fecha">Last updated: 14 December 2026 (anonymous usage statistics)</p>
 <nav><a href="#privacidad">Privacy policy</a><a href="#aviso">Legal notice</a><a href="#terminos">Terms of use</a></nav>
-<p>These apps (Flamenco metronome, Latin metronome, Singer-songwriter metronome, Styles metronome, Afina and Practica) are a free personal project, with no ads and no visitor tracking. The Spanish version of this page is the one that applies.</p>
+<p>These apps (Flamenco metronome, Latin metronome, Singer-songwriter metronome, Styles metronome, Afina and Practica) are a free personal project, with no ads. We only count, anonymously, how much they are used (see "Usage statistics" below). The Spanish version of this page is the one that applies.</p>
 
 <h2>Privacy policy</h2>
 <h3>Who is responsible</h3>
@@ -140,7 +153,16 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <li>Audio files you open in Practica.</li>
 <li>Your settings, language, patterns and sequences if you have not signed in with Google.</li>
 </ul>
-<p>They are kept in your browser's storage so the app works and remembers your preferences, also offline. We use no advertising or analytics cookies, so no consent banner is needed. You can delete everything from your browser settings. If you share or download a recording, you decide where it goes.</p>
+<p>They are kept in your browser's storage so the app works and remembers your preferences, also offline. We use no advertising cookies and no third-party analytics tools. You can delete everything from your browser settings. If you share or download a recording, you decide where it goes.</p>
+
+<h3>Usage statistics</h3>
+<p>To know how many people use the apps and which parts help most, each app counts anonymously:</p>
+<ul>
+<li>A random number created in your browser and replaced by a new one every 13 months. It is not linked to your name, email or Google account, and is not used on any other website.</li>
+<li>Which app you open and which tools you use (for example the palo, the pattern or the tuner), how many times, and for how long, added up per day.</li>
+</ul>
+<p>We do not store your IP address (Supabase sees it when receiving the data, like any server, but it is not stored with it) or your device, it is not shared with anyone and it is not used for advertising or to follow you. Only the author sees the totals. It is deleted after 25 months. If your browser asks not to be tracked (Global Privacy Control or "Do Not Track"), nothing is counted.</p>
+<p><b>You can ask for your use not to be counted:</b> <button type="button" class="no-contar"></button> <span class="no-contar-estado"></span></p>
 
 <h3>What is stored if you sign in with Google (metronomes only)</h3>
 <p>Signing in is optional and only lets you save to the web and share with others. If you sign in:</p>
@@ -156,12 +178,13 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <tr><td>Giving you an account and keeping what you upload</td><td>You ask for it by accepting the terms of use (Art. 6(1)(b))</td><td rowspan="3">Until you delete it. After one month without signing in, it is deleted automatically, with everything you uploaded.</td></tr>
 <tr><td>Showing what you upload publicly with your first name</td><td>Your consent when uploading (Art. 6(1)(a)); withdraw it by deleting</td></tr>
 <tr><td>User and file limits, preventing abuse</td><td>Legitimate interest in keeping the service working (Art. 6(1)(f))</td></tr>
+<tr><td>Anonymous usage statistics</td><td>Legitimate interest in knowing what is used so the apps can improve (Art. 6(1)(f)); you can object with the button above</td><td>25 months</td></tr>
 </table>
 <p>We do not sell your data, use it for advertising or make automated decisions about you. The Google sign-in record is deleted when you ask.</p>
 
 <h3>Who else processes your data</h3>
 <ul>
-<li><b>Supabase</b> (Supabase, Inc., USA): database, sign-in and audio files, as processor. Transfers outside the EU are covered by the European Commission's standard contractual clauses.</li>
+<li><b>Supabase</b> (Supabase, Inc., USA): database, sign-in, audio files and usage statistics, as processor. Transfers outside the EU are covered by the European Commission's standard contractual clauses.</li>
 <li><b>Google</b>: Google sign-in.</li>
 <li><b>GitHub</b> (Microsoft): hosts the websites and, like any server, receives your IP address.</li>
 <li><b>jsDelivr</b>: serves a library used by the metronomes and receives your IP address.</li>
@@ -208,6 +231,31 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
     b.onclick = function () { document.documentElement.lang = b.dataset.ir; marcar(); };
   });
   marcar();
+  // «No contar mi uso» (estadísticas de uso, metricas.js): se guarda en este navegador, para todas las apps
+  function pintarNoContar() {
+    var no = false; try { no = localStorage.getItem('musica-comun:no-contar') === '1'; } catch (e) {}
+    var gpc = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+    document.querySelectorAll('.no-contar').forEach(function (b) {
+      var es = b.dataset.es;
+      b.textContent = no ? (es ? 'Volver a contar mi uso' : 'Count my use again') : (es ? 'No contar mi uso' : 'Do not count my use');
+      b.setAttribute('aria-pressed', String(no));
+    });
+    document.querySelectorAll('.no-contar-estado').forEach(function (s) {
+      var es = s.dataset.es;
+      s.textContent = no || gpc ? (es ? 'Ahora no se cuenta tu uso en este navegador.' : 'Your use is not counted in this browser.')
+                                : (es ? 'Ahora se cuenta, de forma anónima.' : 'It is counted now, anonymously.');
+    });
+  }
+  document.querySelectorAll('.no-contar').forEach(function (b) {
+    b.onclick = function () {
+      try {
+        if (localStorage.getItem('musica-comun:no-contar') === '1') localStorage.removeItem('musica-comun:no-contar');
+        else { localStorage.setItem('musica-comun:no-contar', '1'); localStorage.removeItem('musica-comun:visitante'); }
+      } catch (e) {}
+      pintarNoContar();
+    };
+  });
+  pintarNoContar();
   // Las anclas (#privacidad, #aviso, #terminos) llevan a la sección del idioma que se ve
   if (location.hash && document.documentElement.lang === 'en') {
     var ids = { '#privacidad': 0, '#aviso': 1, '#terminos': 2 }, i = ids[location.hash];

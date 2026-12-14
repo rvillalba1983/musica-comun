@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uso de las apps · Lito</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/metronomo-flamenco/img/iconos/icono-192.png">
+<!--
+  Métricas de uso de todas las apps (14-dic). Solo las ve el administrador: los datos salen de la función
+  metricas_resumen de Supabase (supabase/metricas.sql), que comprueba es_admin_metronomo().
+  Las recoge /musica-comun/v1/base/metricas.js, que carga sello.js en cada app.
+-->
+<style>
+:root{--papel:#faf5ea;--carta:#fffdf8;--tinta:#2a211c;--polvo:#6d5f55;--linea:rgba(42,33,28,.14);--serie:#a8321f;--serie-suave:rgba(168,50,31,.14)}
+@media (prefers-color-scheme:dark){:root{--papel:#1d1813;--carta:#28211b;--tinta:#f2e9dc;--polvo:#b3a597;--linea:rgba(242,233,220,.14);--serie:#e07a5f;--serie-suave:rgba(224,122,95,.18)}}
+*{box-sizing:border-box}
+html{background:var(--papel);color:var(--tinta)}
+body{margin:0 auto;max-width:980px;padding:22px 16px 60px;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+h1{font:700 1.6rem/1.2 Georgia,serif;margin:0}
+h2{font:700 1.15rem/1.3 Georgia,serif;margin:30px 0 10px}
+h3{font-size:.95rem;margin:18px 0 6px;color:var(--polvo);font-weight:600}
+a{color:var(--serie)}
+button,select{font:inherit;color:inherit}
+.cabeza{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.quien{color:var(--polvo);font-size:.9rem}
+.quien button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit}
+.filtros{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:18px 0 8px}
+.segmentado{display:inline-flex;border:1px solid var(--linea);border-radius:999px;overflow:hidden;background:var(--carta)}
+.segmentado button{border:0;background:none;padding:6px 12px;cursor:pointer;min-height:34px}
+.segmentado button[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+select{border:1px solid var(--linea);border-radius:999px;background:var(--carta);padding:6px 12px;min-height:34px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ficha{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.ficha span{display:block;color:var(--polvo);font-size:.85rem}
+.ficha b{display:block;font:700 1.7rem/1.15 Georgia,serif;margin-top:2px;font-variant-numeric:tabular-nums}
+.ficha small{color:var(--polvo);font-size:.8rem}
+.grafico{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:12px 12px 6px;position:relative}
+.grafico .filtros{margin:0 0 6px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--polvo);font-size:11px}
+.rejilla line{stroke:var(--linea)}
+.barra{fill:var(--serie)}
+.zona-toque{fill:transparent;cursor:default}
+.zona-toque:hover+.barra,.barra.encima{opacity:.75}
+.globo{position:absolute;pointer-events:none;background:var(--tinta);color:var(--papel);border-radius:8px;padding:6px 9px;font-size:.85rem;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--carta);border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+th,td{padding:7px 10px;text-align:end;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:start}
+th{font-weight:600;color:var(--polvo);font-size:.85rem}
+tr:last-child td{border-bottom:0}
+tr.pulsable{cursor:pointer}
+tr.pulsable:hover td{background:var(--serie-suave)}
+tr.total td{font-weight:700}
+td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);margin-top:3px;min-width:2px}
+.nota{color:var(--polvo);font-size:.88rem}
+.aviso{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:16px;margin:20px 0}
+.aviso button{border:1px solid var(--linea);background:var(--tinta);color:var(--papel);border-radius:999px;padding:8px 16px;cursor:pointer}
+.mio{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mio button{border:1px solid var(--linea);background:var(--carta);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabla-ancha{overflow-x:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="cabeza">
+  <h1>Uso de las apps</h1>
+  <p class="quien" id="quien"></p>
+</div>
+
+<div class="aviso" id="aviso" hidden></div>
+
+<div id="panel" hidden>
+  <div class="filtros">
+    <div class="segmentado" id="periodo" role="group" aria-label="Periodo">
+      <button type="button" data-p="hoy">Hoy</button>
+      <button type="button" data-p="7">7 días</button>
+      <button type="button" data-p="30" aria-pressed="true">30 días</button>
+      <button type="button" data-p="12m">12 meses</button>
+      <button type="button" data-p="todo">Todo</button>
+    </div>
+    <select id="app" aria-label="App"><option value="*">Todas las apps</option></select>
+  </div>
+
+  <div class="fichas" id="fichas"></div>
+  <p class="nota" id="siempre"></p>
+
+  <div class="grafico">
+    <div class="filtros">
+      <div class="segmentado" id="medida" role="group" aria-label="Qué se dibuja">
+        <button type="button" data-m="usuarios" aria-pressed="true">Usuarios</button>
+        <button type="button" data-m="nuevos">Nuevos</button>
+        <button type="button" data-m="minutos">Minutos</button>
+        <button type="button" data-m="visitas">Visitas</button>
+      </div>
+      <span class="nota" id="porQue"></span>
+    </div>
+    <div id="dibujo"></div>
+    <div class="globo" id="globo"></div>
+  </div>
+
+  <h2>Por app</h2>
+  <div class="tabla-ancha"><table id="tablaApps"></table></div>
+  <p class="nota">Toca una app para ver solo sus números y sus herramientas.</p>
+
+  <h2 id="tHerr">Herramientas</h2>
+  <div id="herramientas"></div>
+  <p class="nota">«Tiempo» es tiempo de uso real: la app a la vista y usada en los últimos 2 minutos, o sonando. Los palos, marcajes, vistas y opciones cuentan el tiempo que el metrónomo está sonando con ellos. Los usuarios son navegadores: la misma persona en el móvil y en el ordenador cuenta dos veces.</p>
+</div>
+
+<div class="mio">
+  <span class="nota" id="mioTexto"></span>
+  <button type="button" id="mioBoton"></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+  const SB_URL = 'https://dfxnudfolvtlbkoypxav.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmeG51ZGZvbHZ0bGJrb3lweGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTk0NDAsImV4cCI6MjEwODUzNTQ0MH0.hdorCO3yrXRBRZ-B-P_caZwDVW1gW1-5QJ0a7C_rvig';
+  const INICIO = '2026-12-01';   // antes no se medía
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const APPS = {
+    'metronomo-flamenco': 'Metrónomo flamenco', 'metronomo-latino': 'Metrónomo latino',
+    'metronomo-cancion-autor': 'Metrónomo de canción de autor', 'metronomo-estilos': 'Metrónomo de estilos',
+    afina: 'Afina', practica: 'Practica', directo: 'Directo'
+  };
+  const nombreApp = a => APPS[a] || a;
+  const ZONAS = {
+    compas: 'Compás (tempo, play, opciones)', palos: 'Elegir palo o estilo', panelMarcajes: 'Marcajes',
+    editorMarcajes: 'Editor de marcajes', panelSecuencia: 'Secuencia por minutos', secuencia: 'Secuencia por minutos',
+    panelSonidos: 'Sonidos propios', jaleosPropios: 'Sonidos propios', afinador: 'Afinador', bordon: 'Bordón',
+    voz: 'Voz', reproductor: 'Reproductor', tempo: 'Tempo', grabar: 'Grabar', indice: 'Índice de utilidades',
+    utilidades: 'Utilidades', creditos: 'Créditos', otros: 'Otras partes de la página'
+  };
+  const BOTONES = {
+    play: 'Empezar / parar', tap: 'Tap', bpm: 'Barra de velocidad', grabarToma: 'Grabar', misGrabaciones: 'Mis grabaciones',
+    contarVoz: 'Contar en voz alta', destello: 'Modo visual', calibrar: 'Ajustar con toques', retrasoLuz: 'Retraso de la luz',
+    mudo: 'Sin sonido', selloJaleos: 'Jaleos', irCompas: 'Ir al compás'
+  };
+  const VISTAS = { fila: 'En fila', circulo: 'En círculo', escenario: 'En escenario' };
+  const bonito = s => { s = String(s).replace(/[-_]+/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const GRUPOS = [
+    ['z:', 'Partes de la app', 'Tiempo en cada parte de la página y veces que se entra en ella', k => ZONAS[k] || bonito(k)],
+    ['palo:', 'Palos y estilos', 'Tiempo sonando con cada uno', bonito],
+    ['marcaje:', 'Marcajes', 'Tiempo sonando con cada marcaje', k => { const [p, m] = k.split('/'); return bonito(p) + ' · ' + bonito(m || ''); }],
+    ['vista:', 'Vista del compás', 'Tiempo sonando con cada vista', k => VISTAS[k] || bonito(k)],
+    ['opcion:', 'Opciones', 'Tiempo sonando con cada opción', k => ({ voz: 'Contar en voz alta', visual: 'Modo visual' }[k] || bonito(k))],
+    ['b:', 'Botones', 'Veces que se pulsa cada botón', k => BOTONES[k] || bonito(k)]
+  ];
+
+  const tiempo = s => {
+    s = Math.round(s || 0);
+    if (s < 60) return s + ' s';
+    const m = Math.round(s / 60);
+    if (m < 60) return m + ' min';
+    const h = Math.floor(m / 60), r = m % 60;
+    return h + ' h' + (r ? ' ' + r + ' min' : '');
+  };
+  const num = n => (n || 0).toLocaleString('es-ES');
+  const iso = d => d.toLocaleDateString('sv-SE');
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const etiqueta = (p, por) => { const [y, m, d] = p.split('-').map(Number); return por === 'mes' ? MESES[m - 1] + ' ' + String(y).slice(2) : d + ' ' + MESES[m - 1]; };
+
+  // ---------- no contar mi uso ----------
+  const NO = 'musica-comun:no-contar';
+  function pintarMio() {
+    let no = false; try { no = localStorage.getItem(NO) === '1'; } catch (e) {}
+    $('mioTexto').textContent = no ? 'Tu uso en este navegador no se cuenta.' : 'Tu propio uso en este navegador también se cuenta.';
+    $('mioBoton').textContent = no ? 'Volver a contarlo' : 'No contar mi uso aquí';
+  }
+  $('mioBoton').onclick = () => {
+    try {
+      if (localStorage.getItem(NO) === '1') localStorage.removeItem(NO);
+      else { localStorage.setItem(NO, '1'); localStorage.removeItem('musica-comun:visitante'); }
+    } catch (e) {}
+    pintarMio();
+  };
+  pintarMio();
+
+  // ---------- sesión ----------
+  if (!window.supabase) { aviso('<p>No se ha podido cargar la librería de Supabase. Comprueba la conexión y recarga.</p>'); return; }
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'metronomo-flamenco-auth' } });
+  function aviso(html) { $('aviso').innerHTML = html; $('aviso').hidden = false; $('panel').hidden = true; }
+
+  let yaUsuario;
+  async function arrancar() {
+    const { data } = await sb.auth.getSession();
+    const u = data && data.session && data.session.user;
+    if (yaUsuario !== undefined && yaUsuario === (u ? u.id : null)) return;   // ya pintado para esta sesión
+    yaUsuario = u ? u.id : null;
+    if (!u) {
+      $('quien').textContent = '';
+      aviso('<p>Esta página es solo para Lito. Entra con tu cuenta de Google.</p><button type="button" id="entrar">Entrar con Google</button>' +
+        '<p class="nota">Si al entrar acabas en otra web, entra en el <a href="/metronomo-flamenco/">Metrónomo flamenco</a> y vuelve aquí: la sesión es la misma.</p>');
+      $('entrar').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+      return;
+    }
+    const nombre = ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || '').split(' ')[0] || 'tú';
+    $('quien').innerHTML = esc(nombre) + ' · <button type="button" id="salir">Salir</button>';
+    $('salir').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+    const adm = await sb.rpc('es_admin_metronomo');
+    if (!adm.data) { aviso('<p>Esta cuenta no puede ver las métricas.</p>'); return; }
+    $('aviso').hidden = true; $('panel').hidden = false;
+    cargar();
+  }
+
+  // ---------- datos ----------
+  let periodo = '30', medida = 'usuarios', app = '*', datos = null;
+  function rango() {
+    const hoy = new Date(), d = new Date(hoy);
+    if (periodo === 'hoy') return [iso(hoy), iso(hoy), 'dia'];
+    if (periodo === '7' || periodo === '30') { d.setDate(d.getDate() - (+periodo - 1)); return [iso(d), iso(hoy), 'dia']; }
+    if (periodo === '12m') { d.setMonth(d.getMonth() - 11, 1); return [iso(d), iso(hoy), 'mes']; }
+    return [INICIO, iso(hoy), 'mes'];
+  }
+  async function cargar() {
+    const [desde, hasta, por] = rango();
+    $('fichas').innerHTML = '<p class="nota">Cargando…</p>';
+    const r = await sb.rpc('metricas_resumen', { p_desde: desde, p_hasta: hasta, p_por: por });
+    if (r.error) {
+      const falta = /metricas_resumen|function|404/i.test(r.error.message + r.error.code);
+      $('fichas').innerHTML = '<p class="nota">' + (falta ? 'Falta ejecutar supabase/metricas.sql en Supabase.' : 'No se han podido leer las métricas: ' + esc(r.error.message)) + '</p>';
+      return;
+    }
+    datos = r.data;
+    const apps = new Set(Object.keys(APPS).filter(a => a !== 'directo'));
+    datos.totales.forEach(t => t.app !== '*' && apps.add(t.app));
+    $('app').innerHTML = '<option value="*">Todas las apps</option>' + [...apps].map(a => `<option value="${esc(a)}">${esc(nombreApp(a))}</option>`).join('');
+    $('app').value = apps.has(app) ? app : (app = '*');
+    pintar();
+  }
+
+  function pintar() {
+    const [desde, hasta, por] = rango();
+    const t = datos.totales.find(x => x.app === app) || { usuarios: 0, nuevos: 0, visitas: 0, segundos: 0 };
+    const fichas = [
+      ['Usuarios', num(t.usuarios), 'navegadores distintos'],
+      ['Nuevos', num(t.nuevos), 'primera vez en este periodo'],
+      ['Visitas', num(t.visitas), t.usuarios ? (t.visitas / t.usuarios).toFixed(1).replace('.', ',') + ' por usuario' : ''],
+      ['Tiempo de uso', tiempo(t.segundos), t.usuarios ? tiempo(t.segundos / t.usuarios) + ' por usuario' : ''],
+      ['Por visita', t.visitas ? tiempo(t.segundos / t.visitas) : '–', 'tiempo medio']
+    ];
+    $('fichas').innerHTML = fichas.map(f => `<div class="ficha"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');
+    $('siempre').textContent = 'Desde que se mide (' + etiqueta(INICIO, 'dia') + ' 2026): ' + num(datos.siempre) + ' usuarios en todas las apps.';
+    $('porQue').textContent = (app === '*' ? 'Todas las apps' : nombreApp(app)) + (por === 'mes' ? ', por mes' : ', por día');
+    grafico(por, desde, hasta);
+    tablaApps();
+    herramientas();
+  }
+
+  // ---------- gráfico de barras (una serie) ----------
+  function periodos(por, desde, hasta) {
+    const out = [], d = new Date(desde + 'T12:00:00'), fin = new Date(hasta + 'T12:00:00');
+    if (por === 'mes') d.setDate(1);
+    while (d <= fin) { out.push(iso(d)); if (por === 'mes') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + 1); }
+    return out;
+  }
+  function valor(s) {
+    if (!s) return 0;
+    return medida === 'minutos' ? Math.round(s.segundos / 60) : s[medida] || 0;
+  }
+  function grafico(por, desde, hasta) {
+    const ps = periodos(por, desde, hasta);
+    const serie = new Map(datos.serie.filter(s => s.app === app).map(s => [s.periodo, s]));
+    const vals = ps.map(p => valor(serie.get(p)));
+    const W = 900, H = 220, L = 36, B = 22, T = 8;
+    const max = Math.max(1, ...vals);
+    const paso = Math.pow(10, Math.floor(Math.log10(max))), tope = Math.ceil(max / paso) * paso;
+    const ancho = (W - L) / ps.length, barra = Math.max(2, Math.min(28, ancho - 2));
+    const y = v => T + (H - T - B) * (1 - v / tope);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc($('porQue').textContent)}"><g class="rejilla">`;
+    [0, .5, 1].forEach(f => { const v = Math.round(tope * f); svg += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${num(v)}</text>`; });
+    svg += '</g>';
+    const cada = Math.ceil(ps.length / 10);
+    ps.forEach((p, i) => {
+      const x = L + i * ancho + (ancho - barra) / 2, v = vals[i], yy = y(v), h = (H - B) - yy;
+      svg += `<rect class="zona-toque" x="${L + i * ancho}" y="${T}" width="${ancho}" height="${H - T - B}" data-i="${i}"/>`;
+      if (v > 0) {
+        const r = Math.min(4, barra / 2, h);
+        svg += `<path class="barra" data-i="${i}" d="M${x},${H - B} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + barra - r} Q${x + barra},${yy} ${x + barra},${yy + r} V${H - B} Z"/>`;
+      }
+      if (i % cada === 0) svg += `<text x="${L + i * ancho + ancho / 2}" y="${H - 6}" text-anchor="middle">${etiqueta(p, por)}</text>`;
+    });
+    svg += '</svg>';
+    $('dibujo').innerHTML = svg;
+    const globo = $('globo'), caja = $('dibujo').closest('.grafico');
+    const nombreMedida = { usuarios: 'usuarios', nuevos: 'nuevos', minutos: 'min', visitas: 'visitas' }[medida];
+    $('dibujo').querySelectorAll('.zona-toque').forEach(z => {
+      const i = +z.dataset.i;
+      const ver = () => {
+        const s = serie.get(ps[i]) || {};
+        globo.innerHTML = `<b>${etiqueta(ps[i], por)}</b> · ${num(vals[i])} ${nombreMedida}` + (medida !== 'usuarios' ? '' : ` · ${tiempo(s.segundos)}`);
+        const rz = z.getBoundingClientRect(), rc = caja.getBoundingClientRect();
+        globo.style.left = (rz.left - rc.left + rz.width / 2) + 'px';
+        globo.style.top = (y(vals[i]) / H * $('dibujo').getBoundingClientRect().height + ($('dibujo').getBoundingClientRect().top - rc.top)) + 'px';
+        globo.style.display = 'block';
+      };
+      z.addEventListener('pointerenter', ver);
+      z.addEventListener('pointerdown', ver);
+      z.addEventListener('pointerleave', () => { globo.style.display = 'none'; });
+    });
+  }
+
+  // ---------- tablas ----------
+  function tablaApps() {
+    const filas = datos.totales.filter(t => t.app !== '*').sort((a, b) => b.segundos - a.segundos || b.usuarios - a.usuarios);
+    const tot = datos.totales.find(t => t.app === '*') || { usuarios: 0, nuevos: 0, visitas: 0, segundos: 0 };
+    const fila = (t, nombre, cls) => `<tr class="${cls}" data-app="${esc(t.app)}"><td>${esc(nombre)}</td><td>${num(t.usuarios)}</td><td>${num(t.nuevos)}</td><td>${num(t.visitas)}</td><td>${tiempo(t.segundos)}</td><td>${t.usuarios ? tiempo(t.segundos / t.usuarios) : '–'}</td></tr>`;
+    $('tablaApps').innerHTML = '<tr><th>App</th><th>Usuarios</th><th>Nuevos</th><th>Visitas</th><th>Tiempo</th><th>Por usuario</th></tr>' +
+      (filas.length ? filas.map(t => fila(t, nombreApp(t.app), 'pulsable' + (t.app === app ? ' total' : ''))).join('') : '<tr><td colspan="6">Aún no hay datos en este periodo.</td></tr>') +
+      (filas.length > 1 ? fila(tot, 'Todas (sin repetir usuarios)', 'pulsable total') : '');
+    $('tablaApps').querySelectorAll('tr.pulsable').forEach(tr => tr.onclick = () => { app = tr.dataset.app; $('app').value = app; pintar(); });
+  }
+
+  function herramientas() {
+    $('tHerr').textContent = 'Herramientas' + (app === '*' ? ' (todas las apps)' : ' de ' + nombreApp(app));
+    // Con «todas», se suman las de todas las apps (los usuarios pueden repetirse entre apps)
+    const juntas = new Map();
+    datos.herramientas.filter(h => app === '*' || h.app === app).forEach(h => {
+      const k = h.herramienta, j = juntas.get(k) || { herramienta: k, usuarios: 0, usos: 0, segundos: 0 };
+      j.usuarios += h.usuarios; j.usos += h.usos; j.segundos += h.segundos; juntas.set(k, j);
+    });
+    let html = '';
+    GRUPOS.forEach(([pre, titulo, sub, nombre]) => {
+      const filas = [...juntas.values()].filter(h => h.herramienta.startsWith(pre));
+      if (!filas.length) return;
+      const porUsos = pre === 'b:';
+      filas.sort((a, b) => porUsos ? b.usos - a.usos : (b.segundos - a.segundos || b.usos - a.usos));
+      const max = Math.max(1, ...filas.map(f => porUsos ? f.usos : f.segundos));
+      const verUsos = pre === 'b:' || pre === 'z:';
+      html += `<h3>${titulo} <span class="nota">· ${sub}</span></h3><div class="tabla-ancha"><table><tr><th>Nombre</th><th>Usuarios</th>${verUsos ? '<th>Usos</th>' : ''}${pre === 'b:' ? '' : '<th>Tiempo</th>'}</tr>` +
+        filas.slice(0, 40).map(f => {
+          const v = porUsos ? f.usos : f.segundos;
+          return `<tr><td>${esc(nombre(f.herramienta.slice(pre.length)))}<span class="reparto" style="width:${Math.max(1, v / max * 100)}%"></span></td><td>${num(f.usuarios)}</td>${verUsos ? `<td>${num(f.usos)}</td>` : ''}${pre === 'b:' ? '' : `<td>${tiempo(f.segundos)}</td>`}</tr>`;
+        }).join('') + '</table></div>';
+    });
+    $('herramientas').innerHTML = html || '<p class="nota">Aún no hay datos de herramientas en este periodo.</p>';
+  }
+
+  // ---------- mandos ----------
+  $('periodo').querySelectorAll('button').forEach(b => b.onclick = () => {
+    periodo = b.dataset.p;
+    $('periodo').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    cargar();
+  });
+  $('medida').querySelectorAll('button').forEach(b => b.onclick = () => {
+    medida = b.dataset.m;
+    $('medida').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    pintar();
+  });
+  $('app').onchange = () => { app = $('app').value; pintar(); };
+  sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') setTimeout(arrancar, 0); });
+  arrancar();
+})();
+</script>
+</body>
+</html>
