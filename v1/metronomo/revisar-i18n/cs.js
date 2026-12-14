@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Zkontroluj svůj rytmus",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Hraj tleskání nebo cajón s metronomem a řekne ti úder po úderu, jestli jsi napřed, nebo pozadu.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Nejdřív zazní předtakt: ještě nehraj, měří se jím zpoždění mikrofonu. Nepoužívej sluchátka Bluetooth.",
+"Compases": "Takty",
+"Empezar": "Začít",
+"Cancelar": "Zrušit",
+"Compás de entrada: no toques todavía": "Předtakt: ještě nehraj",
+"¡Toca ahora!": "Hraj teď!",
+"Analizando…": "Analyzuji…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "V nahrávce nebyl slyšet metronom. Zkus to znovu.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Tvoje údery nebyly slyšet. Hraj silněji nebo ztiš metronom.",
+"De media vas a tiempo.": "V průměru hraješ přesně.",
+"De media vas {0} ms adelantado.": "V průměru jsi o {0} ms napřed.",
+"De media vas {0} ms retrasado.": "V průměru jsi o {0} ms pozadu.",
+"Pero vas irregular.": "Ale hraješ nerovnoměrně.",
+"Donde más te adelantas": "Kde nejvíc spěcháš",
+"Donde más te retrasas": "Kde se nejvíc opožďuješ",
+"Golpes": "Údery",
+"A tiempo": "Přesně",
+"Adelantados": "Napřed",
+"Retrasados": "Pozadu",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Řádky: takty. Sloupce: doby (+ je mezidoba). V milisekundách.",
+"Retraso del micrófono medido: {0} ms.": "Naměřené zpoždění mikrofonu: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom nebyl slyšet v mikrofonu: použije se zpoždění, které udává prohlížeč.",
+"Otra vez": "Znovu"
+});

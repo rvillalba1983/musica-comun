@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "ตรวจจังหวะของคุณ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "ตบมือหรือเล่นคาฮองไปกับเมโทรนอม แล้วจะบอกทีละจังหวะว่าคุณเร็วหรือช้าไป",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "ก่อนอื่นจะมีห้องนับเข้าหนึ่งห้อง: อย่าเพิ่งเล่น ใช้วัดความหน่วงของไมโครโฟน หลีกเลี่ยงหูฟังบลูทูธ",
+"Compases": "ห้อง",
+"Empezar": "เริ่ม",
+"Cancelar": "ยกเลิก",
+"Compás de entrada: no toques todavía": "ห้องนับเข้า: อย่าเพิ่งเล่น",
+"¡Toca ahora!": "เล่นเลย!",
+"Analizando…": "กำลังวิเคราะห์…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "ไม่ได้ยินเมโทรนอมในการบันทึก ลองอีกครั้ง",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "ไม่ได้ยินเสียงตีของคุณ เล่นให้ดังขึ้นหรือลดเสียงเมโทรนอม",
+"De media vas a tiempo.": "โดยเฉลี่ยคุณตรงจังหวะ",
+"De media vas {0} ms adelantado.": "โดยเฉลี่ยคุณเร็วไป {0} ms",
+"De media vas {0} ms retrasado.": "โดยเฉลี่ยคุณช้าไป {0} ms",
+"Pero vas irregular.": "แต่คุณยังไม่สม่ำเสมอ",
+"Donde más te adelantas": "จุดที่คุณเร่งมากที่สุด",
+"Donde más te retrasas": "จุดที่คุณช้ามากที่สุด",
+"Golpes": "จำนวนครั้ง",
+"A tiempo": "ตรงจังหวะ",
+"Adelantados": "เร็วไป",
+"Retrasados": "ช้าไป",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "แถว: ห้อง คอลัมน์: จังหวะ (+ คือจังหวะยก) หน่วยเป็นมิลลิวินาที",
+"Retraso del micrófono medido: {0} ms.": "ความหน่วงของไมโครโฟนที่วัดได้: {0} ms",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "ไม่ได้ยินเมโทรนอมผ่านไมโครโฟน: ใช้ความหน่วงที่เบราว์เซอร์แจ้ง",
+"Otra vez": "อีกครั้ง"
+});

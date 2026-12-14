@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Перевір свій ритм",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Грай оплески або кахон із метрономом, і він скаже удар за ударом, поспішаєш ти чи відстаєш.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Спочатку звучить вступний такт: поки не грай, він вимірює затримку мікрофона. Не використовуй Bluetooth-навушники.",
+"Compases": "Такти",
+"Empezar": "Почати",
+"Cancelar": "Скасувати",
+"Compás de entrada: no toques todavía": "Вступний такт: поки не грай",
+"¡Toca ahora!": "Грай!",
+"Analizando…": "Аналіз…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Метроном не чути в записі. Спробуй ще раз.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Твоїх ударів не чути. Грай гучніше або зроби метроном тихіше.",
+"De media vas a tiempo.": "У середньому ти граєш рівно.",
+"De media vas {0} ms adelantado.": "У середньому ти поспішаєш на {0} мс.",
+"De media vas {0} ms retrasado.": "У середньому ти відстаєш на {0} мс.",
+"Pero vas irregular.": "Але граєш нерівно.",
+"Donde más te adelantas": "Де ти найбільше поспішаєш",
+"Donde más te retrasas": "Де ти найбільше відстаєш",
+"Golpes": "Удари",
+"A tiempo": "Вчасно",
+"Adelantados": "Раніше",
+"Retrasados": "Пізніше",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Рядки: такти. Стовпці: долі (+ — слабка доля між ними). У мілісекундах.",
+"Retraso del micrófono medido: {0} ms.": "Виміряна затримка мікрофона: {0} мс.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Метроном не чути в мікрофоні: використовується затримка, яку повідомляє браузер.",
+"Otra vez": "Ще раз"
+});

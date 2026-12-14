@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Ellenőrizd az idődet",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Tapsolj vagy cajónozz a metronómmal, és ütésről ütésre megmondja, hogy siető vagy késő vagy.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Először egy beszámoló ütem szól: még ne játssz, ezzel méri a mikrofon késését. Kerüld a Bluetooth-fejhallgatót.",
+"Compases": "Ütemek",
+"Empezar": "Indítás",
+"Cancelar": "Mégse",
+"Compás de entrada: no toques todavía": "Beszámoló ütem: még ne játssz",
+"¡Toca ahora!": "Most játssz!",
+"Analizando…": "Elemzés…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "A metronóm nem hallatszott a felvételen. Próbáld újra.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Nem hallatszottak az ütéseid. Játssz erősebben, vagy halkítsd le a metronómot.",
+"De media vas a tiempo.": "Átlagosan pontos vagy.",
+"De media vas {0} ms adelantado.": "Átlagosan {0} ms-mal sietsz.",
+"De media vas {0} ms retrasado.": "Átlagosan {0} ms-mal késel.",
+"Pero vas irregular.": "De egyenetlen vagy.",
+"Donde más te adelantas": "Ahol a legjobban sietsz",
+"Donde más te retrasas": "Ahol a legjobban késel",
+"Golpes": "Ütések",
+"A tiempo": "Pontos",
+"Adelantados": "Siető",
+"Retrasados": "Késő",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Sorok: ütemek. Oszlopok: ütésrészek (+ az ellenütés). Ezredmásodpercben.",
+"Retraso del micrófono medido: {0} ms.": "Mért mikrofonkésés: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A metronóm nem hallatszott a mikrofonban: a böngésző által megadott késést használjuk.",
+"Otra vez": "Újra"
+});

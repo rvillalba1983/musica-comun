@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "നിങ്ങളുടെ താളം പരിശോധിക്കൂ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "മെട്രോനോമിനൊപ്പം കൈയടി അല്ലെങ്കിൽ കഹോൻ വായിക്കൂ, ഓരോ അടിയിലും നിങ്ങൾ മുന്നിലാണോ പിന്നിലാണോ എന്ന് പറയും.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "ആദ്യം എണ്ണലിന്റെ ഒരു ബാർ മുഴങ്ങും: ഇപ്പോൾ വായിക്കരുത്, ഇത് മൈക്രോഫോണിന്റെ കാലതാമസം അളക്കുന്നു. ബ്ലൂടൂത്ത് ഹെഡ്‌ഫോൺ ഒഴിവാക്കൂ.",
+"Compases": "ബാറുകൾ",
+"Empezar": "ആരംഭിക്കുക",
+"Cancelar": "റദ്ദാക്കുക",
+"Compás de entrada: no toques todavía": "എണ്ണൽ ബാർ: ഇപ്പോൾ വായിക്കരുത്",
+"¡Toca ahora!": "ഇപ്പോൾ വായിക്കൂ!",
+"Analizando…": "വിശകലനം ചെയ്യുന്നു…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "റെക്കോർഡിംഗിൽ മെട്രോനോം കേട്ടില്ല. വീണ്ടും ശ്രമിക്കൂ.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "നിങ്ങളുടെ അടികൾ കേട്ടില്ല. ഉറക്കെ വായിക്കൂ അല്ലെങ്കിൽ മെട്രോനോം ശബ്ദം കുറയ്ക്കൂ.",
+"De media vas a tiempo.": "ശരാശരി നിങ്ങൾ താളത്തിലാണ്.",
+"De media vas {0} ms adelantado.": "ശരാശരി നിങ്ങൾ {0} ms മുന്നിലാണ്.",
+"De media vas {0} ms retrasado.": "ശരാശരി നിങ്ങൾ {0} ms പിന്നിലാണ്.",
+"Pero vas irregular.": "പക്ഷേ നിങ്ങൾ സമമായല്ല.",
+"Donde más te adelantas": "നിങ്ങൾ ഏറ്റവും തിടുക്കം കൂട്ടുന്നിടം",
+"Donde más te retrasas": "നിങ്ങൾ ഏറ്റവും പിന്നിലാകുന്നിടം",
+"Golpes": "അടികൾ",
+"A tiempo": "താളത്തിൽ",
+"Adelantados": "മുന്നിൽ",
+"Retrasados": "പിന്നിൽ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "വരികൾ: ബാറുകൾ. നിരകൾ: താളങ്ങൾ (+ ഇടത്താളം). മില്ലിസെക്കൻഡിൽ.",
+"Retraso del micrófono medido: {0} ms.": "അളന്ന മൈക്രോഫോൺ കാലതാമസം: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "മൈക്രോഫോണിൽ മെട്രോനോം കേട്ടില്ല: ബ്രൗസർ നൽകുന്ന കാലതാമസം ഉപയോഗിക്കുന്നു.",
+"Otra vez": "വീണ്ടും"
+});

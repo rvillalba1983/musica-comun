@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "ನಿಮ್ಮ ಲಯ ಪರಿಶೀಲಿಸಿ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "ಮೆಟ್ರೋನೋಮ್ ಜೊತೆ ಚಪ್ಪಾಳೆ ಅಥವಾ ಕಹೋನ್ ಬಾರಿಸಿ, ಪ್ರತಿ ಹೊಡೆತಕ್ಕೂ ನೀವು ಮುಂದಿದ್ದೀರಾ ಹಿಂದಿದ್ದೀರಾ ಎಂದು ಹೇಳುತ್ತದೆ.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "ಮೊದಲು ಎಣಿಕೆಯ ಒಂದು ಬಾರ್ ಕೇಳಿಸುತ್ತದೆ: ಇನ್ನೂ ಬಾರಿಸಬೇಡಿ, ಇದು ಮೈಕ್ರೊಫೋನ್ ವಿಳಂಬ ಅಳೆಯುತ್ತದೆ. ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಫೋನ್ ಬೇಡ.",
+"Compases": "ಬಾರ್‌ಗಳು",
+"Empezar": "ಪ್ರಾರಂಭಿಸಿ",
+"Cancelar": "ರದ್ದುಮಾಡಿ",
+"Compás de entrada: no toques todavía": "ಎಣಿಕೆಯ ಬಾರ್: ಇನ್ನೂ ಬಾರಿಸಬೇಡಿ",
+"¡Toca ahora!": "ಈಗ ಬಾರಿಸಿ!",
+"Analizando…": "ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಮೆಟ್ರೋನೋಮ್ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "ನಿಮ್ಮ ಹೊಡೆತಗಳು ಕೇಳಿಸಲಿಲ್ಲ. ಜೋರಾಗಿ ಬಾರಿಸಿ ಅಥವಾ ಮೆಟ್ರೋನೋಮ್ ಧ್ವನಿ ಕಡಿಮೆ ಮಾಡಿ.",
+"De media vas a tiempo.": "ಸರಾಸರಿ ನೀವು ಲಯದಲ್ಲಿದ್ದೀರಿ.",
+"De media vas {0} ms adelantado.": "ಸರಾಸರಿ ನೀವು {0} ms ಮುಂದಿದ್ದೀರಿ.",
+"De media vas {0} ms retrasado.": "ಸರಾಸರಿ ನೀವು {0} ms ಹಿಂದಿದ್ದೀರಿ.",
+"Pero vas irregular.": "ಆದರೆ ನೀವು ಸಮವಾಗಿಲ್ಲ.",
+"Donde más te adelantas": "ನೀವು ಹೆಚ್ಚು ಆತುರಪಡುವ ಸ್ಥಳ",
+"Donde más te retrasas": "ನೀವು ಹೆಚ್ಚು ಹಿಂದುಳಿಯುವ ಸ್ಥಳ",
+"Golpes": "ಹೊಡೆತಗಳು",
+"A tiempo": "ಲಯದಲ್ಲಿ",
+"Adelantados": "ಮುಂದೆ",
+"Retrasados": "ಹಿಂದೆ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "ಸಾಲುಗಳು: ಬಾರ್‌ಗಳು. ಕಾಲಮ್‌ಗಳು: ತಾಳಗಳು (+ ಮಧ್ಯದ ತಾಳ). ಮಿಲಿಸೆಕೆಂಡುಗಳಲ್ಲಿ.",
+"Retraso del micrófono medido: {0} ms.": "ಅಳೆದ ಮೈಕ್ರೊಫೋನ್ ವಿಳಂಬ: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "ಮೈಕ್ರೊಫೋನ್‌ನಲ್ಲಿ ಮೆಟ್ರೋನೋಮ್ ಕೇಳಿಸಲಿಲ್ಲ: ಬ್ರೌಸರ್ ನೀಡಿದ ವಿಳಂಬ ಬಳಸಲಾಗುತ್ತದೆ.",
+"Otra vez": "ಮತ್ತೆ"
+});

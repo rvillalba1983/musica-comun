@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Begiratu zure konpasa",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Jo txaloak edo kajoia metronomoarekin eta kolpez kolpe esango dizu aurreratuta edo atzeratuta zoazen.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Lehenik sarrera-konpas bat entzuten da: ez jo oraindik, mikrofonoaren atzerapena neurtzeko da. Saihestu Bluetooth entzungailuak.",
+"Compases": "Konpasak",
+"Empezar": "Hasi",
+"Cancelar": "Utzi",
+"Compás de entrada: no toques todavía": "Sarrera-konpasa: ez jo oraindik",
+"¡Toca ahora!": "Jo orain!",
+"Analizando…": "Aztertzen…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Ez da metronomoa entzun grabazioan. Saiatu berriro.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Ez dira zure kolpeak entzun. Jo indartsuago edo jaitsi metronomoaren bolumena.",
+"De media vas a tiempo.": "Batez beste garaiz zoaz.",
+"De media vas {0} ms adelantado.": "Batez beste {0} ms aurreratuta zoaz.",
+"De media vas {0} ms retrasado.": "Batez beste {0} ms atzeratuta zoaz.",
+"Pero vas irregular.": "Baina irregular zoaz.",
+"Donde más te adelantas": "Non aurreratzen zaren gehien",
+"Donde más te retrasas": "Non atzeratzen zaren gehien",
+"Golpes": "Kolpeak",
+"A tiempo": "Garaiz",
+"Adelantados": "Aurreratuak",
+"Retrasados": "Atzeratuak",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Errenkadak: konpasak. Zutabeak: denborak (+ kontratenpoa da). Milisegundotan.",
+"Retraso del micrófono medido: {0} ms.": "Mikrofonoaren atzerapena neurtuta: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ez da metronomoa mikrofonoan entzun: nabigatzailearen atzerapena erabiltzen da.",
+"Otra vez": "Berriro"
+});

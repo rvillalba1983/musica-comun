@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "تحقق من إيقاعك",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "اعزف تصفيقًا أو كاخون مع المترونوم وسيخبرك، ضربةً بضربة، إن كنت متقدمًا أو متأخرًا.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "أولًا يعزف مازورة عدّ: لا تعزف بعد، فهي لقياس تأخر الميكروفون. تجنّب سماعات بلوتوث.",
+"Compases": "المازورات",
+"Empezar": "ابدأ",
+"Cancelar": "إلغاء",
+"Compás de entrada: no toques todavía": "مازورة العدّ: لا تعزف بعد",
+"¡Toca ahora!": "اعزف الآن!",
+"Analizando…": "جارٍ التحليل…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "لم يُسمع المترونوم في التسجيل. حاول مرة أخرى.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "لم تُسمع ضرباتك. اعزف بقوة أكبر أو اخفض صوت المترونوم.",
+"De media vas a tiempo.": "في المتوسط أنت على الإيقاع.",
+"De media vas {0} ms adelantado.": "في المتوسط أنت متقدم بـ {0} مللي ثانية.",
+"De media vas {0} ms retrasado.": "في المتوسط أنت متأخر بـ {0} مللي ثانية.",
+"Pero vas irregular.": "لكنك غير منتظم.",
+"Donde más te adelantas": "أين تستعجل أكثر",
+"Donde más te retrasas": "أين تتأخر أكثر",
+"Golpes": "الضربات",
+"A tiempo": "على الإيقاع",
+"Adelantados": "متقدمة",
+"Retrasados": "متأخرة",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "الصفوف: المازورات. الأعمدة: النبضات (+ هي النبضة المعاكسة). بالمللي ثانية.",
+"Retraso del micrófono medido: {0} ms.": "تأخر الميكروفون المقاس: {0} مللي ثانية.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "لم يُسمع المترونوم في الميكروفون: يُستخدم التأخر الذي يذكره المتصفح.",
+"Otra vez": "مرة أخرى"
+});

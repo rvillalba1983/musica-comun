@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Semak rentak anda",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Mainkan tepukan atau cajón dengan metronom dan ia memberitahu anda, ketukan demi ketukan, sama ada anda terlalu cepat atau lambat.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Mula-mula berbunyi satu bar kiraan masuk: jangan main lagi, ia mengukur lengah mikrofon. Elakkan fon kepala Bluetooth.",
+"Compases": "Bar",
+"Empezar": "Mula",
+"Cancelar": "Batal",
+"Compás de entrada: no toques todavía": "Bar kiraan masuk: jangan main lagi",
+"¡Toca ahora!": "Main sekarang!",
+"Analizando…": "Menganalisis…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Metronom tidak kedengaran dalam rakaman. Cuba lagi.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Ketukan anda tidak kedengaran. Main lebih kuat atau perlahankan metronom.",
+"De media vas a tiempo.": "Secara purata anda tepat masa.",
+"De media vas {0} ms adelantado.": "Secara purata anda {0} ms terlalu cepat.",
+"De media vas {0} ms retrasado.": "Secara purata anda {0} ms terlambat.",
+"Pero vas irregular.": "Tetapi anda tidak sekata.",
+"Donde más te adelantas": "Di mana anda paling tergesa-gesa",
+"Donde más te retrasas": "Di mana anda paling terlambat",
+"Golpes": "Ketukan",
+"A tiempo": "Tepat masa",
+"Adelantados": "Terlalu cepat",
+"Retrasados": "Terlambat",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Baris: bar. Lajur: rentak (+ ialah rentak selang). Dalam milisaat.",
+"Retraso del micrófono medido: {0} ms.": "Lengah mikrofon yang diukur: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronom tidak kedengaran melalui mikrofon: lengah yang diberi pelayar digunakan.",
+"Otra vez": "Sekali lagi"
+});

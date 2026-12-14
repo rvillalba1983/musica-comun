@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Controleer je timing",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Speel palmas of cajón met de metronoom en hij vertelt je per slag of je te vroeg of te laat bent.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Eerst klinkt een aftelmaat: speel nog niet, die meet de vertraging van de microfoon. Vermijd bluetooth-koptelefoons.",
+"Compases": "Maten",
+"Empezar": "Start",
+"Cancelar": "Annuleren",
+"Compás de entrada: no toques todavía": "Aftelmaat: speel nog niet",
+"¡Toca ahora!": "Speel nu!",
+"Analizando…": "Analyseren…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "De metronoom was niet te horen in de opname. Probeer opnieuw.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Je slagen waren niet te horen. Speel harder of zet de metronoom zachter.",
+"De media vas a tiempo.": "Gemiddeld zit je op tijd.",
+"De media vas {0} ms adelantado.": "Gemiddeld ben je {0} ms te vroeg.",
+"De media vas {0} ms retrasado.": "Gemiddeld ben je {0} ms te laat.",
+"Pero vas irregular.": "Maar je speelt onregelmatig.",
+"Donde más te adelantas": "Waar je het meest jaagt",
+"Donde más te retrasas": "Waar je het meest sleept",
+"Golpes": "Slagen",
+"A tiempo": "Op tijd",
+"Adelantados": "Te vroeg",
+"Retrasados": "Te laat",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rijen: maten. Kolommen: tellen (+ is de offbeat). In milliseconden.",
+"Retraso del micrófono medido: {0} ms.": "Gemeten microfoonvertraging: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "De metronoom was niet te horen via de microfoon: de vertraging van de browser wordt gebruikt.",
+"Otra vez": "Opnieuw"
+});

@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "ریتمت را بررسی کن",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "با مترونوم دست بزن یا کاخون بزن تا ضربه به ضربه بگوید جلو هستی یا عقب.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "اول یک میزان شمارش پخش می‌شود: هنوز نزن، برای اندازه‌گیری تأخیر میکروفون است. از هدفون بلوتوث استفاده نکن.",
+"Compases": "میزان‌ها",
+"Empezar": "شروع",
+"Cancelar": "لغو",
+"Compás de entrada: no toques todavía": "میزان شمارش: هنوز نزن",
+"¡Toca ahora!": "حالا بزن!",
+"Analizando…": "در حال تحلیل…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "مترونوم در ضبط شنیده نشد. دوباره امتحان کن.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "ضربه‌هایت شنیده نشد. محکم‌تر بزن یا صدای مترونوم را کم کن.",
+"De media vas a tiempo.": "به‌طور میانگین سر ضرب هستی.",
+"De media vas {0} ms adelantado.": "به‌طور میانگین {0} میلی‌ثانیه جلو هستی.",
+"De media vas {0} ms retrasado.": "به‌طور میانگین {0} میلی‌ثانیه عقب هستی.",
+"Pero vas irregular.": "اما نامنظمی.",
+"Donde más te adelantas": "جایی که بیشتر عجله می‌کنی",
+"Donde más te retrasas": "جایی که بیشتر عقب می‌مانی",
+"Golpes": "ضربه‌ها",
+"A tiempo": "سر ضرب",
+"Adelantados": "جلو",
+"Retrasados": "عقب",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "سطرها: میزان‌ها. ستون‌ها: ضرب‌ها (+ ضرب وسط است). به میلی‌ثانیه.",
+"Retraso del micrófono medido: {0} ms.": "تأخیر اندازه‌گیری‌شده میکروفون: {0} میلی‌ثانیه.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "مترونوم در میکروفون شنیده نشد: تأخیری که مرورگر می‌دهد استفاده می‌شود.",
+"Otra vez": "دوباره"
+});

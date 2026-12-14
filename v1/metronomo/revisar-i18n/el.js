@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Έλεγξε τον χρόνο σου",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Παίξε παλαμάκια ή cajón με τον μετρονόμο και σου λέει, χτύπημα προς χτύπημα, αν βιάζεσαι ή καθυστερείς.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Πρώτα ακούγεται ένα μέτρο εισαγωγής: μην παίξεις ακόμα, μετράει την καθυστέρηση του μικροφώνου. Απόφυγε τα ακουστικά Bluetooth.",
+"Compases": "Μέτρα",
+"Empezar": "Έναρξη",
+"Cancelar": "Ακύρωση",
+"Compás de entrada: no toques todavía": "Μέτρο εισαγωγής: μην παίξεις ακόμα",
+"¡Toca ahora!": "Παίξε τώρα!",
+"Analizando…": "Ανάλυση…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Ο μετρονόμος δεν ακούστηκε στην ηχογράφηση. Δοκίμασε ξανά.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Τα χτυπήματά σου δεν ακούστηκαν. Παίξε πιο δυνατά ή χαμήλωσε τον μετρονόμο.",
+"De media vas a tiempo.": "Κατά μέσο όρο είσαι στον χρόνο.",
+"De media vas {0} ms adelantado.": "Κατά μέσο όρο προηγείσαι κατά {0} ms.",
+"De media vas {0} ms retrasado.": "Κατά μέσο όρο καθυστερείς κατά {0} ms.",
+"Pero vas irregular.": "Αλλά είσαι ακανόνιστος.",
+"Donde más te adelantas": "Πού βιάζεσαι περισσότερο",
+"Donde más te retrasas": "Πού καθυστερείς περισσότερο",
+"Golpes": "Χτυπήματα",
+"A tiempo": "Στον χρόνο",
+"Adelantados": "Νωρίς",
+"Retrasados": "Αργά",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Γραμμές: μέτρα. Στήλες: χρόνοι (+ είναι το αντίχρονο). Σε χιλιοστά του δευτερολέπτου.",
+"Retraso del micrófono medido: {0} ms.": "Μετρημένη καθυστέρηση μικροφώνου: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ο μετρονόμος δεν ακούστηκε στο μικρόφωνο: χρησιμοποιείται η καθυστέρηση του προγράμματος περιήγησης.",
+"Otra vez": "Ξανά"
+});

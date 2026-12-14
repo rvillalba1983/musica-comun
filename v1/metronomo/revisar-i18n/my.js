@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "သင့်စည်းချက်ကို စစ်ပါ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "မက်ထရိုနုမ်းနှင့်အတူ လက်ခုပ် သို့မဟုတ် ကာဟွန် တီးပါ၊ တစ်ချက်ချင်းစီ စောနေလား နောက်ကျနေလား ပြောပြမည်။",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "ပထမဦးစွာ ဝင်ရေတွက်သည့်အပိုင်း တစ်ခု မြည်မည်- မတီးသေးပါနှင့်၊ မိုက်ခရိုဖုန်း နှောင့်နှေးမှုကို တိုင်းရန်ဖြစ်သည်။ ဘလူးတုသ် နားကြပ် မသုံးပါနှင့်။",
+"Compases": "အပိုင်းများ",
+"Empezar": "စတင်ရန်",
+"Cancelar": "မလုပ်တော့ပါ",
+"Compás de entrada: no toques todavía": "ဝင်ရေတွက်သည့်အပိုင်း- မတီးသေးပါနှင့်",
+"¡Toca ahora!": "ယခု တီးပါ!",
+"Analizando…": "ခွဲခြမ်းစိတ်ဖြာနေသည်…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "အသံဖမ်းချက်တွင် မက်ထရိုနုမ်း မကြားရပါ။ ထပ်စမ်းပါ။",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "သင့်တီးချက်များ မကြားရပါ။ ပိုကျယ်ကျယ်တီးပါ သို့မဟုတ် မက်ထရိုနုမ်း အသံလျှော့ပါ။",
+"De media vas a tiempo.": "ပျမ်းမျှအားဖြင့် စည်းချက်မှန်သည်။",
+"De media vas {0} ms adelantado.": "ပျမ်းမျှအားဖြင့် {0} ms စောနေသည်။",
+"De media vas {0} ms retrasado.": "ပျမ်းမျှအားဖြင့် {0} ms နောက်ကျနေသည်။",
+"Pero vas irregular.": "သို့သော် မညီမညာ ဖြစ်နေသည်။",
+"Donde más te adelantas": "အစောဆုံးနေရာ",
+"Donde más te retrasas": "အနောက်ကျဆုံးနေရာ",
+"Golpes": "တီးချက်များ",
+"A tiempo": "မှန်",
+"Adelantados": "စော",
+"Retrasados": "နောက်ကျ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "အတန်း- အပိုင်းများ။ ကော်လံ- စည်းချက်များ (+ သည် ကြားချက်)။ မီလီစက္ကန့်ဖြင့်။",
+"Retraso del micrófono medido: {0} ms.": "တိုင်းထားသော မိုက်ခရိုဖုန်း နှောင့်နှေးမှု- {0} ms။",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "မိုက်ခရိုဖုန်းမှ မက်ထရိုနုမ်း မကြားရပါ- ဘရောက်ဆာ ပေးသော နှောင့်နှေးမှုကို သုံးသည်။",
+"Otra vez": "ထပ်မံ"
+});

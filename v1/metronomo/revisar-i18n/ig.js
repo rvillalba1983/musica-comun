@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Lelee usoro gị",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Kụọ aka ma ọ bụ kajón na metronome, ọ ga-agwa gị, otu ụda n'otu, ma ị na-ebu ụzọ ma ọ bụ na-azụ azụ.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Nke mbụ otu ogwe ngụkọ ga-ada: akpọla ya ugbu a, ọ na-atụ ogologo oge igwe okwu. Zere ekweisi Bluetooth.",
+"Compases": "Ogwe",
+"Empezar": "Malite",
+"Cancelar": "Kagbuo",
+"Compás de entrada: no toques todavía": "Ogwe ngụkọ: akpọla ya ugbu a",
+"¡Toca ahora!": "Kpọọ ugbu a!",
+"Analizando…": "Na-enyocha…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "A nụghị metronome na ndekọ ahụ. Nwaa ọzọ.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "A nụghị ụda gị. Kpọọ ya ike karịa ma ọ bụ belata olu metronome.",
+"De media vas a tiempo.": "Na nkezi ị nọ n'usoro.",
+"De media vas {0} ms adelantado.": "Na nkezi ị na-ebu ụzọ {0} ms.",
+"De media vas {0} ms retrasado.": "Na nkezi ị na-azụ azụ {0} ms.",
+"Pero vas irregular.": "Mana ị dịghị n'otu.",
+"Donde más te adelantas": "Ebe ị kacha eme ngwa ngwa",
+"Donde más te retrasas": "Ebe ị kacha azụ azụ",
+"Golpes": "Ụda",
+"A tiempo": "N'usoro",
+"Adelantados": "Ebu ụzọ",
+"Retrasados": "Azụ azụ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Ahịrị: ogwe. Kọlụm: ụda (+ bụ ụda etiti). Na millisekọnd.",
+"Retraso del micrófono medido: {0} ms.": "Oge igwe okwu a tụrụ: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "A nụghị metronome site na igwe okwu: a na-eji oge ihe nchọgharị nyere.",
+"Otra vez": "Ọzọ"
+});

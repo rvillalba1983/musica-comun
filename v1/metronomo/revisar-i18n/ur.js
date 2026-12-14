@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "اپنی لے چیک کریں",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "میٹرونوم کے ساتھ تالیاں یا کاخون بجائیں، یہ ہر ضرب پر بتائے گا کہ آپ آگے ہیں یا پیچھے۔",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "پہلے گنتی کا ایک بار بجتا ہے: ابھی نہ بجائیں، یہ مائیکروفون کی تاخیر ناپتا ہے۔ بلوٹوتھ ہیڈفون سے بچیں۔",
+"Compases": "بار",
+"Empezar": "شروع کریں",
+"Cancelar": "منسوخ کریں",
+"Compás de entrada: no toques todavía": "گنتی کا بار: ابھی نہ بجائیں",
+"¡Toca ahora!": "اب بجائیں!",
+"Analizando…": "تجزیہ ہو رہا ہے…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "ریکارڈنگ میں میٹرونوم سنائی نہیں دیا۔ دوبارہ کوشش کریں۔",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "آپ کی ضربیں سنائی نہیں دیں۔ زور سے بجائیں یا میٹرونوم کی آواز کم کریں۔",
+"De media vas a tiempo.": "اوسطاً آپ لے پر ہیں۔",
+"De media vas {0} ms adelantado.": "اوسطاً آپ {0} ms آگے ہیں۔",
+"De media vas {0} ms retrasado.": "اوسطاً آپ {0} ms پیچھے ہیں۔",
+"Pero vas irregular.": "لیکن آپ یکساں نہیں ہیں۔",
+"Donde más te adelantas": "جہاں آپ سب سے زیادہ جلدی کرتے ہیں",
+"Donde más te retrasas": "جہاں آپ سب سے زیادہ پیچھے رہتے ہیں",
+"Golpes": "ضربیں",
+"A tiempo": "لے پر",
+"Adelantados": "آگے",
+"Retrasados": "پیچھے",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "قطاریں: بار۔ کالم: ضربیں (+ درمیانی ضرب ہے)۔ ملی سیکنڈ میں۔",
+"Retraso del micrófono medido: {0} ms.": "ناپی گئی مائیکروفون تاخیر: {0} ms۔",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "مائیکروفون میں میٹرونوم سنائی نہیں دیا: براؤزر کی بتائی گئی تاخیر استعمال ہو رہی ہے۔",
+"Otra vez": "دوبارہ"
+});

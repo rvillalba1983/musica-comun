@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "তোমার তাল যাচাই করো",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "মেট্রোনোমের সঙ্গে হাততালি বা কাহোন বাজাও, এটি প্রতিটি ঘায়ে বলবে তুমি আগে আছ না পিছিয়ে।",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "প্রথমে গোনার একটি বার বাজে: এখনই বাজিও না, এটি মাইক্রোফোনের দেরি মাপে। ব্লুটুথ হেডফোন এড়িয়ে চলো।",
+"Compases": "বার",
+"Empezar": "শুরু করো",
+"Cancelar": "বাতিল",
+"Compás de entrada: no toques todavía": "গোনার বার: এখনই বাজিও না",
+"¡Toca ahora!": "এখন বাজাও!",
+"Analizando…": "বিশ্লেষণ চলছে…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "রেকর্ডিংয়ে মেট্রোনোম শোনা যায়নি। আবার চেষ্টা করো।",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "তোমার ঘা শোনা যায়নি। জোরে বাজাও বা মেট্রোনোমের আওয়াজ কমাও।",
+"De media vas a tiempo.": "গড়ে তুমি তালে আছ।",
+"De media vas {0} ms adelantado.": "গড়ে তুমি {0} ms আগে আছ।",
+"De media vas {0} ms retrasado.": "গড়ে তুমি {0} ms পিছিয়ে আছ।",
+"Pero vas irregular.": "তবে তুমি অসমান বাজাচ্ছ।",
+"Donde más te adelantas": "যেখানে তুমি সবচেয়ে তাড়াহুড়ো করো",
+"Donde más te retrasas": "যেখানে তুমি সবচেয়ে পিছিয়ে পড়ো",
+"Golpes": "ঘা",
+"A tiempo": "তালে",
+"Adelantados": "আগে",
+"Retrasados": "পিছিয়ে",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "সারি: বার। কলাম: মাত্রা (+ মাঝের মাত্রা)। মিলিসেকেন্ডে।",
+"Retraso del micrófono medido: {0} ms.": "মাপা মাইক্রোফোন দেরি: {0} ms।",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "মাইক্রোফোনে মেট্রোনোম শোনা যায়নি: ব্রাউজারের দেওয়া দেরি ব্যবহার করা হচ্ছে।",
+"Otra vez": "আবার"
+});

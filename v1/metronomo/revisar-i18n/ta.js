@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "உங்கள் தாளத்தைச் சரிபார்க்கவும்",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "மெட்ரோனோமுடன் கைதட்டல் அல்லது காஹோன் வாசியுங்கள், ஒவ்வொரு அடியிலும் நீங்கள் முன்னால் உள்ளீர்களா பின்னால் உள்ளீர்களா என்று சொல்லும்.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "முதலில் ஒரு எண்ணிக்கை அளவு ஒலிக்கும்: இன்னும் வாசிக்க வேண்டாம், இது மைக்ரோஃபோன் தாமதத்தை அளக்கும். புளூடூத் ஹெட்ஃபோன்களைத் தவிர்க்கவும்.",
+"Compases": "அளவுகள்",
+"Empezar": "தொடங்கு",
+"Cancelar": "ரத்துசெய்",
+"Compás de entrada: no toques todavía": "எண்ணிக்கை அளவு: இன்னும் வாசிக்க வேண்டாம்",
+"¡Toca ahora!": "இப்போது வாசியுங்கள்!",
+"Analizando…": "பகுப்பாய்கிறது…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "பதிவில் மெட்ரோனோம் கேட்கவில்லை. மீண்டும் முயலவும்.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "உங்கள் அடிகள் கேட்கவில்லை. சத்தமாக வாசியுங்கள் அல்லது மெட்ரோனோம் ஒலியைக் குறையுங்கள்.",
+"De media vas a tiempo.": "சராசரியாக நீங்கள் தாளத்தில் உள்ளீர்கள்.",
+"De media vas {0} ms adelantado.": "சராசரியாக நீங்கள் {0} ms முன்னால் உள்ளீர்கள்.",
+"De media vas {0} ms retrasado.": "சராசரியாக நீங்கள் {0} ms பின்னால் உள்ளீர்கள்.",
+"Pero vas irregular.": "ஆனால் சீராக இல்லை.",
+"Donde más te adelantas": "நீங்கள் அதிகம் அவசரப்படும் இடம்",
+"Donde más te retrasas": "நீங்கள் அதிகம் பின்தங்கும் இடம்",
+"Golpes": "அடிகள்",
+"A tiempo": "தாளத்தில்",
+"Adelantados": "முன்னால்",
+"Retrasados": "பின்னால்",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "வரிசைகள்: அளவுகள். நெடுவரிசைகள்: துடிப்புகள் (+ இடைத் துடிப்பு). மில்லிவினாடிகளில்.",
+"Retraso del micrófono medido: {0} ms.": "அளந்த மைக்ரோஃபோன் தாமதம்: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "மைக்ரோஃபோனில் மெட்ரோனோம் கேட்கவில்லை: உலாவி தரும் தாமதம் பயன்படுத்தப்படுகிறது.",
+"Otra vez": "மீண்டும்"
+});

@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Duba bugunka",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Yi tafi ko kajón tare da metronome kuma zai gaya maka, bugu bayan bugu, ko kana gaba ko a baya.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Da farko wani ma'auni na ƙirga zai yi kara: kada ka buga tukuna, yana auna jinkirin makirufo. Guji belun kunne na Bluetooth.",
+"Compases": "Ma'auni",
+"Empezar": "Fara",
+"Cancelar": "Soke",
+"Compás de entrada: no toques todavía": "Ma'aunin ƙirga: kada ka buga tukuna",
+"¡Toca ahora!": "Buga yanzu!",
+"Analizando…": "Ana bincike…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Ba a ji metronome a cikin rikodin ba. Sake gwadawa.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Ba a ji bugunka ba. Buga da ƙarfi ko rage ƙarar metronome.",
+"De media vas a tiempo.": "A matsakaici kana kan bugu.",
+"De media vas {0} ms adelantado.": "A matsakaici kana gaba da {0} ms.",
+"De media vas {0} ms retrasado.": "A matsakaici kana baya da {0} ms.",
+"Pero vas irregular.": "Amma ba ka daidaita ba.",
+"Donde más te adelantas": "Inda ka fi gaggawa",
+"Donde más te retrasas": "Inda ka fi jinkiri",
+"Golpes": "Bugu",
+"A tiempo": "Daidai",
+"Adelantados": "Gaba",
+"Retrasados": "Baya",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Layuka: ma'auni. Ginshiƙai: bugun (+ shi ne bugun tsakiya). A milisakan.",
+"Retraso del micrófono medido: {0} ms.": "Jinkirin makirufo da aka auna: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Ba a ji metronome ta makirufo ba: ana amfani da jinkirin da burauza ya bayar.",
+"Otra vez": "Kuma"
+});

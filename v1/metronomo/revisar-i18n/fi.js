@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Tarkista ajoituksesi",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Soita taputuksia tai cajonia metronomin kanssa, niin se kertoo isku iskulta, oletko edellä vai jäljessä.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Ensin soi sisääntulotahti: älä soita vielä, sillä mitataan mikrofonin viive. Vältä Bluetooth-kuulokkeita.",
+"Compases": "Tahdit",
+"Empezar": "Aloita",
+"Cancelar": "Peruuta",
+"Compás de entrada: no toques todavía": "Sisääntulotahti: älä soita vielä",
+"¡Toca ahora!": "Soita nyt!",
+"Analizando…": "Analysoidaan…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "Metronomia ei kuulunut tallenteessa. Yritä uudelleen.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Iskujasi ei kuulunut. Soita kovempaa tai hiljennä metronomia.",
+"De media vas a tiempo.": "Keskimäärin olet ajallaan.",
+"De media vas {0} ms adelantado.": "Keskimäärin olet {0} ms edellä.",
+"De media vas {0} ms retrasado.": "Keskimäärin olet {0} ms jäljessä.",
+"Pero vas irregular.": "Mutta soitat epätasaisesti.",
+"Donde más te adelantas": "Missä kiirehdit eniten",
+"Donde más te retrasas": "Missä laahaat eniten",
+"Golpes": "Iskut",
+"A tiempo": "Ajallaan",
+"Adelantados": "Edellä",
+"Retrasados": "Jäljessä",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rivit: tahdit. Sarakkeet: iskut (+ on välitahti). Millisekunteina.",
+"Retraso del micrófono medido: {0} ms.": "Mitattu mikrofonin viive: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomia ei kuulunut mikrofonissa: käytetään selaimen ilmoittamaa viivettä.",
+"Otra vez": "Uudelleen"
+});

@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "તમારી લય તપાસો",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "મેટ્રોનોમ સાથે તાળી કે કાહોન વગાડો, તે દરેક થાપે કહેશે કે તમે આગળ છો કે પાછળ.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "પહેલાં ગણતરીનો એક બાર વાગે છે: હજી ન વગાડો, તે માઇક્રોફોનનો વિલંબ માપે છે. બ્લૂટૂથ હેડફોન ટાળો.",
+"Compases": "બાર",
+"Empezar": "શરૂ કરો",
+"Cancelar": "રદ કરો",
+"Compás de entrada: no toques todavía": "ગણતરીનો બાર: હજી ન વગાડો",
+"¡Toca ahora!": "હવે વગાડો!",
+"Analizando…": "વિશ્લેષણ ચાલુ છે…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "રેકોર્ડિંગમાં મેટ્રોનોમ સંભળાયો નહીં. ફરી પ્રયાસ કરો.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "તમારી થાપ સંભળાઈ નહીં. જોરથી વગાડો અથવા મેટ્રોનોમનો અવાજ ઓછો કરો.",
+"De media vas a tiempo.": "સરેરાશ તમે લયમાં છો.",
+"De media vas {0} ms adelantado.": "સરેરાશ તમે {0} ms આગળ છો.",
+"De media vas {0} ms retrasado.": "સરેરાશ તમે {0} ms પાછળ છો.",
+"Pero vas irregular.": "પણ તમે એકસરખું નથી વગાડતા.",
+"Donde más te adelantas": "જ્યાં તમે સૌથી વધુ ઉતાવળ કરો છો",
+"Donde más te retrasas": "જ્યાં તમે સૌથી વધુ પાછળ રહો છો",
+"Golpes": "થાપ",
+"A tiempo": "લયમાં",
+"Adelantados": "આગળ",
+"Retrasados": "પાછળ",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "પંક્તિઓ: બાર. સ્તંભ: તાલ (+ વચ્ચેનો તાલ છે). મિલિસેકન્ડમાં.",
+"Retraso del micrófono medido: {0} ms.": "માપેલો માઇક્રોફોન વિલંબ: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "માઇક્રોફોનમાં મેટ્રોનોમ સંભળાયો નહીં: બ્રાઉઝરે આપેલો વિલંબ વપરાય છે.",
+"Otra vez": "ફરીથી"
+});

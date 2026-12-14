@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "خپل ریتم وګورئ",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "له میترونوم سره لاسونه وټکوئ یا کاخون وغږوئ، دا به هر ګوزار کې درته ووايي چې مخکې یاست که وروسته.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "لومړی د شمېرنې یو بار غږېږي: لا مه غږوئ، دا د مایکروفون ځنډ اندازه کوي. د بلوتوث هیډفون مه کاروئ.",
+"Compases": "بارونه",
+"Empezar": "پیل",
+"Cancelar": "لغوه",
+"Compás de entrada: no toques todavía": "د شمېرنې بار: لا مه غږوئ",
+"¡Toca ahora!": "اوس وغږوئ!",
+"Analizando…": "تحلیل روان دی…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "په ثبت کې میترونوم وانه ورېدل شو. بیا هڅه وکړئ.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "ستاسو ګوزارونه وانه ورېدل شول. په زور یې ووهئ یا د میترونوم غږ کم کړئ.",
+"De media vas a tiempo.": "په اوسط ډول تاسو په وخت یاست.",
+"De media vas {0} ms adelantado.": "په اوسط ډول تاسو {0} ms مخکې یاست.",
+"De media vas {0} ms retrasado.": "په اوسط ډول تاسو {0} ms وروسته یاست.",
+"Pero vas irregular.": "خو تاسو منظم نه یاست.",
+"Donde más te adelantas": "چېرته چې تاسو تر ټولو ډېر بیړه کوئ",
+"Donde más te retrasas": "چېرته چې تاسو تر ټولو ډېر ځنډېږئ",
+"Golpes": "ګوزارونه",
+"A tiempo": "په وخت",
+"Adelantados": "مخکې",
+"Retrasados": "وروسته",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "قطارونه: بارونه. ستنې: ضربې (+ منځنۍ ضربه ده). په ملي ثانیو کې.",
+"Retraso del micrófono medido: {0} ms.": "اندازه شوی د مایکروفون ځنډ: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "په مایکروفون کې میترونوم وانه ورېدل شو: د براوزر ځنډ کارول کېږي.",
+"Otra vez": "بیا"
+});

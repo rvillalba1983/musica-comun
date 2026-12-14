@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Sprawdź swoje tempo",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Graj klaskanie lub cajón z metronomem, a powie ci, uderzenie po uderzeniu, czy jesteś za wcześnie, czy za późno.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "Najpierw brzmi takt wejściowy: jeszcze nie graj, służy do zmierzenia opóźnienia mikrofonu. Unikaj słuchawek Bluetooth.",
+"Compases": "Takty",
+"Empezar": "Start",
+"Cancelar": "Anuluj",
+"Compás de entrada: no toques todavía": "Takt wejściowy: jeszcze nie graj",
+"¡Toca ahora!": "Graj teraz!",
+"Analizando…": "Analizuję…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "W nagraniu nie słychać metronomu. Spróbuj ponownie.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Nie słychać twoich uderzeń. Graj głośniej albo ścisz metronom.",
+"De media vas a tiempo.": "Średnio grasz równo z tempem.",
+"De media vas {0} ms adelantado.": "Średnio jesteś {0} ms za wcześnie.",
+"De media vas {0} ms retrasado.": "Średnio jesteś {0} ms za późno.",
+"Pero vas irregular.": "Ale grasz nierówno.",
+"Donde más te adelantas": "Gdzie najbardziej się śpieszysz",
+"Donde más te retrasas": "Gdzie najbardziej się spóźniasz",
+"Golpes": "Uderzenia",
+"A tiempo": "Równo",
+"Adelantados": "Za wcześnie",
+"Retrasados": "Za późno",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Wiersze: takty. Kolumny: miary (+ to przedtakt/offbeat). W milisekundach.",
+"Retraso del micrófono medido: {0} ms.": "Zmierzone opóźnienie mikrofonu: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "Metronomu nie słychać w mikrofonie: używane jest opóźnienie podane przez przeglądarkę.",
+"Otra vez": "Jeszcze raz"
+});

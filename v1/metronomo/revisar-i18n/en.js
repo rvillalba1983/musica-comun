@@ -1,0 +1,28 @@
+// Textos de revisar.js en este idioma
+window.I18N && I18N.add({
+"Revisa tu compás": "Check your timing",
+"Toca palmas o cajón con el metrónomo y te dice, golpe a golpe, si vas adelantado o retrasado.": "Play claps or cajón with the metronome and it tells you, beat by beat, whether you are early or late.",
+"Antes suena un compás de entrada: no toques aún, sirve para medir el retraso del micrófono. Evita los auriculares Bluetooth.": "First a count-in bar plays: don't play yet, it measures the microphone delay. Avoid Bluetooth headphones.",
+"Compases": "Bars",
+"Empezar": "Start",
+"Cancelar": "Cancel",
+"Compás de entrada: no toques todavía": "Count-in bar: don't play yet",
+"¡Toca ahora!": "Play now!",
+"Analizando…": "Analysing…",
+"No se oyó el metrónomo en la grabación. Prueba otra vez.": "The metronome was not heard in the recording. Try again.",
+"No se oyeron tus golpes. Toca más fuerte o baja el volumen del metrónomo.": "Your hits were not heard. Play louder or turn the metronome down.",
+"De media vas a tiempo.": "On average you are on time.",
+"De media vas {0} ms adelantado.": "On average you are {0} ms early.",
+"De media vas {0} ms retrasado.": "On average you are {0} ms late.",
+"Pero vas irregular.": "But you are uneven.",
+"Donde más te adelantas": "Where you rush the most",
+"Donde más te retrasas": "Where you drag the most",
+"Golpes": "Hits",
+"A tiempo": "On time",
+"Adelantados": "Early",
+"Retrasados": "Late",
+"Filas: compases. Columnas: tiempos (+ es el contratiempo). En milisegundos.": "Rows: bars. Columns: beats (+ is the offbeat). In milliseconds.",
+"Retraso del micrófono medido: {0} ms.": "Measured microphone delay: {0} ms.",
+"No se oyó el metrónomo por el micrófono: se usa el retraso que da el navegador.": "The metronome was not heard through the microphone: the browser's delay is used.",
+"Otra vez": "Again"
+});
