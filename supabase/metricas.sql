@@ -98,9 +98,9 @@ begin
     from base group by grouping sets ((app), ())
   ),
   herramientas as (
-    select app, herramienta,
+    select case when grouping(app) = 1 then '*' else app end as app, herramienta,
            count(distinct visitante) as usuarios, sum(usos) as usos, sum(segundos) as segundos
-    from base where herramienta <> '' group by app, herramienta
+    from base where herramienta <> '' group by grouping sets ((app, herramienta), (herramienta))
   )
   select jsonb_build_object(
     'desde', p_desde, 'hasta', p_hasta, 'por', p_por,

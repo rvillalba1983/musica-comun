@@ -91,7 +91,8 @@
     ultimoToque = Date.now();
     if (!e || !e.target || e.target.nodeType !== 1) return;
     ponerZona(zonaDe(e.target));
-    if (e.type === 'click') {
+    // Botones: al pulsar (algunos cancelan el click) o con el teclado (click sin pulsación)
+    if (e.type === 'pointerdown' || (e.type === 'click' && e.detail === 0)) {
       const c = e.target.closest('button[id],a[id],input[id],select[id],[role="button"][id]');
       if (c) API.uso(c.id);
     }

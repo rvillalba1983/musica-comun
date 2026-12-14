@@ -40,7 +40,7 @@ select{border:1px solid var(--linea);border-radius:999px;background:var(--carta)
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{fill:var(--polvo);font-size:11px}
 .rejilla line{stroke:var(--linea)}
-.barra{fill:var(--serie)}
+.barra{fill:var(--serie);pointer-events:none}
 .zona-toque{fill:transparent;cursor:default}
 .zona-toque:hover+.barra,.barra.encima{opacity:.75}
 .globo{position:absolute;pointer-events:none;background:var(--tinta);color:var(--papel);border-radius:8px;padding:6px 9px;font-size:.85rem;white-space:nowrap;transform:translate(-50%,-110%);display:none}
@@ -119,7 +119,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   'use strict';
   const SB_URL = 'https://dfxnudfolvtlbkoypxav.supabase.co';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmeG51ZGZvbHZ0bGJrb3lweGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTk0NDAsImV4cCI6MjEwODUzNTQ0MH0.hdorCO3yrXRBRZ-B-P_caZwDVW1gW1-5QJ0a7C_rvig';
-  const INICIO = '2026-12-01';   // antes no se medía
+  const INICIO = '2026-12-14';   // antes no se medía
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -211,6 +211,10 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   // ---------- datos ----------
   let periodo = '30', medida = 'usuarios', app = '*', datos = null;
   function rango() {
+    const [a, b, c] = rango0();
+    return [a < INICIO ? INICIO : a, b, c];   // antes de empezar a medir no hay nada que dibujar
+  }
+  function rango0() {
     const hoy = new Date(), d = new Date(hoy);
     if (periodo === 'hoy') return [iso(hoy), iso(hoy), 'dia'];
     if (periodo === '7' || periodo === '30') { d.setDate(d.getDate() - (+periodo - 1)); return [iso(d), iso(hoy), 'dia']; }
@@ -318,12 +322,8 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
 
   function herramientas() {
     $('tHerr').textContent = 'Herramientas' + (app === '*' ? ' (todas las apps)' : ' de ' + nombreApp(app));
-    // Con «todas», se suman las de todas las apps (los usuarios pueden repetirse entre apps)
-    const juntas = new Map();
-    datos.herramientas.filter(h => app === '*' || h.app === app).forEach(h => {
-      const k = h.herramienta, j = juntas.get(k) || { herramienta: k, usuarios: 0, usos: 0, segundos: 0 };
-      j.usuarios += h.usuarios; j.usos += h.usos; j.segundos += h.segundos; juntas.set(k, j);
-    });
+    // app '*' = la misma herramienta sumada en todas las apps (usuarios sin repetir)
+    const juntas = new Map(datos.herramientas.filter(h => h.app === app).map(h => [h.herramienta, h]));
     let html = '';
     GRUPOS.forEach(([pre, titulo, sub, nombre]) => {
       const filas = [...juntas.values()].filter(h => h.herramienta.startsWith(pre));

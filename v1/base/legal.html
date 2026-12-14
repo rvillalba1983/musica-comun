@@ -155,7 +155,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 </ul>
 <p>They are kept in your browser's storage so the app works and remembers your preferences, also offline. We use no advertising cookies and no third-party analytics tools. You can delete everything from your browser settings. If you share or download a recording, you decide where it goes.</p>
 
-<h3>Usage statistics</h3>
+<h3 data-ancla="#estadisticas">Usage statistics</h3>
 <p>To know how many people use the apps and which parts help most, each app counts anonymously:</p>
 <ul>
 <li>A random number created in your browser and replaced by a new one every 13 months. It is not linked to your name, email or Google account, and is not used on any other website.</li>
@@ -260,6 +260,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
   if (location.hash && document.documentElement.lang === 'en') {
     var ids = { '#privacidad': 0, '#aviso': 1, '#terminos': 2 }, i = ids[location.hash];
     if (i != null) { var h = document.querySelectorAll('[data-l=en] h2')[i]; if (h) h.scrollIntoView(); }
+    var a = document.querySelector('[data-l=en] [data-ancla="' + location.hash + '"]'); if (a) a.scrollIntoView();
   }
 </script>
 </body>
