@@ -35,6 +35,8 @@
     if (ref) { ref.after(b); b.after(mis); } else { zona.appendChild(b); zona.appendChild(mis); }
 
     let rec = null, arrancado = false, reloj = 0, ocupado = false;
+    // Todo lo que suena: Motor.salida (motor.js nuevo) o la salida general de los sonidos (antes del refuerzo)
+    const fuente = () => Motor.salida || (window.FlamencoSonidos.destino && window.FlamencoSonidos.destino());
     const reposo = () => { b.classList.remove('grabando'); b.innerHTML = '<span class="punto">●</span> '; b.append(tr('Grabar')); b.setAttribute('aria-pressed', 'false'); };
     reposo();
 
@@ -48,13 +50,18 @@
     async function empezar() {
       ocupado = true;
       b.textContent = '⏺ ' + tr('Pidiendo el micrófono…');
+      const yaSonaba = Motor.estado().sonando;
       try {
-        const listo = Motor.preparar();             // dentro del toque
+        // Dentro del toque. Con un motor.js anterior (aún en la caché del navegador) no hay preparar():
+        // se arranca el metrónomo ya, que crea el audio igual.
+        const listo = Motor.preparar ? Motor.preparar()
+          : Motor.ctx ? Motor.ctx.resume() : Motor.start();
         const flujo = await G.microfono();
         await listo;
-        rec = await G.grabar({ ctx: Motor.ctx, fuente: Motor.salida, flujo, maxSeg: 600, alLimite: () => parar() });
+        rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: 600, alLimite: () => parar() });
       } catch (e) {
         ocupado = false; reposo();
+        if (!yaSonaba && Motor.estado().sonando) Motor.stop();
         alert((e && e.message) || e);
         return;
       }
@@ -62,8 +69,8 @@
       b.classList.add('grabando'); b.setAttribute('aria-pressed', 'true');
       b.textContent = '■ 0:00';
       reloj = setInterval(() => { if (rec) b.textContent = '■ ' + G.mmss(rec.segundos()); }, 250);
-      arrancado = !Motor.estado().sonando;
-      if (arrancado) await Motor.start();
+      arrancado = !yaSonaba;
+      if (!Motor.estado().sonando) await Motor.start();
     }
 
     async function parar() {
@@ -90,7 +97,7 @@
       document.body.appendChild(d);
       d.addEventListener('close', () => { G.callar(); d.remove(); });
       G.lista(d.querySelector('div'), {
-        ctx: () => { if (Motor.estado().sonando) Motor.stop(); Motor.preparar(); return Motor.ctx; },
+        ctx: () => { if (Motor.estado().sonando) Motor.stop(); if (Motor.preparar) Motor.preparar(); return Motor.ctx || undefined; },
         texto: (App.nombre || '') + ' · ' + location.origin + location.pathname
       });
       d.showModal ? d.showModal() : d.setAttribute('open', '');
