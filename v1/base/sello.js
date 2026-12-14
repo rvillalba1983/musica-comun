@@ -10,7 +10,7 @@
  *    un toque o una tecla la quita. ?sello=1 la fuerza; ?sello=0 la salta.
  * 2. Pie: un sello pequeño con «Creada por Lito» y enlaces a las demás apps de Lito con su icono
  *    (img/iconos/icono-192.png de cada app; lista APPS, común a todas: una app nueva se añade solo aquí)
- *    y el enlace «Créditos», al final del <footer> de la página (siempre).
+ *    y los enlaces «Créditos» y «Privacidad y aviso legal», al final del <footer> de la página (siempre).
  * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
@@ -36,19 +36,42 @@
     no: 'Laget av {n}', el: 'Δημιουργία: {n}', cs: 'Vytvořil {n}', hu: 'Készítette: {n}',
     ro: 'Creată de {n}', he: 'נוצר על ידי {n}'
   };
-  // «Créditos» en los 62 idiomas
-  const CREDITOS = {
-    es: 'Créditos', am: 'ምስጋና', ar: 'الشكر والتراخيص', az: 'Təşəkkürlər', bho: 'श्रेय', bn: 'কৃতজ্ঞতা',
-    ca: 'Crèdits', ceb: 'Mga kredito', cs: 'Poděkování a licence', da: 'Kreditering', de: 'Credits',
-    el: 'Συντελεστές', en: 'Credits', eu: 'Kredituak', fa: 'دست‌اندرکاران', fi: 'Tekijät', fr: 'Crédits',
-    gl: 'Créditos', gu: 'શ્રેય', ha: 'Godiya', he: 'קרדיטים', hi: 'श्रेय', hu: 'Közreműködők', id: 'Kredit',
-    ig: 'Ekele', it: 'Crediti', ja: 'クレジット', jv: 'Kredit', kn: 'ಕೃತಜ್ಞತೆಗಳು', ko: '크레딧', mai: 'श्रेय',
-    ml: 'കടപ്പാട്', mr: 'श्रेय', ms: 'Kredit', my: 'ကျေးဇူးတင်လွှာ', ne: 'श्रेय', nl: 'Credits',
-    no: 'Kreditering', or: 'ଶ୍ରେୟ', pa: 'ਸਿਹਰਾ', pl: 'Twórcy i licencje', ps: 'کرېډټونه', pt: 'Créditos',
-    ro: 'Credite', ru: 'Авторы и лицензии', sd: 'ڪريڊٽس', su: 'Kredit', sv: 'Medverkande', sw: 'Shukrani',
-    ta: 'நன்றிகள்', te: 'క్రెడిట్స్', th: 'เครดิต', tl: 'Mga kredito', tr: 'Emeği geçenler',
-    uk: 'Автори та ліцензії', ur: 'کریڈٹس', uz: 'Mualliflar', vi: 'Ghi công', yo: 'Ìmoore', zh: '致谢',
-    'zh-TW': '致謝', zu: 'Ukubonga'
+  // [«Créditos», «Privacidad y aviso legal»] en los 62 idiomas
+  const PIE = {
+    es: ['Créditos', 'Privacidad y aviso legal'], am: ['ምስጋና', 'ግላዊነት እና ሕጋዊ ማስታወቂያ'],
+    ar: ['الشكر والتراخيص', 'الخصوصية والإشعار القانوني'], az: ['Təşəkkürlər', 'Məxfilik və hüquqi bildiriş'],
+    bho: ['श्रेय', 'गोपनीयता आ कानूनी सूचना'], bn: ['কৃতজ্ঞতা', 'গোপনীয়তা ও আইনি বিজ্ঞপ্তি'],
+    ca: ['Crèdits', 'Privacitat i avís legal'], ceb: ['Mga kredito', 'Privacy ug legal nga pahibalo'],
+    cs: ['Poděkování a licence', 'Soukromí a právní upozornění'],
+    da: ['Kreditering', 'Privatliv og juridisk meddelelse'], de: ['Credits', 'Datenschutz und Impressum'],
+    el: ['Συντελεστές', 'Απόρρητο και νομική σημείωση'], en: ['Credits', 'Privacy and legal notice'],
+    eu: ['Kredituak', 'Pribatutasuna eta lege-oharra'], fa: ['دست‌اندرکاران', 'حریم خصوصی و اطلاعیهٔ حقوقی'],
+    fi: ['Tekijät', 'Tietosuoja ja oikeudelliset tiedot'],
+    fr: ['Crédits', 'Confidentialité et mentions légales'], gl: ['Créditos', 'Privacidade e aviso legal'],
+    gu: ['શ્રેય', 'ગોપનીયતા અને કાનૂની સૂચના'], ha: ['Godiya', 'Sirri da sanarwar doka'],
+    he: ['קרדיטים', 'פרטיות והודעה משפטית'], hi: ['श्रेय', 'गोपनीयता और कानूनी सूचना'],
+    hu: ['Közreműködők', 'Adatvédelem és jogi nyilatkozat'], id: ['Kredit', 'Privasi dan pemberitahuan hukum'],
+    ig: ['Ekele', 'Nzuzo na ọkwa iwu'], it: ['Crediti', 'Privacy e note legali'], ja: ['クレジット', 'プライバシーと法的通知'],
+    jv: ['Kredit', 'Privasi lan pemberitahuan hukum'], kn: ['ಕೃತಜ್ಞತೆಗಳು', 'ಗೌಪ್ಯತೆ ಮತ್ತು ಕಾನೂನು ಸೂಚನೆ'],
+    ko: ['크레딧', '개인정보 및 법적 고지'], mai: ['श्रेय', 'गोपनीयता आ कानूनी सूचना'],
+    ml: ['കടപ്പാട്', 'സ്വകാര്യതയും നിയമ അറിയിപ്പും'], mr: ['श्रेय', 'गोपनीयता आणि कायदेशीर सूचना'],
+    ms: ['Kredit', 'Privasi dan notis undang-undang'],
+    my: ['ကျေးဇူးတင်လွှာ', 'ကိုယ်ရေးအချက်အလက်နှင့် ဥပဒေဆိုင်ရာ အသိပေးချက်'],
+    ne: ['श्रेय', 'गोपनीयता र कानुनी सूचना'], nl: ['Credits', 'Privacy en juridische kennisgeving'],
+    no: ['Kreditering', 'Personvern og juridisk informasjon'], or: ['ଶ୍ରେୟ', 'ଗୋପନୀୟତା ଓ ଆଇନଗତ ସୂଚନା'],
+    pa: ['ਸਿਹਰਾ', 'ਪਰਦੇਦਾਰੀ ਅਤੇ ਕਾਨੂੰਨੀ ਨੋਟਿਸ'], pl: ['Twórcy i licencje', 'Prywatność i nota prawna'],
+    ps: ['کرېډټونه', 'محرمیت او قانوني خبرتیا'], pt: ['Créditos', 'Privacidade e aviso legal'],
+    ro: ['Credite', 'Confidențialitate și aviz juridic'],
+    ru: ['Авторы и лицензии', 'Конфиденциальность и правовая информация'],
+    sd: ['ڪريڊٽس', 'رازداري ۽ قانوني نوٽيس'], su: ['Kredit', 'Privasi sareng béwara hukum'],
+    sv: ['Medverkande', 'Integritet och juridisk information'],
+    sw: ['Shukrani', 'Faragha na ilani ya kisheria'], ta: ['நன்றிகள்', 'தனியுரிமை மற்றும் சட்ட அறிவிப்பு'],
+    te: ['క్రెడిట్స్', 'గోప్యత మరియు చట్టపరమైన నోటీసు'], th: ['เครดิต', 'ความเป็นส่วนตัวและประกาศทางกฎหมาย'],
+    tl: ['Mga kredito', 'Privacy at legal na abiso'], tr: ['Emeği geçenler', 'Gizlilik ve yasal uyarı'],
+    uk: ['Автори та ліцензії', 'Конфіденційність і правова інформація'],
+    ur: ['کریڈٹس', 'رازداری اور قانونی نوٹس'], uz: ['Mualliflar', 'Maxfiylik va huquqiy ma’lumot'],
+    vi: ['Ghi công', 'Quyền riêng tư và thông báo pháp lý'], yo: ['Ìmoore', 'Àṣírí àti àkíyèsí òfin'],
+    zh: ['致谢', '隐私与法律声明'], 'zh-TW': ['致謝', '隱私與法律聲明'], zu: ['Ukubonga', 'Ubumfihlo nesaziso somthetho']
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -248,8 +271,12 @@
     // Créditos: todo lo que usa la app (creditos.js, se carga al abrirlo)
     const c = document.createElement('p');
     c.className = 'sello-creditos';
-    c.innerHTML = '<a href="#creditos"></a>';
-    c.firstChild.textContent = CREDITOS[lang] || CREDITOS.es;
+    // y la página legal común (legal.html, en español o inglés según el idioma)
+    const txt = PIE[lang] || PIE.es;
+    c.innerHTML = '<a href="#creditos"></a> · <a></a>';
+    c.firstChild.textContent = txt[0];
+    c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
+    c.lastChild.textContent = txt[1];
     caja.appendChild(c);
     sitio.appendChild(caja);
   }
