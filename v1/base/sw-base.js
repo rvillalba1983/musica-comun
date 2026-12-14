@@ -96,7 +96,8 @@ async function primeroCache(req, nombre) {
 async function cacheYRefresca(req, nombre) {
   const c = await caches.open(nombre);
   const h = await c.match(req);
-  const red = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => h);
+  // no-cache: pregunta al servidor (sin esperar los 10 min de caché de GitHub Pages) para que el arreglo llegue en la siguiente visita
+  const red = fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => h);
   return h || red;
 }
 
