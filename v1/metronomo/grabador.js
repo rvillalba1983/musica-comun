@@ -259,6 +259,12 @@
   // ---------- Escuchar ----------
   let ctxEscucha = null;
   function escuchar(j) {
+    if (j.sintetico) {                 // sonido de serie hecho por síntesis: lo toca sonidos.js
+      const Mo = window.FlamencoMotor;
+      if (Mo && Mo.preparar) Mo.preparar();
+      S.probarDeSerie(j.instrumento);
+      return;
+    }
     ctxEscucha = ctxEscucha || new (window.AudioContext || window.webkitAudioContext)();
     ctxEscucha.resume();
     const b = ctxEscucha.createBuffer(1, j.pcm.length, j.sr);
@@ -339,7 +345,12 @@
   function serieDe(inst) {
     if (serieCache[inst]) return serieCache[inst];
     const R = window.FlamencoSonidosReales, lista = R && R.sonidos && R.sonidos[inst];
-    if (!lista) return [];
+    if (!lista) {
+      // Sin grabación de serie suena la síntesis: también se puede escuchar (si sonidos.js lo permite)
+      if (inst === 'jaleo' || typeof S.probarDeSerie !== 'function') return [];
+      const c = S.CATALOGO.find(x => x.id === inst);
+      return (serieCache[inst] = [{ serie: true, sintetico: true, instrumento: inst, texto: 'Sonido de serie', largo: (c && c.largo) || 0.2 }]);
+    }
     return (serieCache[inst] = lista.map((b64, k) => {
       const bin = atob(b64), n = bin.length, pcm = new Float32Array(n);
       for (let i = 0; i < n; i++) {
@@ -353,7 +364,7 @@
   function fila(j, quitar) {
     const li = document.createElement('li');
     if (j.serie) li.className = 'serie';
-    const dur = (j.pcm.length / j.sr).toFixed(j.pcm.length / j.sr < 1 ? 2 : 1);
+    const seg = j.sintetico ? j.largo : j.pcm.length / j.sr, dur = seg.toFixed(seg < 1 ? 2 : 1);
     const palos = j.instrumento === 'jaleo' ? PALOS_DE(j.texto) : '';
     const donde = j.serie ? 'viene con la web' : deQuien(j);
     li.innerHTML = `<button class="oir" title="Escuchar">▶</button>
