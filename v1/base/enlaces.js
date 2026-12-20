@@ -13,6 +13,14 @@
  *   encajarBpm(bpm, min, max)      mitad o doble hasta caer en [min, max] (el error típico al contar)
  *   menuMetronomos(boton, bpm)     menú junto al botón para elegir metrónomo; bpm: número o función
  *   aviso(texto)                   aviso corto abajo de la pantalla
+ *   empaquetar(obj)  -> Promise<texto>   datos dentro de un enlace (JSON comprimido, base64url; 20-dic)
+ *   desempaquetar(texto) -> Promise<obj>
+ *   leerAncla(clave)               lee #clave=… de la dirección y lo quita
+ *   compartirEnlace(dir, titulo)   en el móvil, Compartir (WhatsApp…); en el ordenador, lo copia
+ *
+ * Lito, 20-dic: «Compartir enlace» en todas las apps. Los metrónomos mandan «lo que suena ahora»
+ * (#c= con palo/estilo, marcaje, tempo y, si es un marcaje propio guardado en el navegador, el marcaje
+ * entero); Directo manda una canción o un concierto (#d=). Solo datos: el audio nunca va en un enlace.
  *
  * Al cargar en un metrónomo (página con #bpm y FlamencoMotor): si llega ?bpm=, pone ese tempo, llevado
  * a la mitad o al doble si hace falta para que encaje en el palo o estilo, y lo avisa.
@@ -141,6 +149,108 @@
     const primero = menu.querySelector('a'); if (primero) primero.focus({ preventScroll: true });
   }
 
+  // ---------- datos dentro del enlace ----------
+  function b64url(bytes) {
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function deB64url(t) {
+    const s = atob(t.replace(/-/g, '+').replace(/_/g, '/'));
+    const b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  async function pasar(bytes, flujo) {
+    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(flujo)).arrayBuffer());
+  }
+  // 'z' + deflate (CompressionStream) o 'j' + JSON tal cual si el navegador no sabe comprimir
+  async function empaquetar(obj) {
+    const json = new TextEncoder().encode(JSON.stringify(obj));
+    if (window.CompressionStream) { try { return 'z' + b64url(await pasar(json, new CompressionStream('deflate-raw'))); } catch (e) {} }
+    return 'j' + b64url(json);
+  }
+  async function desempaquetar(t) {
+    t = String(t || '');
+    const tipo = t.charAt(0), b = deB64url(t.slice(1));
+    const bytes = tipo === 'z' ? await pasar(b, new DecompressionStream('deflate-raw')) : tipo === 'j' ? b : null;
+    if (!bytes) throw new Error('enlace');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function leerAncla(clave) {
+    const m = location.hash.match(new RegExp('(?:^#|&)' + clave + '=([^&]*)'));
+    if (!m) return null;
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    return decodeURIComponent(m[1]);
+  }
+  async function compartirEnlace(direccion, titulo) {
+    const u = new URL(direccion, location.href).href;
+    const tactil = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (navigator.share && tactil) {
+      try { await navigator.share({ title: titulo || document.title, url: u }); return 'compartido'; }
+      catch (e) { if (e && e.name === 'AbortError') return 'cancelado'; }
+    }
+    try { await navigator.clipboard.writeText(u); aviso(tr('Enlace copiado: pégalo donde quieras')); return 'copiado'; }
+    catch (e) { aviso(u, 15000); return 'mostrado'; }
+  }
+  const roto = () => aviso(tr('Este enlace está incompleto o roto.'));
+
+  // ---------- metrónomos: compartir y recibir «lo que suena ahora» ----------
+  const esMetronomo = () => document.getElementById('bpm') && window.FlamencoMotor && window.FlamencoApp && window.FlamencoMarcajes;
+  function nombreMarcaje(p, id) {
+    const m = (window.FlamencoMarcajes[p] || []).find(x => x.id === id);
+    return m ? tr(m.nombre) : '';
+  }
+  function botonCompartir() {
+    if (!esMetronomo() || document.getElementById('compartirCompas')) return;
+    const ref = document.getElementById('revisarCompas') || document.getElementById('misGrabaciones') || document.getElementById('contarVoz');
+    if (!ref) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'conmutar'; b.id = 'compartirCompas';
+    b.textContent = '🔗 ' + tr('Compartir enlace');
+    b.title = tr('Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual');
+    ref.after(b);
+    b.addEventListener('click', async () => {
+      const e = window.FlamencoMotor.estado(), P = window.MarcajesPropios;
+      const d = { p: e.palo, m: e.marcaje, b: Math.round(+document.getElementById('bpm').value || e.bpm || 0) };
+      const propio = P && P.buscar ? P.buscar(e.marcaje) : null;
+      // un marcaje propio que solo está en este navegador viaja entero (los de la web ya los ve todo el mundo)
+      if (propio && propio.origen !== 'web' && P.limpio) { const x = P.limpio(propio); if (x) { delete x.autor; delete x.autorNombre; d.d = x; } }
+      const app = location.pathname.split('/').filter(Boolean)[0] || '';
+      const info = window.FlamencoMarcajes.info && window.FlamencoMarcajes.info[e.palo];
+      const titulo = [info && info.nombre ? tr(info.nombre) : '', nombreMarcaje(e.palo, e.marcaje), d.b + ' BPM'].filter(Boolean).join(' · ');
+      compartirEnlace(url(app, {}, 'c=' + await empaquetar(d)), titulo);
+    });
+  }
+  async function compasRecibido() {
+    if (!esMetronomo()) return;
+    const t = leerAncla('c');
+    if (!t) return;
+    let d;
+    try { d = await desempaquetar(t); } catch (e) { roto(); return; }
+    const M = window.FlamencoMarcajes, P = window.MarcajesPropios;
+    if (!d || !M[d.p]) { roto(); return; }
+    if (d.d && P && P.guardarLocal && !(P.buscar && P.buscar(d.d.id))) { try { P.guardarLocal(Object.assign({}, d.d, { palo: d.p })); } catch (e) {} }
+    const hay = () => M[d.p].some(x => x.id === d.m);
+    // los marcajes de la web (Supabase) llegan un poco después de cargar la página
+    if (!hay()) await new Promise(ok => {
+      const f = () => { if (hay()) fin(); };
+      const fin = () => { removeEventListener('flamenco:marcajes', f); clearTimeout(tt); ok(); };
+      addEventListener('flamenco:marcajes', f);
+      const tt = setTimeout(fin, 8000);
+    });
+    const id = hay() ? d.m : (M[d.p][0] && M[d.p][0].id);
+    if (!id) { roto(); return; }
+    window.FlamencoApp.elegirMarcaje(d.p, id);
+    const rango = document.getElementById('bpm');
+    if (d.b >= 20 && d.b <= 400) {
+      rango.value = Math.round(Math.max(+rango.min || 1, Math.min(+rango.max || 999, d.b)));
+      rango.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const info = M.info && M.info[d.p];
+    aviso(tr('Enlace abierto') + ': ' + [info && info.nombre ? tr(info.nombre) : '', nombreMarcaje(d.p, id), rango.value + ' BPM'].filter(Boolean).join(' · '), 6000);
+  }
+
   // ---------- recibir el tempo en un metrónomo ----------
   function tempoRecibido() {
     const rango = document.getElementById('bpm'), Motor = window.FlamencoMotor;
@@ -158,9 +268,16 @@
     const nombre = (info && info.nombre) ? ' · ' + tr(info.nombre) : '';
     aviso(tr('Tempo recibido') + ': ' + v + ' BPM' + nombre + (Math.round(pedido) !== v ? ' (' + tr('la canción va a') + ' ' + Math.round(pedido) + ')' : ''), 6000);
   }
-  function alCargar() { try { tempoRecibido(); } catch (e) { console.warn(e); } }
+  function alCargar() {
+    try { tempoRecibido(); } catch (e) { console.warn(e); }
+    compasRecibido().catch(e => console.warn(e));
+  }
+  // el botón va detrás de Grabar, Mis grabaciones y Revisa tu compás, que se ponen al cargar
+  if (document.readyState === 'complete') setTimeout(botonCompartir, 0);
+  else addEventListener('load', () => setTimeout(botonCompartir, 0), { once: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alCargar, { once: true });
   else setTimeout(alCargar, 0);
 
-  window.Enlaces = { METRONOMOS, url, abrir, recibir, encajarBpm, menuMetronomos, aviso };
+  window.Enlaces = { METRONOMOS, url, abrir, recibir, encajarBpm, menuMetronomos, aviso,
+                     empaquetar, desempaquetar, leerAncla, compartirEnlace };
 })();

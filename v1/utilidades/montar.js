@@ -46,7 +46,7 @@
     const pie = document.getElementById('hermanas');
     if (pie && P.hermanas) P.hermanas.forEach(m => pie.insertAdjacentHTML('beforeend', `<a href="${m.url}" rel="noopener">${m.nombre}</a>`));
 
-    if (location.hash) { const s = document.querySelector(location.hash); if (s) setTimeout(() => s.scrollIntoView(), 50); }
+    if (/^#[\w-]+$/.test(location.hash)) { const s = document.getElementById(location.hash.slice(1)); if (s) setTimeout(() => s.scrollIntoView(), 50); }   // #d=… (enlaces) no es una sección
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();

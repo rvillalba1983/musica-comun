@@ -7,5 +7,11 @@ window.I18N && I18N.add({
 "Aún no hay tempo para llevar.": "Ayikho ithempo okumele ithathwe okwamanje.",
 "Se abre en otra pestaña con este tempo": "Ivuleka kwenye ithebhu ngale thempo",
 "Tempo recibido": "Ithempo itholakele",
-"la canción va a": "ingoma iku"
+"la canción va a": "ingoma iku",
+"Enlace copiado: pégalo donde quieras": "Isixhumanisi sikopishiwe: sinamathisele noma yikuphi",
+"Practicar con metrónomo": "Zijwayeze ngemethronomu",
+"Compartir enlace": "Yabelana ngesixhumanisi",
+"Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Thumela isixhumanisi salokho okudlalayo manje: noma ubani osivulayo uzothola okufanayo",
+"Este enlace está incompleto o roto.": "Lesi sixhumanisi asiphelele noma siphukile.",
+"Enlace abierto": "Isixhumanisi sivuliwe"
 });
