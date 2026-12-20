@@ -51,4 +51,5 @@ jobs:
           if ls tests test 2>/dev/null | grep -q .; then pip install pytest && pytest; fi
       - name: Godot
         if: contains(steps.tec.outputs.tec, 'godot')
-        run: echo "Godot detectado: añade aquí la exportación/headless tests de tu proyecto (ver docs/INSTALLATION.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Godot detectado: añade aquí la exportación/headless tests de tu proyecto (ver docs/INSTALLATION.md)." >> "$GITHUB_STEP_SUMMARY"
