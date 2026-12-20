@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Ndekọ",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Jiri igwe okwu dekọọ ma ọ bụ n'elu ihe ị dekọrọ na metronomes, wee kesaa ya.",
 "Máximo 10 minutos por grabación": "Opekempe nkeji 10 maka ndekọ ọ bụla",
-"Queda medio minuto": "Ọkara nkeji fọdụrụ"
+"Queda medio minuto": "Ọkara nkeji fọdụrụ",
+"Mezclar la pista digital limpia": "Gwakọta egwu dijitalụ dị ọcha",
+"Quitar del micro el clic del altavoz": "Wepụ ụda ọkụ ihe mgbasa ụda na mikrofon",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Achọghị ya na headphone. Na-enweghị ha, ọ na-ewepụ ihe mikrofon nụrụ site na ihe mgbasa ụda.",
+"Limpiando el eco del altavoz…": "Na-asachapụ mkpọtụ ihe mgbasa ụda…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ọ ka mma na headphone: na-enweghị ha mikrofon na-anụkwa ụda ọkụ ihe mgbasa ụda."
 });

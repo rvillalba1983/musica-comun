@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Gravacións",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Grava co micrófono ou encima do que gravaches nos metrónomos e compárteo.",
 "Máximo 10 minutos por grabación": "Máximo 10 minutos por gravación",
-"Queda medio minuto": "Queda medio minuto"
+"Queda medio minuto": "Queda medio minuto",
+"Mezclar la pista digital limpia": "Mesturar a pista dixital limpa",
+"Quitar del micro el clic del altavoz": "Quitar do micro o clic do altofalante",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Con auriculares non fai falta. Sen eles, quita o que o micro oíu do altofalante.",
+"Limpiando el eco del altavoz…": "Limpando o eco do altofalante…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mellor con auriculares: sen eles, o micro oe tamén o clic do altofalante."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Записи",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Записуйте за допомогою мікрофона або поверх того, що ви записали в метрономах, і поділіться цим.",
 "Máximo 10 minutos por grabación": "Не більше 10 хвилин на запис",
-"Queda medio minuto": "Залишилося пів хвилини"
+"Queda medio minuto": "Залишилося пів хвилини",
+"Mezclar la pista digital limpia": "Підмішати чисту цифрову доріжку",
+"Quitar del micro el clic del altavoz": "Прибрати з мікрофона клацання динаміка",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "З навушниками не потрібно. Без них прибирає те, що мікрофон почув із динаміка.",
+"Limpiando el eco del altavoz…": "Прибираємо відлуння динаміка…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Краще в навушниках: без них мікрофон чує й клацання з динаміка."
 });

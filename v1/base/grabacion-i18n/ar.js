@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "التسجيلات",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "قم بالتسجيل باستخدام الميكروفون أو فوق ما قمت بتسجيله في بندول الإيقاع، وشاركه.",
 "Máximo 10 minutos por grabación": "الحد الأقصى 10 دقائق لكل تسجيل",
-"Queda medio minuto": "بقي نصف دقيقة"
+"Queda medio minuto": "بقي نصف دقيقة",
+"Mezclar la pista digital limpia": "دمج المسار الرقمي النظيف",
+"Quitar del micro el clic del altavoz": "إزالة نقرة السماعة من الميكروفون",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "لا حاجة إليه مع سماعات الرأس. بدونها يزيل ما سمعه الميكروفون من السماعة.",
+"Limpiando el eco del altavoz…": "جارٍ تنظيف صدى السماعة…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "الأفضل مع سماعات الرأس: بدونها يلتقط الميكروفون نقرة السماعة أيضًا."
 });

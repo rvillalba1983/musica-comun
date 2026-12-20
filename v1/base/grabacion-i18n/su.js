@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Rékaman",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rékam nganggo mikropon atanapi dina luhureun naon anu anjeun rekam dina métronom, teras bagikeun.",
 "Máximo 10 minutos por grabación": "Paling lila 10 menit unggal rekaman",
-"Queda medio minuto": "Kari satengah menit"
+"Queda medio minuto": "Kari satengah menit",
+"Mezclar la pista digital limpia": "Campurkeun trek digital nu bersih",
+"Quitar del micro el clic del altavoz": "Piceun sora klik spiker tina mikropon",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Teu kudu mun maké headphone. Tanpa éta, ngaleungitkeun nu kadéngé ku mikropon ti spiker.",
+"Limpiando el eco del altavoz…": "Ngabersihan gema spiker…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Leuwih alus maké headphone: tanpa éta mikropon ogé ngadéngé klik ti spiker."
 });

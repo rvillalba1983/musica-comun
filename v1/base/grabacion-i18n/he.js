@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "הקלטות",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "הקלט עם המיקרופון או על גבי מה שהקלטת במטרונומים, ושתף אותו.",
 "Máximo 10 minutos por grabación": "עד 10 דקות לכל הקלטה",
-"Queda medio minuto": "נשארה חצי דקה"
+"Queda medio minuto": "נשארה חצי דקה",
+"Mezclar la pista digital limpia": "ערבוב הרצועה הדיגיטלית הנקייה",
+"Quitar del micro el clic del altavoz": "הסרת הקליק של הרמקול מהמיקרופון",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "עם אוזניות אין צורך. בלעדיהן, זה מסיר את מה שהמיקרופון שמע מהרמקול.",
+"Limpiando el eco del altavoz…": "מנקה את ההד של הרמקול…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "עדיף עם אוזניות: בלעדיהן המיקרופון שומע גם את הקליק מהרמקול."
 });

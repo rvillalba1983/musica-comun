@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Înregistrări",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Înregistrați cu microfonul sau peste ceea ce ați înregistrat în metronoame și partajați-l.",
 "Máximo 10 minutos por grabación": "Maximum 10 minute pe înregistrare",
-"Queda medio minuto": "A mai rămas jumătate de minut"
+"Queda medio minuto": "A mai rămas jumătate de minut",
+"Mezclar la pista digital limpia": "Amestecă pista digitală curată",
+"Quitar del micro el clic del altavoz": "Elimină din microfon clicul difuzorului",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Cu căști nu e nevoie. Fără ele, elimină ce a auzit microfonul de la difuzor.",
+"Limpiando el eco del altavoz…": "Se curăță ecoul difuzorului…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mai bine cu căști: fără ele, microfonul aude și clicul difuzorului."
 });

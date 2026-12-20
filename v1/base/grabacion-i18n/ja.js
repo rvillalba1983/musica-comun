@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "録音",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "マイクを使って録音するか、メトロノームで録音したものに重ねて録音し、共有します。",
 "Máximo 10 minutos por grabación": "1回の録音は最大10分",
-"Queda medio minuto": "残り30秒"
+"Queda medio minuto": "残り30秒",
+"Mezclar la pista digital limpia": "クリーンなデジタルトラックを混ぜる",
+"Quitar del micro el clic del altavoz": "マイクからスピーカーのクリック音を除去",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ヘッドホンなら不要です。ヘッドホンがないときは、マイクがスピーカーから拾った音を取り除きます。",
+"Limpiando el eco del altavoz…": "スピーカーのエコーを除去しています…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ヘッドホン推奨：ないとマイクがスピーカーのクリック音も拾います。"
 });

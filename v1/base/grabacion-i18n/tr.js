@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Kayıtlar",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofonla veya metronomlara kaydettiklerinizin üstüne kaydedin ve paylaşın.",
 "Máximo 10 minutos por grabación": "Kayıt başına en fazla 10 dakika",
-"Queda medio minuto": "Yarım dakika kaldı"
+"Queda medio minuto": "Yarım dakika kaldı",
+"Mezclar la pista digital limpia": "Temiz dijital kaydı karıştır",
+"Quitar del micro el clic del altavoz": "Hoparlör tıkını mikrofondan çıkar",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kulaklıkla gerekmez. Kulaklık yoksa mikrofonun hoparlörden duyduğunu çıkarır.",
+"Limpiando el eco del altavoz…": "Hoparlör yankısı temizleniyor…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kulaklıkla daha iyi: kulaklık yoksa mikrofon hoparlörün tıkını da duyar."
 });

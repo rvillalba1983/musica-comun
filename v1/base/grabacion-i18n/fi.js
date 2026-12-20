@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Tallenteet",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nauhoita mikrofonilla tai metronomeihin tallentamasi päälle ja jaa se.",
 "Máximo 10 minutos por grabación": "Enintään 10 minuuttia tallennetta kohden",
-"Queda medio minuto": "Puoli minuuttia jäljellä"
+"Queda medio minuto": "Puoli minuuttia jäljellä",
+"Mezclar la pista digital limpia": "Sekoita puhdas digitaalinen raita mukaan",
+"Quitar del micro el clic del altavoz": "Poista kaiuttimen naksahdus mikistä",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kuulokkeilla ei tarvita. Ilman niitä se poistaa sen, minkä mikrofoni kuuli kaiuttimesta.",
+"Limpiando el eco del altavoz…": "Puhdistetaan kaiuttimen kaikua…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Parempi kuulokkeilla: ilman niitä mikrofoni kuulee myös kaiuttimen naksahdukset."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Bản ghi âm",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ghi âm bằng micrô hoặc trên nội dung bạn đã ghi trong máy đếm nhịp và chia sẻ nó.",
 "Máximo 10 minutos por grabación": "Tối đa 10 phút cho mỗi bản ghi",
-"Queda medio minuto": "Còn nửa phút"
+"Queda medio minuto": "Còn nửa phút",
+"Mezclar la pista digital limpia": "Trộn rãnh kỹ thuật số sạch",
+"Quitar del micro el clic del altavoz": "Xóa tiếng tách của loa khỏi micro",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Không cần khi dùng tai nghe. Nếu không có tai nghe, nó xóa những gì micro nghe được từ loa.",
+"Limpiando el eco del altavoz…": "Đang xóa tiếng vang của loa…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Tốt hơn khi dùng tai nghe: nếu không, micro cũng nghe thấy tiếng tách từ loa."
 });

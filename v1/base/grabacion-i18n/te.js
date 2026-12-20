@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "రికార్డింగ్‌లు",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "మైక్రోఫోన్‌తో లేదా మెట్రోనోమ్‌లలో మీరు రికార్డ్ చేసిన వాటి పైన రికార్డ్ చేయండి మరియు దాన్ని భాగస్వామ్యం చేయండి.",
 "Máximo 10 minutos por grabación": "ప్రతి రికార్డింగ్‌కు గరిష్ఠంగా 10 నిమిషాలు",
-"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది"
+"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది",
+"Mezclar la pista digital limpia": "శుభ్రమైన డిజిటల్ ట్రాక్‌ను కలపండి",
+"Quitar del micro el clic del altavoz": "మైక్ నుండి స్పీకర్ క్లిక్‌ను తొలగించండి",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "హెడ్‌ఫోన్‌తో అవసరం లేదు. లేకపోతే, మైక్ స్పీకర్ నుండి విన్నదాన్ని తొలగిస్తుంది.",
+"Limpiando el eco del altavoz…": "స్పీకర్ ప్రతిధ్వనిని శుభ్రం చేస్తోంది…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "హెడ్‌ఫోన్‌తో మంచిది: లేకపోతే మైక్ స్పీకర్ క్లిక్‌ను కూడా వింటుంది."
 });

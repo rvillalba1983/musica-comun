@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "റെക്കോർഡിംഗുകൾ",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "മെട്രോനോമുകളിൽ നിങ്ങൾ റെക്കോർഡ് ചെയ്‌തതിൻ്റെ മുകളിൽ അല്ലെങ്കിൽ മൈക്രോഫോൺ ഉപയോഗിച്ച് റെക്കോർഡ് ചെയ്യുക, അത് പങ്കിടുക.",
 "Máximo 10 minutos por grabación": "ഓരോ റെക്കോർഡിംഗിനും പരമാവധി 10 മിനിറ്റ്",
-"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി"
+"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി",
+"Mezclar la pista digital limpia": "വൃത്തിയുള്ള ഡിജിറ്റൽ ട്രാക്ക് ചേർക്കുക",
+"Quitar del micro el clic del altavoz": "മൈക്കിൽ നിന്ന് സ്പീക്കർ ക്ലിക്ക് നീക്കുക",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ഹെഡ്‌ഫോൺ ഉണ്ടെങ്കിൽ ആവശ്യമില്ല. ഇല്ലെങ്കിൽ, മൈക്ക് സ്പീക്കറിൽ നിന്ന് കേട്ടത് നീക്കുന്നു.",
+"Limpiando el eco del altavoz…": "സ്പീക്കറിന്റെ പ്രതിധ്വനി വൃത്തിയാക്കുന്നു…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ഹെഡ്‌ഫോണിൽ മികച്ചത്: ഇല്ലെങ്കിൽ മൈക്ക് സ്പീക്കറിന്റെ ക്ലിക്കും കേൾക്കും."
 });

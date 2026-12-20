@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Rekaman",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekam dengan mikrofon atau di atas apa yang Anda rekam di metronom, dan bagikan.",
 "Máximo 10 minutos por grabación": "Maksimal 10 menit per rekaman",
-"Queda medio minuto": "Tinggal setengah menit"
+"Queda medio minuto": "Tinggal setengah menit",
+"Mezclar la pista digital limpia": "Campurkan trek digital yang bersih",
+"Quitar del micro el clic del altavoz": "Hapus bunyi klik speaker dari mikrofon",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Tidak perlu dengan headphone. Tanpa headphone, ini menghapus apa yang didengar mikrofon dari speaker.",
+"Limpiando el eco del altavoz…": "Membersihkan gema speaker…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lebih baik dengan headphone: tanpanya mikrofon juga mendengar klik dari speaker."
 });

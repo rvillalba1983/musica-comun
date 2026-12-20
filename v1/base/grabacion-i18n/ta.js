@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "பதிவுகள்",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "மைக்ரோஃபோன் அல்லது மெட்ரோனோம்களில் நீங்கள் பதிவுசெய்தவற்றின் மேல் பதிவுசெய்து, அதைப் பகிரவும்.",
 "Máximo 10 minutos por grabación": "ஒவ்வொரு பதிவுக்கும் அதிகபட்சம் 10 நிமிடங்கள்",
-"Queda medio minuto": "அரை நிமிடம் உள்ளது"
+"Queda medio minuto": "அரை நிமிடம் உள்ளது",
+"Mezclar la pista digital limpia": "சுத்தமான டிஜிட்டல் டிராக்கை கலக்கவும்",
+"Quitar del micro el clic del altavoz": "மைக்கிலிருந்து ஸ்பீக்கரின் கிளிக்கை நீக்கவும்",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ஹெட்ஃபோனுடன் தேவையில்லை. இல்லாவிட்டால், மைக் ஸ்பீக்கரிலிருந்து கேட்டதை நீக்கும்.",
+"Limpiando el eco del altavoz…": "ஸ்பீக்கரின் எதிரொலி சுத்தம் செய்யப்படுகிறது…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ஹெட்ஃபோனுடன் சிறந்தது: இல்லாவிட்டால் மைக் ஸ்பீக்கரின் கிளிக்கையும் கேட்கும்."
 });

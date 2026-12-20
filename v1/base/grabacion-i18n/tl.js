@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Mga recording",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mag-record gamit ang mikropono o sa itaas ng iyong na-record sa mga metronom, at ibahagi ito.",
 "Máximo 10 minutos por grabación": "Hanggang 10 minuto bawat recording",
-"Queda medio minuto": "Kalahating minuto na lang"
+"Queda medio minuto": "Kalahating minuto na lang",
+"Mezclar la pista digital limpia": "Isama ang malinis na digital track",
+"Quitar del micro el clic del altavoz": "Alisin sa mic ang click ng speaker",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Hindi kailangan kapag may headphones. Kung wala, inaalis nito ang narinig ng mic mula sa speaker.",
+"Limpiando el eco del altavoz…": "Nililinis ang echo ng speaker…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mas maganda kapag may headphones: kung wala, naririnig din ng mic ang click ng speaker."
 });

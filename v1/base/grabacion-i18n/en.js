@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Recordings",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Record with the microphone or on top of what you recorded in the metronomes, and share it.",
 "Máximo 10 minutos por grabación": "Maximum 10 minutes per recording",
-"Queda medio minuto": "Half a minute left"
+"Queda medio minuto": "Half a minute left",
+"Mezclar la pista digital limpia": "Mix in the clean digital track",
+"Quitar del micro el clic del altavoz": "Remove the speaker click from the mic",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Not needed with headphones. Without them, it removes what the mic heard from the speaker.",
+"Limpiando el eco del altavoz…": "Cleaning the speaker echo…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Better with headphones: without them the mic also hears the click from the speaker."
 });

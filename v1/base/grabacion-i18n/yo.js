@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Awọn igbasilẹ",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ṣe igbasilẹ pẹlu gbohungbohun tabi lori oke ohun ti o gbasilẹ ni awọn metronomes, ki o pin.",
 "Máximo 10 minutos por grabación": "Ìṣẹ́jú 10 ló pọ̀ jù fún gbígbàsílẹ̀ kọ̀ọ̀kan",
-"Queda medio minuto": "Ìdajì ìṣẹ́jú ló kù"
+"Queda medio minuto": "Ìdajì ìṣẹ́jú ló kù",
+"Mezclar la pista digital limpia": "Dà orin dijítà tó mọ́ pọ̀",
+"Quitar del micro el clic del altavoz": "Yọ ìró títẹ̀ agbọ́hùn kúrò nínú gbohùngbohùn",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kò pọn dandan pẹ̀lú ẹ̀rọ ìgbóhùn-etí. Láìsí wọn, ó yọ ohun tí gbohùngbohùn gbọ́ láti agbọ́hùn kúrò.",
+"Limpiando el eco del altavoz…": "A ń fọ ìró ìdáhùn agbọ́hùn mọ́…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ó dára jù pẹ̀lú ẹ̀rọ ìgbóhùn-etí: láìsí wọn gbohùngbohùn tún ń gbọ́ ìró títẹ̀ agbọ́hùn."
 });

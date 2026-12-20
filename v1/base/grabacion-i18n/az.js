@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Səsyazmalar",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofonla və ya metronomlarda qeyd etdiklərinizin üstünə yazın və paylaşın.",
 "Máximo 10 minutos por grabación": "Hər yazı üçün maksimum 10 dəqiqə",
-"Queda medio minuto": "Yarım dəqiqə qaldı"
+"Queda medio minuto": "Yarım dəqiqə qaldı",
+"Mezclar la pista digital limpia": "Təmiz rəqəmsal trası qarışdır",
+"Quitar del micro el clic del altavoz": "Mikrofondan dinamik klikini sil",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Qulaqlıqla lazım deyil. Onsuz mikrofonun dinamikdən eşitdiyini silir.",
+"Limpiando el eco del altavoz…": "Dinamik əksi-sədası təmizlənir…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Qulaqlıqla daha yaxşıdır: onsuz mikrofon dinamikin klikini də eşidir."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Yozuvlar",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofon yoki metronomlarda yozib olgan narsalaringizni yozib oling va uni baham ko'ring.",
 "Máximo 10 minutos por grabación": "Har bir yozuv uchun ko‘pi bilan 10 daqiqa",
-"Queda medio minuto": "Yarim daqiqa qoldi"
+"Queda medio minuto": "Yarim daqiqa qoldi",
+"Mezclar la pista digital limpia": "Toza raqamli trekni aralashtirish",
+"Quitar del micro el clic del altavoz": "Mikrofondan karnay chertishini olib tashlash",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Quloqchin bilan kerak emas. Usiz mikrofon karnaydan eshitganini olib tashlaydi.",
+"Limpiando el eco del altavoz…": "Karnay aks-sadosi tozalanmoqda…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Quloqchin bilan yaxshiroq: usiz mikrofon karnayning chertishini ham eshitadi."
 });

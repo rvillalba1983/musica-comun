@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "การบันทึก",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "บันทึกด้วยไมโครโฟนหรือนอกเหนือจากสิ่งที่คุณบันทึกไว้ในเครื่องเมตรอนอมแล้วแชร์",
 "Máximo 10 minutos por grabación": "บันทึกได้สูงสุดครั้งละ 10 นาที",
-"Queda medio minuto": "เหลืออีกครึ่งนาที"
+"Queda medio minuto": "เหลืออีกครึ่งนาที",
+"Mezclar la pista digital limpia": "ผสมแทร็กดิจิทัลที่สะอาด",
+"Quitar del micro el clic del altavoz": "ลบเสียงคลิกของลำโพงออกจากไมค์",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ถ้าใช้หูฟังไม่ต้องเปิด ถ้าไม่ใช้หูฟังจะลบสิ่งที่ไมค์ได้ยินจากลำโพงออก",
+"Limpiando el eco del altavoz…": "กำลังกำจัดเสียงสะท้อนจากลำโพง…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ใช้หูฟังจะดีกว่า: ถ้าไม่ใช้ ไมค์จะได้ยินเสียงคลิกจากลำโพงด้วย"
 });

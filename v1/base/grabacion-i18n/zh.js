@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "录音",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "使用麦克风录制或在节拍器中录制的内容之上录制，然后分享。",
 "Máximo 10 minutos por grabación": "每段录音最长 10 分钟",
-"Queda medio minuto": "还剩半分钟"
+"Queda medio minuto": "还剩半分钟",
+"Mezclar la pista digital limpia": "混入干净的数字音轨",
+"Quitar del micro el clic del altavoz": "去掉麦克风里扬声器的咔嗒声",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "戴耳机时无需开启。不戴耳机时，会去掉麦克风从扬声器听到的声音。",
+"Limpiando el eco del altavoz…": "正在清除扬声器回声…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "戴耳机更好：不戴耳机时，麦克风也会录到扬声器的咔嗒声。"
 });

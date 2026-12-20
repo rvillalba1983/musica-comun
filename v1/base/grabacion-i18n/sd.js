@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "رڪارڊنگ",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "رڪارڊ ڪريو مائڪروفون سان يا مٿي تي جيڪو توهان ميٽرونومس ۾ رڪارڊ ڪيو آهي، ۽ ان کي حصيداري ڪريو.",
 "Máximo 10 minutos por grabación": "هر رڪارڊنگ لاءِ وڌ ۾ وڌ 10 منٽ",
-"Queda medio minuto": "اڌ منٽ باقي آهي"
+"Queda medio minuto": "اڌ منٽ باقي آهي",
+"Mezclar la pista digital limpia": "صاف ڊجيٽل ٽريڪ ملايو",
+"Quitar del micro el clic del altavoz": "مائڪ مان اسپيڪر جو ڪلڪ هٽايو",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "هيڊفون سان ضرورت ناهي. انهن کانسواءِ، مائڪ اسپيڪر مان جيڪو ٻڌو سو هٽائي ٿو.",
+"Limpiando el eco del altavoz…": "اسپيڪر جي گونج صاف ٿي رهي آهي…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "هيڊفون سان بهتر: انهن کانسواءِ مائڪ اسپيڪر جو ڪلڪ به ٻڌي ٿو."
 });
