@@ -12,6 +12,8 @@
  *    (img/iconos/icono-192.png de cada app; lista APPS, común a todas: una app nueva se añade solo aquí)
  *    y los enlaces «Créditos» y «Privacidad y aviso legal», al final del <footer> de la página (siempre).
  * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
+ * 5. Rutinas: el enlace «Rutinas» pone #rutinas y carga rutina.js; también se carga si llega ?rutina= o hay
+ *    una rutina en curso en esta pestaña (pasos de práctica entre apps; ver ese archivo).
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
@@ -73,6 +75,21 @@
     ur: ['کریڈٹس', 'رازداری اور قانونی نوٹس'], uz: ['Mualliflar', 'Maxfiylik va huquqiy ma’lumot'],
     vi: ['Ghi công', 'Quyền riêng tư và thông báo pháp lý'], yo: ['Ìmoore', 'Àṣírí àti àkíyèsí òfin'],
     zh: ['致谢', '隐私与法律声明'], 'zh-TW': ['致謝', '隱私與法律聲明'], zu: ['Ukubonga', 'Ubumfihlo nesaziso somthetho']
+  };
+  // «Rutinas» (rutina.js: pasos de práctica entre apps, se comparten por enlace) en los 62 idiomas
+  const RUTINAS = {
+    es: 'Rutinas', en: 'Routines', zh: '练习计划', 'zh-TW': '練習計畫', hi: 'अभ्यास दिनचर्या', ar: 'روتين التمرين', fr: 'Routines',
+    bn: 'অনুশীলনের রুটিন', pt: 'Rotinas', ru: 'Распорядок занятий', ur: 'مشق کے معمولات', id: 'Rutinitas', de: 'Übungsroutinen',
+    ja: '練習メニュー', mr: 'सराव दिनक्रम', te: 'సాధన దినచర్యలు', tr: 'Çalışma rutinleri', ta: 'பயிற்சி வழக்கங்கள்',
+    vi: 'Lịch tập', ko: '연습 루틴', tl: 'Mga routine', fa: 'برنامهٔ تمرین', ha: 'Tsarin atisaye', sw: 'Ratiba za mazoezi',
+    jv: 'Rutinitas latihan', it: 'Routine', pa: 'ਅਭਿਆਸ ਰੁਟੀਨ', gu: 'અભ્યાસ દિનચર્યા', th: 'ตารางฝึกซ้อม', kn: 'ಅಭ್ಯಾಸ ದಿನಚರಿ',
+    bho: 'अभ्यास दिनचर्या', am: 'የልምምድ መርሃ ግብሮች', yo: 'Ètò ìdánrawò', ms: 'Rutin latihan', ps: 'د تمرین ورځنی کارونه',
+    my: 'လေ့ကျင့်ရေး အစီအစဉ်များ', or: 'ଅଭ୍ୟାସ ଦିନଚର୍ଯ୍ୟା', pl: 'Plany ćwiczeń', ml: 'പരിശീലന ദിനചര്യകൾ', mai: 'अभ्यास दिनचर्या',
+    uz: 'Mashq tartiblari', sd: 'مشق جا معمول', uk: 'Плани занять', su: 'Rutinitas latihan', ig: 'Usoro mmega',
+    ne: 'अभ्यास दिनचर्या', az: 'Məşq rejimləri', zu: 'Izinhlelo zokuzilolonga', ceb: 'Mga rutina', nl: 'Oefenroutines',
+    ca: 'Rutines', eu: 'Errutinak', gl: 'Rutinas', sv: 'Övningsrutiner', fi: 'Harjoitusrutiinit', da: 'Øverutiner',
+    no: 'Øverutiner', el: 'Ρουτίνες εξάσκησης', cs: 'Cvičební plány', hu: 'Gyakorlási rutinok', ro: 'Rutine de exersare',
+    he: 'שגרות תרגול'
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -276,8 +293,9 @@
     c.className = 'sello-creditos';
     // y la página legal común (legal.html, en español o inglés según el idioma)
     const txt = PIE[lang] || PIE.es;
-    c.innerHTML = '<a href="#creditos"></a> · <a></a>';
-    c.firstChild.textContent = txt[0];
+    c.innerHTML = '<a href="#rutinas"></a> · <a href="#creditos"></a> · <a></a>';
+    c.firstChild.textContent = RUTINAS[lang] || RUTINAS.es;
+    c.children[1].textContent = txt[0];
     c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
     c.lastChild.textContent = txt[1];
     caja.appendChild(c);
@@ -306,6 +324,26 @@
     if (document.readyState === 'complete') creditos(false);
     else addEventListener('load', () => creditos(false), { once: true });
   }
+
+  // 5. Rutinas (#rutinas, ?rutina= o una rutina en curso en esta pestaña): carga rutina.js. Si falta el
+  //    archivo, el enlace solo pone #rutinas en la dirección; nada falla.
+  let rutinaPedida = false;
+  function rutina() {
+    if (window.Rutina || rutinaPedida || !DIR) return;
+    rutinaPedida = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'rutina.js';
+    s.onerror = () => { rutinaPedida = false; };
+    document.head.appendChild(s);
+  }
+  let enCurso = false;
+  try { enCurso = !!sessionStorage.getItem('musica-comun:rutina-curso'); } catch (e) {}
+  if (location.hash === '#rutinas' || /[?&]rutina=/.test(location.search) || enCurso) {
+    if (document.readyState === 'complete') rutina();
+    else addEventListener('load', rutina, { once: true });
+  }
+  addEventListener('hashchange', () => { if (location.hash === '#rutinas') rutina(); });
 
   // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
   //    archivo o el SQL en Supabase, no pasa nada.
