@@ -14,7 +14,8 @@ Todo lo que se configuró a mano fuera del código (Supabase, Google, GitHub Pag
 | Metrónomo de estilos | `metronomo-estilos` | https://rvillalba1983.github.io/metronomo-estilos/ | Igual, `web = 'estilos'` |
 | Afina | `afina` | https://rvillalba1983.github.io/afina/ | Solo métricas (sin login) |
 | Practica | `practica` | https://rvillalba1983.github.io/practica/ | Solo métricas (sin login) |
-| Directo | `directo` | https://rvillalba1983.github.io/directo/ (aún sin publicar) | Solo métricas cuando se publique |
+| Directo | `directo` | https://rvillalba1983.github.io/directo/ | Solo métricas (sin login) |
+| Aprende | `aprende` | https://rvillalba1983.github.io/aprende/ | Solo métricas (sin login) |
 | Código común | `musica-comun` | https://rvillalba1983.github.io/musica-comun/ | Página de métricas de Lito (`/musica-comun/metricas/`, con login) |
 
 Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/metricas.js`.

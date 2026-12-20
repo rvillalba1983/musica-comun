@@ -126,7 +126,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   const APPS = {
     'metronomo-flamenco': 'Metrónomo flamenco', 'metronomo-latino': 'Metrónomo latino',
     'metronomo-cancion-autor': 'Metrónomo de canción de autor', 'metronomo-estilos': 'Metrónomo de estilos',
-    afina: 'Afina', practica: 'Practica', directo: 'Directo'
+    afina: 'Afina', practica: 'Practica', directo: 'Directo', aprende: 'Aprende'
   };
   const nombreApp = a => APPS[a] || a;
   const ZONAS = {
@@ -231,7 +231,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
       return;
     }
     datos = r.data;
-    const apps = new Set(Object.keys(APPS).filter(a => a !== 'directo'));
+    const apps = new Set(Object.keys(APPS));
     datos.totales.forEach(t => t.app !== '*' && apps.add(t.app));
     $('app').innerHTML = '<option value="*">Todas las apps</option>' + [...apps].map(a => `<option value="${esc(a)}">${esc(nombreApp(a))}</option>`).join('');
     $('app').value = apps.has(app) ? app : (app = '*');
