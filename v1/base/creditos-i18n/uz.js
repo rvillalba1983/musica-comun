@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Tarjimon",
 "Código fuente": "Manba kodi",
 "Licencia": "Litsenziya",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon torlar namunalari"
 });

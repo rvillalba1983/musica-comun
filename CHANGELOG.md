@@ -9,3 +9,4 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Licencia 0BSD y documentación del Open Source Starter Kit.
 - `v1/utilidades/acordes.js`: leer, transportar y hacer sonar acordes (antes solo en Directo; ahora lo usan Directo y Aprende).
 - Aprende en la lista de apps del pie (`sello.js`), en Créditos (tipografías, sonidos, YIN) y en la página de métricas.
+- Créditos: guitarra española de Aprende (muestras de nailon FluidR3_GM, CC BY 3.0), en 61 idiomas.

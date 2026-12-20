@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Translate",
 "Código fuente": "Lambar tushe",
 "Licencia": "Lasisi",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Gitar Sifaniya: samfuran igiyoyin nailan"
 });

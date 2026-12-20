@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Translate",
 "Código fuente": "Koodu isi mmalite",
 "Licencia": "Ikikere",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: ihe nlereanya eriri naịlọn"
 });

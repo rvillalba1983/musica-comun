@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google மொழிபெயர்ப்பு",
 "Código fuente": "மூலக் குறியீடு",
 "Licencia": "உரிமம்",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "ஸ்பானிஷ் கிட்டார்: நைலான் கம்பிகளின் மாதிரிகள்"
 });

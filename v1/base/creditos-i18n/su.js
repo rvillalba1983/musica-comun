@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Tarjamah",
 "Código fuente": "Kode sumber",
 "Licencia": "Lisénsi",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Gitar Spanyol: conto senar nilon"
 });

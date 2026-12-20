@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google అనువాదం",
 "Código fuente": "సోర్స్ కోడ్",
 "Licencia": "లైసెన్స్",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "స్పానిష్ గిటార్: నైలాన్ తీగల నమూనాలు"
 });
