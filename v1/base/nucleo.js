@@ -97,11 +97,18 @@
   const ANGLO_B = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
   const lang = (window.I18N && window.I18N.lang) || 'es';
   const latinaPorDefecto = /^(es|it|fr|pt|ro|ca|gl|eu|ru|uk|el|tr|he|ar|fa)$/.test(lang);
+  // Perfil común: La (440/442…) y notación se eligen una vez y valen para todas las apps
+  // (mismo origen, misma localStorage). Si no hay perfil, manda el ajuste propio de cada app.
+  const PERFIL = 'musica-comun:perfil';
+  const perfil = M.perfil = {
+    leer() { try { return JSON.parse(localStorage.getItem(PERFIL)) || {}; } catch (e) { return {}; } },
+    poner(k, v) { try { const p = perfil.leer(); p[k] = v; localStorage.setItem(PERFIL, JSON.stringify(p)); } catch (e) {} }
+  };
   const notas = M.notas = {
-    get latina() { return M.ajustes.get('notacion', APP.notacion || (latinaPorDefecto ? 'latina' : 'anglo')) === 'latina'; },
-    set latina(v) { M.ajustes.set('notacion', v ? 'latina' : 'anglo'); M.emitir('notacion', v); },
-    get la() { return M.ajustes.get('la', APP.laDefecto || 440); },
-    set la(v) { M.ajustes.set('la', v); M.emitir('la', v); },
+    get latina() { const p = perfil.leer().notacion; return (p || M.ajustes.get('notacion', APP.notacion || (latinaPorDefecto ? 'latina' : 'anglo'))) === 'latina'; },
+    set latina(v) { const n = v ? 'latina' : 'anglo'; M.ajustes.set('notacion', n); perfil.poner('notacion', n); M.emitir('notacion', v); },
+    get la() { return perfil.leer().la || M.ajustes.get('la', APP.laDefecto || 440); },
+    set la(v) { M.ajustes.set('la', v); perfil.poner('la', v); M.emitir('la', v); },
     lista(bemol) { return notas.latina ? (bemol ? LATINA_B : LATINA) : (bemol ? ANGLO_B : ANGLO); },
     clase(pc, bemol) { return notas.lista(bemol)[((pc % 12) + 12) % 12]; },
     nombre(midi, o) {
@@ -128,6 +135,16 @@
       return (pc + 12) % 12;
     }
   };
+
+  // si otra pestaña o app cambia el perfil, aquí también se entera
+  window.addEventListener('storage', e => {
+    if (e.key !== PERFIL) return;
+    try {
+      const n = JSON.parse(e.newValue) || {}, o = JSON.parse(e.oldValue) || {};
+      if (n.la !== o.la && n.la) M.emitir('la', n.la);
+      if (n.notacion !== o.notacion && n.notacion) M.emitir('notacion', n.notacion === 'latina');
+    } catch (err) {}
+  });
 
   // ---------- registro de utilidades ----------
   const herramientas = M.herramientas = {};
