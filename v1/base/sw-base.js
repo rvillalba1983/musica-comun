@@ -12,6 +12,9 @@
  * - Grabaciones públicas de Supabase (jaleos y sonidos): caché para que suenen sin conexión.
  * - El resto de Supabase (login, base de datos) nunca pasa por la caché.
  * - Las voces que cuentan (…/voz/*.json) van a la caché de audio: no se borran al cambiar de versión.
+ * - Audio compartido desde otra app (share_target del manifiesto, POST a ./?compartir): los archivos se
+ *   guardan en la caché 'musica-compartido' (<app>/__compartido/<n>) y se salta a ./?compartido=<n>;
+ *   recibir.js los pasa a «Mis grabaciones».
  */
 const CFG = self.MUSICA_SW || {};
 const PREFIJO = CFG.cache || 'musica-';
@@ -101,10 +104,27 @@ async function cacheYRefresca(req, nombre) {
   return h || red;
 }
 
+// Lito, 20-dic: recibir un audio desde WhatsApp u otra app (menú Compartir de Android, app instalada)
+async function recibirCompartido(req) {
+  let n = 0;
+  try {
+    const datos = await req.formData();
+    const c = await caches.open('musica-compartido');
+    for (const f of datos.getAll('audio')) {
+      if (!f || typeof f === 'string' || !f.size) continue;
+      const clave = BASE + '__compartido/' + Date.now().toString(36) + '-' + (n++);
+      await c.put(clave, new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream',
+                                                     'X-Nombre': encodeURIComponent(f.name || 'audio') } }));
+    }
+  } catch (e) { console.warn('sw: no se pudo recibir lo compartido', e); }
+  return Response.redirect(BASE + '?compartido=' + n, 303);
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  if (req.method === 'POST' && u.href.startsWith(BASE) && u.searchParams.has('compartir')) { e.respondWith(recibirCompartido(req)); return; }
+  if (req.method !== 'GET') return;
 
   if (req.mode === 'navigate' && u.href.startsWith(BASE)) { e.respondWith(pagina(req)); return; }
   if (/\/voz\/[\w-]+\.json$/.test(u.pathname)) { e.respondWith(primeroCache(req, AUDIO)); return; }
