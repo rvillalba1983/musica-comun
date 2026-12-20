@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Fordító",
 "Código fuente": "Forráskód",
 "Licencia": "Licenc",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Spanyol gitár: nejlonhúrok hangmintái"
 });

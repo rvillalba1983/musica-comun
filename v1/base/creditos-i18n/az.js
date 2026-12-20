@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Tərcümə",
 "Código fuente": "Mənbə kodu",
 "Licencia": "Lisenziya",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "İspan gitarası: neylon simlərin nümunələri"
 });

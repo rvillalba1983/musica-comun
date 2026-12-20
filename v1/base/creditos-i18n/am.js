@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google ትርጉም",
 "Código fuente": "የምንጭ ኮድ",
 "Licencia": "ፈቃድ",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "የስፓኒሽ ጊታር፦ የናይለን ክሮች ናሙናዎች"
 });
