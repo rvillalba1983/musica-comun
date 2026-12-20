@@ -45,7 +45,8 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
   - `https://rvillalba1983.github.io/metronomo-latino/**`
   - `https://rvillalba1983.github.io/metronomo-cancion-autor/**`
   - `https://rvillalba1983.github.io/metronomo-estilos/**`
-  - `https://rvillalba1983.github.io/musica-comun/metricas/**` (página de métricas; ver dudas abajo)
+  - `https://rvillalba1983.github.io/musica-comun/**` (página de métricas; añadida el 20-dic)
+- Lista completa en Supabase (20-dic): `siguiente-capitulo/**` más las cinco de arriba.
 - La sesión se guarda en el navegador con la clave `metronomo-flamenco-auth`, la misma en todas las webs: quien entra en una ya está dentro en las demás.
 
 ## 4. App nueva
@@ -59,7 +60,7 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
 - La clave `service_role`, la contraseña de la base de datos y el secreto del cliente OAuth de Google: son secretos.
 - Los datos (audios, marcajes, secuencias, usuarios, métricas): están solo en Supabase. Supabase gratuito no hace copias descargables; si se quieren, se pueden exportar a mano desde Table Editor / Storage.
 
-## 6. Dudas abiertas (las resuelve Lito)
+## 6. Dudas resueltas (20-dic)
 
-- **Redirect URL de la página de métricas:** la página `/musica-comun/metricas/` entra con Google y vuelve a esa misma dirección. Lito la probó el 14-dic y funcionó, así que en Supabase tiene que haber una Redirect URL que la cubra (la de arriba, o una general como `https://rvillalba1983.github.io/**`). Falta confirmar cuál hay.
-- **Rama por defecto de `afina`:** en GitHub figura `claude/project-thread-hs5qw2` en vez de `main` (Pages publica `main`). Conviene cambiarla en Settings → General → Default branch a `main`.
+- La página de métricas no tenía Redirect URL propia (funcionaba porque la sesión se comparte con los metrónomos): añadida `musica-comun/**`.
+- La rama por defecto de `afina` era una rama vieja de Claude: cambiada a `main`.
