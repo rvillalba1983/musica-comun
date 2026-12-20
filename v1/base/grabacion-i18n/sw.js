@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Rekodi",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekodi ukitumia maikrofoni au juu ya ulichorekodi kwenye metronome, na uishiriki.",
 "Máximo 10 minutos por grabación": "Kiwango cha juu ni dakika 10 kwa kila rekodi",
-"Queda medio minuto": "Imebaki nusu dakika"
+"Queda medio minuto": "Imebaki nusu dakika",
+"Mezclar la pista digital limpia": "Changanya wimbo safi wa dijitali",
+"Quitar del micro el clic del altavoz": "Ondoa mlio wa spika kwenye maikrofoni",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Haihitajiki kwa vipokea sauti. Bila hivyo, huondoa kile maikrofoni ilichosikia kutoka kwa spika.",
+"Limpiando el eco del altavoz…": "Inasafisha mwangwi wa spika…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Bora zaidi na vipokea sauti: bila hivyo maikrofoni husikia pia mlio wa spika."
 });

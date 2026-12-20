@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Ηχογραφήσεις",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Εγγράψτε με το μικρόφωνο ή πάνω από αυτά που ηχογραφήσατε στους μετρονόμους και μοιραστείτε τα.",
 "Máximo 10 minutos por grabación": "Έως 10 λεπτά ανά ηχογράφηση",
-"Queda medio minuto": "Μένει μισό λεπτό"
+"Queda medio minuto": "Μένει μισό λεπτό",
+"Mezclar la pista digital limpia": "Ανάμιξη του καθαρού ψηφιακού ήχου",
+"Quitar del micro el clic del altavoz": "Αφαίρεση του κλικ του ηχείου από το μικρόφωνο",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Με ακουστικά δεν χρειάζεται. Χωρίς αυτά, αφαιρεί ό,τι άκουσε το μικρόφωνο από το ηχείο.",
+"Limpiando el eco del altavoz…": "Καθαρισμός της ηχούς του ηχείου…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Καλύτερα με ακουστικά: χωρίς αυτά το μικρόφωνο ακούει και το κλικ του ηχείου."
 });

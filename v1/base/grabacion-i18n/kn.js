@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ಮೈಕ್ರೊಫೋನ್ ಅಥವಾ ಮೆಟ್ರೋನೋಮ್‌ಗಳಲ್ಲಿ ನೀವು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಮೇಲೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.",
 "Máximo 10 minutos por grabación": "ಪ್ರತಿ ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಗರಿಷ್ಠ 10 ನಿಮಿಷ",
-"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ"
+"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ",
+"Mezclar la pista digital limpia": "ಸ್ವಚ್ಛ ಡಿಜಿಟಲ್ ಟ್ರ್ಯಾಕ್ ಸೇರಿಸಿ",
+"Quitar del micro el clic del altavoz": "ಮೈಕ್‌ನಿಂದ ಸ್ಪೀಕರ್ ಕ್ಲಿಕ್ ತೆಗೆದುಹಾಕಿ",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ ಬೇಕಿಲ್ಲ. ಇಲ್ಲದಿದ್ದರೆ, ಮೈಕ್ ಸ್ಪೀಕರ್‌ನಿಂದ ಕೇಳಿದ್ದನ್ನು ತೆಗೆಯುತ್ತದೆ.",
+"Limpiando el eco del altavoz…": "ಸ್ಪೀಕರ್ ಪ್ರತಿಧ್ವನಿ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ಹೆಡ್‌ಫೋನ್‌ನೊಂದಿಗೆ ಉತ್ತಮ: ಇಲ್ಲದಿದ್ದರೆ ಮೈಕ್ ಸ್ಪೀಕರ್‌ನ ಕ್ಲಿಕ್ ಅನ್ನೂ ಕೇಳುತ್ತದೆ."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Felvételek",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rögzítsen a mikrofonnal vagy a metronómokban rögzített felvételek tetejére, és ossza meg.",
 "Máximo 10 minutos por grabación": "Felvételenként legfeljebb 10 perc",
-"Queda medio minuto": "Fél perc van hátra"
+"Queda medio minuto": "Fél perc van hátra",
+"Mezclar la pista digital limpia": "A tiszta digitális sáv hozzákeverése",
+"Quitar del micro el clic del altavoz": "A hangszóró kattanásának eltávolítása a mikrofonból",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Fejhallgatóval nem kell. Nélküle eltávolítja, amit a mikrofon a hangszóróból hallott.",
+"Limpiando el eco del altavoz…": "A hangszóró visszhangjának tisztítása…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Fejhallgatóval jobb: nélküle a mikrofon a hangszóró kattanását is hallja."
 });

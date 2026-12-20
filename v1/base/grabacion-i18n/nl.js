@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Opnames",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Neem op met de microfoon of bovenop wat je in de metronomen hebt opgenomen, en deel het.",
 "Máximo 10 minutos por grabación": "Maximaal 10 minuten per opname",
-"Queda medio minuto": "Nog een halve minuut"
+"Queda medio minuto": "Nog een halve minuut",
+"Mezclar la pista digital limpia": "Schoon digitaal spoor erbij mengen",
+"Quitar del micro el clic del altavoz": "Klik van de luidspreker uit de microfoon halen",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Met koptelefoon niet nodig. Zonder haalt het weg wat de microfoon van de luidspreker hoorde.",
+"Limpiando el eco del altavoz…": "Echo van de luidspreker wordt weggehaald…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Beter met koptelefoon: zonder hoort de microfoon ook de klik van de luidspreker."
 });

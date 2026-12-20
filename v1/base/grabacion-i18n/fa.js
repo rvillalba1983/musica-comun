@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "ضبط ها",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "با میکروفون یا بالای آنچه در مترونوم ها ضبط کرده اید ضبط کنید و آن را به اشتراک بگذارید.",
 "Máximo 10 minutos por grabación": "حداکثر ۱۰ دقیقه برای هر ضبط",
-"Queda medio minuto": "نیم دقیقه مانده"
+"Queda medio minuto": "نیم دقیقه مانده",
+"Mezclar la pista digital limpia": "ترکیب آهنگ دیجیتال تمیز",
+"Quitar del micro el clic del altavoz": "حذف کلیک بلندگو از میکروفون",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "با هدفون لازم نیست. بدون آن، آنچه میکروفون از بلندگو شنیده را حذف می‌کند.",
+"Limpiando el eco del altavoz…": "در حال پاک‌سازی پژواک بلندگو…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "با هدفون بهتر است: بدون آن میکروفون کلیک بلندگو را هم می‌شنود."
 });

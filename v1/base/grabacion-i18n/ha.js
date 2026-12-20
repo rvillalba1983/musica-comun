@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Rikodi",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Yi rikodin tare da makirufo ko saman abin da kuka yi rikodin a cikin metronomes, kuma raba shi.",
 "Máximo 10 minutos por grabación": "Iyakar minti 10 a kowane rikodi",
-"Queda medio minuto": "Saura rabin minti"
+"Queda medio minuto": "Saura rabin minti",
+"Mezclar la pista digital limpia": "Haɗa tsaftataccen waƙar dijital",
+"Quitar del micro el clic del altavoz": "Cire dannan lasifika daga makirufo",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Ba a buƙata da belun kunne. Ba tare da su ba, yana cire abin da makirufo ya ji daga lasifika.",
+"Limpiando el eco del altavoz…": "Ana tsabtace amon lasifika…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ya fi kyau da belun kunne: ba tare da su ba makirufo yana jin dannan lasifika ma."
 });

@@ -61,6 +61,7 @@
         const flujo = await G.microfono();
         await listo;
         rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: MAX, alLimite: () => { parar(); avisar(tr('Máximo 10 minutos por grabación')); } });
+        if (G.consejoAuriculares) G.consejoAuriculares();
       } catch (e) {
         ocupado = false; reposo();
         if (!yaSonaba && Motor.estado().sonando) Motor.stop();

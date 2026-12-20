@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "रिकार्डिंग के काम हो रहल बा",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "माइक से भा मेट्रोनोम में जवन रिकार्ड कइले बानी ओकरा ऊपर रिकार्ड करीं, आ ओकरा के साझा करीं.",
 "Máximo 10 minutos por grabación": "हर रिकॉर्डिंग खातिर अधिकतम 10 मिनट",
-"Queda medio minuto": "आधा मिनट बाकी बा"
+"Queda medio minuto": "आधा मिनट बाकी बा",
+"Mezclar la pista digital limpia": "साफ डिजिटल ट्रैक मिलाईं",
+"Quitar del micro el clic del altavoz": "माइक से स्पीकर के क्लिक हटाईं",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "हेडफोन में जरूरी नइखे। ओकरा बिना माइक जवन स्पीकर से सुनले रहे, ऊ हटावेला।",
+"Limpiando el eco del altavoz…": "स्पीकर के गूंज साफ हो रहल बा…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "हेडफोन के साथे बेहतर: ओकरा बिना माइक स्पीकर के क्लिको सुन लेला।"
 });

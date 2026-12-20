@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Enregistraments",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Grava amb el micròfon o a sobre del que has gravat als metrònoms i comparteix-ho.",
 "Máximo 10 minutos por grabación": "Màxim 10 minuts per gravació",
-"Queda medio minuto": "Queda mig minut"
+"Queda medio minuto": "Queda mig minut",
+"Mezclar la pista digital limpia": "Barreja la pista digital neta",
+"Quitar del micro el clic del altavoz": "Treu del micro el clic de l’altaveu",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Amb auriculars no cal. Sense, treu el que el micro ha sentit de l’altaveu.",
+"Limpiando el eco del altavoz…": "Netejant l’eco de l’altaveu…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Millor amb auriculars: sense, el micro sent també el clic de l’altaveu."
 });

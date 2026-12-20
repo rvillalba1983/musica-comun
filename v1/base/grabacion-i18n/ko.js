@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "녹음",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "마이크로 녹음하거나 메트로놈으로 녹음한 내용 위에 녹음하고 공유하세요.",
 "Máximo 10 minutos por grabación": "녹음당 최대 10분",
-"Queda medio minuto": "30초 남았습니다"
+"Queda medio minuto": "30초 남았습니다",
+"Mezclar la pista digital limpia": "깨끗한 디지털 트랙 섞기",
+"Quitar del micro el clic del altavoz": "마이크에서 스피커 클릭 소리 제거",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "헤드폰을 쓰면 필요 없습니다. 쓰지 않을 때는 마이크가 스피커에서 들은 소리를 제거합니다.",
+"Limpiando el eco del altavoz…": "스피커 에코를 제거하는 중…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "헤드폰을 쓰면 더 좋습니다. 없으면 마이크가 스피커의 클릭 소리도 듣습니다."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "ریکارډونه",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "د مایکروفون سره ثبت کړئ یا د هغه څه په سر کې چې تاسو په میټرونومونو کې ثبت کړي ، او شریک یې کړئ.",
 "Máximo 10 minutos por grabación": "د هر ثبت لپاره تر ټولو زیات ۱۰ دقیقې",
-"Queda medio minuto": "نیمه دقیقه پاتې ده"
+"Queda medio minuto": "نیمه دقیقه پاتې ده",
+"Mezclar la pista digital limpia": "پاک ډیجیټل ټریک مخلوط کړئ",
+"Quitar del micro el clic del altavoz": "له مایک څخه د سپیکر کلیک لرې کړئ",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "د هیډفون سره اړتیا نشته. له هغه پرته، هغه څه لرې کوي چې مایک له سپیکر اوریدلي.",
+"Limpiando el eco del altavoz…": "د سپیکر انګازه پاکېږي…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "د هیډفون سره ښه دی: له هغه پرته مایک د سپیکر کلیک هم اوري."
 });

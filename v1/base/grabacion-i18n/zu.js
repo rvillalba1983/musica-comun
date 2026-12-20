@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Okurekhodiwe",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekhoda ngombhobho noma ngaphezulu kwalokho okuqophe kuma-metronome, futhi wabelane ngakho.",
 "Máximo 10 minutos por grabación": "Isikhathi esiphezulu yimizuzu eyi-10 ngokuqopha ngakunye",
-"Queda medio minuto": "Kusele uhhafu womzuzu"
+"Queda medio minuto": "Kusele uhhafu womzuzu",
+"Mezclar la pista digital limpia": "Hlanganisa ithrekhi ye-digital ehlanzekile",
+"Quitar del micro el clic del altavoz": "Susa ukuchofoza kwesipikha kunkundla yomsindo",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Akudingeki nge-headphone. Ngaphandle kwazo, isusa lokho okuzwiwe i-mic esipikheni.",
+"Limpiando el eco del altavoz…": "Kuhlanzwa ukubuyisa komsindo kwesipikha…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kungcono nge-headphone: ngaphandle kwazo i-mic izwa nokuchofoza kwesipikha."
 });

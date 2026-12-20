@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "ਰਿਕਾਰਡਿੰਗਜ਼",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ਮਾਈਕ੍ਰੋਫੋਨ ਨਾਲ ਰਿਕਾਰਡ ਕਰੋ ਜਾਂ ਉਸ ਦੇ ਸਿਖਰ 'ਤੇ ਜੋ ਤੁਸੀਂ ਮੈਟਰੋਨੋਮਜ਼ ਵਿੱਚ ਰਿਕਾਰਡ ਕੀਤਾ ਹੈ, ਅਤੇ ਇਸਨੂੰ ਸਾਂਝਾ ਕਰੋ।",
 "Máximo 10 minutos por grabación": "ਹਰ ਰਿਕਾਰਡਿੰਗ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ 10 ਮਿੰਟ",
-"Queda medio minuto": "ਅੱਧਾ ਮਿੰਟ ਬਾਕੀ ਹੈ"
+"Queda medio minuto": "ਅੱਧਾ ਮਿੰਟ ਬਾਕੀ ਹੈ",
+"Mezclar la pista digital limpia": "ਸਾਫ਼ ਡਿਜੀਟਲ ਟ੍ਰੈਕ ਮਿਲਾਓ",
+"Quitar del micro el clic del altavoz": "ਮਾਈਕ ਵਿੱਚੋਂ ਸਪੀਕਰ ਦੀ ਕਲਿੱਕ ਹਟਾਓ",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ਹੈੱਡਫ਼ੋਨ ਨਾਲ ਲੋੜ ਨਹੀਂ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਮਾਈਕ ਨੇ ਸਪੀਕਰ ਤੋਂ ਜੋ ਸੁਣਿਆ ਉਹ ਹਟਾਉਂਦਾ ਹੈ।",
+"Limpiando el eco del altavoz…": "ਸਪੀਕਰ ਦੀ ਗੂੰਜ ਸਾਫ਼ ਹੋ ਰਹੀ ਹੈ…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ਹੈੱਡਫ਼ੋਨ ਨਾਲ ਬਿਹਤਰ: ਇਸ ਤੋਂ ਬਿਨਾਂ ਮਾਈਕ ਸਪੀਕਰ ਦੀ ਕਲਿੱਕ ਵੀ ਸੁਣਦਾ ਹੈ।"
 });

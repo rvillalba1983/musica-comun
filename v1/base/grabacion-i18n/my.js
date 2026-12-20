@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "အသံသွင်းခြင်း။",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "မိုက်ခရိုဖုန်းဖြင့် သို့မဟုတ် မက်ထရိုနမ်များတွင် သင်မှတ်တမ်းတင်ထားသည့်အရာများ၏အပေါ်တွင် မှတ်တမ်းတင်ပြီး ၎င်းကိုမျှဝေပါ။",
 "Máximo 10 minutos por grabación": "အသံဖမ်းတစ်ခုလျှင် အများဆုံး ၁၀ မိနစ်",
-"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်"
+"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်",
+"Mezclar la pista digital limpia": "သန့်ရှင်းသော ဒစ်ဂျစ်တယ်ထရက်ကို ရောနှောပါ",
+"Quitar del micro el clic del altavoz": "မိုက်မှ စပီကာ၏ ကလစ်အသံကို ဖယ်ရှားပါ",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "နားကြပ်နှင့်ဆိုလျှင် မလိုပါ။ မပါလျှင် မိုက်က စပီကာမှ ကြားရသည်ကို ဖယ်ရှားပေးသည်။",
+"Limpiando el eco del altavoz…": "စပီကာ၏ ပဲ့တင်သံကို သန့်စင်နေသည်…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "နားကြပ်နှင့် ပိုကောင်းသည်၊ မပါလျှင် မိုက်သည် စပီကာ၏ ကလစ်အသံကိုပါ ကြားရသည်။"
 });

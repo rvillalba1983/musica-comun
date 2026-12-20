@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "Enregistrements",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Enregistrez avec le microphone ou par-dessus ce que vous avez enregistré dans les métronomes et partagez-le.",
 "Máximo 10 minutos por grabación": "10 minutes maximum par enregistrement",
-"Queda medio minuto": "Plus qu’une demi-minute"
+"Queda medio minuto": "Plus qu’une demi-minute",
+"Mezclar la pista digital limpia": "Mélanger la piste numérique propre",
+"Quitar del micro el clic del altavoz": "Retirer du micro le clic du haut-parleur",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Inutile avec un casque. Sans casque, cela retire ce que le micro a entendu du haut-parleur.",
+"Limpiando el eco del altavoz…": "Nettoyage de l’écho du haut-parleur…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mieux avec un casque : sans casque, le micro entend aussi le clic du haut-parleur."
 });

@@ -41,5 +41,10 @@ window.I18N && I18N.add({
 "Grabaciones": "ቅጂዎች",
 "Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "በማይክሮፎኑ ወይም በሜትሮ ሜትሮች ውስጥ ካስመዘገቡት በላይ ይቅዱ እና ያጋሩት።",
 "Máximo 10 minutos por grabación": "በአንድ ቀረጻ ቢበዛ 10 ደቂቃ",
-"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል"
+"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል",
+"Mezclar la pista digital limpia": "ንጹሑን ዲጂታል ትራክ ቀላቅል",
+"Quitar del micro el clic del altavoz": "የድምጽ ማጉያውን ጠቅታ ከማይክ አስወግድ",
+"Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "በጆሮ ማዳመጫ አያስፈልግም። ያለ እሱ ማይክ ከድምጽ ማጉያው የሰማውን ያስወግዳል።",
+"Limpiando el eco del altavoz…": "የድምጽ ማጉያውን ማሚቶ በማጽዳት ላይ…",
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "በጆሮ ማዳመጫ ይሻላል፤ ያለ እሱ ማይክ የድምጽ ማጉያውንም ጠቅታ ይሰማል።"
 });

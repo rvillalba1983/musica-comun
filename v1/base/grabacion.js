@@ -183,16 +183,18 @@
   function pico(x) { let m = 0; for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > m) m = v; } return m; }
   function mezclar(toma, op) {
     op = op || {};
-    const volF = op.volFuente == null ? 0.6 : op.volFuente;
+    // pistaDigital:false = no se mezcla la pista digital limpia; eco:true = el micro sin lo que sonó por el altavoz
+    const volF = op.pistaDigital === false ? 0 : (op.volFuente == null ? 0.6 : op.volFuente);
     const volM = op.volMic == null ? 1 : op.volMic;
     if (!toma.mic) return toma.fuente.slice();
+    const mic = op.eco && toma.micLimpio ? toma.micLimpio : toma.mic;
     // El micro se iguala (pico 0,9, como mucho x8): en el móvil entra flojo
-    const pm = pico(toma.mic), gM = volM * (pm > 0.001 ? Math.min(8, 0.9 / pm) : 1);
+    const pm = pico(mic), gM = volM * (pm > 0.001 ? Math.min(8, 0.9 / pm) : 1);
     // Lo que se toca entra tarde (salida + entrada): el micro se adelanta
     const d = Math.round((toma.latencia + (op.desfaseMs || 0) / 1000) * toma.sr);
-    const n = Math.max(0, Math.min(toma.fuente.length, toma.mic.length - d));
+    const n = Math.max(0, Math.min(toma.fuente.length, mic.length - d));
     const out = new Float32Array(n);
-    const F = toma.fuente, Mi = toma.mic;
+    const F = toma.fuente, Mi = mic;
     for (let i = 0; i < n; i++) {
       const j = i + d;
       out[i] = volF * F[i] + (j >= 0 && j < Mi.length ? gM * Mi[j] : 0);
@@ -456,6 +458,9 @@
   .gr-panel input[type=range]{width:100%;accent-color:var(--almagra,var(--rojo,#b33))}
   .gr-panel input[type=text]{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--linea,var(--borde,#ccc));background:#fff;color:inherit}
   .gr-panel .gr-ayuda{margin:-8px 0 0;font-size:.82rem;color:var(--polvo,var(--tinta-2,#666))}
+  .gr-panel .gr-sw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.95rem}
+  .gr-panel .gr-sw input{width:20px;height:20px;flex:none}
+  .gr-panel .gr-ayuda-eco{margin-top:2px}
   .gr-panel button,.gr-lista button,.gr-lista .gr-abrir{min-height:44px;border-radius:999px;border:1.5px solid var(--linea,var(--borde,#ccc));background:var(--cal-2,var(--boton,#f4f4f4));
     padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:inherit}
   .gr-panel button:disabled{opacity:.55;cursor:progress}
@@ -547,7 +552,7 @@
     try { guardado = JSON.parse(localStorage.getItem(clave)) || {}; } catch (e) {}
     comun = ajustes.get();
     const aj = { volFuente: guardado.volFuente == null ? (op.volFuente == null ? 0.6 : op.volFuente) : guardado.volFuente,
-                 desfaseMs: comun.desfaseMs || 0 };
+                 desfaseMs: comun.desfaseMs || 0, pistaDigital: guardado.pistaDigital !== false, eco: guardado.eco !== false };
     const d = dialogo('', `
       <h2></h2>
       <p class="gr-dur"></p>
@@ -559,6 +564,9 @@
       <label style="margin-top:12px"><span><b>${tr('Ajustar a tiempo')}</b><output class="gr-dso"></output></span>
         <input type="range" class="gr-des" min="-400" max="400" step="10"></label>
       <p class="gr-ayuda" style="margin-top:4px">${tr('Si lo que tocas o cantas va adelantado o atrasado, mueve esto hasta que cuadre.')}</p>
+      <label class="gr-sw"><input type="checkbox" class="gr-dig"> <span>${tr('Mezclar la pista digital limpia')}</span></label>
+      <label class="gr-sw gr-sw-eco" hidden><input type="checkbox" class="gr-eco"> <span>${tr('Quitar del micro el clic del altavoz')}</span></label>
+      <p class="gr-ayuda gr-ayuda-eco" hidden>${tr('Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.')}</p>
       </div>
       <p class="gr-estado" role="status"></p>
       <div class="gr-botones">
@@ -572,6 +580,8 @@
     $('.gr-vf').textContent = tr('Volumen') + ' · ' + (op.fuenteNombre || tr('Metrónomo'));
     const vol = $('.gr-vol'), des = $('.gr-des'), estado = $('.gr-estado'), nombre = $('.gr-nombre');
     vol.value = Math.round(aj.volFuente * 100); des.value = aj.desfaseMs;
+    const dig = $('.gr-dig'), eco = $('.gr-eco');
+    dig.checked = aj.pistaDigital; eco.checked = aj.eco;
     nombre.value = op.nombre || tr('Grabación');
     const pintar = () => { $('.gr-vfo').textContent = vol.value + ' %'; $('.gr-dso').textContent = (des.value > 0 ? '+' : '') + des.value + ' ms'; };
     pintar();
@@ -599,8 +609,8 @@
     const nombreArchivo = () => aArchivo(nombre.value) + '.' + archivo.ext;
     function pararOir() { callar(); }
     function cambiado() {
-      aj.volFuente = vol.value / 100; aj.desfaseMs = +des.value; pintar();
-      try { localStorage.setItem(clave, JSON.stringify({ volFuente: aj.volFuente })); } catch (e) {}
+      aj.volFuente = vol.value / 100; aj.desfaseMs = +des.value; aj.pistaDigital = dig.checked; aj.eco = eco.checked; pintar();
+      try { localStorage.setItem(clave, JSON.stringify({ volFuente: aj.volFuente, pistaDigital: aj.pistaDigital, eco: aj.eco })); } catch (e) {}
       ajustes.set({ desfaseMs: aj.desfaseMs });
       clearTimeout(temporizador);
       const oyendo = !!oido;
@@ -611,7 +621,7 @@
       btnO.textContent = '■ ' + tr('Parar');
     }
     btnO.onclick = () => (oido ? pararOir() : escuchar());
-    vol.oninput = cambiado; des.oninput = cambiado;
+    vol.oninput = cambiado; des.oninput = cambiado; dig.onchange = cambiado; eco.onchange = cambiado;
     nombre.onchange = () => { if (id && !borrado) biblioteca.renombrar(id, nombre.value.trim() || tr('Grabación')); };
     btnC.onclick = async () => {
       if (!archivo) return;
@@ -631,7 +641,36 @@
     d.addEventListener('close', () => { pararOir(); if (op.alCerrar) op.alCerrar(); });
     rehacer();
     preparar();
+    // cancelación de eco: se calcula en segundo plano al abrir (si el micro oyó el altavoz); luego se rehace la mezcla
+    if (doble && toma.micLimpio === undefined && toma.fuente && toma.fuente.length) {
+      toma.micLimpio = null;
+      const aviso0 = estado.textContent;
+      cargarEco().then(E => E.limpiar(toma.fuente, toma.mic, toma.sr, p => { if (!borrado && !toma.micLimpio) estado.textContent = tr('Limpiando el eco del altavoz…') + ' ' + Math.round(p * 100) + ' %'; }))
+        .then(r => {
+          if (!r || borrado) return;
+          toma.micLimpio = r.mic;
+          $('.gr-sw-eco').hidden = false; $('.gr-ayuda-eco').hidden = false;
+          if (aj.eco) { rehacer(); preparar(); }
+        }).catch(e => console.warn('Grabacion: eco', e));
+    }
     return d;
+  }
+  let libEco = null;
+  function cargarEco() {
+    if (window.Eco) return Promise.resolve(window.Eco);
+    return libEco || (libEco = new Promise((ok, mal) => {
+      const sc = document.createElement('script');
+      sc.src = new URL('eco.js', BASE).href;
+      sc.onload = () => ok(window.Eco); sc.onerror = () => { libEco = null; mal(new Error('eco')); };
+      document.head.appendChild(sc);
+    }));
+  }
+  // consejo de los auriculares: las tres primeras veces que se graba con un clic o una base que suena
+  function consejoAuriculares() {
+    const c = ajustes.get().consejoAuriculares || 0;
+    if (c >= 3) return;
+    ajustes.set({ consejoAuriculares: c + 1 });
+    aviso(tr('Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.'), 6000);
   }
 
   // ---------- grabar encima de una grabación ----------
@@ -745,5 +784,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, MAX_SEG };
+                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();
