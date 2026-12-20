@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "ଭଲ୍ୟୁମ୍",
 "¿Seguro? Pulsa otra vez": "ନିଶ୍ଚିତ କି? ପୁନର୍ବାର ଦବାନ୍ତୁ |",
 "Grabaciones": "ରେକର୍ଡିଂ",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ମାଇକ୍ରୋଫୋନ୍ ସହିତ ରେକର୍ଡ କର କିମ୍ବା ମେଟ୍ରୋନୋମରେ ଯାହା ରେକର୍ଡ କର, ତାହା ଉପରେ, ଏବଂ ଏହାକୁ ଅଂଶୀଦାର କର |"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ମାଇକ୍ରୋଫୋନ୍ ସହିତ ରେକର୍ଡ କର କିମ୍ବା ମେଟ୍ରୋନୋମରେ ଯାହା ରେକର୍ଡ କର, ତାହା ଉପରେ, ଏବଂ ଏହାକୁ ଅଂଶୀଦାର କର |",
+"Máximo 10 minutos por grabación": "ପ୍ରତି ରେକର୍ଡିଂ ପାଇଁ ସର୍ବାଧିକ 10 ମିନିଟ୍",
+"Queda medio minuto": "ଅଧା ମିନିଟ୍ ବାକି ଅଛି"
 });

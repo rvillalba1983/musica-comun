@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "体积",
 "¿Seguro? Pulsa otra vez": "当然可以吗？再按一次",
 "Grabaciones": "录音",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "使用麦克风录制或在节拍器中录制的内容之上录制，然后分享。"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "使用麦克风录制或在节拍器中录制的内容之上录制，然后分享。",
+"Máximo 10 minutos por grabación": "每段录音最长 10 分钟",
+"Queda medio minuto": "还剩半分钟"
 });

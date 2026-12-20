@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "വോളിയം",
 "¿Seguro? Pulsa otra vez": "ഉറപ്പാണോ? വീണ്ടും അമർത്തുക",
 "Grabaciones": "റെക്കോർഡിംഗുകൾ",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "മെട്രോനോമുകളിൽ നിങ്ങൾ റെക്കോർഡ് ചെയ്‌തതിൻ്റെ മുകളിൽ അല്ലെങ്കിൽ മൈക്രോഫോൺ ഉപയോഗിച്ച് റെക്കോർഡ് ചെയ്യുക, അത് പങ്കിടുക."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "മെട്രോനോമുകളിൽ നിങ്ങൾ റെക്കോർഡ് ചെയ്‌തതിൻ്റെ മുകളിൽ അല്ലെങ്കിൽ മൈക്രോഫോൺ ഉപയോഗിച്ച് റെക്കോർഡ് ചെയ്യുക, അത് പങ്കിടുക.",
+"Máximo 10 minutos por grabación": "ഓരോ റെക്കോർഡിംഗിനും പരമാവധി 10 മിനിറ്റ്",
+"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി"
 });

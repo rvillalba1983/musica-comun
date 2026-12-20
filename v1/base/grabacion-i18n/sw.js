@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Kiasi",
 "¿Seguro? Pulsa otra vez": "Hakika? Bonyeza tena",
 "Grabaciones": "Rekodi",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekodi ukitumia maikrofoni au juu ya ulichorekodi kwenye metronome, na uishiriki."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekodi ukitumia maikrofoni au juu ya ulichorekodi kwenye metronome, na uishiriki.",
+"Máximo 10 minutos por grabación": "Kiwango cha juu ni dakika 10 kwa kila rekodi",
+"Queda medio minuto": "Imebaki nusu dakika"
 });

@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "حجم",
 "¿Seguro? Pulsa otra vez": "ضرور؟ دوبارہ دبائیں",
 "Grabaciones": "ریکارڈنگز",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "مائیکروفون کے ساتھ ریکارڈ کریں یا میٹرنوم میں جو کچھ آپ نے ریکارڈ کیا ہے اس کے اوپری حصے میں ریکارڈ کریں، اور اس کا اشتراک کریں۔"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "مائیکروفون کے ساتھ ریکارڈ کریں یا میٹرنوم میں جو کچھ آپ نے ریکارڈ کیا ہے اس کے اوپری حصے میں ریکارڈ کریں، اور اس کا اشتراک کریں۔",
+"Máximo 10 minutos por grabación": "ہر ریکارڈنگ کے لیے زیادہ سے زیادہ 10 منٹ",
+"Queda medio minuto": "آدھا منٹ باقی ہے"
 });

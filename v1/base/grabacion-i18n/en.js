@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Volume",
 "¿Seguro? Pulsa otra vez": "Sure? Press again",
 "Grabaciones": "Recordings",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Record with the microphone or on top of what you recorded in the metronomes, and share it."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Record with the microphone or on top of what you recorded in the metronomes, and share it.",
+"Máximo 10 minutos por grabación": "Maximum 10 minutes per recording",
+"Queda medio minuto": "Half a minute left"
 });

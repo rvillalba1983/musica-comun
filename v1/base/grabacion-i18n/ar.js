@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "الحجم",
 "¿Seguro? Pulsa otra vez": "بالتأكيد؟ اضغط مرة أخرى",
 "Grabaciones": "التسجيلات",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "قم بالتسجيل باستخدام الميكروفون أو فوق ما قمت بتسجيله في بندول الإيقاع، وشاركه."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "قم بالتسجيل باستخدام الميكروفون أو فوق ما قمت بتسجيله في بندول الإيقاع، وشاركه.",
+"Máximo 10 minutos por grabación": "الحد الأقصى 10 دقائق لكل تسجيل",
+"Queda medio minuto": "بقي نصف دقيقة"
 });

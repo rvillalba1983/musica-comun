@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Обсяг",
 "¿Seguro? Pulsa otra vez": "Зрозуміло? Натисніть знову",
 "Grabaciones": "Записи",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Записуйте за допомогою мікрофона або поверх того, що ви записали в метрономах, і поділіться цим."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Записуйте за допомогою мікрофона або поверх того, що ви записали в метрономах, і поділіться цим.",
+"Máximo 10 minutos por grabación": "Не більше 10 хвилин на запис",
+"Queda medio minuto": "Залишилося пів хвилини"
 });

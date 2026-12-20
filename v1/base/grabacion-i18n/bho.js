@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "खंड के बा",
 "¿Seguro? Pulsa otra vez": "जरूर बा? एक बेर फेरु से दबाईं",
 "Grabaciones": "रिकार्डिंग के काम हो रहल बा",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "माइक से भा मेट्रोनोम में जवन रिकार्ड कइले बानी ओकरा ऊपर रिकार्ड करीं, आ ओकरा के साझा करीं."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "माइक से भा मेट्रोनोम में जवन रिकार्ड कइले बानी ओकरा ऊपर रिकार्ड करीं, आ ओकरा के साझा करीं.",
+"Máximo 10 minutos por grabación": "हर रिकॉर्डिंग खातिर अधिकतम 10 मिनट",
+"Queda medio minuto": "आधा मिनट बाकी बा"
 });

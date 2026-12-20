@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Hlasitost",
 "¿Seguro? Pulsa otra vez": "Jistě? Stiskněte znovu",
 "Grabaciones": "Nahrávky",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nahrávejte pomocí mikrofonu nebo přes to, co jste nahráli do metronomů, a sdílejte to."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nahrávejte pomocí mikrofonu nebo přes to, co jste nahráli do metronomů, a sdílejte to.",
+"Máximo 10 minutos por grabación": "Maximálně 10 minut na nahrávku",
+"Queda medio minuto": "Zbývá půl minuty"
 });

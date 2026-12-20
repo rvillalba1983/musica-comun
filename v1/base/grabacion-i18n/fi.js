@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Äänenvoimakkuus",
 "¿Seguro? Pulsa otra vez": "Varmasti? Paina uudelleen",
 "Grabaciones": "Tallenteet",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nauhoita mikrofonilla tai metronomeihin tallentamasi päälle ja jaa se."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nauhoita mikrofonilla tai metronomeihin tallentamasi päälle ja jaa se.",
+"Máximo 10 minutos por grabación": "Enintään 10 minuuttia tallennetta kohden",
+"Queda medio minuto": "Puoli minuuttia jäljellä"
 });

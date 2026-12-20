@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Volumul",
 "¿Seguro? Pulsa otra vez": "Sigur? Apăsați din nou",
 "Grabaciones": "Înregistrări",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Înregistrați cu microfonul sau peste ceea ce ați înregistrat în metronoame și partajați-l."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Înregistrați cu microfonul sau peste ceea ce ați înregistrat în metronoame și partajați-l.",
+"Máximo 10 minutos por grabación": "Maximum 10 minute pe înregistrare",
+"Queda medio minuto": "A mai rămas jumătate de minut"
 });

@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Volume",
 "¿Seguro? Pulsa otra vez": "Zeker? Druk nogmaals",
 "Grabaciones": "Opnames",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Neem op met de microfoon of bovenop wat je in de metronomen hebt opgenomen, en deel het."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Neem op met de microfoon of bovenop wat je in de metronomen hebt opgenomen, en deel het.",
+"Máximo 10 minutos por grabación": "Maximaal 10 minuten per opname",
+"Queda medio minuto": "Nog een halve minuut"
 });

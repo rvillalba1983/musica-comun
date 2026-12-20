@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Həcmi",
 "¿Seguro? Pulsa otra vez": "Əlbəttə? Yenidən basın",
 "Grabaciones": "Səsyazmalar",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofonla və ya metronomlarda qeyd etdiklərinizin üstünə yazın və paylaşın."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofonla və ya metronomlarda qeyd etdiklərinizin üstünə yazın və paylaşın.",
+"Máximo 10 minutos por grabación": "Hər yazı üçün maksimum 10 dəqiqə",
+"Queda medio minuto": "Yarım dəqiqə qaldı"
 });

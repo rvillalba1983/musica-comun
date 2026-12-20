@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "தொகுதி",
 "¿Seguro? Pulsa otra vez": "நிச்சயமாக? மீண்டும் அழுத்தவும்",
 "Grabaciones": "பதிவுகள்",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "மைக்ரோஃபோன் அல்லது மெட்ரோனோம்களில் நீங்கள் பதிவுசெய்தவற்றின் மேல் பதிவுசெய்து, அதைப் பகிரவும்."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "மைக்ரோஃபோன் அல்லது மெட்ரோனோம்களில் நீங்கள் பதிவுசெய்தவற்றின் மேல் பதிவுசெய்து, அதைப் பகிரவும்.",
+"Máximo 10 minutos por grabación": "ஒவ்வொரு பதிவுக்கும் அதிகபட்சம் 10 நிமிடங்கள்",
+"Queda medio minuto": "அரை நிமிடம் உள்ளது"
 });

@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "వాల్యూమ్",
 "¿Seguro? Pulsa otra vez": "ఖచ్చితంగా? మళ్లీ నొక్కండి",
 "Grabaciones": "రికార్డింగ్‌లు",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "మైక్రోఫోన్‌తో లేదా మెట్రోనోమ్‌లలో మీరు రికార్డ్ చేసిన వాటి పైన రికార్డ్ చేయండి మరియు దాన్ని భాగస్వామ్యం చేయండి."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "మైక్రోఫోన్‌తో లేదా మెట్రోనోమ్‌లలో మీరు రికార్డ్ చేసిన వాటి పైన రికార్డ్ చేయండి మరియు దాన్ని భాగస్వామ్యం చేయండి.",
+"Máximo 10 minutos por grabación": "ప్రతి రికార్డింగ్‌కు గరిష్ఠంగా 10 నిమిషాలు",
+"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది"
 });

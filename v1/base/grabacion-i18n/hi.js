@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "आयतन",
 "¿Seguro? Pulsa otra vez": "ज़रूर? पुनः दबाएँ",
 "Grabaciones": "रिकॉर्डिंग",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "आपने मेट्रोनोम में जो रिकॉर्ड किया है उसे माइक्रोफ़ोन से या उसके ऊपर रिकॉर्ड करें और उसे साझा करें।"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "आपने मेट्रोनोम में जो रिकॉर्ड किया है उसे माइक्रोफ़ोन से या उसके ऊपर रिकॉर्ड करें और उसे साझा करें।",
+"Máximo 10 minutos por grabación": "हर रिकॉर्डिंग के लिए अधिकतम 10 मिनट",
+"Queda medio minuto": "आधा मिनट बाकी है"
 });
