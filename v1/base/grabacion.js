@@ -33,6 +33,12 @@
  *   biblioteca.cargar(id) -> {…, pcm: Float32Array}   borrar(id)   renombrar(id, nombre)
  *   biblioteca.importar(File) -> id   (cualquier audio que el navegador sepa abrir)
  *   ajustes.get() / ajustes.set({desfaseMs})  ajustes comunes a todas las apps (localStorage 'musica-comun:grabacion')
+ *        retraso: {ms, salidaMs} último retraso real del micro medido en este aparato (alinear o «Medir el
+ *        retraso» de Practica) y la latencia de salida que decía el navegador entonces
+ *   retrasoPrevisto(ctx, latSalida, entrada)  s: lo medido si lo hay (corregido si cambió la salida, p. ej.
+ *        auriculares Bluetooth), si no lo que dice el navegador
+ *   alinear(toma) -> Promise<bool>  mide el retraso real en la propia toma (lo que el micro oyó de la
+ *        base) y lo pone en toma.latencia; false si no se pudo (auriculares): queda el previsto
  *   biblioteca.on('cambio', fn)   avisa al guardar o borrar (también desde otras pestañas)
  *   grabarEncima(id, {ctx, salida, texto})  suena esa grabación, se graba el micro encima y sale el panel
  *                                      (id null: graba solo el micrófono). ctx puede ser una función
@@ -172,11 +178,35 @@
         await cap.fin();
         parado = true;
         desmontar();
-        return { sr: ctx.sampleRate, fuente: unir(trozosA), mic: unir(trozosB),
-                 latencia: Math.max(0, (latenciaSalida || 0) + entrada) };
+        return { sr: ctx.sampleRate, fuente: unir(trozosA), mic: unir(trozosB), salida: salidaNav(ctx),
+                 latencia: retrasoPrevisto(ctx, latenciaSalida, entrada) };
       },
       cancelar() { parado = true; desmontar(); trozosA.length = trozosB.length = 0; }
     };
+  }
+
+  // ---------- retraso del micro ----------
+  // Lo que se toca encima entra tarde: la base tarda en salir por el altavoz (salida) y lo tocado en
+  // entrar por el micro (entrada). Lo que dice el navegador se suele quedar corto (en Android, decenas
+  // de ms), así que se mide de verdad cuando se puede: en cada toma, con lo que el micro oyó de la base,
+  // y se recuerda para cuando no se puede (con auriculares el micro no oye la base).
+  const salidaNav = ctx => (ctx && (ctx.outputLatency || 0) + (ctx.baseLatency || 0)) || 0;
+  function retrasoPrevisto(ctx, latSalida, entrada) {
+    const r = ajustes.get().retraso;
+    if (r && r.ms > 0) return Math.max(0, Math.min(0.8, r.ms / 1000 + salidaNav(ctx) - (r.salidaMs || 0) / 1000));
+    return Math.max(0, (latSalida == null ? salidaNav(ctx) : latSalida) + (entrada == null ? 0.02 : entrada));
+  }
+  async function alinear(toma) {
+    if (!toma || !toma.mic || !toma.fuente || !toma.fuente.length) return false;
+    if (toma.latenciaAuto) return true;
+    let r = null;
+    try { r = (await cargarEco()).medir(toma.fuente, toma.mic, toma.sr, toma.latencia); } catch (e) { console.warn('Grabacion: alinear', e); }
+    if (!r) return false;
+    toma.latenciaPrevista = toma.latencia;
+    toma.latencia = r.seg;
+    toma.latenciaAuto = true;
+    ajustes.set({ retraso: { ms: Math.round(r.seg * 10000) / 10, salidaMs: Math.round((toma.salida || 0) * 10000) / 10 } });
+    return true;
   }
 
   // ---------- mezcla ----------
@@ -497,6 +527,9 @@
     get() { try { return JSON.parse(localStorage.getItem(COMUN)) || {}; } catch (e) { return {}; } },
     set(o) { try { localStorage.setItem(COMUN, JSON.stringify(Object.assign(ajustes.get(), o))); } catch (e) {} }
   };
+  // 20-dic: el retraso del micro ya se mide solo; «Ajustar a tiempo» puesto a mano para tapar el retraso
+  // de antes ahora sobraría, así que se vuelve a 0 una vez.
+  if (ajustes.get().version !== 2) ajustes.set({ version: 2, desfaseMs: 0 });
   let estilo = false;
   function ponerEstilo() { if (estilo) return; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); estilo = true; }
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
@@ -644,8 +677,9 @@
     // cancelación de eco: se calcula en segundo plano al abrir (si el micro oyó el altavoz); luego se rehace la mezcla
     if (doble && toma.micLimpio === undefined && toma.fuente && toma.fuente.length) {
       toma.micLimpio = null;
-      const aviso0 = estado.textContent;
-      cargarEco().then(E => E.limpiar(toma.fuente, toma.mic, toma.sr, p => { if (!borrado && !toma.micLimpio) estado.textContent = tr('Limpiando el eco del altavoz…') + ' ' + Math.round(p * 100) + ' %'; }))
+      // primero el retraso real del micro (si oyó la base): la mezcla se rehace ya cuadrada
+      alinear(toma).then(ok => { if (ok && !borrado) { rehacer(); if (oido) escuchar(); preparar(); } })
+        .then(cargarEco).then(E => E.limpiar(toma.fuente, toma.mic, toma.sr, p => { if (!borrado && !toma.micLimpio) estado.textContent = tr('Limpiando el eco del altavoz…') + ' ' + Math.round(p * 100) + ' %'; }))
         .then(r => {
           if (!r || borrado) return;
           toma.micLimpio = r.mic;
@@ -784,5 +818,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
+                       biblioteca, ajustes, retrasoPrevisto, alinear, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();

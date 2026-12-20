@@ -11,6 +11,11 @@
  * Si no hay eco (auriculares) o no se reduce al menos 0,5 dB, no toca nada.
  *
  *   Eco.limpiar(fuente, mic, sr, alProgreso) -> Promise<{mic: Float32Array, reduccionDb, retardoMs} | null>
+ *   Eco.medir(fuente, mic, sr, previsto) -> {seg, confianza} | null
+ *     Retraso real del micro respecto de lo que sonó (salida + altavoz + aire + entrada), sacado de lo que
+ *     el micro oyó del altavoz. Es justo lo que hay que adelantar el micro para que lo tocado encima cuadre
+ *     con la base. null si el micro no oyó la base (auriculares). Si hay varios picos parecidos (un clic
+ *     que se repite igual), se queda con el más cercano al retraso previsto.
  */
 (function () {
   'use strict';
@@ -46,8 +51,8 @@
   const cede = () => new Promise(ok => setTimeout(ok, 0));
 
   // retardo grueso (muestras) con GCC-PHAT suavizado; devuelve {lag, confianza}
-  function retardo(F, M, sr) {
-    const largo = Math.min(F.length, M.length, Math.round(sr * 20));
+  function retardo(F, M, sr, seg) {
+    const largo = Math.min(F.length, M.length, Math.round(sr * (seg || 20)));
     const N = pot2(largo * 2), fr = new Float64Array(N), fi = new Float64Array(N), mr = new Float64Array(N), mi = new Float64Array(N);
     for (let i = 0; i < largo; i++) { fr[i] = F[i]; mr[i] = M[i]; }
     fft(fr, fi, false); fft(mr, mi, false);
@@ -67,7 +72,44 @@
     const max = Math.min(Math.round(sr * 0.6), N >> 1);
     let mejor = 0, v = -1, suma = 0;
     for (let k = 0; k < max; k++) { const x = Math.abs(cr[k]); suma += x; if (x > v) { v = x; mejor = k; } }
-    return { lag: mejor, confianza: v / (suma / max + 1e-12) };
+    return { lag: mejor, confianza: v / (suma / max + 1e-12), cr, max, pico: v };
+  }
+
+  function medir(F, M, sr, previsto) {
+    const n = Math.min(F.length, M.length);
+    if (n < sr * 1.5) return null;
+    // sin base que suene (silencio) no hay nada que buscar
+    let e = 0; for (let i = 0; i < n; i += 4) e = Math.max(e, Math.abs(F[i]));
+    if (e < 1e-3) return null;
+    // 10 s bastan para el retraso (y se calcula en la mitad de tiempo que con 20)
+    const rt = retardo(F, M, sr, 10);
+    if (rt.confianza < 15) return null;   // más exigente que limpiar: un retraso falso descuadra la toma
+    // picos casi tan altos como el mejor (clic que se repite igual): candidatos
+    const cand = [], sep = Math.round(sr * 0.012), cr = rt.cr;
+    for (let k = 1; k < rt.max - 1; k++) {
+      const x = Math.abs(cr[k]);
+      if (x < rt.pico * 0.8 || x < Math.abs(cr[k - 1]) || x < Math.abs(cr[k + 1])) continue;
+      const otro = cand.find(c => Math.abs(c.k - k) < sep);
+      if (otro) { if (x > otro.x) { otro.k = k; otro.x = x; } } else cand.push({ k, x });
+    }
+    let lag = rt.lag;
+    // Con un clic que se repite igual, el pico real y los que están un golpe antes o después son casi
+    // iguales. Lo que los distingue es el arranque: antes del primer golpe de la base el micro no oye nada
+    // de ella. El candidato bueno es el menor en el que el micro «arranca» justo ahí.
+    let s0 = -1, pf = 0;
+    for (let i = 0; i < n; i++) pf = Math.max(pf, Math.abs(F[i]));
+    for (let i = 0; i < n; i++) if (Math.abs(F[i]) > pf * 0.2) { s0 = i; break; }
+    const ene = (a, b) => { a = Math.max(0, a); b = Math.min(n, b); let e = 0; for (let i = a; i < b; i++) e += M[i] * M[i]; return b > a ? e / (b - a) : 0; };
+    const arranca = c => ene(s0 + c.k, s0 + c.k + sr * 0.03) > 3 * ene(s0 + c.k - sr * 0.08, s0 + c.k - sr * 0.01) + 1e-9;
+    const buenos = cand.length > 1 && s0 > sr * 0.05 ? cand.filter(arranca).sort((a, b) => a.k - b.k) : [];
+    if (buenos.length) lag = buenos[0].k;
+    else if (cand.length > 1 && previsto != null) {
+      // el navegador suele quedarse corto: se mira un poco por encima de lo que dice
+      const obj = (previsto + 0.02) * sr;
+      lag = cand.reduce((a, c) => (Math.abs(c.k - obj) < Math.abs(a.k - obj) ? c : a)).k;
+    }
+    if (lag < sr * 0.002) return null;   // menos de 2 ms no puede ser un altavoz y un micro
+    return { seg: lag / sr, confianza: rt.confianza };
   }
 
   async function limpiar(F, M, sr, alProgreso) {
@@ -152,7 +194,7 @@
     return { mic: out, reduccionDb: red, retardoMs: Math.round(rt.lag * 1000 / sr) };
   }
 
-  const Eco = { limpiar };
+  const Eco = { limpiar, medir };
   if (typeof window !== 'undefined') window.Eco = Eco;
   if (typeof module !== 'undefined') module.exports = Eco;
 })();
