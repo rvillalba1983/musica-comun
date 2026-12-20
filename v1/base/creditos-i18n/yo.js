@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Kóòdù orísun",
 "Licencia": "Ìwé àṣẹ",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: awọn ayẹwo okun naylon"
+"Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: àpẹẹrẹ ohùn okùn náílọ̀nù"
 });

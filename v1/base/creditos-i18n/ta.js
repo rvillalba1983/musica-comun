@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "மூலக் குறியீடு",
 "Licencia": "உரிமம்",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "ஸ்பானிஷ் கிட்டார்: நைலான் கம்பி மாதிரிகள்"
+"Guitarra española: muestras de cuerdas de nailon": "ஸ்பானிஷ் கிட்டார்: நைலான் கம்பிகளின் மாதிரிகள்"
 });

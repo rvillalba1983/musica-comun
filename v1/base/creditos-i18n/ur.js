@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "سورس کوڈ",
 "Licencia": "لائسنس",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "ہسپانوی گٹار: نائلون تاروں کے نمونے"
+"Guitarra española: muestras de cuerdas de nailon": "ہسپانوی گٹار: نائلون کے تاروں کے نمونے"
 });

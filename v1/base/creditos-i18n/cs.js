@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Zdrojový kód",
 "Licencia": "Licence",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Španělská kytara: vzorky nylonových strun"
+"Guitarra española: muestras de cuerdas de nailon": "Španělská kytara: nahrávky nylonových strun"
 });

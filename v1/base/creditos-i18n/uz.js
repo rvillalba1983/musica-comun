@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Manba kodi",
 "Licencia": "Litsenziya",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon tor namunalari"
+"Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon torlar namunalari"
 });

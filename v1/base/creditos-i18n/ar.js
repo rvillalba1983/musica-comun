@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "الشيفرة المصدرية",
 "Licencia": "الترخيص",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "غيتار إسباني: عينات أوتار نايلون"
+"Guitarra española: muestras de cuerdas de nailon": "الغيتار الإسباني: عينات من أوتار النايلون"
 });

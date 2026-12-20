@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Kildekode",
 "Licencia": "Licens",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Spansk guitar: samples af nylonstrenge"
+"Guitarra española: muestras de cuerdas de nailon": "Spansk guitar: optagelser af nylonstrenge"
 });

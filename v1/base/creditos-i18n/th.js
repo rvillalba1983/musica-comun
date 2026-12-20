@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "ซอร์สโค้ด",
 "Licencia": "สัญญาอนุญาต",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "กีตาร์สแปนิช: ตัวอย่างเสียงสายไนลอน"
+"Guitarra española: muestras de cuerdas de nailon": "กีตาร์สเปน: เสียงตัวอย่างสายไนลอน"
 });

@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Lähdekoodi",
 "Licencia": "Lisenssi",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Espanjalainen kitara: nailonkielten näytteitä"
+"Guitarra española: muestras de cuerdas de nailon": "Espanjalainen kitara: nailonkielten näytteet"
 });

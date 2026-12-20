@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Codice sorgente",
 "Licencia": "Licenza",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Chitarra spagnola: campioni di corde di nylon"
+"Guitarra española: muestras de cuerdas de nailon": "Chitarra classica: campioni di corde in nylon"
 });

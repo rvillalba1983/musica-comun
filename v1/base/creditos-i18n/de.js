@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Quellcode",
 "Licencia": "Lizenz",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Spanische Gitarre: Samples von Nylonsaiten"
+"Guitarra española: muestras de cuerdas de nailon": "Konzertgitarre: Aufnahmen von Nylonsaiten"
 });

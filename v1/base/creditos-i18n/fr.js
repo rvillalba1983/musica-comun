@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Code source",
 "Licencia": "Licence",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Guitare espagnole : échantillons de cordes nylon"
+"Guitarra española: muestras de cuerdas de nailon": "Guitare espagnole : échantillons de cordes en nylon"
 });

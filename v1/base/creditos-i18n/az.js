@@ -39,5 +39,5 @@ window.I18N && I18N.add({
 "Código fuente": "Mənbə kodu",
 "Licencia": "Lisenziya",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "İspan gitarası: neylon sim nümunələri"
+"Guitarra española: muestras de cuerdas de nailon": "İspan gitarası: neylon simlərin nümunələri"
 });
