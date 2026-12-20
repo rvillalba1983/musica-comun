@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Objętość",
 "¿Seguro? Pulsa otra vez": "Jasne? Naciśnij ponownie",
 "Grabaciones": "Nagrania",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nagrywaj za pomocą mikrofonu lub na tym, co nagrałeś w metronomach i udostępniaj."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Nagrywaj za pomocą mikrofonu lub na tym, co nagrałeś w metronomach i udostępniaj.",
+"Máximo 10 minutos por grabación": "Maksymalnie 10 minut na nagranie",
+"Queda medio minuto": "Zostało pół minuty"
 });

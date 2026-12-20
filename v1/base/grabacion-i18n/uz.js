@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Ovoz balandligi",
 "¿Seguro? Pulsa otra vez": "Albatta? Yana bosing",
 "Grabaciones": "Yozuvlar",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofon yoki metronomlarda yozib olgan narsalaringizni yozib oling va uni baham ko'ring."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Mikrofon yoki metronomlarda yozib olgan narsalaringizni yozib oling va uni baham ko'ring.",
+"Máximo 10 minutos por grabación": "Har bir yozuv uchun ko‘pi bilan 10 daqiqa",
+"Queda medio minuto": "Yarim daqiqa qoldi"
 });

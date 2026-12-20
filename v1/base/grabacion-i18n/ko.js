@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "볼륨",
 "¿Seguro? Pulsa otra vez": "물론이죠? 다시 누르세요",
 "Grabaciones": "녹음",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "마이크로 녹음하거나 메트로놈으로 녹음한 내용 위에 녹음하고 공유하세요."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "마이크로 녹음하거나 메트로놈으로 녹음한 내용 위에 녹음하고 공유하세요.",
+"Máximo 10 minutos por grabación": "녹음당 최대 10분",
+"Queda medio minuto": "30초 남았습니다"
 });

@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Volym",
 "¿Seguro? Pulsa otra vez": "Visst? Tryck igen",
 "Grabaciones": "Inspelningar",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Spela in med mikrofonen eller ovanpå det du spelat in i metronomerna och dela det."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Spela in med mikrofonen eller ovanpå det du spelat in i metronomerna och dela det.",
+"Máximo 10 minutos por grabación": "Högst 10 minuter per inspelning",
+"Queda medio minuto": "En halv minut kvar"
 });

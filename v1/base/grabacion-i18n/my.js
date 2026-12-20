@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "အတွဲ",
 "¿Seguro? Pulsa otra vez": "သေချာလား? ထပ်နှိပ်ပါ။",
 "Grabaciones": "အသံသွင်းခြင်း။",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "မိုက်ခရိုဖုန်းဖြင့် သို့မဟုတ် မက်ထရိုနမ်များတွင် သင်မှတ်တမ်းတင်ထားသည့်အရာများ၏အပေါ်တွင် မှတ်တမ်းတင်ပြီး ၎င်းကိုမျှဝေပါ။"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "မိုက်ခရိုဖုန်းဖြင့် သို့မဟုတ် မက်ထရိုနမ်များတွင် သင်မှတ်တမ်းတင်ထားသည့်အရာများ၏အပေါ်တွင် မှတ်တမ်းတင်ပြီး ၎င်းကိုမျှဝေပါ။",
+"Máximo 10 minutos por grabación": "အသံဖမ်းတစ်ခုလျှင် အများဆုံး ၁၀ မိနစ်",
+"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်"
 });

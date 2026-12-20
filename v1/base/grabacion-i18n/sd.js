@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "حجم",
 "¿Seguro? Pulsa otra vez": "پڪ آهي؟ ٻيهر دٻايو",
 "Grabaciones": "رڪارڊنگ",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "رڪارڊ ڪريو مائڪروفون سان يا مٿي تي جيڪو توهان ميٽرونومس ۾ رڪارڊ ڪيو آهي، ۽ ان کي حصيداري ڪريو."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "رڪارڊ ڪريو مائڪروفون سان يا مٿي تي جيڪو توهان ميٽرونومس ۾ رڪارڊ ڪيو آهي، ۽ ان کي حصيداري ڪريو.",
+"Máximo 10 minutos por grabación": "هر رڪارڊنگ لاءِ وڌ ۾ وڌ 10 منٽ",
+"Queda medio minuto": "اڌ منٽ باقي آهي"
 });

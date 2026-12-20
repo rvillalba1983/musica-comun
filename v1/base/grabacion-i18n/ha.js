@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Ƙarar",
 "¿Seguro? Pulsa otra vez": "Tabbas? Latsa kuma",
 "Grabaciones": "Rikodi",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Yi rikodin tare da makirufo ko saman abin da kuka yi rikodin a cikin metronomes, kuma raba shi."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Yi rikodin tare da makirufo ko saman abin da kuka yi rikodin a cikin metronomes, kuma raba shi.",
+"Máximo 10 minutos por grabación": "Iyakar minti 10 a kowane rikodi",
+"Queda medio minuto": "Saura rabin minti"
 });

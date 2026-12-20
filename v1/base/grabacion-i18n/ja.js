@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "ボリューム",
 "¿Seguro? Pulsa otra vez": "もちろんですか？もう一度押す",
 "Grabaciones": "録音",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "マイクを使って録音するか、メトロノームで録音したものに重ねて録音し、共有します。"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "マイクを使って録音するか、メトロノームで録音したものに重ねて録音し、共有します。",
+"Máximo 10 minutos por grabación": "1回の録音は最大10分",
+"Queda medio minuto": "残り30秒"
 });

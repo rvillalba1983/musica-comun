@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "ಸಂಪುಟ",
 "¿Seguro? Pulsa otra vez": "ಖಂಡಿತಾ? ಮತ್ತೊಮ್ಮೆ ಒತ್ತಿರಿ",
 "Grabaciones": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ಮೈಕ್ರೊಫೋನ್ ಅಥವಾ ಮೆಟ್ರೋನೋಮ್‌ಗಳಲ್ಲಿ ನೀವು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಮೇಲೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "ಮೈಕ್ರೊಫೋನ್ ಅಥವಾ ಮೆಟ್ರೋನೋಮ್‌ಗಳಲ್ಲಿ ನೀವು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಮೇಲೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.",
+"Máximo 10 minutos por grabación": "ಪ್ರತಿ ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಗರಿಷ್ಠ 10 ನಿಮಿಷ",
+"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ"
 });

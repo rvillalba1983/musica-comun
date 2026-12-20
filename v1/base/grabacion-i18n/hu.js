@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "kötet",
 "¿Seguro? Pulsa otra vez": "Persze? Nyomja meg újra",
 "Grabaciones": "Felvételek",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rögzítsen a mikrofonnal vagy a metronómokban rögzített felvételek tetejére, és ossza meg."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rögzítsen a mikrofonnal vagy a metronómokban rögzített felvételek tetejére, és ossza meg.",
+"Máximo 10 minutos por grabación": "Felvételenként legfeljebb 10 perc",
+"Queda medio minuto": "Fél perc van hátra"
 });

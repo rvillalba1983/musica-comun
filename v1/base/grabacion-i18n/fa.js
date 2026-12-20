@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "حجم",
 "¿Seguro? Pulsa otra vez": "مطمئنی؟ دوباره فشار دهید",
 "Grabaciones": "ضبط ها",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "با میکروفون یا بالای آنچه در مترونوم ها ضبط کرده اید ضبط کنید و آن را به اشتراک بگذارید."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "با میکروفون یا بالای آنچه در مترونوم ها ضبط کرده اید ضبط کنید و آن را به اشتراک بگذارید.",
+"Máximo 10 minutos por grabación": "حداکثر ۱۰ دقیقه برای هر ضبط",
+"Queda medio minuto": "نیم دقیقه مانده"
 });

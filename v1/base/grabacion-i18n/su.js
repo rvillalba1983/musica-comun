@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Jilid",
 "¿Seguro? Pulsa otra vez": "Yakin? Pencét deui",
 "Grabaciones": "Rékaman",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rékam nganggo mikropon atanapi dina luhureun naon anu anjeun rekam dina métronom, teras bagikeun."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rékam nganggo mikropon atanapi dina luhureun naon anu anjeun rekam dina métronom, teras bagikeun.",
+"Máximo 10 minutos por grabación": "Paling lila 10 menit unggal rekaman",
+"Queda medio minuto": "Kari satengah menit"
 });

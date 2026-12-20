@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "ድምጽ",
 "¿Seguro? Pulsa otra vez": "በእርግጥ? እንደገና ይጫኑ",
 "Grabaciones": "ቅጂዎች",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "በማይክሮፎኑ ወይም በሜትሮ ሜትሮች ውስጥ ካስመዘገቡት በላይ ይቅዱ እና ያጋሩት።"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "በማይክሮፎኑ ወይም በሜትሮ ሜትሮች ውስጥ ካስመዘገቡት በላይ ይቅዱ እና ያጋሩት።",
+"Máximo 10 minutos por grabación": "በአንድ ቀረጻ ቢበዛ 10 ደቂቃ",
+"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል"
 });

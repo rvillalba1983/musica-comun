@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Ivolumu",
 "¿Seguro? Pulsa otra vez": "Uqinisekile? Cindezela futhi",
 "Grabaciones": "Okurekhodiwe",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekhoda ngombhobho noma ngaphezulu kwalokho okuqophe kuma-metronome, futhi wabelane ngakho."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rekhoda ngombhobho noma ngaphezulu kwalokho okuqophe kuma-metronome, futhi wabelane ngakho.",
+"Máximo 10 minutos por grabación": "Isikhathi esiphezulu yimizuzu eyi-10 ngokuqopha ngakunye",
+"Queda medio minuto": "Kusele uhhafu womzuzu"
 });

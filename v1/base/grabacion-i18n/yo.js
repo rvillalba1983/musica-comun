@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Iwọn didun",
 "¿Seguro? Pulsa otra vez": "Daju? Tẹ lẹẹkansi",
 "Grabaciones": "Awọn igbasilẹ",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ṣe igbasilẹ pẹlu gbohungbohun tabi lori oke ohun ti o gbasilẹ ni awọn metronomes, ki o pin."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ṣe igbasilẹ pẹlu gbohungbohun tabi lori oke ohun ti o gbasilẹ ni awọn metronomes, ki o pin.",
+"Máximo 10 minutos por grabación": "Ìṣẹ́jú 10 ló pọ̀ jù fún gbígbàsílẹ̀ kọ̀ọ̀kan",
+"Queda medio minuto": "Ìdajì ìṣẹ́jú ló kù"
 });

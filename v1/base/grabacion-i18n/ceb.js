@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Tomo",
 "¿Seguro? Pulsa otra vez": "Sigurado? Pindota pag-usab",
 "Grabaciones": "Mga rekording",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Pagrekord gamit ang mikropono o sa ibabaw sa imong girekord sa metronom, ug ipaambit kini."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Pagrekord gamit ang mikropono o sa ibabaw sa imong girekord sa metronom, ug ipaambit kini.",
+"Máximo 10 minutos por grabación": "Labing taas 10 ka minuto matag rekording",
+"Queda medio minuto": "Tunga sa minuto na lang ang nahabilin"
 });

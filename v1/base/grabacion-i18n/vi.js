@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "khối lượng",
 "¿Seguro? Pulsa otra vez": "Chắc chắn chứ? Nhấn lại",
 "Grabaciones": "Bản ghi âm",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ghi âm bằng micrô hoặc trên nội dung bạn đã ghi trong máy đếm nhịp và chia sẻ nó."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Ghi âm bằng micrô hoặc trên nội dung bạn đã ghi trong máy đếm nhịp và chia sẻ nó.",
+"Máximo 10 minutos por grabación": "Tối đa 10 phút cho mỗi bản ghi",
+"Queda medio minuto": "Còn nửa phút"
 });

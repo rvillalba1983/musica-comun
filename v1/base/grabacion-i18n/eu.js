@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Bolumena",
 "¿Seguro? Pulsa otra vez": "Ziur? Sakatu berriro",
 "Grabaciones": "Grabaketak",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Grabatu mikrofonoarekin edo metronomoetan grabatutakoaren gainean, eta partekatu."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Grabatu mikrofonoarekin edo metronomoetan grabatutakoaren gainean, eta partekatu.",
+"Máximo 10 minutos por grabación": "Gehienez 10 minutu grabazio bakoitzeko",
+"Queda medio minuto": "Minutu erdi falta da"
 });

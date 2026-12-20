@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Kelantangan",
 "¿Seguro? Pulsa otra vez": "pasti? Tekan lagi",
 "Grabaciones": "Rakaman",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rakam dengan mikrofon atau di atas apa yang anda rakamkan dalam metronom, dan kongsikannya."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Rakam dengan mikrofon atau di atas apa yang anda rakamkan dalam metronom, dan kongsikannya.",
+"Máximo 10 minutos por grabación": "Maksimum 10 minit bagi setiap rakaman",
+"Queda medio minuto": "Tinggal setengah minit"
 });

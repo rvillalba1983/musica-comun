@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "Όγκος",
 "¿Seguro? Pulsa otra vez": "Σίγουρα; Πατήστε ξανά",
 "Grabaciones": "Ηχογραφήσεις",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Εγγράψτε με το μικρόφωνο ή πάνω από αυτά που ηχογραφήσατε στους μετρονόμους και μοιραστείτε τα."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "Εγγράψτε με το μικρόφωνο ή πάνω από αυτά που ηχογραφήσατε στους μετρονόμους και μοιραστείτε τα.",
+"Máximo 10 minutos por grabación": "Έως 10 λεπτά ανά ηχογράφηση",
+"Queda medio minuto": "Μένει μισό λεπτό"
 });

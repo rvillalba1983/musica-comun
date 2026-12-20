@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "ปริมาณ",
 "¿Seguro? Pulsa otra vez": "แน่นอน? กดอีกครั้ง",
 "Grabaciones": "การบันทึก",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "บันทึกด้วยไมโครโฟนหรือนอกเหนือจากสิ่งที่คุณบันทึกไว้ในเครื่องเมตรอนอมแล้วแชร์"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "บันทึกด้วยไมโครโฟนหรือนอกเหนือจากสิ่งที่คุณบันทึกไว้ในเครื่องเมตรอนอมแล้วแชร์",
+"Máximo 10 minutos por grabación": "บันทึกได้สูงสุดครั้งละ 10 นาที",
+"Queda medio minuto": "เหลืออีกครึ่งนาที"
 });

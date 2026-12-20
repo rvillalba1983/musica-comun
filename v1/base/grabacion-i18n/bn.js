@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "আয়তন",
 "¿Seguro? Pulsa otra vez": "নিশ্চিত? আবার টিপুন",
 "Grabaciones": "রেকর্ডিং",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "মাইক্রোফোনের সাহায্যে বা মেট্রোনোমে আপনি যা রেকর্ড করেছেন তার উপরে রেকর্ড করুন এবং শেয়ার করুন।"
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "মাইক্রোফোনের সাহায্যে বা মেট্রোনোমে আপনি যা রেকর্ড করেছেন তার উপরে রেকর্ড করুন এবং শেয়ার করুন।",
+"Máximo 10 minutos por grabación": "প্রতিটি রেকর্ডিং সর্বোচ্চ ১০ মিনিট",
+"Queda medio minuto": "আর আধা মিনিট বাকি"
 });

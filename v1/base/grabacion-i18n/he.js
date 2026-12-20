@@ -39,5 +39,7 @@ window.I18N && I18N.add({
 "Volumen": "נפח",
 "¿Seguro? Pulsa otra vez": "בטוח? לחץ שוב",
 "Grabaciones": "הקלטות",
-"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "הקלט עם המיקרופון או על גבי מה שהקלטת במטרונומים, ושתף אותו."
+"Graba con el micrófono o encima de lo que grabaste en los metrónomos, y compártelo.": "הקלט עם המיקרופון או על גבי מה שהקלטת במטרונומים, ושתף אותו.",
+"Máximo 10 minutos por grabación": "עד 10 דקות לכל הקלטה",
+"Queda medio minuto": "נשארה חצי דקה"
 });
