@@ -101,7 +101,7 @@
     // Librerías
     L.push(['Librerías', 'supabase-js', 'Conexión con la base de datos', 'mit', 'https://github.com/supabase/supabase-js', met]);
     L.push(['Librerías', 'lamejs 1.2.1 (lame.min.js)', 'Guardar las grabaciones en MP3 cuando el navegador no sabe hacerlo de otra forma', 'lgpl',
-      'https://github.com/zhuker/lamejs', met.concat('afina'),
+      'https://github.com/zhuker/lamejs', met.concat('afina', 'directo'),
       [[tr('Código fuente'), 'https://github.com/zhuker/lamejs'], [tr('Licencia'), BASE + 'lib/LEEME-lamejs.txt']]]);
     L.push(['Librerías', 'Signalsmith Stretch', 'Cambiar la velocidad sin cambiar el tono, y el tono sin cambiar la velocidad', 'mit',
       'https://signalsmith-audio.co.uk/code/stretch/', ['practica']]);
