@@ -1,0 +1,23 @@
+# Avisos de terceros
+
+El código propio está bajo 0BSD (ver `LICENSE`). Los componentes de esta lista
+**no** están bajo 0BSD: conservan su licencia y sus condiciones. Las técnicas
+publicadas que se usan (algoritmo McLeod, síntesis Karplus–Strong) tienen implementación propia.
+
+| Componente | Tipo | Licencia | Origen | Dónde |
+|---|---|---|---|---|
+| lamejs (codificar grabaciones en MP3) | dependencia | LGPL-3.0 | https://github.com/zhuker/lamejs | `v1/base/lib/lame.min.js`; licencia y aviso en `v1/base/lib/` (LICENSE-lamejs.txt, LGPL-3.0.txt, GPL-3.0.txt, LEEME-lamejs.txt). Archivo separado y sustituible. |
+| Alfa Slab One | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/alfa-slab-one/` (con OFL.txt) |
+| Anton | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/anton/` (con OFL.txt) |
+| Atkinson Hyperlegible | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/atkinson-hyperlegible/` (con OFL.txt) |
+| Bricolage Grotesque | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/bricolage-grotesque/` (con OFL.txt) |
+| DM Mono | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/dm-mono/` (con OFL.txt) |
+| DM Sans | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/dm-sans/` (con OFL.txt) |
+| Figtree | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/figtree/` (con OFL.txt) |
+| Fraunces | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/fraunces/` (con OFL.txt) |
+| Gloock | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/gloock/` (con OFL.txt) |
+| Instrument Sans | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/instrument-sans/` (con OFL.txt) |
+| Young Serif | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/young-serif/` (con OFL.txt) |
+| Voces que cuentan en voz alta (57 idiomas) | recurso (audio) | sin licencia de redistribución clara: términos de Microsoft Azure Speech y Google Translate | generadas con esos servicios | `v1/metronomo/voz/` |
+| Supabase | servicio | Términos de Supabase | https://supabase.com | `v1/metronomo/nube.js`, `v1/base/metricas.js`, `metricas/`; clave `anon` pública; un fork debe usar su propio proyecto |
+| Código asistido por IA (Claude) | IA | revisado y asumido por el autor; publicado como propio bajo 0BSD | commits con «Co-Authored-By: Claude» | todo el repo |

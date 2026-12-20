@@ -105,3 +105,12 @@ Todas las apps comparten un proyecto de Supabase. **Todo el SQL** (tablas, regla
 tarea diaria, privacidad y métricas) está en [`supabase/`](supabase/README.md), con el orden en que se ejecutó,
 `instalar-desde-cero.sql` y `comprobar.sql`. Lo que se configuró a mano (Google, Redirect URLs, Pages) está en
 [`docs/CONFIGURACION.md`](docs/CONFIGURACION.md). Las webs no llevan copias del SQL.
+
+## Licencia
+
+El código propio de este proyecto se publica bajo la **BSD Zero Clause License
+(0BSD)**: puedes usarlo, copiarlo, modificarlo, venderlo e incluirlo en productos
+cerrados sin pedir permiso, sin pagar y sin tener que citar al autor. Ver [LICENSE](LICENSE).
+
+Las dependencias y recursos de terceros (tipografías, sonidos, librerías, voces…)
+**mantienen su propia licencia**: ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

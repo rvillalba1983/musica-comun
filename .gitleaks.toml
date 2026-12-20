@@ -1,0 +1,10 @@
+# Gitleaks: reglas por defecto + excepción para la clave «anon» de Supabase,
+# que es pública por diseño (la protegen las políticas RLS). Nunca añadir aquí
+# una clave service_role ni otro secreto.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Clave anon pública de Supabase"
+regexTarget = "match"
+regexes = ['''eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmeG51ZGZvbHZ0bGJrb3lweGF2Iiwicm9sZSI6ImFub24i''']
