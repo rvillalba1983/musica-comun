@@ -84,7 +84,8 @@
     ['metronomo-estilos', 'Metrónomo de estilos', 'Styles metronome'],
     ['afina', 'Afina', 'Afina'],
     ['practica', 'Practica', 'Practica'],
-    ['directo', 'Directo', 'Directo']
+    ['directo', 'Directo', 'Directo'],
+    ['aprende', 'Aprende', 'Aprende']
   ];
   const q = new URLSearchParams(location.search).get('sello');
   const lang = (window.I18N && I18N.lang) || document.documentElement.lang || 'es';
