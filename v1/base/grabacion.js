@@ -10,7 +10,8 @@
  *
  * window.Grabacion:
  *   microfono()                        -> MediaStream sin filtros (eco, ruido y ganancia apagados)
- *   grabar({ctx, fuente, flujo, maxSeg, alLimite})
+ *   grabar({ctx, fuente, flujo, maxSeg, alLimite})   maxSeg: 600 (MAX_SEG, 10 minutos) si no se dice
+ *   aviso(texto)                       aviso corto abajo de la pantalla
  *                                      -> grabador {segundos(), parar() -> Promise<toma>, cancelar()}
  *        fuente: AudioNode con lo que suena (se le engancha, no se corta nada); flujo: MediaStream
  *        (si falta: Musica.microfono si existe, si no se pide). El micro se apaga al parar.
@@ -124,13 +125,16 @@
     return { nodo: n, fin: () => Promise.resolve() };
   }
 
+  // Lito, 20-dic: cada grabación dura como mucho 10 minutos (se guarda en el aparato, no en el servidor)
+  const MAX_SEG = 600;
+
   async function grabar(o) {
     const ctx = o.ctx, propio = !o.flujo && !(window.Musica && window.Musica.microfono);
     const flujo = o.flujo || await microfono();
     if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
     const trozosA = [], trozosB = [];
     let muestras = 0, parado = false;
-    const maxSeg = o.maxSeg || 600;
+    const maxSeg = o.maxSeg || MAX_SEG;
     const cap = await nodoCaptura(ctx, (a, b) => {
       if (parado) return;
       trozosA.push(a); trozosB.push(b); muestras += a.length;
@@ -464,6 +468,9 @@
   .gr-vivo .gr-reloj{font-size:3rem;font-variant-numeric:tabular-nums;margin:0;line-height:1.1}
   .gr-vivo .gr-reloj::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#d22;margin-right:.3em;vertical-align:.12em;animation:gr-late 1s infinite}
   @keyframes gr-late{50%{opacity:.25}}
+  .gr-vivo .gr-queda{margin:0;font-weight:600;color:var(--almagra,var(--rojo,#b33))}
+  .gr-aviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;max-width:min(92vw,460px);
+    padding:12px 18px;border-radius:12px;background:#1d1813;color:#f4eee3;font:inherit;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s}
   .gr-lista{display:grid;gap:12px}
   .gr-lista ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .gr-lista li{border:1.5px solid var(--linea,var(--raya,#ddd));border-radius:14px;padding:10px 12px;display:grid;gap:8px;background:rgba(255,255,255,.5)}
@@ -501,16 +508,34 @@
     return d;
   }
 
+  // ---------- aviso corto abajo de la pantalla ----------
+  let avisoT = 0;
+  function aviso(texto, ms) {
+    ponerEstilo();
+    let a = document.querySelector('.gr-aviso');
+    if (!a) { a = document.createElement('div'); a.className = 'gr-aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
+    a.textContent = texto; a.style.opacity = 1;
+    clearTimeout(avisoT);
+    avisoT = setTimeout(() => { a.style.opacity = 0; setTimeout(() => a.remove(), 350); }, ms || 5000);
+  }
+
   // ---------- ventana mientras se graba (para «Grabar encima») ----------
-  function ventanaGrabando(titulo, subtitulo, alParar) {
+  function ventanaGrabando(titulo, subtitulo, alParar, max) {
     const d = dialogo('gr-vivo', `<h2></h2><p class="gr-dur"></p><p class="gr-reloj">0:00</p>
+      <p class="gr-queda" role="status" hidden>${tr('Queda medio minuto')}</p>
       <button type="button" class="gr-principal">■ ${tr('Parar')}</button>`);
     d.querySelector('h2').textContent = titulo;
     d.querySelector('.gr-dur').textContent = subtitulo || '';
     const parar = () => { if (alParar) { const f = alParar; alParar = null; f(); } };
     d.querySelector('button').onclick = parar;
     d.addEventListener('cancel', e => { e.preventDefault(); parar(); });
-    return { tick: s => { d.querySelector('.gr-reloj').textContent = mmss(s); }, cerrar: () => d.close() };
+    return {
+      tick: s => {
+        d.querySelector('.gr-reloj').textContent = mmss(s) + (max ? ' / ' + mmss(max) : '');
+        if (max) d.querySelector('.gr-queda').hidden = s < max - 30;
+      },
+      cerrar: () => d.close()
+    };
   }
 
   // ---------- panel con el resultado ----------
@@ -627,7 +652,9 @@
     b.getChannelData(0).set(base.pcm);
     const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = b; src.connect(g); g.connect(op.salida || (window.Musica && window.Musica.salida) || ctx.destination);
-    let rec = null, reloj = 0, acabado = false;
+    let rec = null, reloj = 0, acabado = false, alTope = false;
+    // solo el micrófono: hasta 10 minutos; encima: lo que dure la base y un poco más, sin pasar de 10
+    const maxSeg = sola ? MAX_SEG : Math.min(MAX_SEG, base.pcm.length / base.sr + 60);
     const terminar = async () => {
       if (acabado) return; acabado = true;
       clearInterval(reloj);
@@ -637,6 +664,7 @@
       const toma = await rec.parar(lat);
       try { g.disconnect(); } catch (e) {}
       v.cerrar();
+      if (alTope) aviso(tr('Máximo 10 minutos por grabación'));
       // fuera el silencio de antes de arrancar (se deja un poco)
       const n0 = Math.round(0.3 * toma.sr);
       toma.fuente = toma.fuente.subarray(n0); toma.mic = toma.mic.subarray(n0);
@@ -644,9 +672,9 @@
       panel(toma, { fuenteNombre: base.nombre, nombre: base.nombre + ' + 🎙', clave: 'musica-encima', volFuente: 0.8,
                     texto: op.texto, alCerrar: op.alCerrar });
     };
-    const v = ventanaGrabando(sola ? tr('Grabando') : tr('Grabando encima'), sola ? '' : base.nombre + ' · ' + tr('Con auriculares queda más limpio.'), terminar);
+    const v = ventanaGrabando(sola ? tr('Grabando') : tr('Grabando encima'), sola ? '' : base.nombre + ' · ' + tr('Con auriculares queda más limpio.'), terminar, maxSeg >= MAX_SEG ? MAX_SEG : 0);
     try {
-      rec = await grabar({ ctx, fuente: g, flujo, maxSeg: base.pcm.length / base.sr + 60, alLimite: terminar });
+      rec = await grabar({ ctx, fuente: g, flujo, maxSeg, alLimite: () => { alTope = maxSeg >= MAX_SEG; terminar(); } });
     } catch (e) { v.cerrar(); try { src.disconnect(); } catch (e2) {} throw e; }
     if (!sola) src.onended = () => setTimeout(terminar, 700);
     src.start(ctx.currentTime + 0.4);
@@ -658,7 +686,7 @@
     op = op || {};
     ponerEstilo();
     caja.classList.add('gr-lista');
-    caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.')}</p>
+    caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.')} ${tr('Máximo 10 minutos por grabación')}.</p>
       <p class="gr-vacia" hidden>${tr('Aún no hay grabaciones.')}</p><ul></ul>
       <label class="gr-abrir">📂 ${tr('Abrir un audio…')}<input type="file" accept="audio/*"></label>
       <p class="gr-estado gr-nota" role="status"></p>`;
@@ -717,5 +745,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss };
+                       biblioteca, ajustes, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, MAX_SEG };
 })();

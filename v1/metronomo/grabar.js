@@ -27,7 +27,7 @@
     if (!zona) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'conmutar grabar-toma'; b.id = 'grabarToma';
-    b.title = tr('Graba el metrónomo y lo que tocas o cantas por el micrófono, para compartirlo o guardarlo');
+    b.title = tr('Graba el metrónomo y lo que tocas o cantas por el micrófono, para compartirlo o guardarlo') + '. ' + tr('Máximo 10 minutos por grabación') + '.';
     const mis = document.createElement('button');
     mis.type = 'button'; mis.className = 'conmutar'; mis.id = 'misGrabaciones';
     mis.textContent = '🎧 ' + tr('Mis grabaciones');
@@ -35,6 +35,8 @@
     if (ref) { ref.after(b); b.after(mis); } else { zona.appendChild(b); zona.appendChild(mis); }
 
     let rec = null, arrancado = false, reloj = 0, ocupado = false;
+    // 10 minutos por grabación (Lito, 20-dic); con un grabacion.js anterior en caché, sin aviso
+    const MAX = G.MAX_SEG || 600, avisar = t => { if (G.aviso) G.aviso(t); };
     // Todo lo que suena: Motor.salida (motor.js nuevo) o la salida general de los sonidos (antes del refuerzo)
     const fuente = () => Motor.salida || (window.FlamencoSonidos.destino && window.FlamencoSonidos.destino());
     const reposo = () => { b.classList.remove('grabando'); b.innerHTML = '<span class="punto">●</span> '; b.append(tr('Grabar')); b.setAttribute('aria-pressed', 'false'); };
@@ -58,7 +60,7 @@
           : Motor.ctx ? Motor.ctx.resume() : Motor.start();
         const flujo = await G.microfono();
         await listo;
-        rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: 600, alLimite: () => parar() });
+        rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: MAX, alLimite: () => { parar(); avisar(tr('Máximo 10 minutos por grabación')); } });
       } catch (e) {
         ocupado = false; reposo();
         if (!yaSonaba && Motor.estado().sonando) Motor.stop();
@@ -68,7 +70,13 @@
       ocupado = false;
       b.classList.add('grabando'); b.setAttribute('aria-pressed', 'true');
       b.textContent = '■ 0:00';
-      reloj = setInterval(() => { if (rec) b.textContent = '■ ' + G.mmss(rec.segundos()); }, 250);
+      let queda = false;
+      reloj = setInterval(() => {
+        if (!rec) return;
+        const s = rec.segundos();
+        b.textContent = '■ ' + G.mmss(s) + ' / ' + G.mmss(MAX);
+        if (!queda && s >= MAX - 30) { queda = true; avisar(tr('Queda medio minuto')); }
+      }, 250);
       arrancado = !yaSonaba;
       if (!Motor.estado().sonando) await Motor.start();
     }
