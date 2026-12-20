@@ -95,11 +95,11 @@
       });
       L.push(['Sonidos', 'Lito', 'El resto de sonidos se crean en el propio navegador, sin grabaciones', '', '', met]);
     }
-    L.push(['Sonidos', 'Lito', 'Los sonidos de la app se crean en el propio navegador, sin grabaciones', '', '', ['afina', 'directo']]);
+    L.push(['Sonidos', 'Lito', 'Los sonidos de la app se crean en el propio navegador, sin grabaciones', '', '', ['afina']]);
     // Aprende: guitarra española con muestras de nailon (Lito, 20-dic); lo demás, sintetizado
     L.push(['Sonidos', 'Frank Wen · FluidR3_GM (gleitz/midi-js-soundfonts)', 'Guitarra española: muestras de cuerdas de nailon', 'ccby3',
-      'https://github.com/gleitz/midi-js-soundfonts', ['aprende']]);
-    L.push(['Sonidos', 'Lito', 'El resto de sonidos se crean en el propio navegador, sin grabaciones', '', '', ['aprende']]);
+      'https://github.com/gleitz/midi-js-soundfonts', ['aprende', 'directo']]);
+    L.push(['Sonidos', 'Lito', 'El resto de sonidos se crean en el propio navegador, sin grabaciones', '', '', ['aprende', 'directo']]);
     // Tipografías
     (LETRAS[APP] || []).forEach(([f, uso]) =>
       L.push(['Tipografías', f, uso, 'ofl', 'https://fonts.google.com/specimen/' + f.replace(/ /g, '+')]));

@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google अनुवाद",
 "Código fuente": "स्रोत कोड",
 "Licencia": "इजाजतपत्र",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "स्पेनी गितार: नाइलन तारका नमूना"
 });

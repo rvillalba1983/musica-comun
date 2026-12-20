@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Dịch",
 "Código fuente": "Mã nguồn",
 "Licencia": "Giấy phép",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Guitar Tây Ban Nha: mẫu dây nylon"
 });

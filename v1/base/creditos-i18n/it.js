@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Traduttore",
 "Código fuente": "Codice sorgente",
 "Licencia": "Licenza",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Chitarra spagnola: campioni di corde di nylon"
 });

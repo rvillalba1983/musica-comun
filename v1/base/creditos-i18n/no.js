@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Oversetter",
 "Código fuente": "Kildekode",
 "Licencia": "Lisens",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Spansk gitar: lydprøver av nylonstrenger"
 });

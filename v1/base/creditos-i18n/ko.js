@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google 번역",
 "Código fuente": "소스 코드",
 "Licencia": "라이선스",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "스페인 기타: 나일론 줄 샘플"
 });

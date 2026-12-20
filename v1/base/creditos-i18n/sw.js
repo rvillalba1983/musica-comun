@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google Tafsiri",
 "Código fuente": "Msimbo chanzo",
 "Licencia": "Leseni",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "Gitaa la Kihispania: sampuli za nyuzi za nailoni"
 });

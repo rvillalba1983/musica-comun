@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- `v1/utilidades/nylon.js` + `v1/utilidades/nylon/`: guitarra española con muestras de cuerdas de nailon (FluidR3_GM, CC BY 3.0). `Acordes.tocar` la usa si la app carga `nylon.js` (Directo).
 - Licencia 0BSD y documentación del Open Source Starter Kit.
 - `v1/utilidades/acordes.js`: leer, transportar y hacer sonar acordes (antes solo en Directo; ahora lo usan Directo y Aprende).
 - Aprende en la lista de apps del pie (`sello.js`), en Créditos (tipografías, sonidos, YIN) y en la página de métricas.

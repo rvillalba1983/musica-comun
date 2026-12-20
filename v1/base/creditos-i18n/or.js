@@ -38,5 +38,6 @@ window.I18N && I18N.add({
 "Google Traductor": "Google ଅନୁବାଦ",
 "Código fuente": "ସୋର୍ସ କୋଡ୍",
 "Licencia": "ଲାଇସେନ୍ସ",
-"Cajón": "Cajón"
+"Cajón": "Cajón",
+"Guitarra española: muestras de cuerdas de nailon": "ସ୍ପାନିଶ ଗିଟାର: ନାଇଲନ ତାରର ନମୁନା"
 });
