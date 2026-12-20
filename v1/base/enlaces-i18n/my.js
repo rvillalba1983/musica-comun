@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "လင့်ခ် မျှဝေရန်",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "ယခု တီးနေသည်ကို လင့်ခ်ဖြင့် ပို့ပါ၊ ဖွင့်သူလည်း အတူတူ ရရှိမည်",
 "Este enlace está incompleto o roto.": "ဤလင့်ခ်သည် မပြည့်စုံ သို့မဟုတ် ပျက်နေသည်။",
-"Enlace abierto": "လင့်ခ် ဖွင့်ပြီး"
+"Enlace abierto": "လင့်ခ် ဖွင့်ပြီး",
+"Código QR": "QR ကုဒ်",
+"Que lo escanee con la cámara de otro móvil": "အခြားဖုန်း၏ ကင်မရာဖြင့် စကင်ဖတ်ပါ",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "ဤလင့်ခ်သည် QR ကုဒ်အတွက် အလွန်ရှည်နေသည်၊ လင့်ခ်အဖြစ် မျှဝေပါ",
+"No se pudo preparar el código QR": "QR ကုဒ်ကို ပြင်ဆင်၍ မရပါ",
+"Cerrar": "ပိတ်ရန်",
 });

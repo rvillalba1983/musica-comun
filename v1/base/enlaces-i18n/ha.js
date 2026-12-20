@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Raba hanyar haɗi",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Aika hanyar haɗi da abin da ke kunnawa yanzu: duk wanda ya buɗe zai sami iri ɗaya",
 "Este enlace está incompleto o roto.": "Wannan hanyar haɗi ba ta cika ba ko ta lalace.",
-"Enlace abierto": "An buɗe hanyar haɗi"
+"Enlace abierto": "An buɗe hanyar haɗi",
+"Código QR": "Lambar QR",
+"Que lo escanee con la cámara de otro móvil": "Duba ta da kyamarar wata waya",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Wannan hanyar haɗin ta yi tsayi da yawa ga lambar QR: raba ta a matsayin hanyar haɗi",
+"No se pudo preparar el código QR": "Ba a iya shirya lambar QR ba",
+"Cerrar": "Rufe",
 });

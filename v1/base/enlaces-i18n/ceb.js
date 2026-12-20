@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Ipaambit ang link",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Ipadala ang link sa gipatugtog karon: bisan kinsa nga moabli makakuha sa pareho",
 "Este enlace está incompleto o roto.": "Kini nga link kulang o guba.",
-"Enlace abierto": "Naabli ang link"
+"Enlace abierto": "Naabli ang link",
+"Código QR": "QR code",
+"Que lo escanee con la cámara de otro móvil": "I-scan gamit ang camera sa lain nga telepono",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Taas ra kaayo kini nga link para sa QR code: ipaambit isip link",
+"No se pudo preparar el código QR": "Wala maandam ang QR code",
+"Cerrar": "Isira",
 });

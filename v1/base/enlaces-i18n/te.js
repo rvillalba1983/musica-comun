@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "లింక్ షేర్ చేయండి",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "ఇప్పుడు వినిపిస్తున్న దాని లింక్ పంపండి: తెరిచిన వారికి అదే వస్తుంది",
 "Este enlace está incompleto o roto.": "ఈ లింక్ అసంపూర్ణంగా లేదా పాడైపోయింది.",
-"Enlace abierto": "లింక్ తెరవబడింది"
+"Enlace abierto": "లింక్ తెరవబడింది",
+"Código QR": "QR కోడ్",
+"Que lo escanee con la cámara de otro móvil": "మరో ఫోన్ కెమెరాతో స్కాన్ చేయండి",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "ఈ లింక్ QR కోడ్‌కు చాలా పొడవుగా ఉంది: లింక్‌గా షేర్ చేయండి",
+"No se pudo preparar el código QR": "QR కోడ్‌ను సిద్ధం చేయలేకపోయాం",
+"Cerrar": "మూసివేయి",
 });

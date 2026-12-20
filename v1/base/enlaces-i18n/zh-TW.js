@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "分享連結",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "傳送目前播放內容的連結：打開的人會得到完全一樣的設定",
 "Este enlace está incompleto o roto.": "此連結不完整或已損壞。",
-"Enlace abierto": "已開啟連結"
+"Enlace abierto": "已開啟連結",
+"Código QR": "QR 碼",
+"Que lo escanee con la cámara de otro móvil": "用另一支手機的相機掃描",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "此連結太長，無法產生 QR 碼：請以連結形式分享",
+"No se pudo preparar el código QR": "無法產生 QR 碼",
+"Cerrar": "關閉",
 });

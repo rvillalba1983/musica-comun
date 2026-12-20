@@ -7,6 +7,7 @@ publicadas que se usan (algoritmo McLeod, síntesis Karplus–Strong) tienen imp
 | Componente | Tipo | Licencia | Origen | Dónde |
 |---|---|---|---|---|
 | lamejs (codificar grabaciones en MP3) | dependencia | LGPL-3.0 | https://github.com/zhuker/lamejs | `v1/base/lib/lame.min.js`; licencia y aviso en `v1/base/lib/` (LICENSE-lamejs.txt, LGPL-3.0.txt, GPL-3.0.txt, LEEME-lamejs.txt). Archivo separado y sustituible. |
+| qrcode-generator (código QR de los enlaces) | dependencia | MIT | https://github.com/kazuhikoarase/qrcode-generator | `v1/base/lib/qrcode.js`; licencia en `v1/base/lib/LICENSE-qrcode-generator.txt`. Se carga solo al pedir un QR. |
 | Alfa Slab One | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/alfa-slab-one/` (con OFL.txt) |
 | Anton | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/anton/` (con OFL.txt) |
 | Atkinson Hyperlegible | recurso (tipografía) | OFL-1.1 | Google Fonts | `v1/fuentes/atkinson-hyperlegible/` (con OFL.txt) |

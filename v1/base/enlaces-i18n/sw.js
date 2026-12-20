@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Shiriki kiungo",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Tuma kiungo chenye kinachocheza sasa: atakayekifungua atapata vilevile",
 "Este enlace está incompleto o roto.": "Kiungo hiki hakijakamilika au kimeharibika.",
-"Enlace abierto": "Kiungo kimefunguliwa"
+"Enlace abierto": "Kiungo kimefunguliwa",
+"Código QR": "Msimbo wa QR",
+"Que lo escanee con la cámara de otro móvil": "Uskani kwa kamera ya simu nyingine",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Kiungo hiki ni kirefu mno kwa msimbo wa QR: kishiriki kama kiungo",
+"No se pudo preparar el código QR": "Imeshindwa kuandaa msimbo wa QR",
+"Cerrar": "Funga",
 });

@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "لینک شریک کړئ",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "د هغه څه لینک واستوئ چې اوس غږیږي: هر څوک یې پرانیزي همغه به ترلاسه کړي",
 "Este enlace está incompleto o roto.": "دا لینک نیمګړی یا مات دی.",
-"Enlace abierto": "لینک پرانیستل شو"
+"Enlace abierto": "لینک پرانیستل شو",
+"Código QR": "QR کوډ",
+"Que lo escanee con la cámara de otro móvil": "د بل ټیلیفون په کامرې سکین کړئ",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "دا لینک د QR کوډ لپاره ډېر اوږد دی: د لینک په توګه یې شریک کړئ",
+"No se pudo preparar el código QR": "د QR کوډ چمتو کېدای نه شو",
+"Cerrar": "بندول",
 });

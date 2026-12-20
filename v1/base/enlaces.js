@@ -17,6 +17,7 @@
  *   desempaquetar(texto) -> Promise<obj>
  *   leerAncla(clave)               lee #clave=… de la dirección y lo quita
  *   compartirEnlace(dir, titulo)   en el móvil, Compartir (WhatsApp…); en el ordenador, lo copia
+ *   mostrarQR(dir, titulo)         enseña el enlace como código QR (si cabe: hasta unos 1200 caracteres)
  *
  * Lito, 20-dic: «Compartir enlace» en todas las apps. Los metrónomos mandan «lo que suena ahora»
  * (#c= con palo/estilo, marcaje, tempo y, si es un marcaje propio guardado en el navegador, el marcaje
@@ -193,6 +194,56 @@
     try { await navigator.clipboard.writeText(u); aviso(tr('Enlace copiado: pégalo donde quieras')); return 'copiado'; }
     catch (e) { aviso(u, 15000); return 'mostrado'; }
   }
+  // Código QR del enlace (librería qrcode-generator, MIT, en lib/; se carga solo cuando se pide)
+  const MAX_QR = 1200;
+  let libQR = null;
+  function cargarQR() {
+    if (window.qrcode) return Promise.resolve();
+    return libQR || (libQR = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = new URL('lib/qrcode.js', BASE).href;
+      s.onload = ok; s.onerror = () => { libQR = null; mal(new Error('qr')); };
+      document.head.appendChild(s);
+    }));
+  }
+  async function mostrarQR(direccion, titulo) {
+    const u = new URL(direccion, location.href).href;
+    if (u.length > MAX_QR) { aviso(tr('Este enlace es demasiado largo para un código QR: compártelo como enlace'), 7000); return 'largo'; }
+    try { await cargarQR(); } catch (e) { aviso(tr('No se pudo preparar el código QR')); return 'error'; }
+    const q = window.qrcode(0, 'L'); q.addData(u); q.make();
+    const n = q.getModuleCount(), m = 4, NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m));
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.style.cssText = 'width:min(78vw,340px);height:auto;display:block;background:#fff;border-radius:8px';
+    const fondo = document.createElementNS(NS, 'rect');
+    fondo.setAttribute('width', n + 2 * m); fondo.setAttribute('height', n + 2 * m); fondo.setAttribute('fill', '#fff');
+    svg.appendChild(fondo);
+    let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + (x + m) + ' ' + (y + m) + 'h1v1h-1z';
+    const tr_ = document.createElementNS(NS, 'path');
+    tr_.setAttribute('d', d); tr_.setAttribute('fill', '#000');
+    svg.appendChild(tr_);
+    const fondoP = document.createElement('div');
+    fondoP.className = 'enlaces-qr'; fondoP.setAttribute('translate', 'no');
+    fondoP.setAttribute('role', 'dialog'); fondoP.setAttribute('aria-modal', 'true');
+    fondoP.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+    const caja = document.createElement('div');
+    caja.style.cssText = 'background:#222;color:#fff;border-radius:14px;padding:18px;max-width:92vw;text-align:center;font:16px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px';
+    const h = document.createElement('strong'); h.textContent = titulo || tr('Código QR');
+    const p = document.createElement('div'); p.style.cssText = 'font-size:14px;opacity:.85'; p.textContent = tr('Que lo escanee con la cámara de otro móvil');
+    const cerrar = document.createElement('button');
+    cerrar.type = 'button'; cerrar.textContent = tr('Cerrar');
+    cerrar.style.cssText = 'font:inherit;padding:8px 22px;border-radius:999px;border:0;background:#fff;color:#000;cursor:pointer';
+    caja.append(h, svg, p, cerrar); fondoP.appendChild(caja); document.body.appendChild(fondoP);
+    const fin = () => { fondoP.remove(); document.removeEventListener('keydown', tecla); };
+    const tecla = e => { if (e.key === 'Escape') fin(); };
+    document.addEventListener('keydown', tecla);
+    cerrar.addEventListener('click', fin);
+    fondoP.addEventListener('click', e => { if (e.target === fondoP) fin(); });
+    cerrar.focus();
+    return 'mostrado';
+  }
   const roto = () => aviso(tr('Este enlace está incompleto o roto.'));
 
   // ---------- metrónomos: compartir y recibir «lo que suena ahora» ----------
@@ -210,7 +261,12 @@
     b.textContent = '🔗 ' + tr('Compartir enlace');
     b.title = tr('Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual');
     ref.after(b);
-    b.addEventListener('click', async () => {
+    const q = document.createElement('button');
+    q.type = 'button'; q.className = 'conmutar'; q.id = 'qrCompas';
+    q.textContent = '▦ ' + tr('Código QR');
+    q.title = tr('Que lo escanee con la cámara de otro móvil');
+    b.after(q);
+    async function compas() {
       const e = window.FlamencoMotor.estado(), P = window.MarcajesPropios;
       const d = { p: e.palo, m: e.marcaje, b: Math.round(+document.getElementById('bpm').value || e.bpm || 0) };
       const propio = P && P.buscar ? P.buscar(e.marcaje) : null;
@@ -219,8 +275,10 @@
       const app = location.pathname.split('/').filter(Boolean)[0] || '';
       const info = window.FlamencoMarcajes.info && window.FlamencoMarcajes.info[e.palo];
       const titulo = [info && info.nombre ? tr(info.nombre) : '', nombreMarcaje(e.palo, e.marcaje), d.b + ' BPM'].filter(Boolean).join(' · ');
-      compartirEnlace(url(app, {}, 'c=' + await empaquetar(d)), titulo);
-    });
+      return { dir: url(app, {}, 'c=' + await empaquetar(d)), titulo };
+    }
+    b.addEventListener('click', async () => { const c = await compas(); compartirEnlace(c.dir, c.titulo); });
+    q.addEventListener('click', async () => { const c = await compas(); mostrarQR(c.dir, c.titulo); });
   }
   async function compasRecibido() {
     if (!esMetronomo()) return;
@@ -279,5 +337,5 @@
   else setTimeout(alCargar, 0);
 
   window.Enlaces = { METRONOMOS, url, abrir, recibir, encajarBpm, menuMetronomos, aviso,
-                     empaquetar, desempaquetar, leerAncla, compartirEnlace };
+                     empaquetar, desempaquetar, leerAncla, compartirEnlace, mostrarQR };
 })();

@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Bagikan tautan",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Kirim tautan berisi yang sedang diputar: siapa pun yang membukanya akan mendapat hal yang sama",
 "Este enlace está incompleto o roto.": "Tautan ini tidak lengkap atau rusak.",
-"Enlace abierto": "Tautan dibuka"
+"Enlace abierto": "Tautan dibuka",
+"Código QR": "Kode QR",
+"Que lo escanee con la cámara de otro móvil": "Pindai dengan kamera ponsel lain",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Tautan ini terlalu panjang untuk kode QR: bagikan sebagai tautan",
+"No se pudo preparar el código QR": "Kode QR tidak dapat disiapkan",
+"Cerrar": "Tutup",
 });

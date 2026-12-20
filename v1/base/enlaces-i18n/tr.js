@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Bağlantıyı paylaş",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Şu an çalanı içeren bir bağlantı gönder: açan aynısını alır",
 "Este enlace está incompleto o roto.": "Bu bağlantı eksik veya bozuk.",
-"Enlace abierto": "Bağlantı açıldı"
+"Enlace abierto": "Bağlantı açıldı",
+"Código QR": "QR kodu",
+"Que lo escanee con la cámara de otro móvil": "Başka bir telefonun kamerasıyla tarayın",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Bu bağlantı QR kodu için çok uzun: bağlantı olarak paylaşın",
+"No se pudo preparar el código QR": "QR kodu hazırlanamadı",
+"Cerrar": "Kapat",
 });

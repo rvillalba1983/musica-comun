@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Bagikeun tumbu",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Kirim tumbu eusina naon anu keur disada ayeuna: saha waé anu muka bakal meunang anu sarua",
 "Este enlace está incompleto o roto.": "Tumbu ieu teu lengkep atawa ruksak.",
-"Enlace abierto": "Tumbu dibuka"
+"Enlace abierto": "Tumbu dibuka",
+"Código QR": "Kode QR",
+"Que lo escanee con la cámara de otro móvil": "Pindai nganggo kaméra ponsél séjén",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Tautan ieu panjang teuing pikeun kode QR: bagikeun salaku tautan",
+"No se pudo preparar el código QR": "Kode QR teu bisa disiapkeun",
+"Cerrar": "Tutup",
 });

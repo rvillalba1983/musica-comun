@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Jaa linkki",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Lähetä linkki siihen, mikä soi nyt: avaaja saa täsmälleen saman",
 "Este enlace está incompleto o roto.": "Tämä linkki on puutteellinen tai rikki.",
-"Enlace abierto": "Linkki avattu"
+"Enlace abierto": "Linkki avattu",
+"Código QR": "QR-koodi",
+"Que lo escanee con la cámara de otro móvil": "Skannaa se toisen puhelimen kameralla",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Tämä linkki on liian pitkä QR-koodiksi: jaa se linkkinä",
+"No se pudo preparar el código QR": "QR-koodia ei voitu valmistella",
+"Cerrar": "Sulje",
 });

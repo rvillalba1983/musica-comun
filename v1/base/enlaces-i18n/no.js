@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Del lenke",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Send en lenke med det som spilles nå: den som åpner den, får det samme",
 "Este enlace está incompleto o roto.": "Denne lenken er ufullstendig eller ødelagt.",
-"Enlace abierto": "Lenke åpnet"
+"Enlace abierto": "Lenke åpnet",
+"Código QR": "QR-kode",
+"Que lo escanee con la cámara de otro móvil": "Skann den med kameraet til en annen telefon",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Denne lenken er for lang for en QR-kode: del den som en lenke",
+"No se pudo preparar el código QR": "QR-koden kunne ikke klargjøres",
+"Cerrar": "Lukk",
 });

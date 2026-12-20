@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Pín ìjápọ̀",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Fi ìjápọ̀ ohun tí ń dún báyìí ránṣẹ́: ẹni tó bá ṣí i yóò ní ohun kan náà",
 "Este enlace está incompleto o roto.": "Ìjápọ̀ yìí kò pé tàbí ó ti bàjẹ́.",
-"Enlace abierto": "Ìjápọ̀ ti ṣí"
+"Enlace abierto": "Ìjápọ̀ ti ṣí",
+"Código QR": "Kóòdù QR",
+"Que lo escanee con la cámara de otro móvil": "Ṣe àyẹ̀wò rẹ̀ pẹ̀lú kámẹ́rà fóònù mìíràn",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Ìjápọ̀ yìí gùn jù fún kóòdù QR: pín in gẹ́gẹ́ bí ìjápọ̀",
+"No se pudo preparar el código QR": "A kò lè ṣe kóòdù QR sílẹ̀",
+"Cerrar": "Tìpa",
 });

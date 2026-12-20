@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "ಈಗ ನುಡಿಯುತ್ತಿರುವುದರ ಲಿಂಕ್ ಕಳುಹಿಸಿ: ತೆರೆಯುವವರಿಗೆ ಅದೇ ಸಿಗುತ್ತದೆ",
 "Este enlace está incompleto o roto.": "ಈ ಲಿಂಕ್ ಅಪೂರ್ಣ ಅಥವಾ ಮುರಿದಿದೆ.",
-"Enlace abierto": "ಲಿಂಕ್ ತೆರೆಯಿತು"
+"Enlace abierto": "ಲಿಂಕ್ ತೆರೆಯಿತು",
+"Código QR": "QR ಕೋಡ್",
+"Que lo escanee con la cámara de otro móvil": "ಬೇರೆ ಫೋನ್‌ನ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "ಈ ಲಿಂಕ್ QR ಕೋಡ್‌ಗೆ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ: ಲಿಂಕ್ ಆಗಿ ಹಂಚಿಕೊಳ್ಳಿ",
+"No se pudo preparar el código QR": "QR ಕೋಡ್ ಸಿದ್ಧಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+"Cerrar": "ಮುಚ್ಚಿ",
 });

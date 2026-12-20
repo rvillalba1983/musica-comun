@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "링크 공유",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "지금 재생 중인 설정을 링크로 보내요. 여는 사람도 똑같이 받아요",
 "Este enlace está incompleto o roto.": "이 링크는 불완전하거나 손상되었습니다.",
-"Enlace abierto": "링크를 열었습니다"
+"Enlace abierto": "링크를 열었습니다",
+"Código QR": "QR 코드",
+"Que lo escanee con la cámara de otro móvil": "다른 휴대폰 카메라로 스캔하세요",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "이 링크는 QR 코드로 만들기에 너무 깁니다. 링크로 공유하세요",
+"No se pudo preparar el código QR": "QR 코드를 만들 수 없습니다",
+"Cerrar": "닫기",
 });

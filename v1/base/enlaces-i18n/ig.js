@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Kesaa njikọ",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Zipu njikọ nwere ihe na-akpọ ugbu a: onye mepere ya ga-enweta otu ihe ahụ",
 "Este enlace está incompleto o roto.": "Njikọ a ezughị ezu ma ọ bụ mebiri emebi.",
-"Enlace abierto": "Emepere njikọ"
+"Enlace abierto": "Emepere njikọ",
+"Código QR": "Koodu QR",
+"Que lo escanee con la cámara de otro móvil": "Nyochaa ya na igwefoto ekwentị ọzọ",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Njikọ a toro nnukwu maka koodu QR: kekọrịta ya dị ka njikọ",
+"No se pudo preparar el código QR": "Enweghị ike ịkwadebe koodu QR",
+"Cerrar": "Mechie",
 });

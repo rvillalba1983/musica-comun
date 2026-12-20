@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Condividi link",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Manda un link con ciò che suona ora: chi lo apre avrà lo stesso",
 "Este enlace está incompleto o roto.": "Questo link è incompleto o rotto.",
-"Enlace abierto": "Link aperto"
+"Enlace abierto": "Link aperto",
+"Código QR": "Codice QR",
+"Que lo escanee con la cámara de otro móvil": "Scansionalo con la fotocamera di un altro telefono",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Questo link è troppo lungo per un codice QR: condividilo come link",
+"No se pudo preparar el código QR": "Impossibile preparare il codice QR",
+"Cerrar": "Chiudi",
 });

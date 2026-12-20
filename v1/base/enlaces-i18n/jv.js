@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Bagekna pranala",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Kirim pranala isi sing lagi muni saiki: sapa wae sing mbukak bakal entuk sing padha",
 "Este enlace está incompleto o roto.": "Pranala iki ora jangkep utawa rusak.",
-"Enlace abierto": "Pranala dibukak"
+"Enlace abierto": "Pranala dibukak",
+"Código QR": "Kode QR",
+"Que lo escanee con la cámara de otro móvil": "Pindai nganggo kamera ponsel liyane",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Tautan iki dowo banget kanggo kode QR: bagekna minangka tautan",
+"No se pudo preparar el código QR": "Kode QR ora bisa disiapake",
+"Cerrar": "Tutup",
 });

@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Havolani ulashish",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Hozir chalinayotgan narsa havolasini yuboring: uni ochgan kishi xuddi shuni oladi",
 "Este enlace está incompleto o roto.": "Bu havola to‘liq emas yoki buzilgan.",
-"Enlace abierto": "Havola ochildi"
+"Enlace abierto": "Havola ochildi",
+"Código QR": "QR kod",
+"Que lo escanee con la cámara de otro móvil": "Boshqa telefon kamerasi bilan skanerlang",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Bu havola QR kod uchun juda uzun: havola sifatida ulashing",
+"No se pudo preparar el código QR": "QR kodni tayyorlab bo‘lmadi",
+"Cerrar": "Yopish",
 });

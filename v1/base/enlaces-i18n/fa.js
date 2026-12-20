@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "اشتراک‌گذاری پیوند",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "پیوندی از آنچه الان پخش می‌شود بفرست: هر کس بازش کند همان را خواهد داشت",
 "Este enlace está incompleto o roto.": "این پیوند ناقص یا خراب است.",
-"Enlace abierto": "پیوند باز شد"
+"Enlace abierto": "پیوند باز شد",
+"Código QR": "کد QR",
+"Que lo escanee con la cámara de otro móvil": "با دوربین گوشی دیگری اسکنش کنید",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "این پیوند برای کد QR بیش از حد طولانی است: آن را به‌صورت پیوند به اشتراک بگذارید",
+"No se pudo preparar el código QR": "آماده‌سازی کد QR ممکن نشد",
+"Cerrar": "بستن",
 });

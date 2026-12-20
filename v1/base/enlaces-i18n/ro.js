@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Distribuie linkul",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Trimite un link cu ce se aude acum: cine îl deschide va avea la fel",
 "Este enlace está incompleto o roto.": "Acest link este incomplet sau stricat.",
-"Enlace abierto": "Link deschis"
+"Enlace abierto": "Link deschis",
+"Código QR": "Cod QR",
+"Que lo escanee con la cámara de otro móvil": "Scanează-l cu camera altui telefon",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Acest link este prea lung pentru un cod QR: distribuie-l ca link",
+"No se pudo preparar el código QR": "Nu s-a putut pregăti codul QR",
+"Cerrar": "Închide",
 });

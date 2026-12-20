@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "இணைப்பைப் பகிர்",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "இப்போது ஒலிப்பதன் இணைப்பை அனுப்புங்கள்: திறப்பவருக்கு அதுவே கிடைக்கும்",
 "Este enlace está incompleto o roto.": "இந்த இணைப்பு முழுமையற்றது அல்லது உடைந்தது.",
-"Enlace abierto": "இணைப்பு திறக்கப்பட்டது"
+"Enlace abierto": "இணைப்பு திறக்கப்பட்டது",
+"Código QR": "QR குறியீடு",
+"Que lo escanee con la cámara de otro móvil": "வேறு தொலைபேசியின் கேமராவால் ஸ்கேன் செய்யுங்கள்",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "இந்த இணைப்பு QR குறியீட்டுக்கு மிக நீளமானது: இணைப்பாகப் பகிருங்கள்",
+"No se pudo preparar el código QR": "QR குறியீட்டைத் தயாரிக்க முடியவில்லை",
+"Cerrar": "மூடு",
 });
