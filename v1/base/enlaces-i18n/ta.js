@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "இந்த இணைப்பு QR குறியீட்டுக்கு மிக நீளமானது: இணைப்பாகப் பகிருங்கள்",
 "No se pudo preparar el código QR": "QR குறியீட்டைத் தயாரிக்க முடியவில்லை",
 "Cerrar": "மூடு",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "மிக நீளமாக இருந்ததால் சர்வரில் சேமிக்கப்பட்டு, சிறிய இணைப்பு பகிரப்படுகிறது",
 });

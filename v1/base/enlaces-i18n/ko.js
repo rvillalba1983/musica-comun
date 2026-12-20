@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "이 링크는 QR 코드로 만들기에 너무 깁니다. 링크로 공유하세요",
 "No se pudo preparar el código QR": "QR 코드를 만들 수 없습니다",
 "Cerrar": "닫기",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "너무 길어서 서버에 저장하고 짧은 링크를 공유합니다",
 });

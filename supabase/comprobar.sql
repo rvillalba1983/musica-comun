@@ -4,11 +4,12 @@
 -- Compara lo que hay en la base de datos con lo que dejan los SQL de este repo (ver README.md).
 -- Cada fila dice OK, FALTA (está en el repo pero no en Supabase) o SOBRA (está en Supabase y ningún SQL la crea;
 -- puede ser una política vieja inofensiva, p. ej. «jaleos: admin ve audio», o algo hecho a mano que no está en el repo).
--- Solo mira lo de los metrónomos y las métricas: no toca ni lista lo de Siguiente Capítulo.
+-- Solo mira lo de los metrónomos, las métricas y los enlaces cortos: no toca ni lista lo de Siguiente Capítulo.
 
 with esperado(tipo, nombre) as (values
   ('tabla', 'jaleos'), ('tabla', 'metronomo_admins'), ('tabla', 'metronomo_marcajes'),
   ('tabla', 'metronomo_secuencias'), ('tabla', 'metronomo_usuarios'), ('tabla', 'metricas_uso'),
+  ('tabla', 'enlaces_cortos'),
   ('función', 'es_admin_metronomo()'), ('función', 'metronomo_admin_ids()'),
   ('función', 'metronomo_entrar(text)'), ('función', 'metronomo_es_usuario()'),
   ('función', 'metronomo_mis_cuentas(text)'), ('función', 'metronomo_limite_audios()'),
@@ -16,6 +17,7 @@ with esperado(tipo, nombre) as (values
   ('función', 'metronomo_limpiar_inactivos()'), ('función', 'metronomo_solo_nombre_pila()'),
   ('función', 'metronomo_solo_nombre_pila_usuario()'), ('función', 'metronomo_borrar_mis_datos()'),
   ('función', 'metricas_sumar(uuid,text,jsonb)'), ('función', 'metricas_resumen(date,date,text)'),
+  ('función', 'enlace_crear(text)'), ('función', 'enlace_leer(text)'),
   ('política', 'jaleos · jaleos: todos leen'), ('política', 'jaleos · jaleos: cada uno añade'),
   ('política', 'jaleos · jaleos: dueño o autor borra'),
   ('política', 'metronomo_marcajes · marcajes: todos leen'), ('política', 'metronomo_marcajes · marcajes: cada uno añade'),
@@ -31,19 +33,19 @@ with esperado(tipo, nombre) as (values
   ('trigger', 'metronomo_usuarios · metronomo_nombre_pila'),
   ('restricción', 'jaleos_web_ok'), ('restricción', 'marcajes_web_ok'), ('restricción', 'secuencias_web_ok'),
   ('índice', 'metronomo_secuencias_autor_web_nombre'), ('índice', 'jaleos_web'), ('índice', 'metronomo_marcajes_web'),
-  ('índice', 'metricas_uso_visitante'),
+  ('índice', 'metricas_uso_visitante'), ('índice', 'enlaces_cortos_uso'), ('índice', 'enlaces_cortos_creado'),
   ('bucket', 'jaleos'),
   ('tarea', 'metronomo-limpiar-inactivos')
 ),
 hay(tipo, nombre) as (
   select 'tabla', tablename::text from pg_tables
-   where schemaname = 'public' and (tablename like 'metronomo%' or tablename in ('jaleos', 'metricas_uso'))
+   where schemaname = 'public' and (tablename like 'metronomo%' or tablename in ('jaleos', 'metricas_uso', 'enlaces_cortos'))
   union all
   select 'función', p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-   where n.nspname = 'public' and (p.proname like 'metronomo%' or p.proname like 'metricas%' or p.proname = 'es_admin_metronomo')
+   where n.nspname = 'public' and (p.proname like 'metronomo%' or p.proname like 'metricas%' or p.proname like 'enlace\_%' or p.proname = 'es_admin_metronomo')
   union all
   select 'política', case when schemaname = 'storage' then 'storage.' else '' end || tablename || ' · ' || policyname from pg_policies
-   where (schemaname = 'public' and (tablename like 'metronomo%' or tablename in ('jaleos', 'metricas_uso')))
+   where (schemaname = 'public' and (tablename like 'metronomo%' or tablename in ('jaleos', 'metricas_uso', 'enlaces_cortos')))
       or (schemaname = 'storage' and policyname like 'jaleos:%')
   union all
   select 'trigger', c.relname || ' · ' || t.tgname from pg_trigger t join pg_class c on c.oid = t.tgrelid
@@ -54,7 +56,7 @@ hay(tipo, nombre) as (
   union all
   select 'índice', indexname::text from pg_indexes where schemaname = 'public'
    and indexname in ('metronomo_secuencias_autor_web_nombre', 'jaleos_web', 'metronomo_marcajes_web', 'metricas_uso_visitante',
-                     'metronomo_secuencias_autor_nombre')
+                     'enlaces_cortos_uso', 'enlaces_cortos_creado', 'metronomo_secuencias_autor_nombre')
   union all
   select 'bucket', id::text from storage.buckets where id = 'jaleos'
   union all

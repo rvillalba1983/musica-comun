@@ -4,7 +4,7 @@ Todas las apps comparten **un solo proyecto de Supabase** (`dfxnudfolvtlbkoypxav
 
 Ninguno de estos archivos lleva claves ni secretos. Nunca se toca `auth.users` (las cuentas de Google las comparte Siguiente Capítulo).
 
-## Orden en que se ejecutó (todo está ya ejecutado)
+## Orden en que se ejecutó
 
 | # | Archivo | Qué hace | Ejecutado |
 |---|---|---|---|
@@ -20,12 +20,13 @@ Ninguno de estos archivos lleva claves ni secretos. Nunca se toca `auth.users` (
 | 10 | `metronomo/limites-jaleos.sql` | Jaleos/coros: 2 audios por cada frase | 14-dic |
 | 11 | `metronomo/privacidad.sql` | Solo nombre de pila y «Borrar mis datos» (`metronomo_borrar_mis_datos`) | 14-dic |
 | 12 | `metricas.sql` | Métricas de uso anónimas (`metricas_uso`, `metricas_sumar`, `metricas_resumen`) | 14-dic |
+| 13 | `enlaces-cortos.sql` | Enlaces cortos de todas las apps (`enlaces_cortos`, `enlace_crear`, `enlace_leer`): solo la dirección con datos, nunca audio; se borra al año sin abrirse | **PENDIENTE** (Lito) |
 
 Cada archivo se puede repetir sin problema, **pero en este orden**: un archivo viejo suelto deshace lo que cambiaron los siguientes (por ejemplo, volver a ejecutar solo `limites.sql` quitaría los límites por web de `webs.sql`). Si hay que repetir algo, usa `instalar-desde-cero.sql`, que lo hace todo en orden.
 
 ## Otros archivos
 
-- **`instalar-desde-cero.sql`**: los 12 archivos unidos en orden, para montar un proyecto nuevo de una vez. Probado el 20-dic en un PostgreSQL 16 con las piezas de Supabase simuladas: se ejecuta entero dos veces seguidas sin errores. Si cambias un archivo, vuelve a generarlo con `sh supabase/generar-instalar.sh`.
+- **`instalar-desde-cero.sql`**: los 13 archivos unidos en orden, para montar un proyecto nuevo de una vez. Probado el 20-dic en un PostgreSQL 16 con las piezas de Supabase simuladas: se ejecuta entero dos veces seguidas sin errores. Si cambias un archivo, vuelve a generarlo con `sh supabase/generar-instalar.sh`.
 - **`comprobar.sql`**: solo lee. Compara lo que hay en Supabase con lo que dejan estos SQL y dice OK, FALTA o SOBRA para cada tabla, función, política, trigger, índice, bucket y tarea programada.
 
 ## Cambios nuevos

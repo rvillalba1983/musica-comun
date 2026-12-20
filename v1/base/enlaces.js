@@ -18,6 +18,13 @@
  *   leerAncla(clave)               lee #clave=… de la dirección y lo quita
  *   compartirEnlace(dir, titulo)   en el móvil, Compartir (WhatsApp…); en el ordenador, lo copia
  *   mostrarQR(dir, titulo)         enseña el enlace como código QR (si cabe: hasta unos 1200 caracteres)
+ *   acortar(dir) -> Promise<url>   guarda la dirección en Supabase y da una corta: /app/?e=Ab3xK9Qm (20-dic)
+ *
+ * Enlace corto (Lito, 20-dic; SQL en supabase/enlaces-cortos.sql): si un enlace pasa de LARGO caracteres
+ * (un concierto con muchas letras) compartirEnlace lo acorta solo, y mostrarQR si pasa de MAX_QR. En Supabase
+ * se guarda solo la dirección (nunca audio, ni quién la crea); se borra al año sin abrirse. Si no hay
+ * conexión o Supabase no responde, se comparte el enlace largo de siempre. Al abrir /app/?e=código, esta
+ * pieza pide la dirección entera y salta a ella (sello.js carga este archivo en las apps que no lo cargan).
  *
  * Lito, 20-dic: «Compartir enlace» en todas las apps. Los metrónomos mandan «lo que suena ahora»
  * (#c= con palo/estilo, marcaje, tempo y, si es un marcaje propio guardado en el navegador, el marcaje
@@ -185,14 +192,18 @@
     return decodeURIComponent(m[1]);
   }
   async function compartirEnlace(direccion, titulo) {
-    const u = new URL(direccion, location.href).href;
+    let u = new URL(direccion, location.href).href, corto = false;
+    if (u.length > LARGO) { try { u = await acortar(u); corto = true; } catch (e) { console.warn(e); } }
     const tactil = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (navigator.share && tactil) {
-      try { await navigator.share({ title: titulo || document.title, url: u }); return 'compartido'; }
-      catch (e) { if (e && e.name === 'AbortError') return 'cancelado'; }
+      try { await navigator.share({ title: titulo || document.title, url: u }); if (corto) aviso(tr(SERVIDOR), 6000); return 'compartido'; }
+      catch (e) {
+        if (e && e.name === 'AbortError') return 'cancelado';
+        if (corto && e && e.name === 'NotAllowedError') { pedirToque(u, titulo); return 'pedido'; }
+      }
     }
-    try { await navigator.clipboard.writeText(u); aviso(tr('Enlace copiado: pégalo donde quieras')); return 'copiado'; }
-    catch (e) { aviso(u, 15000); return 'mostrado'; }
+    try { await navigator.clipboard.writeText(u); aviso(tr('Enlace copiado: pégalo donde quieras') + (corto ? '. ' + tr(SERVIDOR) : ''), corto ? 7000 : 4500); return 'copiado'; }
+    catch (e) { if (corto && tactil) { pedirToque(u, titulo); return 'pedido'; } aviso(u, 15000); return 'mostrado'; }
   }
   // Código QR del enlace (librería qrcode-generator, MIT, en lib/; se carga solo cuando se pide)
   const MAX_QR = 1200;
@@ -207,7 +218,8 @@
     }));
   }
   async function mostrarQR(direccion, titulo) {
-    const u = new URL(direccion, location.href).href;
+    let u = new URL(direccion, location.href).href, corto = false;
+    if (u.length > MAX_QR) { try { u = await acortar(u); corto = true; } catch (e) { console.warn(e); } }
     if (u.length > MAX_QR) { aviso(tr('Este enlace es demasiado largo para un código QR: compártelo como enlace'), 7000); return 'largo'; }
     try { await cargarQR(); } catch (e) { aviso(tr('No se pudo preparar el código QR')); return 'error'; }
     const q = window.qrcode(0, 'L'); q.addData(u); q.make();
@@ -235,7 +247,9 @@
     const cerrar = document.createElement('button');
     cerrar.type = 'button'; cerrar.textContent = tr('Cerrar');
     cerrar.style.cssText = 'font:inherit;padding:8px 22px;border-radius:999px;border:0;background:#fff;color:#000;cursor:pointer';
-    caja.append(h, svg, p, cerrar); fondoP.appendChild(caja); document.body.appendChild(fondoP);
+    caja.append(h, svg, p);
+    if (corto) { const n = document.createElement('div'); n.style.cssText = 'font-size:13px;opacity:.7;max-width:340px'; n.textContent = tr(SERVIDOR); caja.appendChild(n); }
+    caja.appendChild(cerrar); fondoP.appendChild(caja); document.body.appendChild(fondoP);
     const fin = () => { fondoP.remove(); document.removeEventListener('keydown', tecla); };
     const tecla = e => { if (e.key === 'Escape') fin(); };
     document.addEventListener('keydown', tecla);
@@ -245,6 +259,83 @@
     return 'mostrado';
   }
   const roto = () => aviso(tr('Este enlace está incompleto o roto.'));
+
+  // ---------- enlace corto (Supabase: enlace_crear / enlace_leer) ----------
+  const SB_URL = 'https://dfxnudfolvtlbkoypxav.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmeG51ZGZvbHZ0bGJrb3lweGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTk0NDAsImV4cCI6MjEwODUzNTQ0MH0.hdorCO3yrXRBRZ-B-P_caZwDVW1gW1-5QJ0a7C_rvig';
+  const LARGO = 2000;
+  const RUTA = /^\/[a-z0-9-]{2,40}\//;
+  const SERVIDOR = 'Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto';
+  async function rpc(nombre, args) {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const t = setTimeout(() => ctl && ctl.abort(), 8000);
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/rpc/' + nombre, {
+        method: 'POST', signal: ctl && ctl.signal,
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(args)
+      });
+      if (!r.ok) throw new Error('supabase ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  const cortos = {};
+  async function acortar(direccion) {
+    const u = new URL(direccion, location.href);
+    if (u.origin !== location.origin) throw new Error('otra web');
+    const dir = u.pathname + u.search + u.hash;
+    if (!RUTA.test(dir)) throw new Error('enlace');
+    if (cortos[dir]) return cortos[dir];
+    const id = await rpc('enlace_crear', { p_dir: dir });
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9]{6,16}$/.test(id)) throw new Error('enlace');
+    return (cortos[dir] = location.origin + dir.match(RUTA)[0] + '?e=' + id);
+  }
+  // Abrir /app/?e=código: pide la dirección entera y salta a ella (sin dejar la corta en el historial)
+  let saltando = false;
+  async function cortoRecibido() {
+    const id = recibir('e');
+    if (id == null) return;
+    saltando = true;
+    let dir = null;
+    if (/^[a-zA-Z0-9]{6,16}$/.test(id)) { try { dir = await rpc('enlace_leer', { p_id: id }); } catch (e) { console.warn(e); } }
+    let u = null;
+    try { u = typeof dir === 'string' && RUTA.test(dir) ? new URL(dir, location.origin) : null; } catch (e) {}
+    if (!u || u.origin !== location.origin) { saltando = false; listo(roto); return; }
+    const aqui = location.pathname + location.search;
+    location.replace(u.href);
+    // misma página con otra ancla: replace no recarga, así que se recarga a mano para que la app la lea
+    if (u.pathname + u.search === aqui && u.hash) location.reload();
+  }
+  function listo(f) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f, { once: true });
+    else f();
+  }
+  // Tras esperar a Supabase el móvil puede no dejar abrir «Compartir» sin otro toque: se pide ese toque
+  function pedirToque(u, titulo) {
+    const f = document.createElement('div');
+    f.className = 'enlaces-qr'; f.setAttribute('translate', 'no'); f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true');
+    f.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+    const caja = document.createElement('div');
+    caja.style.cssText = 'background:#222;color:#fff;border-radius:14px;padding:18px;max-width:min(92vw,420px);text-align:center;font:16px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px';
+    const h = document.createElement('strong'); h.textContent = titulo || document.title;
+    const p = document.createElement('div'); p.style.cssText = 'font-size:14px;opacity:.85;word-break:break-all'; p.textContent = u;
+    const boton = (texto, claro) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
+      b.style.cssText = 'font:inherit;padding:8px 22px;border-radius:999px;border:0;cursor:pointer;' + (claro ? 'background:#fff;color:#000' : 'background:#444;color:#fff');
+      return b;
+    };
+    const ya = boton('🔗 ' + tr('Compartir enlace'), true), no = boton(tr('Cerrar'));
+    caja.append(h, p, ya, no); f.appendChild(caja); document.body.appendChild(f);
+    const fin = () => f.remove();
+    no.addEventListener('click', fin);
+    f.addEventListener('click', e => { if (e.target === f) fin(); });
+    ya.addEventListener('click', async () => {
+      fin();
+      try { await navigator.share({ title: titulo || document.title, url: u }); }
+      catch (e) { if (!(e && e.name === 'AbortError')) { try { await navigator.clipboard.writeText(u); aviso(tr('Enlace copiado: pégalo donde quieras')); } catch (x) { aviso(u, 15000); } } }
+    });
+    ya.focus();
+  }
 
   // ---------- metrónomos: compartir y recibir «lo que suena ahora» ----------
   const esMetronomo = () => document.getElementById('bpm') && window.FlamencoMotor && window.FlamencoApp && window.FlamencoMarcajes;
@@ -327,6 +418,7 @@
     aviso(tr('Tempo recibido') + ': ' + v + ' BPM' + nombre + (Math.round(pedido) !== v ? ' (' + tr('la canción va a') + ' ' + Math.round(pedido) + ')' : ''), 6000);
   }
   function alCargar() {
+    if (saltando) return;   // enlace corto: la página va a saltar a la dirección entera
     try { tempoRecibido(); } catch (e) { console.warn(e); }
     compasRecibido().catch(e => console.warn(e));
   }
@@ -335,7 +427,8 @@
   else addEventListener('load', () => setTimeout(botonCompartir, 0), { once: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alCargar, { once: true });
   else setTimeout(alCargar, 0);
+  if (/[?&]e=/.test(location.search)) cortoRecibido().catch(e => console.warn(e));
 
   window.Enlaces = { METRONOMOS, url, abrir, recibir, encajarBpm, menuMetronomos, aviso,
-                     empaquetar, desempaquetar, leerAncla, compartirEnlace, mostrarQR };
+                     empaquetar, desempaquetar, leerAncla, compartirEnlace, mostrarQR, acortar };
 })();

@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Αυτός ο σύνδεσμος είναι πολύ μακρύς για κωδικό QR: μοιραστείτε τον ως σύνδεσμο",
 "No se pudo preparar el código QR": "Δεν ήταν δυνατή η δημιουργία του κωδικού QR",
 "Cerrar": "Κλείσιμο",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Επειδή ήταν πολύ μεγάλος, αποθηκεύτηκε στον διακομιστή και μοιράζεται ένας σύντομος σύνδεσμος",
 });

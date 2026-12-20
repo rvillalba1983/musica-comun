@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Deze link is te lang voor een QR-code: deel hem als link",
 "No se pudo preparar el código QR": "De QR-code kon niet worden gemaakt",
 "Cerrar": "Sluiten",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Omdat hij erg lang was, is hij op de server opgeslagen en wordt een korte link gedeeld",
 });

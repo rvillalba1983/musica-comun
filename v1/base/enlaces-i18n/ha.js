@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Wannan hanyar haɗin ta yi tsayi da yawa ga lambar QR: raba ta a matsayin hanyar haɗi",
 "No se pudo preparar el código QR": "Ba a iya shirya lambar QR ba",
 "Cerrar": "Rufe",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Saboda ya yi tsayi sosai, an adana shi a sabar kuma ana raba gajeriyar hanyar haɗi",
 });
