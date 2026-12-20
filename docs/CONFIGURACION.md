@@ -1,0 +1,65 @@
+# Configuración de todas las apps
+
+Todo lo que se configuró a mano fuera del código (Supabase, Google, GitHub Pages) para que se pueda rehacer desde cero. **Aquí no hay claves ni secretos**, y no debe haberlos nunca: la única clave que está en el código es la clave pública `anon` de Supabase (en `v1/metronomo/nube.js` y `v1/base/metricas.js`), que está hecha para ir en el navegador; lo que cada uno puede hacer lo deciden las reglas (RLS) de la base de datos. La clave `service_role` y la contraseña de la base de datos no se guardan en ningún repo.
+
+Última revisión: 20-dic-2026.
+
+## 1. Las apps y sus webs
+
+| App | Repo | Web | Usa Supabase |
+|---|---|---|---|
+| Metrónomo flamenco | `metronomo-flamenco` | https://rvillalba1983.github.io/metronomo-flamenco/ | Sí: login, sonidos, marcajes, secuencias (`web = 'flamenco'`) y métricas |
+| Metrónomo latino | `metronomo-latino` | https://rvillalba1983.github.io/metronomo-latino/ | Igual, `web = 'latino'` |
+| Metrónomo de canción de autor | `metronomo-cancion-autor` | https://rvillalba1983.github.io/metronomo-cancion-autor/ | Igual, `web = 'autor'` |
+| Metrónomo de estilos | `metronomo-estilos` | https://rvillalba1983.github.io/metronomo-estilos/ | Igual, `web = 'estilos'` |
+| Afina | `afina` | https://rvillalba1983.github.io/afina/ | Solo métricas (sin login) |
+| Practica | `practica` | https://rvillalba1983.github.io/practica/ | Solo métricas (sin login) |
+| Directo | `directo` | https://rvillalba1983.github.io/directo/ (aún sin publicar) | Solo métricas cuando se publique |
+| Código común | `musica-comun` | https://rvillalba1983.github.io/musica-comun/ | Página de métricas de Lito (`/musica-comun/metricas/`, con login) |
+
+Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/metricas.js`.
+
+## 2. GitHub Pages
+
+- Cada repo es público y se publica con **Settings → Pages → Deploy from a branch → `main` / (root)**. No hay GitHub Actions ni secretos de repositorio.
+- Pages lo activa Lito a mano desde la web de GitHub (la API de Pages no está permitida desde las sesiones de Claude).
+- Las webs cargan el código común con rutas absolutas `/musica-comun/v1/…`: todas viven en el mismo dominio `rvillalba1983.github.io`, así que **musica-comun tiene que estar publicado** para que funcione cualquier app.
+- Al estar en el mismo dominio, comparten `localStorage`: cada app usa su prefijo (`MusicaApp.prefijo` en su `js/config.js`) y sus cachés del service worker con prefijo propio.
+
+## 3. Supabase
+
+- **Proyecto:** `dfxnudfolvtlbkoypxav` (`https://dfxnudfolvtlbkoypxav.supabase.co`), plan gratuito. Es el proyecto de **Siguiente Capítulo**: las cuentas (`auth.users`) son compartidas, por eso los metrónomos **nunca** tocan `auth.users` y llevan su propia lista de usuarios (`metronomo_usuarios`).
+- **SQL:** todo está en [`supabase/`](../supabase/README.md), con el orden en que se ejecutó, `instalar-desde-cero.sql` para un proyecto nuevo y `comprobar.sql` para ver si Supabase coincide con el repo. Se ejecuta a mano en **SQL Editor**; las sesiones de Claude no ejecutan nada en Supabase.
+- **Extensión pg_cron:** la activa `limites.sql` (`create extension if not exists pg_cron`). Tarea `metronomo-limpiar-inactivos`, cada día a las 4:00 UTC.
+- **Storage:** bucket público `jaleos` (lo crea `jaleos.sql`): solo `audio/wav`, máximo 256 000 bytes. Cada usuario sube en su carpeta `<su id>/<instrumento>/archivo.wav`.
+- **Administrador:** tabla `metronomo_admins` con una fila, la cuenta de Google de Lito (`jaleos.sql` mete al usuario más antiguo del proyecto). El administrador no tiene límites, puede borrar lo de todos y es el único que ve las métricas.
+- **Límites:** 200 usuarios; borrado de quien lleve 1 mes sin entrar; por usuario y web, 2 audios por sonido (jaleos/coros: 2 por frase), 20 marcajes y 20 secuencias; audios de 250 KB.
+- **Privacidad:** en las tablas públicas solo se guarda el nombre de pila; «Borrar mis datos» llama a `metronomo_borrar_mis_datos()`. Métricas sin IP ni cuenta, se borran a los 25 meses (ver `musica-comun/v1/base/legal.html`).
+
+### Authentication
+
+- **Providers → Google: activado.** El cliente OAuth es el de la app «Siguiente Capítulo» en Google Cloud (proyecto `siguiente-capitulo-512815`), con su página de privacidad de Siguiente Capítulo. No se cambia por la de los metrónomos. El ID y el secreto del cliente están solo en Google Cloud y en Supabase, nunca en un repo.
+- **URL Configuration → Site URL:** debe seguir siendo la de Siguiente Capítulo (las apps mandan su propia dirección de vuelta en cada login). No se toca.
+- **URL Configuration → Redirect URLs** que necesitan las apps (se añaden a las que ya tenga Siguiente Capítulo):
+  - `https://rvillalba1983.github.io/metronomo-flamenco/**`
+  - `https://rvillalba1983.github.io/metronomo-latino/**`
+  - `https://rvillalba1983.github.io/metronomo-cancion-autor/**`
+  - `https://rvillalba1983.github.io/metronomo-estilos/**`
+  - `https://rvillalba1983.github.io/musica-comun/metricas/**` (página de métricas; ver dudas abajo)
+- La sesión se guarda en el navegador con la clave `metronomo-flamenco-auth`, la misma en todas las webs: quien entra en una ya está dentro en las demás.
+
+## 4. App nueva
+
+- **Cualquier app:** cargar `sello.js` justo después de `i18n.js` (sello, pie, métricas, créditos); añadirla a `APPS` en `v1/base/sello.js` y a `LETRAS` en `v1/base/creditos.js`; si guarda algo nuevo, actualizar `v1/base/legal.html`. Activar Pages (sección 2).
+- **Metrónomo nuevo:** además, un SQL nuevo como `supabase/metronomo/estilos.sql` que añada su `web` a las tres restricciones `*_web_ok`, y su Redirect URL (sección 3).
+- **App con login que no sea metrónomo:** su Redirect URL y, si guarda datos, sus tablas con RLS en un SQL nuevo de `supabase/`.
+
+## 5. Qué no está en el repo (y por qué)
+
+- La clave `service_role`, la contraseña de la base de datos y el secreto del cliente OAuth de Google: son secretos.
+- Los datos (audios, marcajes, secuencias, usuarios, métricas): están solo en Supabase. Supabase gratuito no hace copias descargables; si se quieren, se pueden exportar a mano desde Table Editor / Storage.
+
+## 6. Dudas abiertas (las resuelve Lito)
+
+- **Redirect URL de la página de métricas:** la página `/musica-comun/metricas/` entra con Google y vuelve a esa misma dirección. Lito la probó el 14-dic y funcionó, así que en Supabase tiene que haber una Redirect URL que la cubra (la de arriba, o una general como `https://rvillalba1983.github.io/**`). Falta confirmar cuál hay.
+- **Rama por defecto de `afina`:** en GitHub figura `claude/project-thread-hs5qw2` en vez de `main` (Pages publica `main`). Conviene cambiarla en Settings → General → Default branch a `main`.
