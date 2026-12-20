@@ -98,3 +98,10 @@ Todas las webs están en el mismo origen (rvillalba1983.github.io), así que la 
 aparece en «Mis grabaciones» de Afina (o Practica) y se puede grabar encima. En iPhone cada PWA
 instalada guarda aparte: ahí se pasa con «Guardar en el dispositivo» y «Abrir un audio…».
 El «Ajustar a tiempo» se recuerda en `localStorage['musica-comun:grabacion']`, uno para todas las apps.
+
+## Supabase y configuración
+
+Todas las apps comparten un proyecto de Supabase. **Todo el SQL** (tablas, reglas, funciones, límites, bucket,
+tarea diaria, privacidad y métricas) está en [`supabase/`](supabase/README.md), con el orden en que se ejecutó,
+`instalar-desde-cero.sql` y `comprobar.sql`. Lo que se configuró a mano (Google, Redirect URLs, Pages) está en
+[`docs/CONFIGURACION.md`](docs/CONFIGURACION.md). Las webs no llevan copias del SQL.
