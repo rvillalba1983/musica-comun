@@ -35,6 +35,7 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
 - **Storage:** bucket público `jaleos` (lo crea `jaleos.sql`): solo `audio/wav`, máximo 256 000 bytes. Cada usuario sube en su carpeta `<su id>/<instrumento>/archivo.wav`.
 - **Administrador:** tabla `metronomo_admins` con una fila, la cuenta de Google de Lito (`jaleos.sql` mete al usuario más antiguo del proyecto). El administrador no tiene límites, puede borrar lo de todos y es el único que ve las métricas.
 - **Límites:** 200 usuarios; borrado de quien lleve 1 mes sin entrar; por usuario y web, 2 audios por sonido (jaleos/coros: 2 por frase), 20 marcajes y 20 secuencias; audios de 250 KB.
+- **Enlaces cortos** (20-dic, `supabase/enlaces-cortos.sql`, **pendiente de ejecutar por Lito**): tabla `enlaces_cortos` y funciones `enlace_crear` / `enlace_leer`, sin login. Cuando un enlace con datos pasa de 2000 caracteres (o de 1200 para el código QR), `v1/base/enlaces.js` guarda la dirección y comparte `/<app>/?e=<código de 8 letras>`; al abrirla, la app salta a la dirección entera. Solo la dirección (nunca audio, ni cuenta, ni IP); la tabla no se puede leer ni listar, solo abrir un código. Límites: 100 000 caracteres por enlace, 300 nuevos por hora entre todos y 20 000 en total; se borra lo que lleva un año sin abrirse. Mientras no se ejecute el SQL, las apps comparten el enlace largo como siempre (no falla nada).
 - **Privacidad:** en las tablas públicas solo se guarda el nombre de pila; «Borrar mis datos» llama a `metronomo_borrar_mis_datos()`. Métricas sin IP ni cuenta, se borran a los 25 meses (ver `musica-comun/v1/base/legal.html`).
 
 ### Authentication
@@ -59,7 +60,7 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
 ## 5. Qué no está en el repo (y por qué)
 
 - La clave `service_role`, la contraseña de la base de datos y el secreto del cliente OAuth de Google: son secretos.
-- Los datos (audios, marcajes, secuencias, usuarios, métricas): están solo en Supabase. Supabase gratuito no hace copias descargables; si se quieren, se pueden exportar a mano desde Table Editor / Storage.
+- Los datos (audios, marcajes, secuencias, usuarios, métricas, enlaces cortos): están solo en Supabase. Supabase gratuito no hace copias descargables; si se quieren, se pueden exportar a mano desde Table Editor / Storage.
 
 ## 6. Dudas resueltas (20-dic)
 

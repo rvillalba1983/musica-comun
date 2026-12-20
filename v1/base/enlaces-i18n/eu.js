@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Esteka hau luzeegia da QR kode baterako: partekatu esteka gisa",
 "No se pudo preparar el código QR": "Ezin izan da QR kodea prestatu",
 "Cerrar": "Itxi",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Oso luzea zenez, zerbitzarian gorde da eta esteka labur bat partekatzen da",
 });

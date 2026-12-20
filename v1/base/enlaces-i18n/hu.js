@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Ez a link túl hosszú egy QR-kódhoz: oszd meg linkként",
 "No se pudo preparar el código QR": "Nem sikerült elkészíteni a QR-kódot",
 "Cerrar": "Bezárás",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Nagyon hosszú volt, ezért a szerverre mentettük, és egy rövid linket osztunk meg",
 });

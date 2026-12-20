@@ -15,6 +15,7 @@
  * 5. Rutinas: el enlace «Rutinas» pone #rutinas y carga rutina.js; también se carga si llega ?rutina= o hay
  *    una rutina en curso en esta pestaña (pasos de práctica entre apps; ver ese archivo).
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
+ * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
 (function () {
@@ -344,6 +345,20 @@
     else addEventListener('load', rutina, { once: true });
   }
   addEventListener('hashchange', () => { if (location.hash === '#rutinas') rutina(); });
+
+  // 6. Enlace corto (/app/?e=código, ver enlaces.js): las apps que no cargan enlaces.js (Afina) lo cargan aquí.
+  //    Se espera a «load» para no adelantarse al enlaces.js propio de las demás apps.
+  function enlaceCorto() {
+    if (window.Enlaces || !DIR) return;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'enlaces.js';
+    document.head.appendChild(s);
+  }
+  if (/[?&]e=/.test(location.search)) {
+    if (document.readyState === 'complete') enlaceCorto();
+    else addEventListener('load', enlaceCorto, { once: true });
+  }
 
   // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
   //    archivo o el SQL en Supabase, no pasa nada.

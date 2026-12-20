@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "ลิงก์นี้ยาวเกินไปสำหรับคิวอาร์โค้ด: แชร์เป็นลิงก์แทน",
 "No se pudo preparar el código QR": "เตรียมคิวอาร์โค้ดไม่ได้",
 "Cerrar": "ปิด",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "ลิงก์ยาวมาก จึงบันทึกไว้บนเซิร์ฟเวอร์และแชร์ลิงก์สั้นแทน",
 });

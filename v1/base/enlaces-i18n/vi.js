@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Liên kết này quá dài cho mã QR: hãy chia sẻ dưới dạng liên kết",
 "No se pudo preparar el código QR": "Không thể tạo mã QR",
 "Cerrar": "Đóng",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Vì quá dài nên đã được lưu trên máy chủ và chia sẻ một liên kết ngắn",
 });

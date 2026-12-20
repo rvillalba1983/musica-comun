@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "このリンクはQRコードにするには長すぎます。リンクとして共有してください",
 "No se pudo preparar el código QR": "QRコードを作成できませんでした",
 "Cerrar": "閉じる",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "とても長いため、サーバーに保存して短いリンクを共有します",
 });

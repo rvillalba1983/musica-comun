@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Masyadong mahaba ang link na ito para sa QR code: ibahagi ito bilang link",
 "No se pudo preparar el código QR": "Hindi napaghanda ang QR code",
 "Cerrar": "Isara",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Dahil napakahaba, na-save ito sa server at maikling link ang ibinabahagi",
 });

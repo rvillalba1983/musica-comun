@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "此链接太长，无法生成二维码：请以链接形式分享",
 "No se pudo preparar el código QR": "无法生成二维码",
 "Cerrar": "关闭",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "链接太长，已保存到服务器并改为分享短链接",
 });

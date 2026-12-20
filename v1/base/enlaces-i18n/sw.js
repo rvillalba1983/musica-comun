@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Kiungo hiki ni kirefu mno kwa msimbo wa QR: kishiriki kama kiungo",
 "No se pudo preparar el código QR": "Imeshindwa kuandaa msimbo wa QR",
 "Cerrar": "Funga",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Kwa kuwa kilikuwa kirefu sana, kimehifadhiwa kwenye seva na kiungo kifupi kinashirikiwa",
 });

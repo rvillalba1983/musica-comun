@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "Ìjápọ̀ yìí gùn jù fún kóòdù QR: pín in gẹ́gẹ́ bí ìjápọ̀",
 "No se pudo preparar el código QR": "A kò lè ṣe kóòdù QR sílẹ̀",
 "Cerrar": "Tìpa",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "Nítorí pé ó gùn jù, a ti fi pamọ́ sórí olupin, a sì ń pín ọ̀nà asopọ̀ kúkúrú",
 });

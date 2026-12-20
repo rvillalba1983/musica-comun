@@ -19,4 +19,5 @@ window.I18N && I18N.add({
 "Este enlace es demasiado largo para un código QR: compártelo como enlace": "دا لینک د QR کوډ لپاره ډېر اوږد دی: د لینک په توګه یې شریک کړئ",
 "No se pudo preparar el código QR": "د QR کوډ چمتو کېدای نه شو",
 "Cerrar": "بندول",
+"Como era muy largo, se ha guardado en el servidor y se comparte un enlace corto": "ډېر اوږد و، نو په سرور کې خوندي شو او لنډ لینک شریکېږي",
 });
