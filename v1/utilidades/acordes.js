@@ -5,7 +5,7 @@
  * Acordes.leer('Am7/G')            -> {raiz, bemol, calidad, bajo, bajoBemol} o null (C D E… y Do Re Mi…)
  * Acordes.escribir(a, n)          -> el acorde subido n semitonos, en la notación elegida (Musica.notas)
  * Acordes.notas(a)                 -> notas MIDI para hacerlo sonar (bajo + voces)
- * Acordes.tocar(texto, {t})        -> rasgueo con la cuerda pulsada de Sintes
+ * Acordes.tocar(texto, {t})        -> rasgueo: guitarra española si nylon.js está cargado; si no, la cuerda de Sintes
  * Acordes.lineas(cifrado)          -> [{tipo:'acordes'|'letra'|'seccion'|'vacia'|'nota', ...}]
  * Acordes.html(cifrado, n)         -> HTML del cifrado transportado n semitonos, con los acordes pulsables
  * Acordes.transportarTexto(t, n)   -> el texto con todos los acordes subidos n semitonos (mismas columnas)
@@ -108,10 +108,13 @@ window.Acordes = (function () {
   function tocar(txt, o) {
     o = o || {};
     const a = typeof txt === 'string' ? leer(txt) : txt;
-    if (!a || !window.Sintes) return false;
+    if (!a || !(window.Sintes || window.Nylon)) return false;
     const ctx = M.ctx();
     const t0 = o.t || ctx.currentTime + 0.02;
-    notas(a, o.n).forEach((m, i) => Sintes.pulsar(M.notas.frec(m, 440), { t: t0 + i * 0.024, vol: o.vol || 0.32, dur: o.dur || 2.4, brillo: 0.55 }));
+    // con nylon.js cargado suena una guitarra española de verdad; si no, la cuerda sintética de Sintes
+    notas(a, o.n).forEach((m, i) => window.Nylon
+      ? Nylon.pulsar(m, { t: t0 + i * 0.024, vol: (o.vol || 0.32) * 1.1, dur: o.dur || 2.4 })
+      : Sintes.pulsar(M.notas.frec(m, 440), { t: t0 + i * 0.024, vol: o.vol || 0.32, dur: o.dur || 2.4, brillo: 0.55 }));
     return true;
   }
 
