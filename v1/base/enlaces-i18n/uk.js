@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Поділитися посиланням",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Надішліть посилання з тим, що звучить зараз: у того, хто відкриє, буде те саме",
 "Este enlace está incompleto o roto.": "Це посилання неповне або пошкоджене.",
-"Enlace abierto": "Посилання відкрито"
+"Enlace abierto": "Посилання відкрито",
+"Código QR": "QR-код",
+"Que lo escanee con la cámara de otro móvil": "Відскануйте його камерою іншого телефона",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Це посилання задовге для QR-коду: поділіться ним як посиланням",
+"No se pudo preparar el código QR": "Не вдалося підготувати QR-код",
+"Cerrar": "Закрити",
 });

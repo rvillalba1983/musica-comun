@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Link megosztása",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Küldj linket arról, ami most szól: aki megnyitja, ugyanezt kapja",
 "Este enlace está incompleto o roto.": "Ez a link hiányos vagy hibás.",
-"Enlace abierto": "Link megnyitva"
+"Enlace abierto": "Link megnyitva",
+"Código QR": "QR-kód",
+"Que lo escanee con la cámara de otro móvil": "Olvasd be egy másik telefon kamerájával",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Ez a link túl hosszú egy QR-kódhoz: oszd meg linkként",
+"No se pudo preparar el código QR": "Nem sikerült elkészíteni a QR-kódot",
+"Cerrar": "Bezárás",
 });

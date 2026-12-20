@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Поделиться ссылкой",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Отправьте ссылку с тем, что звучит сейчас: у открывшего будет то же самое",
 "Este enlace está incompleto o roto.": "Эта ссылка неполная или повреждена.",
-"Enlace abierto": "Ссылка открыта"
+"Enlace abierto": "Ссылка открыта",
+"Código QR": "QR-код",
+"Que lo escanee con la cámara de otro móvil": "Отсканируйте его камерой другого телефона",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Эта ссылка слишком длинная для QR-кода: поделитесь ею как ссылкой",
+"No se pudo preparar el código QR": "Не удалось подготовить QR-код",
+"Cerrar": "Закрыть",
 });

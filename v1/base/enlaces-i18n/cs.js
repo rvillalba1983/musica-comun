@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Sdílet odkaz",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Pošli odkaz s tím, co právě hraje: kdo ho otevře, bude to mít stejně",
 "Este enlace está incompleto o roto.": "Tento odkaz je neúplný nebo poškozený.",
-"Enlace abierto": "Odkaz otevřen"
+"Enlace abierto": "Odkaz otevřen",
+"Código QR": "QR kód",
+"Que lo escanee con la cámara de otro móvil": "Naskenujte ho fotoaparátem jiného telefonu",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Tento odkaz je pro QR kód příliš dlouhý: sdílejte ho jako odkaz",
+"No se pudo preparar el código QR": "QR kód se nepodařilo připravit",
+"Cerrar": "Zavřít",
 });

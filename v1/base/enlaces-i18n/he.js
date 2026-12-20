@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "שיתוף קישור",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "שלחו קישור עם מה שמתנגן עכשיו: מי שיפתח יקבל בדיוק את אותו הדבר",
 "Este enlace está incompleto o roto.": "הקישור הזה חלקי או שבור.",
-"Enlace abierto": "הקישור נפתח"
+"Enlace abierto": "הקישור נפתח",
+"Código QR": "קוד QR",
+"Que lo escanee con la cámara de otro móvil": "סרקו אותו במצלמה של טלפון אחר",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "הקישור ארוך מדי לקוד QR: שתפו אותו כקישור",
+"No se pudo preparar el código QR": "לא ניתן היה להכין את קוד ה-QR",
+"Cerrar": "סגירה",
 });

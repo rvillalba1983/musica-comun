@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "แชร์ลิงก์",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "ส่งลิงก์ของสิ่งที่กำลังเล่นอยู่ตอนนี้ ใครเปิดก็จะได้แบบเดียวกัน",
 "Este enlace está incompleto o roto.": "ลิงก์นี้ไม่ครบหรือเสีย",
-"Enlace abierto": "เปิดลิงก์แล้ว"
+"Enlace abierto": "เปิดลิงก์แล้ว",
+"Código QR": "คิวอาร์โค้ด",
+"Que lo escanee con la cámara de otro móvil": "สแกนด้วยกล้องของโทรศัพท์เครื่องอื่น",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "ลิงก์นี้ยาวเกินไปสำหรับคิวอาร์โค้ด: แชร์เป็นลิงก์แทน",
+"No se pudo preparar el código QR": "เตรียมคิวอาร์โค้ดไม่ได้",
+"Cerrar": "ปิด",
 });

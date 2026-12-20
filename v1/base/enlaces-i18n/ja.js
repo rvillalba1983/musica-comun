@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "リンクを共有",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "今鳴っている設定をリンクで送ります。開いた人も同じになります",
 "Este enlace está incompleto o roto.": "このリンクは不完全か壊れています。",
-"Enlace abierto": "リンクを開きました"
+"Enlace abierto": "リンクを開きました",
+"Código QR": "QRコード",
+"Que lo escanee con la cámara de otro móvil": "別のスマホのカメラで読み取ってください",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "このリンクはQRコードにするには長すぎます。リンクとして共有してください",
+"No se pudo preparar el código QR": "QRコードを作成できませんでした",
+"Cerrar": "閉じる",
 });

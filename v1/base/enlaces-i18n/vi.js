@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Chia sẻ liên kết",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Gửi liên kết với thứ đang phát: ai mở ra cũng sẽ có y hệt",
 "Este enlace está incompleto o roto.": "Liên kết này không đầy đủ hoặc bị hỏng.",
-"Enlace abierto": "Đã mở liên kết"
+"Enlace abierto": "Đã mở liên kết",
+"Código QR": "Mã QR",
+"Que lo escanee con la cámara de otro móvil": "Quét bằng camera của điện thoại khác",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Liên kết này quá dài cho mã QR: hãy chia sẻ dưới dạng liên kết",
+"No se pudo preparar el código QR": "Không thể tạo mã QR",
+"Cerrar": "Đóng",
 });

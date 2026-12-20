@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Κοινοποίηση συνδέσμου",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Στείλε σύνδεσμο με ό,τι παίζει τώρα: όποιος τον ανοίξει θα έχει το ίδιο",
 "Este enlace está incompleto o roto.": "Αυτός ο σύνδεσμος είναι ελλιπής ή χαλασμένος.",
-"Enlace abierto": "Ο σύνδεσμος άνοιξε"
+"Enlace abierto": "Ο σύνδεσμος άνοιξε",
+"Código QR": "Κωδικός QR",
+"Que lo escanee con la cámara de otro móvil": "Σαρώστε τον με την κάμερα άλλου κινητού",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Αυτός ο σύνδεσμος είναι πολύ μακρύς για κωδικό QR: μοιραστείτε τον ως σύνδεσμο",
+"No se pudo preparar el código QR": "Δεν ήταν δυνατή η δημιουργία του κωδικού QR",
+"Cerrar": "Κλείσιμο",
 });

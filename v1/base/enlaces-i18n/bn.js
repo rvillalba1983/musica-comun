@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "লিংক শেয়ার করুন",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "এখন যা বাজছে তার লিংক পাঠান: যে খুলবে সে একই জিনিস পাবে",
 "Este enlace está incompleto o roto.": "এই লিংকটি অসম্পূর্ণ বা ভাঙা।",
-"Enlace abierto": "লিংক খোলা হয়েছে"
+"Enlace abierto": "লিংক খোলা হয়েছে",
+"Código QR": "QR কোড",
+"Que lo escanee con la cámara de otro móvil": "অন্য ফোনের ক্যামেরা দিয়ে স্ক্যান করুন",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "এই লিংকটি QR কোডের জন্য অনেক লম্বা: লিংক হিসেবে শেয়ার করুন",
+"No se pudo preparar el código QR": "QR কোড তৈরি করা যায়নি",
+"Cerrar": "বন্ধ করুন",
 });

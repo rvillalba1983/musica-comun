@@ -13,5 +13,10 @@ window.I18N && I18N.add({
 "Compartir enlace": "Partekatu esteka",
 "Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Bidali orain jotzen ari denaren esteka: irekitzen duenak berdin izango du",
 "Este enlace está incompleto o roto.": "Esteka hau osatu gabe edo hondatuta dago.",
-"Enlace abierto": "Esteka irekita"
+"Enlace abierto": "Esteka irekita",
+"Código QR": "QR kodea",
+"Que lo escanee con la cámara de otro móvil": "Eskaneatu beste telefono baten kamerarekin",
+"Este enlace es demasiado largo para un código QR: compártelo como enlace": "Esteka hau luzeegia da QR kode baterako: partekatu esteka gisa",
+"No se pudo preparar el código QR": "Ezin izan da QR kodea prestatu",
+"Cerrar": "Itxi",
 });
