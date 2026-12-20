@@ -7,5 +7,11 @@ window.I18N && I18N.add({
 "Aún no hay tempo para llevar.": "नेण्यासाठी अजून टेम्पो नाही.",
 "Se abre en otra pestaña con este tempo": "या टेम्पोसह दुसऱ्या टॅबमध्ये उघडते",
 "Tempo recibido": "टेम्पो मिळाला",
-"la canción va a": "गाणे आहे"
+"la canción va a": "गाणे आहे",
+"Enlace copiado: pégalo donde quieras": "लिंक कॉपी केली: कुठेही पेस्ट करा",
+"Practicar con metrónomo": "मेट्रोनोमसह सराव करा",
+"Compartir enlace": "लिंक शेअर करा",
+"Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "आता जे वाजत आहे त्याची लिंक पाठवा: जो उघडेल त्याला तेच मिळेल",
+"Este enlace está incompleto o roto.": "ही लिंक अपूर्ण किंवा तुटलेली आहे.",
+"Enlace abierto": "लिंक उघडली"
 });

@@ -7,5 +7,11 @@ window.I18N && I18N.add({
 "Aún no hay tempo para llevar.": "Siirrettävää tempoa ei ole vielä.",
 "Se abre en otra pestaña con este tempo": "Avautuu toiseen välilehteen tällä tempolla",
 "Tempo recibido": "Tempo vastaanotettu",
-"la canción va a": "kappaleen tempo on"
+"la canción va a": "kappaleen tempo on",
+"Enlace copiado: pégalo donde quieras": "Linkki kopioitu: liitä se minne tahansa",
+"Practicar con metrónomo": "Harjoittele metronomin kanssa",
+"Compartir enlace": "Jaa linkki",
+"Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Lähetä linkki siihen, mikä soi nyt: avaaja saa täsmälleen saman",
+"Este enlace está incompleto o roto.": "Tämä linkki on puutteellinen tai rikki.",
+"Enlace abierto": "Linkki avattu"
 });

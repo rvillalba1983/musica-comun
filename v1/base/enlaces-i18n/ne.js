@@ -7,5 +7,11 @@ window.I18N && I18N.add({
 "Aún no hay tempo para llevar.": "लैजान अझै कुनै टेम्पो छैन।",
 "Se abre en otra pestaña con este tempo": "यो टेम्पोसँग अर्को ट्याबमा खुल्छ",
 "Tempo recibido": "टेम्पो प्राप्त भयो",
-"la canción va a": "गीत छ"
+"la canción va a": "गीत छ",
+"Enlace copiado: pégalo donde quieras": "लिङ्क प्रतिलिपि गरियो: यसलाई कहीं टाँस्नुहोस्",
+"Practicar con metrónomo": "मेट्रोनोमसँग अभ्यास गर्नुहोस्",
+"Compartir enlace": "लिङ्क सेयर गर्नुहोस्",
+"Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "अहिले बजिरहेको कुराको लिङ्क पठाउनुहोस्: खोल्नेले उही पाउनेछ",
+"Este enlace está incompleto o roto.": "यो लिङ्क अधुरो वा बिग्रिएको छ।",
+"Enlace abierto": "लिङ्क खुल्यो"
 });

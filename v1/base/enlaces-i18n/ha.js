@@ -7,5 +7,11 @@ window.I18N && I18N.add({
 "Aún no hay tempo para llevar.": "Babu tempo da za a kai tukuna.",
 "Se abre en otra pestaña con este tempo": "Yana buɗewa a wani shafi da wannan tempo",
 "Tempo recibido": "An karɓi tempo",
-"la canción va a": "waƙar tana kan"
+"la canción va a": "waƙar tana kan",
+"Enlace copiado: pégalo donde quieras": "An kwafi hanyar haɗi: manna shi a ko'ina",
+"Practicar con metrónomo": "Yi atisaye da metronome",
+"Compartir enlace": "Raba hanyar haɗi",
+"Manda un enlace con lo que suena ahora: quien lo abra lo tendrá igual": "Aika hanyar haɗi da abin da ke kunnawa yanzu: duk wanda ya buɗe zai sami iri ɗaya",
+"Este enlace está incompleto o roto.": "Wannan hanyar haɗi ba ta cika ba ko ta lalace.",
+"Enlace abierto": "An buɗe hanyar haɗi"
 });
