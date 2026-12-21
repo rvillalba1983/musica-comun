@@ -153,7 +153,8 @@
 
   // ---------- juntar con lo que ya hay ----------
   const objeto = x => !!x && typeof x === 'object' && !Array.isArray(x);
-  const cuando = x => (x && (x.cambiada || x.usada || x.cuando || x.fecha)) || 0;
+  // miaCambiada: en Directo, cuándo se tocó lo que es solo de este músico (sus notas, su cejilla…)
+  const cuando = x => (x && (x.miaCambiada > (x.cambiada || 0) ? x.miaCambiada : x.cambiada || x.usada || x.cuando || x.fecha)) || 0;
   const gana = (mio, suyo) => typeof cuando(suyo) !== 'number' || typeof cuando(mio) !== 'number' || cuando(suyo) >= cuando(mio);
   function porId(mio, suyo) {
     const r = mio.slice();
