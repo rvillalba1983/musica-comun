@@ -24,5 +24,9 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Android: dejar pulsado el icono de cada app instalada y abrir cada atajo. En apps ya instaladas pueden tardar unos días en salir (Chrome actualiza el manifest cuando quiere).
 - [ ] Ordenador (Chrome o Edge): botón derecho en el icono.
 
+## Directo: notas propias de cada músico y mezcla de versiones (21-12-2026)
+- [ ] Dos móviles de verdad mandándose la misma canción por WhatsApp (archivo) y por enlace, con cambios en los dos.
+- [ ] La mezcla con canciones que ya se habían compartido antes de esta versión (se simuló).
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
