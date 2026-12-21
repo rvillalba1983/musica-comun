@@ -145,11 +145,16 @@
       a.addEventListener('click', () => setTimeout(cerrar, 0));
       menu.appendChild(a);
     });
-    document.body.appendChild(menu);
+    // dentro de un diálogo modal (la ficha de canción de Directo) el menú tiene que ir en el propio diálogo:
+    // lo que cuelga de body queda debajo y no se puede tocar (21-dic)
+    const capa = boton.closest('dialog[open]');
+    (capa || document.body).appendChild(menu);
+    if (capa) menu.style.position = 'fixed';
     const r = boton.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
-    let x = r.left + window.scrollX, y = r.bottom + window.scrollY + 6;
-    x = Math.max(window.scrollX + 8, Math.min(x, window.scrollX + document.documentElement.clientWidth - w - 8));
-    if (r.bottom + h + 12 > window.innerHeight && r.top > h + 12) y = r.top + window.scrollY - h - 6;
+    const sx = capa ? 0 : window.scrollX, sy = capa ? 0 : window.scrollY;
+    let x = r.left + sx, y = r.bottom + sy + 6;
+    x = Math.max(sx + 8, Math.min(x, sx + document.documentElement.clientWidth - w - 8));
+    if (r.bottom + h + 12 > window.innerHeight && r.top > h + 12) y = r.top + sy - h - 6;
     menu.style.left = x + 'px'; menu.style.top = y + 'px';
     boton.setAttribute('aria-expanded', 'true');
     abierto = { menu, boton };
