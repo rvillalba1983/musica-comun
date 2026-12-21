@@ -5,6 +5,7 @@
  *
  * Nylon.pulsar(midi, {t, vol, dur, destino}) -> {parar()}   una cuerda pulsada
  * Nylon.cargar()                                         -> Promise (empieza sola con el primer toque)
+ * Nylon.archivos                                         direcciones de las muestras (para guardarlas sin conexión)
  * Mientras cargan (o si fallan) suena la cuerda sintética de Sintes, para que nunca se quede mudo.
  * Si está cargado, Acordes.tocar() lo usa solo (Lito, 20-dic: «prefiero cuerdas de guitarra española»).
  */
@@ -63,5 +64,5 @@ window.Nylon = (function () {
     src.start(t); src.stop(t + dur + 0.4);
     return { parar() { try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); src.stop(ctx.currentTime + 0.2); } catch (e) {} } };
   }
-  return { pulsar, cargar, get listo() { return MUESTRAS.every(k => bufs[k]); } };
+  return { pulsar, cargar, archivos: MUESTRAS.map(m => RAIZ + m + '.mp3'), get listo() { return MUESTRAS.every(k => bufs[k]); } };
 })();

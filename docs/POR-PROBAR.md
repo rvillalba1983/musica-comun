@@ -46,5 +46,11 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] «Ver en el mapa» en un móvil: que abra la app de mapas.
 - [ ] Si los límites de los avisos ayudan o molestan con listas de verdad (lenta = 80 BPM o menos; 3 tonos iguales; 4 cambios de cejilla; 2 de afinación).
 
+## Directo: «¿Todo listo?» (21-dic)
+- [ ] En el móvil: «Funciona sin conexión» sale con ✓ y luego, en modo avión, la app abre y suena.
+- [ ] «La pantalla no se apaga» sale con ✓ (en ahorro de batería es normal que no).
+- [ ] La batería que dice es la del móvil (en iPhone no sale: el navegador no la da).
+- [ ] Con un pedal real, al pisarlo dice qué hace.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
