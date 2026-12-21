@@ -28,5 +28,10 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Dos móviles de verdad mandándose la misma canción por WhatsApp (archivo) y por enlace, con cambios en los dos.
 - [ ] La mezcla con canciones que ya se habían compartido antes de esta versión (se simuló).
 
+## Directo: saltar de canción, pausas, bises y reservas (21-12-2026)
+- [ ] Arrastrar canciones a Bises y Reservas con el dedo en un móvil (se probó con ratón).
+- [ ] Pedal Bluetooth pasando por pausas y bises (se simuló con teclas).
+- [ ] Un concierto o ensayo entero con saltos y descanso, con la pantalla encendida todo el rato.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
