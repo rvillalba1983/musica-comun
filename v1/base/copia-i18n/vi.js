@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Sao lưu",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Lưu mọi thứ của bạn trong tất cả ứng dụng vào một tệp, để không bị mất hoặc chuyển sang thiết bị khác. Không gửi cho ai.",
+"Canciones de Practica": "Bài hát của Practica",
+"Repertorio de Directo": "Danh mục bài của Directo",
+"Grabaciones y tomas": "Bản ghi âm",
+"Sonidos, marcajes y secuencias propios": "Âm thanh, mẫu và chuỗi của riêng bạn",
+"Ajustes, rutinas, lecciones y diario": "Cài đặt, lịch tập, bài học và nhật ký",
+"Guardar todo en un archivo": "Lưu tất cả vào tệp",
+"Pasar a otro móvil con un código QR": "Chuyển sang điện thoại khác bằng mã QR",
+"No cabe en un código QR: usa el archivo.": "Không vừa trong mã QR: hãy dùng tệp.",
+"Recuperar de un archivo": "Khôi phục từ tệp",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Những gì còn thiếu được thêm vào và áp dụng cài đặt của bản sao lưu. Không xóa gì của bạn.",
+"Copia del {fecha}": "Bản sao lưu {fecha}",
+"Recuperar esta copia": "Khôi phục bản sao lưu này",
+"Un momento…": "Chờ một chút…",
+"Copia guardada. Déjala en un sitio seguro.": "Đã lưu bản sao lưu. Hãy cất ở nơi an toàn.",
+"Listo, ya está todo en este aparato.": "Xong, mọi thứ đã có trên thiết bị này.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Tệp này không phải bản sao lưu của các ứng dụng này hoặc bị thiếu.",
+"No queda sitio en este aparato para guardarlo todo.": "Thiết bị này không đủ chỗ để lưu tất cả.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Không có âm thanh thì vẫn lưu vòng lặp và nhịp độ của từng bài.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Trên iPhone, mỗi ứng dụng đã cài giữ dữ liệu riêng.",
+"Cerrar": "Đóng"
+});

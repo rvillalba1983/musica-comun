@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Sicherung",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Speichere alles, was in allen Apps dir gehört, in einer Datei, damit nichts verloren geht oder um es auf ein anderes Gerät zu bringen. Es wird an niemanden gesendet.",
+"Canciones de Practica": "Songs aus Practica",
+"Repertorio de Directo": "Repertoire aus Directo",
+"Grabaciones y tomas": "Aufnahmen und Takes",
+"Sonidos, marcajes y secuencias propios": "Eigene Klänge, Muster und Sequenzen",
+"Ajustes, rutinas, lecciones y diario": "Einstellungen, Übungsroutinen, Lektionen und Tagebuch",
+"Guardar todo en un archivo": "Alles in einer Datei speichern",
+"Pasar a otro móvil con un código QR": "Per QR-Code auf ein anderes Handy übertragen",
+"No cabe en un código QR: usa el archivo.": "Passt nicht in einen QR-Code: nimm die Datei.",
+"Recuperar de un archivo": "Aus einer Datei wiederherstellen",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Fehlendes wird ergänzt und die Einstellungen der Sicherung werden übernommen. Von dir wird nichts gelöscht.",
+"Copia del {fecha}": "Sicherung vom {fecha}",
+"Recuperar esta copia": "Diese Sicherung wiederherstellen",
+"Un momento…": "Einen Moment…",
+"Copia guardada. Déjala en un sitio seguro.": "Sicherung gespeichert. Bewahre sie an einem sicheren Ort auf.",
+"Listo, ya está todo en este aparato.": "Fertig, alles ist jetzt auf diesem Gerät.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Diese Datei ist keine Sicherung dieser Apps oder unvollständig.",
+"No queda sitio en este aparato para guardarlo todo.": "Auf diesem Gerät ist nicht genug Platz für alles.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ohne Audio werden die Loops und das Tempo jedes Songs gespeichert.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Auf dem iPhone speichert jede installierte App ihre Daten getrennt.",
+"Cerrar": "Schließen"
+});

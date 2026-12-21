@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "బ్యాకప్",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "అన్ని యాప్‌లలోని మీ అన్నింటినీ ఒక ఫైల్‌లో భద్రపరచండి, పోకుండా ఉండేందుకు లేదా వేరే పరికరానికి మార్చేందుకు. ఎవరికీ పంపబడదు.",
+"Canciones de Practica": "Practica పాటలు",
+"Repertorio de Directo": "Directo పాటల జాబితా",
+"Grabaciones y tomas": "రికార్డింగ్‌లు, టేక్‌లు",
+"Sonidos, marcajes y secuencias propios": "మీ సొంత శబ్దాలు, నమూనాలు, వరుసలు",
+"Ajustes, rutinas, lecciones y diario": "సెట్టింగ్‌లు, దినచర్యలు, పాఠాలు, డైరీ",
+"Guardar todo en un archivo": "అన్నీ ఫైల్‌లో భద్రపరచు",
+"Pasar a otro móvil con un código QR": "QR కోడ్‌తో వేరే ఫోన్‌కు మార్చు",
+"No cabe en un código QR: usa el archivo.": "QR కోడ్‌లో పట్టదు: ఫైల్‌ను వాడండి.",
+"Recuperar de un archivo": "ఫైల్ నుండి తిరిగి తెచ్చుకో",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "లేనివి చేర్చబడతాయి, బ్యాకప్ సెట్టింగ్‌లు వర్తిస్తాయి. మీది ఏదీ తొలగించబడదు.",
+"Copia del {fecha}": "{fecha} బ్యాకప్",
+"Recuperar esta copia": "ఈ బ్యాకప్‌ను తిరిగి తెచ్చుకో",
+"Un momento…": "ఒక్క క్షణం…",
+"Copia guardada. Déjala en un sitio seguro.": "బ్యాకప్ భద్రపరచబడింది. సురక్షిత చోట ఉంచండి.",
+"Listo, ya está todo en este aparato.": "పూర్తయింది, అన్నీ ఇప్పుడు ఈ పరికరంలో ఉన్నాయి.",
+"Este archivo no es una copia de estas apps o está incompleto.": "ఈ ఫైల్ ఈ యాప్‌ల బ్యాకప్ కాదు లేదా అసంపూర్ణం.",
+"No queda sitio en este aparato para guardarlo todo.": "అన్నీ భద్రపరచడానికి ఈ పరికరంలో చోటు లేదు.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ఆడియో లేకుండా ప్రతి పాట లూప్‌లు, టెంపో భద్రపరచబడతాయి.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhoneలో ఇన్‌స్టాల్ చేసిన ప్రతి యాప్ తన డేటాను విడిగా ఉంచుకుంటుంది.",
+"Cerrar": "మూసివేయి"
+});

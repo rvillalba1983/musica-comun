@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "پشتیبان‌گیری",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "هرچه در همهٔ برنامه‌ها داری در یک فایل ذخیره کن تا گم نشود یا به دستگاه دیگری ببری. برای هیچ‌کس فرستاده نمی‌شود.",
+"Canciones de Practica": "آهنگ‌های Practica",
+"Repertorio de Directo": "رپرتوار Directo",
+"Grabaciones y tomas": "ضبط‌ها",
+"Sonidos, marcajes y secuencias propios": "صداها، الگوها و توالی‌های خودت",
+"Ajustes, rutinas, lecciones y diario": "تنظیمات، برنامه‌های تمرین، درس‌ها و دفترچه",
+"Guardar todo en un archivo": "ذخیرهٔ همه در یک فایل",
+"Pasar a otro móvil con un código QR": "انتقال به گوشی دیگر با کد QR",
+"No cabe en un código QR: usa el archivo.": "در کد QR جا نمی‌شود: از فایل استفاده کن.",
+"Recuperar de un archivo": "بازیابی از فایل",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "هرچه نیست اضافه می‌شود و تنظیمات پشتیبان اعمال می‌شود. چیزی از تو پاک نمی‌شود.",
+"Copia del {fecha}": "پشتیبان {fecha}",
+"Recuperar esta copia": "بازیابی این پشتیبان",
+"Un momento…": "یک لحظه…",
+"Copia guardada. Déjala en un sitio seguro.": "پشتیبان ذخیره شد. در جای امنی نگهش دار.",
+"Listo, ya está todo en este aparato.": "تمام شد، حالا همه چیز در این دستگاه است.",
+"Este archivo no es una copia de estas apps o está incompleto.": "این فایل پشتیبان این برنامه‌ها نیست یا ناقص است.",
+"No queda sitio en este aparato para guardarlo todo.": "در این دستگاه برای ذخیرهٔ همه جا نیست.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "بدون صدا، حلقه‌ها و تمپوی هر آهنگ ذخیره می‌شود.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "در iPhone هر برنامهٔ نصب‌شده داده‌هایش را جدا نگه می‌دارد.",
+"Cerrar": "بستن"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Yedek",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Tüm uygulamalardaki her şeyini tek bir dosyaya kaydet; kaybetme ya da başka bir cihaza taşı. Kimseye gönderilmez.",
+"Canciones de Practica": "Practica şarkıları",
+"Repertorio de Directo": "Directo repertuarı",
+"Grabaciones y tomas": "Kayıtlar",
+"Sonidos, marcajes y secuencias propios": "Kendi seslerin, kalıpların ve dizilerin",
+"Ajustes, rutinas, lecciones y diario": "Ayarlar, rutinler, dersler ve günlük",
+"Guardar todo en un archivo": "Hepsini bir dosyaya kaydet",
+"Pasar a otro móvil con un código QR": "QR koduyla başka telefona taşı",
+"No cabe en un código QR: usa el archivo.": "QR koduna sığmıyor: dosyayı kullan.",
+"Recuperar de un archivo": "Dosyadan geri yükle",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Eksik olanlar eklenir ve yedekteki ayarlar uygulanır. Sana ait hiçbir şey silinmez.",
+"Copia del {fecha}": "{fecha} yedeği",
+"Recuperar esta copia": "Bu yedeği geri yükle",
+"Un momento…": "Bir saniye…",
+"Copia guardada. Déjala en un sitio seguro.": "Yedek kaydedildi. Güvenli bir yerde sakla.",
+"Listo, ya está todo en este aparato.": "Tamam, artık her şey bu cihazda.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Bu dosya bu uygulamaların yedeği değil ya da eksik.",
+"No queda sitio en este aparato para guardarlo todo.": "Bu cihazda hepsini kaydedecek yer yok.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ses olmadan her şarkının döngüleri ve temposu kaydedilir.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone’da yüklü her uygulama verilerini ayrı tutar.",
+"Cerrar": "Kapat"
+});

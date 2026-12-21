@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "גיבוי",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "שמירת כל מה שלך מכל האפליקציות בקובץ אחד, כדי שלא יאבד או כדי להעביר למכשיר אחר. לא נשלח לאף אחד.",
+"Canciones de Practica": "שירים של Practica",
+"Repertorio de Directo": "רפרטואר של Directo",
+"Grabaciones y tomas": "הקלטות",
+"Sonidos, marcajes y secuencias propios": "צלילים, תבניות ורצפים שלך",
+"Ajustes, rutinas, lecciones y diario": "הגדרות, שגרות, שיעורים ויומן",
+"Guardar todo en un archivo": "שמירת הכול בקובץ",
+"Pasar a otro móvil con un código QR": "העברה לטלפון אחר עם קוד QR",
+"No cabe en un código QR: usa el archivo.": "זה לא נכנס בקוד QR: השתמשו בקובץ.",
+"Recuperar de un archivo": "שחזור מקובץ",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "מה שחסר יתווסף וההגדרות מהגיבוי יוחלו. שום דבר שלך לא יימחק.",
+"Copia del {fecha}": "גיבוי מ-{fecha}",
+"Recuperar esta copia": "שחזור הגיבוי הזה",
+"Un momento…": "רגע…",
+"Copia guardada. Déjala en un sitio seguro.": "הגיבוי נשמר. כדאי לשמור אותו במקום בטוח.",
+"Listo, ya está todo en este aparato.": "זהו, הכול נמצא עכשיו במכשיר הזה.",
+"Este archivo no es una copia de estas apps o está incompleto.": "הקובץ הזה אינו גיבוי של האפליקציות האלה או שאינו שלם.",
+"No queda sitio en este aparato para guardarlo todo.": "אין מספיק מקום במכשיר הזה כדי לשמור הכול.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "בלי האודיו נשמרים הלופים והטמפו של כל שיר.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "ב-iPhone כל אפליקציה מותקנת שומרת את הנתונים שלה בנפרד.",
+"Cerrar": "סגור"
+});

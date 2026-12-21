@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "بک‌اپ",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "په ټولو اپونو کې خپل هر څه په یوه فایل کې خوندي کړه، چې ورک نه شي یا یې بلې آلې ته یوسې. هیچا ته نه لېږل کېږي.",
+"Canciones de Practica": "د Practica سندرې",
+"Repertorio de Directo": "د Directo د سندرو لېست",
+"Grabaciones y tomas": "ثبتونه",
+"Sonidos, marcajes y secuencias propios": "ستا خپل غږونه، بېلګې او لړۍ",
+"Ajustes, rutinas, lecciones y diario": "تنظیمات، ورځني کارونه، درسونه او کتابچه",
+"Guardar todo en un archivo": "هر څه په فایل کې خوندي کړه",
+"Pasar a otro móvil con un código QR": "د QR کوډ په مرسته بل موبایل ته یوسه",
+"No cabe en un código QR: usa el archivo.": "په QR کوډ کې نه ځایېږي: فایل وکاروه.",
+"Recuperar de un archivo": "له فایل څخه بېرته راوړه",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "هغه څه چې نشته ورزیاتېږي او د بک‌اپ تنظیمات پلي کېږي. ستا هېڅ شی نه پاکېږي.",
+"Copia del {fecha}": "د {fecha} بک‌اپ",
+"Recuperar esta copia": "دا بک‌اپ بېرته راوړه",
+"Un momento…": "یوه شېبه…",
+"Copia guardada. Déjala en un sitio seguro.": "بک‌اپ خوندي شو. په خوندي ځای کې یې وساته.",
+"Listo, ya está todo en este aparato.": "بشپړ شو، اوس هر څه په دې آله کې دي.",
+"Este archivo no es una copia de estas apps o está incompleto.": "دا فایل د دې اپونو بک‌اپ نه دی یا نیمګړی دی.",
+"No queda sitio en este aparato para guardarlo todo.": "په دې آله کې د هر څه د خوندي کولو ځای نشته.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "له غږ پرته د هرې سندرې لوپونه او ټیمپو خوندي کېږي.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "په iPhone کې هر نصب شوی اپ خپل معلومات بېل ساتي.",
+"Cerrar": "تړل"
+});

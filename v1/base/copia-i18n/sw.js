@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Nakala rudufu",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Hifadhi vyako vyote kutoka programu zote kwenye faili moja, visipotee au uvihamishie kifaa kingine. Haitumwi kwa mtu yeyote.",
+"Canciones de Practica": "Nyimbo za Practica",
+"Repertorio de Directo": "Orodha ya nyimbo za Directo",
+"Grabaciones y tomas": "Rekodi",
+"Sonidos, marcajes y secuencias propios": "Sauti, mitindo na mifuatano yako mwenyewe",
+"Ajustes, rutinas, lecciones y diario": "Mipangilio, ratiba, masomo na shajara",
+"Guardar todo en un archivo": "Hifadhi vyote kwenye faili",
+"Pasar a otro móvil con un código QR": "Hamishia simu nyingine kwa msimbo wa QR",
+"No cabe en un código QR: usa el archivo.": "Haitoshei kwenye msimbo wa QR: tumia faili.",
+"Recuperar de un archivo": "Rejesha kutoka kwenye faili",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Kinachokosekana kinaongezwa na mipangilio ya nakala inatumika. Hakuna chako kinachofutwa.",
+"Copia del {fecha}": "Nakala ya {fecha}",
+"Recuperar esta copia": "Rejesha nakala hii",
+"Un momento…": "Subiri kidogo…",
+"Copia guardada. Déjala en un sitio seguro.": "Nakala imehifadhiwa. Iweke mahali salama.",
+"Listo, ya está todo en este aparato.": "Tayari, kila kitu kiko kwenye kifaa hiki.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Faili hii si nakala ya programu hizi au haijakamilika.",
+"No queda sitio en este aparato para guardarlo todo.": "Hakuna nafasi ya kutosha kwenye kifaa hiki kuhifadhi vyote.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Bila sauti, marudio na tempo ya kila wimbo huhifadhiwa.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Kwenye iPhone, kila programu iliyosakinishwa huhifadhi data yake peke yake.",
+"Cerrar": "Funga"
+});

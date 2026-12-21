@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "备份",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "把你在所有应用中的内容保存到一个文件，以免丢失，或转移到另一台设备。不会发送给任何人。",
+"Canciones de Practica": "Practica 的歌曲",
+"Repertorio de Directo": "Directo 的曲目",
+"Grabaciones y tomas": "录音",
+"Sonidos, marcajes y secuencias propios": "你自己的声音、节奏型和序列",
+"Ajustes, rutinas, lecciones y diario": "设置、练习计划、课程和日记",
+"Guardar todo en un archivo": "全部保存到文件",
+"Pasar a otro móvil con un código QR": "用二维码转移到另一部手机",
+"No cabe en un código QR: usa el archivo.": "二维码装不下：请使用文件。",
+"Recuperar de un archivo": "从文件恢复",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "会补上缺少的内容，并采用备份中的设置。不会删除你的任何内容。",
+"Copia del {fecha}": "{fecha} 的备份",
+"Recuperar esta copia": "恢复此备份",
+"Un momento…": "请稍候…",
+"Copia guardada. Déjala en un sitio seguro.": "备份已保存。请放在安全的地方。",
+"Listo, ya está todo en este aparato.": "完成，所有内容都已在本设备上。",
+"Este archivo no es una copia de estas apps o está incompleto.": "此文件不是这些应用的备份，或者不完整。",
+"No queda sitio en este aparato para guardarlo todo.": "本设备空间不足，无法全部保存。",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "不含音频时，会保存每首歌的循环和速度。",
+"En iPhone, cada app instalada guarda sus datos aparte.": "在 iPhone 上，每个已安装的应用各自保存数据。",
+"Cerrar": "关闭"
+});

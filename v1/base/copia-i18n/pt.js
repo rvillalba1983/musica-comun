@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Cópia de segurança",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Guarda num arquivo tudo o que é teu em todas as apps, para não perder ou passar para outro aparelho. Não é enviado a ninguém.",
+"Canciones de Practica": "Músicas do Practica",
+"Repertorio de Directo": "Repertório do Directo",
+"Grabaciones y tomas": "Gravações e tomadas",
+"Sonidos, marcajes y secuencias propios": "Sons, padrões e sequências próprios",
+"Ajustes, rutinas, lecciones y diario": "Ajustes, rotinas, lições e diário",
+"Guardar todo en un archivo": "Guardar tudo num arquivo",
+"Pasar a otro móvil con un código QR": "Passar para outro celular com um código QR",
+"No cabe en un código QR: usa el archivo.": "Não cabe num código QR: usa o arquivo.",
+"Recuperar de un archivo": "Recuperar de um arquivo",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Acrescenta-se o que faltar e aplicam-se os ajustes da cópia. Nada teu é apagado.",
+"Copia del {fecha}": "Cópia de {fecha}",
+"Recuperar esta copia": "Recuperar esta cópia",
+"Un momento…": "Um momento…",
+"Copia guardada. Déjala en un sitio seguro.": "Cópia guardada. Deixa-a num lugar seguro.",
+"Listo, ya está todo en este aparato.": "Pronto, já está tudo neste aparelho.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Este arquivo não é uma cópia destas apps ou está incompleto.",
+"No queda sitio en este aparato para guardarlo todo.": "Não há espaço neste aparelho para guardar tudo.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Sem o áudio, guardam-se os loops e o andamento de cada música.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "No iPhone, cada app instalado guarda seus dados separadamente.",
+"Cerrar": "Fechar"
+});

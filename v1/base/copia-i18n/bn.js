@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "ব্যাকআপ",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "সব অ্যাপে আপনার যা আছে একটি ফাইলে সংরক্ষণ করুন, যাতে হারিয়ে না যায় বা অন্য ডিভাইসে নেওয়া যায়। কারও কাছে পাঠানো হয় না।",
+"Canciones de Practica": "Practica-র গান",
+"Repertorio de Directo": "Directo-র গানের তালিকা",
+"Grabaciones y tomas": "রেকর্ডিং ও টেক",
+"Sonidos, marcajes y secuencias propios": "আপনার নিজের শব্দ, প্যাটার্ন ও ক্রম",
+"Ajustes, rutinas, lecciones y diario": "সেটিংস, রুটিন, পাঠ ও ডায়েরি",
+"Guardar todo en un archivo": "সব একটি ফাইলে সংরক্ষণ করুন",
+"Pasar a otro móvil con un código QR": "QR কোড দিয়ে অন্য ফোনে নিন",
+"No cabe en un código QR: usa el archivo.": "QR কোডে ধরছে না: ফাইলটি ব্যবহার করুন।",
+"Recuperar de un archivo": "ফাইল থেকে ফিরিয়ে আনুন",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "যা নেই তা যোগ হয় এবং ব্যাকআপের সেটিংস বসে। আপনার কিছুই মোছা হয় না।",
+"Copia del {fecha}": "{fecha}-এর ব্যাকআপ",
+"Recuperar esta copia": "এই ব্যাকআপ ফিরিয়ে আনুন",
+"Un momento…": "এক মুহূর্ত…",
+"Copia guardada. Déjala en un sitio seguro.": "ব্যাকআপ সংরক্ষিত। নিরাপদ জায়গায় রাখুন।",
+"Listo, ya está todo en este aparato.": "হয়ে গেছে, সবকিছু এখন এই ডিভাইসে।",
+"Este archivo no es una copia de estas apps o está incompleto.": "এই ফাইলটি এই অ্যাপগুলোর ব্যাকআপ নয় বা অসম্পূর্ণ।",
+"No queda sitio en este aparato para guardarlo todo.": "সব সংরক্ষণ করার মতো জায়গা এই ডিভাইসে নেই।",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "অডিও ছাড়া প্রতিটি গানের লুপ ও টেম্পো সংরক্ষিত হয়।",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-এ ইনস্টল করা প্রতিটি অ্যাপ নিজের ডেটা আলাদা রাখে।",
+"Cerrar": "বন্ধ"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Back-up",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Bewaar alles van jou uit alle apps in één bestand, zodat je het niet kwijtraakt of naar een ander apparaat kunt brengen. Er wordt niets naar iemand verstuurd.",
+"Canciones de Practica": "Nummers van Practica",
+"Repertorio de Directo": "Repertoire van Directo",
+"Grabaciones y tomas": "Opnames en takes",
+"Sonidos, marcajes y secuencias propios": "Eigen geluiden, patronen en sequenties",
+"Ajustes, rutinas, lecciones y diario": "Instellingen, oefenroutines, lessen en dagboek",
+"Guardar todo en un archivo": "Alles in een bestand bewaren",
+"Pasar a otro móvil con un código QR": "Naar een andere telefoon met een QR-code",
+"No cabe en un código QR: usa el archivo.": "Past niet in een QR-code: gebruik het bestand.",
+"Recuperar de un archivo": "Terugzetten uit een bestand",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Wat ontbreekt wordt toegevoegd en de instellingen van de back-up worden toegepast. Er wordt niets van jou gewist.",
+"Copia del {fecha}": "Back-up van {fecha}",
+"Recuperar esta copia": "Deze back-up terugzetten",
+"Un momento…": "Een moment…",
+"Copia guardada. Déjala en un sitio seguro.": "Back-up bewaard. Leg hem op een veilige plek.",
+"Listo, ya está todo en este aparato.": "Klaar, alles staat nu op dit apparaat.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Dit bestand is geen back-up van deze apps of is onvolledig.",
+"No queda sitio en este aparato para guardarlo todo.": "Er is niet genoeg ruimte op dit apparaat om alles te bewaren.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Zonder audio worden de loops en het tempo van elk nummer bewaard.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Op iPhone bewaart elke geïnstalleerde app zijn eigen gegevens.",
+"Cerrar": "Sluiten"
+});

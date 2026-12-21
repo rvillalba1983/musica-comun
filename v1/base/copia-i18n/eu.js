@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Segurtasun-kopia",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Gorde fitxategi batean app guztietako zure guztia, ez galtzeko edo beste gailu batera eramateko. Ez zaio inori bidaltzen.",
+"Canciones de Practica": "Practicako abestiak",
+"Repertorio de Directo": "Directoko errepertorioa",
+"Grabaciones y tomas": "Grabazioak eta hartualdiak",
+"Sonidos, marcajes y secuencias propios": "Zure soinuak, patroiak eta sekuentziak",
+"Ajustes, rutinas, lecciones y diario": "Ezarpenak, errutinak, ikasgaiak eta egunkaria",
+"Guardar todo en un archivo": "Gorde dena fitxategi batean",
+"Pasar a otro móvil con un código QR": "Eraman beste mugikor batera QR kode batekin",
+"No cabe en un código QR: usa el archivo.": "Ez da QR kode batean sartzen: erabili fitxategia.",
+"Recuperar de un archivo": "Berreskuratu fitxategi batetik",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Falta dena gehitzen da eta kopiaren ezarpenak jartzen dira. Ez da zure ezer ezabatzen.",
+"Copia del {fecha}": "{fecha} kopia",
+"Recuperar esta copia": "Berreskuratu kopia hau",
+"Un momento…": "Une bat…",
+"Copia guardada. Déjala en un sitio seguro.": "Kopia gordeta. Utzi leku seguru batean.",
+"Listo, ya está todo en este aparato.": "Eginda, dena gailu honetan dago orain.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Fitxategi hau ez da app hauen kopia bat edo osatu gabe dago.",
+"No queda sitio en este aparato para guardarlo todo.": "Ez dago lekurik gailu honetan dena gordetzeko.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Audiorik gabe, abesti bakoitzaren begiztak eta tempoa gordetzen dira.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhonen, instalatutako app bakoitzak bere datuak aparte gordetzen ditu.",
+"Cerrar": "Itxi"
+});

@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Copia de seguridad» en todas las apps (`v1/base/copia.js`): guarda en un archivo ajustes, sonidos, marcajes, secuencias, rutinas, repertorio, lecciones, diario y, si se quiere, canciones y grabaciones; lo recupera en este u otro aparato sin borrar ni duplicar nada. Con pocos datos, también por código QR.
 - «Mi práctica» en todas las apps (`v1/base/diario.js`): apunta solo, en el aparato, cuánto se practica y qué; racha, objetivo diario, semana, mes y el tempo más rápido con una prueba limpia de «Revisa tu compás». Botón de calendario arriba y enlace al pie.
 - «Descargar audio» en los cuatro metrónomos (`v1/metronomo/exportar.js`): crea en segundos un archivo con lo que suena ahora (1-10 min) o con la secuencia entera, y lo deja en «Mis grabaciones».
 - `v1/utilidades/nylon.js` + `v1/utilidades/nylon/`: guitarra española con muestras de cuerdas de nailon (FluidR3_GM, CC BY 3.0). `Acordes.tocar` la usa si la app carga `nylon.js` (Directo).

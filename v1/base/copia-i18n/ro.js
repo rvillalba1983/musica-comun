@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Copie de siguranță",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Salvează într-un fișier tot ce e al tău din toate aplicațiile, ca să nu pierzi nimic sau să muți pe alt dispozitiv. Nu se trimite nimănui.",
+"Canciones de Practica": "Melodii din Practica",
+"Repertorio de Directo": "Repertoriul din Directo",
+"Grabaciones y tomas": "Înregistrări",
+"Sonidos, marcajes y secuencias propios": "Sunete, modele și secvențe proprii",
+"Ajustes, rutinas, lecciones y diario": "Setări, rutine, lecții și jurnal",
+"Guardar todo en un archivo": "Salvează tot într-un fișier",
+"Pasar a otro móvil con un código QR": "Mută pe alt telefon cu un cod QR",
+"No cabe en un código QR: usa el archivo.": "Nu încape într-un cod QR: folosește fișierul.",
+"Recuperar de un archivo": "Recuperează dintr-un fișier",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Se adaugă ce lipsește și se aplică setările din copie. Nu se șterge nimic de-al tău.",
+"Copia del {fecha}": "Copie din {fecha}",
+"Recuperar esta copia": "Recuperează această copie",
+"Un momento…": "O clipă…",
+"Copia guardada. Déjala en un sitio seguro.": "Copie salvată. Păstreaz-o într-un loc sigur.",
+"Listo, ya está todo en este aparato.": "Gata, totul este acum pe acest dispozitiv.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Acest fișier nu este o copie a acestor aplicații sau este incomplet.",
+"No queda sitio en este aparato para guardarlo todo.": "Nu este loc pe acest dispozitiv pentru a salva tot.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Fără audio, se salvează buclele și tempoul fiecărei melodii.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Pe iPhone, fiecare aplicație instalată își păstrează datele separat.",
+"Cerrar": "Închide"
+});

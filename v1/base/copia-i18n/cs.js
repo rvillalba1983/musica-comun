@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Záloha",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Ulož všechno své ze všech aplikací do jednoho souboru, abys o to nepřišel nebo to přenesl do jiného zařízení. Nikomu se nic neposílá.",
+"Canciones de Practica": "Skladby z Practica",
+"Repertorio de Directo": "Repertoár z Directo",
+"Grabaciones y tomas": "Nahrávky",
+"Sonidos, marcajes y secuencias propios": "Vlastní zvuky, vzory a sekvence",
+"Ajustes, rutinas, lecciones y diario": "Nastavení, cvičební plány, lekce a deník",
+"Guardar todo en un archivo": "Uložit vše do souboru",
+"Pasar a otro móvil con un código QR": "Přenést do jiného mobilu QR kódem",
+"No cabe en un código QR: usa el archivo.": "Do QR kódu se to nevejde: použij soubor.",
+"Recuperar de un archivo": "Obnovit ze souboru",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Co chybí, se přidá a použije se nastavení ze zálohy. Nic tvého se nesmaže.",
+"Copia del {fecha}": "Záloha z {fecha}",
+"Recuperar esta copia": "Obnovit tuto zálohu",
+"Un momento…": "Okamžik…",
+"Copia guardada. Déjala en un sitio seguro.": "Záloha uložena. Nech ji na bezpečném místě.",
+"Listo, ya está todo en este aparato.": "Hotovo, vše je teď v tomto zařízení.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Tento soubor není záloha těchto aplikací nebo je neúplný.",
+"No queda sitio en este aparato para guardarlo todo.": "V tomto zařízení není místo na uložení všeho.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Bez zvuku se uloží smyčky a tempo každé skladby.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Na iPhonu si každá nainstalovaná aplikace ukládá data zvlášť.",
+"Cerrar": "Zavřít"
+});

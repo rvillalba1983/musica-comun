@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "백업",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "모든 앱에 있는 내 데이터를 파일 하나에 저장해 잃어버리지 않거나 다른 기기로 옮기세요. 누구에게도 전송되지 않습니다.",
+"Canciones de Practica": "Practica 곡",
+"Repertorio de Directo": "Directo 레퍼토리",
+"Grabaciones y tomas": "녹음과 테이크",
+"Sonidos, marcajes y secuencias propios": "내가 만든 소리, 패턴, 시퀀스",
+"Ajustes, rutinas, lecciones y diario": "설정, 루틴, 레슨, 일지",
+"Guardar todo en un archivo": "모두 파일로 저장",
+"Pasar a otro móvil con un código QR": "QR 코드로 다른 휴대폰에 옮기기",
+"No cabe en un código QR: usa el archivo.": "QR 코드에 다 들어가지 않습니다. 파일을 사용하세요.",
+"Recuperar de un archivo": "파일에서 복원",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "없는 것은 추가되고 백업의 설정이 적용됩니다. 내 데이터는 지워지지 않습니다.",
+"Copia del {fecha}": "{fecha} 백업",
+"Recuperar esta copia": "이 백업 복원",
+"Un momento…": "잠시만요…",
+"Copia guardada. Déjala en un sitio seguro.": "백업을 저장했습니다. 안전한 곳에 보관하세요.",
+"Listo, ya está todo en este aparato.": "완료. 이제 모두 이 기기에 있습니다.",
+"Este archivo no es una copia de estas apps o está incompleto.": "이 파일은 이 앱들의 백업이 아니거나 불완전합니다.",
+"No queda sitio en este aparato para guardarlo todo.": "이 기기에 모두 저장할 공간이 없습니다.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "오디오 없이도 각 곡의 구간 반복과 템포가 저장됩니다.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone에서는 설치한 앱마다 데이터를 따로 저장합니다.",
+"Cerrar": "닫기"
+});

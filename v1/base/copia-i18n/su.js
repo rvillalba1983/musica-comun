@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Cadangan",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Simpen sagala nu anjeun tina sadaya aplikasi dina hiji file, supaya teu leungit atawa pikeun dipindahkeun ka alat séjén. Teu dikirim ka saha-saha.",
+"Canciones de Practica": "Lagu Practica",
+"Repertorio de Directo": "Repertoar Directo",
+"Grabaciones y tomas": "Rekaman",
+"Sonidos, marcajes y secuencias propios": "Sora, pola jeung runtuyan sorangan",
+"Ajustes, rutinas, lecciones y diario": "Setélan, rutinitas, palajaran jeung catetan",
+"Guardar todo en un archivo": "Simpen kabéh dina file",
+"Pasar a otro móvil con un código QR": "Pindahkeun ka HP séjén ku kode QR",
+"No cabe en un código QR: usa el archivo.": "Teu cukup dina kode QR: paké file.",
+"Recuperar de un archivo": "Balikkeun tina file",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Nu can aya ditambahkeun jeung setélan tina cadangan dipaké. Teu aya nu anjeun nu dihapus.",
+"Copia del {fecha}": "Cadangan {fecha}",
+"Recuperar esta copia": "Balikkeun cadangan ieu",
+"Un momento…": "Sakedap…",
+"Copia guardada. Déjala en un sitio seguro.": "Cadangan geus disimpen. Teundeun di tempat nu aman.",
+"Listo, ya está todo en este aparato.": "Réngsé, ayeuna kabéh geus aya dina alat ieu.",
+"Este archivo no es una copia de estas apps o está incompleto.": "File ieu lain cadangan tina aplikasi ieu atawa teu lengkep.",
+"No queda sitio en este aparato para guardarlo todo.": "Teu aya rohangan cukup dina alat ieu pikeun nyimpen kabéh.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Tanpa audio, loop jeung tempo unggal lagu tetep disimpen.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Dina iPhone, unggal aplikasi nu dipasang nyimpen datana séwang-séwangan.",
+"Cerrar": "Tutup"
+});

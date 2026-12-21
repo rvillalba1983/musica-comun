@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Backup",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Save everything of yours from all the apps in one file, so you don't lose it or to move it to another device. It is sent to no one.",
+"Canciones de Practica": "Practica songs",
+"Repertorio de Directo": "Directo repertoire",
+"Grabaciones y tomas": "Recordings and takes",
+"Sonidos, marcajes y secuencias propios": "Your own sounds, patterns and sequences",
+"Ajustes, rutinas, lecciones y diario": "Settings, routines, lessons and diary",
+"Guardar todo en un archivo": "Save everything to a file",
+"Pasar a otro móvil con un código QR": "Move to another phone with a QR code",
+"No cabe en un código QR: usa el archivo.": "It doesn't fit in a QR code: use the file.",
+"Recuperar de un archivo": "Restore from a file",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Whatever is missing is added and the settings from the backup are applied. Nothing of yours is deleted.",
+"Copia del {fecha}": "Backup from {fecha}",
+"Recuperar esta copia": "Restore this backup",
+"Un momento…": "One moment…",
+"Copia guardada. Déjala en un sitio seguro.": "Backup saved. Keep it somewhere safe.",
+"Listo, ya está todo en este aparato.": "Done, everything is now on this device.",
+"Este archivo no es una copia de estas apps o está incompleto.": "This file is not a backup from these apps or it is incomplete.",
+"No queda sitio en este aparato para guardarlo todo.": "There isn't enough space on this device to save everything.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Without the audio, the loops and tempo of each song are saved.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "On iPhone, each installed app keeps its own data.",
+"Cerrar": "Close"
+});

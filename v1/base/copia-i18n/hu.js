@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Biztonsági mentés",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Mentsd egy fájlba mindenedet az összes alkalmazásból, hogy ne vesszen el, vagy hogy átvidd másik eszközre. Senkinek sem küldjük el.",
+"Canciones de Practica": "A Practica dalai",
+"Repertorio de Directo": "A Directo repertoárja",
+"Grabaciones y tomas": "Felvételek",
+"Sonidos, marcajes y secuencias propios": "Saját hangok, minták és sorozatok",
+"Ajustes, rutinas, lecciones y diario": "Beállítások, gyakorlási rutinok, leckék és napló",
+"Guardar todo en un archivo": "Minden mentése fájlba",
+"Pasar a otro móvil con un código QR": "Átvitel másik telefonra QR-kóddal",
+"No cabe en un código QR: usa el archivo.": "Nem fér bele egy QR-kódba: használd a fájlt.",
+"Recuperar de un archivo": "Visszaállítás fájlból",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Ami hiányzik, hozzáadódik, és a mentés beállításai lépnek életbe. Semmi sem törlődik, ami a tiéd.",
+"Copia del {fecha}": "Mentés: {fecha}",
+"Recuperar esta copia": "Mentés visszaállítása",
+"Un momento…": "Egy pillanat…",
+"Copia guardada. Déjala en un sitio seguro.": "A mentés elkészült. Tartsd biztonságos helyen.",
+"Listo, ya está todo en este aparato.": "Kész, most már minden ezen az eszközön van.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Ez a fájl nem ezeknek az alkalmazásoknak a mentése, vagy hiányos.",
+"No queda sitio en este aparato para guardarlo todo.": "Ezen az eszközön nincs hely mindennek a mentéséhez.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Hang nélkül az egyes dalok ismétlései és tempója mentődik.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-on minden telepített alkalmazás külön tárolja az adatait.",
+"Cerrar": "Bezárás"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "バックアップ",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "すべてのアプリにある自分のデータを1つのファイルに保存します。なくさないため、または別の端末へ移すために。誰にも送信されません。",
+"Canciones de Practica": "Practicaの曲",
+"Repertorio de Directo": "Directoのレパートリー",
+"Grabaciones y tomas": "録音とテイク",
+"Sonidos, marcajes y secuencias propios": "自作の音・パターン・シーケンス",
+"Ajustes, rutinas, lecciones y diario": "設定・練習メニュー・レッスン・日記",
+"Guardar todo en un archivo": "すべてファイルに保存",
+"Pasar a otro móvil con un código QR": "QRコードで別のスマホへ移す",
+"No cabe en un código QR: usa el archivo.": "QRコードに収まりません。ファイルを使ってください。",
+"Recuperar de un archivo": "ファイルから復元",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "足りないものを追加し、バックアップの設定を適用します。あなたのデータは消えません。",
+"Copia del {fecha}": "{fecha} のバックアップ",
+"Recuperar esta copia": "このバックアップを復元",
+"Un momento…": "少々お待ちください…",
+"Copia guardada. Déjala en un sitio seguro.": "バックアップを保存しました。安全な場所に置いてください。",
+"Listo, ya está todo en este aparato.": "完了。すべてこの端末にあります。",
+"Este archivo no es una copia de estas apps o está incompleto.": "このファイルはこれらのアプリのバックアップではないか、不完全です。",
+"No queda sitio en este aparato para guardarlo todo.": "この端末にはすべてを保存する空きがありません。",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "音声なしの場合、各曲のループとテンポを保存します。",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone では、インストールしたアプリごとにデータが別々に保存されます。",
+"Cerrar": "閉じる"
+});

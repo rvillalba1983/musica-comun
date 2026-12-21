@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Sikkerhetskopi",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Lagre alt ditt fra alle appene i én fil, så du ikke mister det eller for å flytte det til en annen enhet. Det sendes ikke til noen.",
+"Canciones de Practica": "Låter i Practica",
+"Repertorio de Directo": "Repertoar i Directo",
+"Grabaciones y tomas": "Opptak",
+"Sonidos, marcajes y secuencias propios": "Egne lyder, mønstre og sekvenser",
+"Ajustes, rutinas, lecciones y diario": "Innstillinger, øverutiner, leksjoner og dagbok",
+"Guardar todo en un archivo": "Lagre alt i en fil",
+"Pasar a otro móvil con un código QR": "Flytt til en annen mobil med QR-kode",
+"No cabe en un código QR: usa el archivo.": "Det får ikke plass i en QR-kode: bruk filen.",
+"Recuperar de un archivo": "Gjenopprett fra en fil",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Det som mangler legges til, og kopiens innstillinger brukes. Ingenting av ditt slettes.",
+"Copia del {fecha}": "Kopi fra {fecha}",
+"Recuperar esta copia": "Gjenopprett denne kopien",
+"Un momento…": "Et øyeblikk…",
+"Copia guardada. Déjala en un sitio seguro.": "Kopien er lagret. Oppbevar den på et trygt sted.",
+"Listo, ya está todo en este aparato.": "Ferdig, alt er nå på denne enheten.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Filen er ikke en kopi fra disse appene eller er ufullstendig.",
+"No queda sitio en este aparato para guardarlo todo.": "Det er ikke plass på denne enheten til å lagre alt.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Uten lyden lagres løkkene og tempoet til hver låt.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "På iPhone lagrer hver installerte app sine egne data.",
+"Cerrar": "Lukk"
+});

@@ -102,7 +102,11 @@
     lm.append(el('span', '', tr('Objetivo al día')), sel);
     caja.append(lm);
 
-    if (!Object.keys(x.d).length) { caja.append(el('p', '', tr('Aún no hay nada apuntado. Practica un rato y vuelve.'))); return; }
+    // «Copia de seguridad» (copia.js), con el texto del enlace del pie, que ya está traducido
+    const pie = el('div', 'pk-acciones'), copia = document.querySelector('.sello-creditos a[href="#copia"]');
+    if (copia) pie.append(P().boton('💾 ' + copia.textContent, '', () => { location.hash = '#copia'; }));
+
+    if (!Object.keys(x.d).length) { caja.append(el('p', '', tr('Aún no hay nada apuntado. Practica un rato y vuelve.')), pie); return; }
 
     // semana
     caja.append(el('h3', '', tr('Esta semana')));
@@ -170,7 +174,6 @@
     }
     caja.append(el('p', 'pk-nota', tr('Se apunta cuando una prueba de Revisa tu compás te sale limpia.')));
 
-    const pie = el('div', 'pk-acciones');
     pie.append(P().boton('🗑 ' + tr('Borrar el diario'), '', () => {
       if (!window.confirm(tr('¿Borrar todo lo apuntado? No se puede deshacer.'))) return;
       const y = Diario.datos(); y.d = {}; y.t = {}; Diario.guardar(y); pintar(caja);

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Kopia zapasowa",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Zapisz w jednym pliku wszystko, co twoje, ze wszystkich aplikacji, by tego nie stracić lub przenieść na inne urządzenie. Nic nie jest nikomu wysyłane.",
+"Canciones de Practica": "Utwory z Practica",
+"Repertorio de Directo": "Repertuar z Directo",
+"Grabaciones y tomas": "Nagrania",
+"Sonidos, marcajes y secuencias propios": "Własne dźwięki, rytmy i sekwencje",
+"Ajustes, rutinas, lecciones y diario": "Ustawienia, plany ćwiczeń, lekcje i dziennik",
+"Guardar todo en un archivo": "Zapisz wszystko w pliku",
+"Pasar a otro móvil con un código QR": "Przenieś na inny telefon kodem QR",
+"No cabe en un código QR: usa el archivo.": "Nie mieści się w kodzie QR: użyj pliku.",
+"Recuperar de un archivo": "Przywróć z pliku",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Brakujące rzeczy zostaną dodane, a ustawienia wzięte z kopii. Nic twojego nie zostanie usunięte.",
+"Copia del {fecha}": "Kopia z {fecha}",
+"Recuperar esta copia": "Przywróć tę kopię",
+"Un momento…": "Chwileczkę…",
+"Copia guardada. Déjala en un sitio seguro.": "Kopia zapisana. Przechowuj ją w bezpiecznym miejscu.",
+"Listo, ya está todo en este aparato.": "Gotowe, wszystko jest już na tym urządzeniu.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Ten plik nie jest kopią z tych aplikacji lub jest niekompletny.",
+"No queda sitio en este aparato para guardarlo todo.": "Na tym urządzeniu brakuje miejsca, by zapisać wszystko.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Bez dźwięku zapisują się pętle i tempo każdego utworu.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Na iPhonie każda zainstalowana aplikacja przechowuje dane osobno.",
+"Cerrar": "Zamknij"
+});

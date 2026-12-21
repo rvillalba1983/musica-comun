@@ -17,6 +17,8 @@
  *    Además (20-dic) un botón «Rutinas» con icono ARRIBA, junto al selector de idioma, en todas las apps.
  * 7. Diario de práctica: carga diario.js al terminar de cargar la app; «Mi práctica» (#mi-practica) está en el pie y
  *    ARRIBA, un botón redondo con un calendario al lado de «Rutinas».
+ * 8. Copia de seguridad: el enlace «Copia de seguridad» del pie pone #copia y carga copia.js (también si llega
+ *    #copia=…, el enlace de su código QR).
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
@@ -107,6 +109,19 @@
     ne: 'मेरो अभ्यास', az: 'Məşqim', zu: 'Ukuzilolonga kwami', ceb: 'Akong pagbansay', nl: 'Mijn oefening', ca: 'La meva pràctica',
     eu: 'Nire praktika', gl: 'A miña práctica', sv: 'Min övning', fi: 'Harjoitteluni', da: 'Min øvning', no: 'Min øving',
     el: 'Η εξάσκησή μου', cs: 'Moje cvičení', hu: 'A gyakorlásom', ro: 'Exersarea mea', he: 'התרגול שלי'
+  };
+  // «Copia de seguridad» (copia.js) en los 62 idiomas
+  const COPIA = {
+    es: 'Copia de seguridad', en: 'Backup', zh: '备份', 'zh-TW': '備份', hi: 'बैकअप', ar: 'نسخة احتياطية', fr: 'Sauvegarde',
+    bn: 'ব্যাকআপ', pt: 'Cópia de segurança', ru: 'Резервная копия', ur: 'بیک اپ', id: 'Cadangan', de: 'Sicherung', ja: 'バックアップ',
+    mr: 'बॅकअप', te: 'బ్యాకప్', tr: 'Yedek', ta: 'காப்புப்பிரதி', vi: 'Sao lưu', ko: '백업', tl: 'Backup', fa: 'پشتیبان‌گیری',
+    ha: 'Ajiyar tsaro', sw: 'Nakala rudufu', jv: 'Cadhangan', it: 'Copia di sicurezza', pa: 'ਬੈਕਅੱਪ', gu: 'બેકઅપ',
+    th: 'สำรองข้อมูล', kn: 'ಬ್ಯಾಕಪ್', bho: 'बैकअप', am: 'ምትኬ', yo: 'Ẹ̀dà àfipamọ́', ms: 'Sandaran', ps: 'بک‌اپ',
+    my: 'အရန်သိမ်းဆည်းမှု', or: 'ବ୍ୟାକଅପ୍', pl: 'Kopia zapasowa', ml: 'ബാക്കപ്പ്', mai: 'बैकअप', uz: 'Zaxira nusxa', sd: 'بيڪ اپ',
+    uk: 'Резервна копія', su: 'Cadangan', ig: 'Ndabere', ne: 'ब्याकअप', az: 'Ehtiyat nüsxə', zu: 'Isipele', ceb: 'Backup',
+    nl: 'Back-up', ca: 'Còpia de seguretat', eu: 'Segurtasun-kopia', gl: 'Copia de seguridade', sv: 'Säkerhetskopia',
+    fi: 'Varmuuskopio', da: 'Sikkerhedskopi', no: 'Sikkerhetskopi', el: 'Αντίγραφο ασφαλείας', cs: 'Záloha',
+    hu: 'Biztonsági mentés', ro: 'Copie de siguranță', he: 'גיבוי'
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -310,10 +325,11 @@
     c.className = 'sello-creditos';
     // y la página legal común (legal.html, en español o inglés según el idioma)
     const txt = PIE[lang] || PIE.es;
-    c.innerHTML = '<a href="#mi-practica"></a> · <a href="#rutinas"></a> · <a href="#creditos"></a> · <a></a>';
+    c.innerHTML = '<a href="#mi-practica"></a> · <a href="#rutinas"></a> · <a href="#copia"></a> · <a href="#creditos"></a> · <a></a>';
     c.firstChild.textContent = DIARIO[lang] || DIARIO.es;
     c.children[1].textContent = RUTINAS[lang] || RUTINAS.es;
-    c.children[2].textContent = txt[0];
+    c.children[2].textContent = COPIA[lang] || COPIA.es;
+    c.children[3].textContent = txt[0];
     c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
     c.lastChild.textContent = txt[1];
     caja.appendChild(c);
@@ -499,6 +515,21 @@
   }
   if (document.readyState === 'complete') diario();
   else addEventListener('load', diario, { once: true });
+
+  // 8. Copia de seguridad (#copia, #copia=…): carga copia.js, que se abre solo. Si falta el archivo, nada falla.
+  let copiaPedida = false;
+  function copia() {
+    if (!DIR || window.Copia || copiaPedida || !/^#copia(=|$)/.test(location.hash)) return;
+    copiaPedida = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'copia.js';
+    s.onerror = () => { copiaPedida = false; };
+    document.head.appendChild(s);
+  }
+  addEventListener('hashchange', copia);
+  if (document.readyState === 'complete') copia();
+  else addEventListener('load', copia, { once: true });
 
   // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
   //    archivo o el SQL en Supabase, no pasa nada.

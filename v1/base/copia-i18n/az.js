@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Ehtiyat nüsxə",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Bütün tətbiqlərdəki hər şeyini bir faylda saxla ki, itməsin və ya başqa cihaza keçirəsən. Heç kimə göndərilmir.",
+"Canciones de Practica": "Practica mahnıları",
+"Repertorio de Directo": "Directo repertuarı",
+"Grabaciones y tomas": "Yazılar",
+"Sonidos, marcajes y secuencias propios": "Öz səslərin, naxışların və ardıcıllıqların",
+"Ajustes, rutinas, lecciones y diario": "Ayarlar, məşq rejimləri, dərslər və gündəlik",
+"Guardar todo en un archivo": "Hamısını faylda saxla",
+"Pasar a otro móvil con un código QR": "QR kodla başqa telefona keçir",
+"No cabe en un código QR: usa el archivo.": "QR koda sığmır: fayldan istifadə et.",
+"Recuperar de un archivo": "Fayldan bərpa et",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Çatışmayanlar əlavə olunur və nüsxənin ayarları tətbiq edilir. Sənə aid heç nə silinmir.",
+"Copia del {fecha}": "{fecha} nüsxəsi",
+"Recuperar esta copia": "Bu nüsxəni bərpa et",
+"Un momento…": "Bir an…",
+"Copia guardada. Déjala en un sitio seguro.": "Nüsxə saxlandı. Onu təhlükəsiz yerdə saxla.",
+"Listo, ya está todo en este aparato.": "Hazırdır, indi hər şey bu cihazdadır.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Bu fayl bu tətbiqlərin nüsxəsi deyil və ya natamamdır.",
+"No queda sitio en este aparato para guardarlo todo.": "Hamısını saxlamaq üçün bu cihazda yer yoxdur.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Səssiz halda hər mahnının dövrləri və tempi saxlanılır.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-da quraşdırılmış hər tətbiq öz məlumatını ayrıca saxlayır.",
+"Cerrar": "Bağlayın"
+});

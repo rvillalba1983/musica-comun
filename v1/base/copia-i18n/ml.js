@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "ബാക്കപ്പ്",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "എല്ലാ ആപ്പുകളിലെയും നിങ്ങളുടേതെല്ലാം ഒരു ഫയലിൽ സൂക്ഷിക്കൂ, നഷ്ടപ്പെടാതിരിക്കാനോ മറ്റൊരു ഉപകരണത്തിലേക്ക് മാറ്റാനോ. ആർക്കും അയയ്ക്കുന്നില്ല.",
+"Canciones de Practica": "Practica പാട്ടുകൾ",
+"Repertorio de Directo": "Directo പാട്ടുപട്ടിക",
+"Grabaciones y tomas": "റെക്കോർഡിംഗുകൾ",
+"Sonidos, marcajes y secuencias propios": "നിങ്ങളുടെ സ്വന്തം ശബ്ദങ്ങൾ, പാറ്റേണുകൾ, ശ്രേണികൾ",
+"Ajustes, rutinas, lecciones y diario": "ക്രമീകരണങ്ങൾ, ദിനചര്യകൾ, പാഠങ്ങൾ, ഡയറി",
+"Guardar todo en un archivo": "എല്ലാം ഫയലിൽ സൂക്ഷിക്കുക",
+"Pasar a otro móvil con un código QR": "QR കോഡ് വഴി മറ്റൊരു ഫോണിലേക്ക് മാറ്റുക",
+"No cabe en un código QR: usa el archivo.": "QR കോഡിൽ ഒതുങ്ങുന്നില്ല: ഫയൽ ഉപയോഗിക്കൂ.",
+"Recuperar de un archivo": "ഫയലിൽ നിന്ന് വീണ്ടെടുക്കുക",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "ഇല്ലാത്തത് ചേർക്കുകയും ബാക്കപ്പിലെ ക്രമീകരണങ്ങൾ പ്രയോഗിക്കുകയും ചെയ്യും. നിങ്ങളുടേതൊന്നും മായ്ക്കില്ല.",
+"Copia del {fecha}": "{fecha}-ലെ ബാക്കപ്പ്",
+"Recuperar esta copia": "ഈ ബാക്കപ്പ് വീണ്ടെടുക്കുക",
+"Un momento…": "ഒരു നിമിഷം…",
+"Copia guardada. Déjala en un sitio seguro.": "ബാക്കപ്പ് സൂക്ഷിച്ചു. സുരക്ഷിതമായ ഇടത്ത് വയ്ക്കൂ.",
+"Listo, ya está todo en este aparato.": "കഴിഞ്ഞു, എല്ലാം ഇപ്പോൾ ഈ ഉപകരണത്തിലുണ്ട്.",
+"Este archivo no es una copia de estas apps o está incompleto.": "ഈ ഫയൽ ഈ ആപ്പുകളുടെ ബാക്കപ്പല്ല അല്ലെങ്കിൽ അപൂർണ്ണമാണ്.",
+"No queda sitio en este aparato para guardarlo todo.": "എല്ലാം സൂക്ഷിക്കാൻ ഈ ഉപകരണത്തിൽ ഇടമില്ല.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ഓഡിയോ ഇല്ലാതെ ഓരോ പാട്ടിന്റെയും ലൂപ്പുകളും ടെമ്പോയും സൂക്ഷിക്കും.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-ൽ ഇൻസ്റ്റാൾ ചെയ്ത ഓരോ ആപ്പും അതിന്റെ ഡാറ്റ വെവ്വേറെ സൂക്ഷിക്കുന്നു.",
+"Cerrar": "അടയ്ക്കുക"
+});

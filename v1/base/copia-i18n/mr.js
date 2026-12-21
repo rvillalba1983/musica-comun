@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "बॅकअप",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "सर्व अॅप्समधील तुमचे सर्व काही एका फाइलमध्ये जतन करा, म्हणजे हरवणार नाही किंवा दुसऱ्या उपकरणावर नेता येईल. कोणालाही पाठवले जात नाही.",
+"Canciones de Practica": "Practica ची गाणी",
+"Repertorio de Directo": "Directo ची गीतसूची",
+"Grabaciones y tomas": "रेकॉर्डिंग आणि टेक",
+"Sonidos, marcajes y secuencias propios": "तुमचे स्वतःचे आवाज, पॅटर्न आणि क्रम",
+"Ajustes, rutinas, lecciones y diario": "सेटिंग्ज, दिनक्रम, धडे आणि डायरी",
+"Guardar todo en un archivo": "सर्व फाइलमध्ये जतन करा",
+"Pasar a otro móvil con un código QR": "QR कोडने दुसऱ्या फोनवर न्या",
+"No cabe en un código QR: usa el archivo.": "QR कोडमध्ये मावत नाही: फाइल वापरा.",
+"Recuperar de un archivo": "फाइलमधून परत आणा",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "जे नाही ते जोडले जाते आणि बॅकअपच्या सेटिंग्ज लागू होतात. तुमचे काहीही पुसले जात नाही.",
+"Copia del {fecha}": "{fecha} चा बॅकअप",
+"Recuperar esta copia": "हा बॅकअप परत आणा",
+"Un momento…": "एक क्षण…",
+"Copia guardada. Déjala en un sitio seguro.": "बॅकअप जतन झाला. सुरक्षित जागी ठेवा.",
+"Listo, ya está todo en este aparato.": "झाले, सर्व काही आता या उपकरणावर आहे.",
+"Este archivo no es una copia de estas apps o está incompleto.": "ही फाइल या अॅप्सचा बॅकअप नाही किंवा अपूर्ण आहे.",
+"No queda sitio en este aparato para guardarlo todo.": "सर्व जतन करण्यासाठी या उपकरणावर जागा नाही.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ऑडिओशिवाय प्रत्येक गाण्याचे लूप आणि टेम्पो जतन होतात.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone वर प्रत्येक इन्स्टॉल केलेले ॲप आपला डेटा वेगळा ठेवते.",
+"Cerrar": "बंद करा"
+});

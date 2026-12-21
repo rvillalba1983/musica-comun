@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Sandaran",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Simpan semua milik anda daripada semua aplikasi dalam satu fail, supaya tidak hilang atau untuk dipindahkan ke peranti lain. Tidak dihantar kepada sesiapa.",
+"Canciones de Practica": "Lagu Practica",
+"Repertorio de Directo": "Repertoir Directo",
+"Grabaciones y tomas": "Rakaman",
+"Sonidos, marcajes y secuencias propios": "Bunyi, corak dan urutan anda sendiri",
+"Ajustes, rutinas, lecciones y diario": "Tetapan, rutin, pelajaran dan diari",
+"Guardar todo en un archivo": "Simpan semua dalam fail",
+"Pasar a otro móvil con un código QR": "Pindah ke telefon lain dengan kod QR",
+"No cabe en un código QR: usa el archivo.": "Tidak muat dalam kod QR: gunakan fail.",
+"Recuperar de un archivo": "Pulihkan daripada fail",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Apa yang tiada akan ditambah dan tetapan sandaran digunakan. Tiada milik anda yang dipadam.",
+"Copia del {fecha}": "Sandaran {fecha}",
+"Recuperar esta copia": "Pulihkan sandaran ini",
+"Un momento…": "Sebentar…",
+"Copia guardada. Déjala en un sitio seguro.": "Sandaran disimpan. Letakkan di tempat selamat.",
+"Listo, ya está todo en este aparato.": "Siap, semuanya kini ada pada peranti ini.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Fail ini bukan sandaran aplikasi ini atau tidak lengkap.",
+"No queda sitio en este aparato para guardarlo todo.": "Tiada ruang mencukupi pada peranti ini untuk menyimpan semuanya.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Tanpa audio, gelung dan tempo setiap lagu tetap disimpan.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Pada iPhone, setiap aplikasi yang dipasang menyimpan datanya sendiri.",
+"Cerrar": "tutup"
+});

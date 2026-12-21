@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Ajiyar tsaro",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Ajiye duk abubuwanka na dukkan manhajoji a fayil ɗaya, don kada su ɓace ko don kai su wata na'ura. Ba a aika wa kowa.",
+"Canciones de Practica": "Waƙoƙin Practica",
+"Repertorio de Directo": "Jerin waƙoƙin Directo",
+"Grabaciones y tomas": "Rikodi",
+"Sonidos, marcajes y secuencias propios": "Sautuka, tsari da jerin naka",
+"Ajustes, rutinas, lecciones y diario": "Saituna, tsarin atisaye, darussa da littafin atisaye",
+"Guardar todo en un archivo": "Ajiye komai a fayil",
+"Pasar a otro móvil con un código QR": "Kai wa wata waya da lambar QR",
+"No cabe en un código QR: usa el archivo.": "Bai shiga lambar QR ba: yi amfani da fayil.",
+"Recuperar de un archivo": "Maido daga fayil",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Ana ƙara abin da babu kuma a yi amfani da saitunan ajiyar. Ba a goge komai naka.",
+"Copia del {fecha}": "Ajiyar {fecha}",
+"Recuperar esta copia": "Maido da wannan ajiya",
+"Un momento…": "Ɗan jira…",
+"Copia guardada. Déjala en un sitio seguro.": "An adana ajiyar. Ajiye ta a wuri mai aminci.",
+"Listo, ya está todo en este aparato.": "An gama, komai yana kan wannan na'ura yanzu.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Wannan fayil ba ajiyar waɗannan manhajoji ba ne ko bai cika ba.",
+"No queda sitio en este aparato para guardarlo todo.": "Babu isasshen wuri a wannan na'ura don adana komai.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ba tare da sauti ba, ana adana maimaitawa da saurin kowace waƙa.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "A iPhone, kowace manhaja da aka girka tana ajiye bayananta daban.",
+"Cerrar": "Kusa"
+});

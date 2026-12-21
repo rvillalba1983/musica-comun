@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "காப்புப்பிரதி",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "எல்லா செயலிகளிலும் உள்ள உங்களுடையதை ஒரே கோப்பில் சேமியுங்கள்; தொலையாமல் இருக்க அல்லது வேறு சாதனத்திற்கு மாற்ற. யாருக்கும் அனுப்பப்படாது.",
+"Canciones de Practica": "Practica பாடல்கள்",
+"Repertorio de Directo": "Directo பாடல் பட்டியல்",
+"Grabaciones y tomas": "பதிவுகள்",
+"Sonidos, marcajes y secuencias propios": "உங்கள் சொந்த ஒலிகள், வடிவங்கள், தொடர்கள்",
+"Ajustes, rutinas, lecciones y diario": "அமைப்புகள், வழக்கங்கள், பாடங்கள், நாட்குறிப்பு",
+"Guardar todo en un archivo": "அனைத்தையும் கோப்பில் சேமி",
+"Pasar a otro móvil con un código QR": "QR குறியீட்டால் வேறு போனுக்கு மாற்று",
+"No cabe en un código QR: usa el archivo.": "QR குறியீட்டில் அடங்காது: கோப்பைப் பயன்படுத்துங்கள்.",
+"Recuperar de un archivo": "கோப்பிலிருந்து மீட்டெடு",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "இல்லாதவை சேர்க்கப்பட்டு, காப்புப்பிரதியின் அமைப்புகள் பயன்படும். உங்களுடைய எதுவும் அழிக்கப்படாது.",
+"Copia del {fecha}": "{fecha} காப்புப்பிரதி",
+"Recuperar esta copia": "இந்தக் காப்புப்பிரதியை மீட்டெடு",
+"Un momento…": "ஒரு நொடி…",
+"Copia guardada. Déjala en un sitio seguro.": "காப்புப்பிரதி சேமிக்கப்பட்டது. பாதுகாப்பான இடத்தில் வையுங்கள்.",
+"Listo, ya está todo en este aparato.": "முடிந்தது, எல்லாம் இப்போது இந்தச் சாதனத்தில் உள்ளது.",
+"Este archivo no es una copia de estas apps o está incompleto.": "இந்தக் கோப்பு இந்தச் செயலிகளின் காப்புப்பிரதி அல்ல அல்லது முழுமையற்றது.",
+"No queda sitio en este aparato para guardarlo todo.": "அனைத்தையும் சேமிக்க இந்தச் சாதனத்தில் இடமில்லை.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ஒலி இல்லாமல் ஒவ்வொரு பாடலின் சுழல்களும் வேகமும் சேமிக்கப்படும்.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-இல் நிறுவப்பட்ட ஒவ்வொரு செயலியும் தன் தரவைத் தனியாக வைத்திருக்கும்.",
+"Cerrar": "மூடு"
+});

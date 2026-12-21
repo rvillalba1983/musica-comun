@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Ẹ̀dà àfipamọ́",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Fi gbogbo ohun tìrẹ láti inú gbogbo áàpù pamọ́ sínú fáìlì kan, kí ó má bàa sọnù tàbí láti gbé e lọ sí ẹ̀rọ mìíràn. A kò fi ránṣẹ́ sí ẹnikẹ́ni.",
+"Canciones de Practica": "Àwọn orin Practica",
+"Repertorio de Directo": "Àkójọ orin Directo",
+"Grabaciones y tomas": "Àwọn gbígbàsílẹ̀",
+"Sonidos, marcajes y secuencias propios": "Àwọn ohùn, bátànì àti ìtẹ̀léra tìrẹ",
+"Ajustes, rutinas, lecciones y diario": "Ètò, ètò ìdánrawò, ẹ̀kọ́ àti ìwé ìrántí",
+"Guardar todo en un archivo": "Fi gbogbo rẹ̀ pamọ́ sínú fáìlì",
+"Pasar a otro móvil con un código QR": "Gbé lọ sí fóònù mìíràn pẹ̀lú kóòdù QR",
+"No cabe en un código QR: usa el archivo.": "Kò gba inú kóòdù QR: lo fáìlì náà.",
+"Recuperar de un archivo": "Dá padà láti inú fáìlì",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "A ó fi ohun tí kò sí kún un, a ó sì lo ètò inú ẹ̀dà náà. A kò ní pa ohunkóhun tìrẹ rẹ́.",
+"Copia del {fecha}": "Ẹ̀dà ti {fecha}",
+"Recuperar esta copia": "Dá ẹ̀dà yìí padà",
+"Un momento…": "Ìṣẹ́jú kan…",
+"Copia guardada. Déjala en un sitio seguro.": "A ti fi ẹ̀dà pamọ́. Tọ́jú rẹ̀ sí ibi ààbò.",
+"Listo, ya está todo en este aparato.": "Ó ti parí, gbogbo rẹ̀ ti wà lórí ẹ̀rọ yìí.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Fáìlì yìí kì í ṣe ẹ̀dà àwọn áàpù yìí tàbí kò pé.",
+"No queda sitio en este aparato para guardarlo todo.": "Kò sí ààyè tó lórí ẹ̀rọ yìí láti fi gbogbo rẹ̀ pamọ́.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Láìsí ohùn, a ó fi àtúnṣe àti ìyára orin kọ̀ọ̀kan pamọ́.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Lórí iPhone, áàpù kọ̀ọ̀kan tí a fi sórí ẹ̀rọ ń tọ́jú dátà tirẹ̀ lọ́tọ̀.",
+"Cerrar": "Sunmọ"
+});

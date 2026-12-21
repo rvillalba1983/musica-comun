@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "ምትኬ",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "በሁሉም መተግበሪያዎች ያለህን ሁሉ በአንድ ፋይል አስቀምጥ፣ እንዳይጠፋ ወይም ወደ ሌላ መሣሪያ ለማዛወር። ለማንም አይላክም።",
+"Canciones de Practica": "የPractica ዘፈኖች",
+"Repertorio de Directo": "የDirecto የዘፈን ዝርዝር",
+"Grabaciones y tomas": "ቅጂዎች",
+"Sonidos, marcajes y secuencias propios": "የራስህ ድምፆች፣ ስልቶችና ቅደም ተከተሎች",
+"Ajustes, rutinas, lecciones y diario": "ቅንብሮች፣ መርሃ ግብሮች፣ ትምህርቶችና ማስታወሻ",
+"Guardar todo en un archivo": "ሁሉንም በፋይል አስቀምጥ",
+"Pasar a otro móvil con un código QR": "በQR ኮድ ወደ ሌላ ስልክ አዛውር",
+"No cabe en un código QR: usa el archivo.": "በQR ኮድ ውስጥ አይገባም፤ ፋይሉን ተጠቀም።",
+"Recuperar de un archivo": "ከፋይል መልስ",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "የጎደለው ይጨመራል፣ የምትኬው ቅንብሮችም ይተገበራሉ። ያንተ ምንም አይሰረዝም።",
+"Copia del {fecha}": "የ{fecha} ምትኬ",
+"Recuperar esta copia": "ይህን ምትኬ መልስ",
+"Un momento…": "አንድ አፍታ…",
+"Copia guardada. Déjala en un sitio seguro.": "ምትኬው ተቀምጧል። በአስተማማኝ ቦታ አኑረው።",
+"Listo, ya está todo en este aparato.": "ተጠናቋል፣ ሁሉም አሁን በዚህ መሣሪያ ላይ ነው።",
+"Este archivo no es una copia de estas apps o está incompleto.": "ይህ ፋይል የእነዚህ መተግበሪያዎች ምትኬ አይደለም ወይም ያልተሟላ ነው።",
+"No queda sitio en este aparato para guardarlo todo.": "ሁሉንም ለማስቀመጥ በዚህ መሣሪያ ላይ ቦታ የለም።",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ያለ ድምፅ የእያንዳንዱ ዘፈን ድግግሞሾችና ፍጥነት ይቀመጣሉ።",
+"En iPhone, cada app instalada guarda sus datos aparte.": "በiPhone ላይ እያንዳንዱ የተጫነ መተግበሪያ መረጃውን ለብቻው ያስቀምጣል።",
+"Cerrar": "ዝጋ"
+});
