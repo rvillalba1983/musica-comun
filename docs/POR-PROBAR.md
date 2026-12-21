@@ -57,5 +57,13 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] En iPhone, que pida el micro dentro del modo escenario y que después siga sonando el clic.
 - [ ] En un ensayo: el reloj cuenta hacia atrás y la hora a la que dice que acabas se parece a la real.
 
+## Aprende: lecciones nuevas, tanda 1 (21-dic)
+Un dedo cuatro acordes, cejilla de un dedo, dos notas que valen por un acorde, esqueleto, cambiar una sola nota y encontrar la casa.
+- [ ] Escuchar los acordes con el oído: se comprobó por cálculo qué notas lleva cada postura, no cómo suenan ni los volúmenes (bajo de la app y guitarra).
+- [ ] Tocar cada postura en una guitarra: si es cómoda y si los dedos propuestos valen.
+- [ ] Los retos con micrófono y guitarra de verdad, sobre todo «Encontrar la casa», donde la canción de la app suena a la vez y puede colarse por el micro (con auriculares no debería).
+- [ ] En un móvil: que el mástil se deslice solo hasta los puntos marcados.
+
 ## Traducciones
+- [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
