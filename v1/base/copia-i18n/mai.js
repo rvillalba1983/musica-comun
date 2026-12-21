@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "बैकअप",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "सभ ऐपमे अपन सभ किछु एकटा फाइलमे सहेजू, जाहिसँ हेराए नहि वा दोसर डिवाइसपर लऽ जाए सकी। ककरो नहि पठाओल जाइत अछि।",
+"Canciones de Practica": "Practica क गीत",
+"Repertorio de Directo": "Directo क गीत-सूची",
+"Grabaciones y tomas": "रिकॉर्डिंग आ टेक",
+"Sonidos, marcajes y secuencias propios": "अहाँक अपन ध्वनि, पैटर्न आ क्रम",
+"Ajustes, rutinas, lecciones y diario": "सेटिंग, दिनचर्या, पाठ आ डायरी",
+"Guardar todo en un archivo": "सभ किछु फाइलमे सहेजू",
+"Pasar a otro móvil con un código QR": "QR कोडसँ दोसर फोनपर लऽ जाउ",
+"No cabe en un código QR: usa el archivo.": "QR कोडमे नहि अँटैत अछि: फाइलक उपयोग करू।",
+"Recuperar de un archivo": "फाइलसँ वापस आनू",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "जे नहि अछि से जुड़ि जाइत अछि आ बैकअपक सेटिंग लागू होइत अछि। अहाँक किछु नहि मेटाइत अछि।",
+"Copia del {fecha}": "{fecha} क बैकअप",
+"Recuperar esta copia": "ई बैकअप वापस आनू",
+"Un momento…": "एक क्षण…",
+"Copia guardada. Déjala en un sitio seguro.": "बैकअप सहेजल गेल। एकरा सुरक्षित स्थानपर राखू।",
+"Listo, ya está todo en este aparato.": "भऽ गेल, आब सभ किछु एहि डिवाइसपर अछि।",
+"Este archivo no es una copia de estas apps o está incompleto.": "ई फाइल एहि ऐप सभक बैकअप नहि अछि वा अधूरा अछि।",
+"No queda sitio en este aparato para guardarlo todo.": "सभ किछु सहेजबाक लेल एहि डिवाइसपर जगह नहि अछि।",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ऑडियो बिना प्रत्येक गीतक लूप आ टेम्पो सहेजल जाइत अछि।",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone पर प्रत्येक इंस्टॉल कएल ऐप अपन डेटा अलग रखैत अछि।",
+"Cerrar": "बंद करू"
+});

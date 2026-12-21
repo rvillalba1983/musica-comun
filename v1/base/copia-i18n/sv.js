@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Säkerhetskopia",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Spara allt ditt från alla appar i en fil, så att du inte förlorar det eller för att flytta det till en annan enhet. Det skickas inte till någon.",
+"Canciones de Practica": "Låtar i Practica",
+"Repertorio de Directo": "Repertoar i Directo",
+"Grabaciones y tomas": "Inspelningar och tagningar",
+"Sonidos, marcajes y secuencias propios": "Egna ljud, mönster och sekvenser",
+"Ajustes, rutinas, lecciones y diario": "Inställningar, övningsrutiner, lektioner och dagbok",
+"Guardar todo en un archivo": "Spara allt i en fil",
+"Pasar a otro móvil con un código QR": "Flytta till en annan mobil med QR-kod",
+"No cabe en un código QR: usa el archivo.": "Det får inte plats i en QR-kod: använd filen.",
+"Recuperar de un archivo": "Återställ från en fil",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Det som saknas läggs till och kopians inställningar används. Inget av ditt raderas.",
+"Copia del {fecha}": "Kopia från {fecha}",
+"Recuperar esta copia": "Återställ den här kopian",
+"Un momento…": "Ett ögonblick…",
+"Copia guardada. Déjala en un sitio seguro.": "Kopian är sparad. Förvara den på ett säkert ställe.",
+"Listo, ya está todo en este aparato.": "Klart, allt finns nu på den här enheten.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Filen är inte en kopia från de här apparna eller är ofullständig.",
+"No queda sitio en este aparato para guardarlo todo.": "Det finns inte plats på den här enheten för att spara allt.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Utan ljudet sparas looparna och tempot för varje låt.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "På iPhone sparar varje installerad app sina data för sig.",
+"Cerrar": "Stäng"
+});

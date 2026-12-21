@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "အရန်သိမ်းဆည်းမှု",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "အက်ပ်အားလုံးရှိ သင့်အရာအားလုံးကို ဖိုင်တစ်ခုတွင် သိမ်းပါ၊ မပျောက်စေရန် သို့မဟုတ် အခြားစက်သို့ ရွှေ့ရန်။ မည်သူ့ထံမှ မပို့ပါ။",
+"Canciones de Practica": "Practica သီချင်းများ",
+"Repertorio de Directo": "Directo သီချင်းစာရင်း",
+"Grabaciones y tomas": "အသံသွင်းချက်များ",
+"Sonidos, marcajes y secuencias propios": "သင့်ကိုယ်ပိုင် အသံ၊ ပုံစံနှင့် အစီအစဉ်များ",
+"Ajustes, rutinas, lecciones y diario": "ဆက်တင်၊ လေ့ကျင့်ရေးအစီအစဉ်၊ သင်ခန်းစာနှင့် မှတ်တမ်း",
+"Guardar todo en un archivo": "အားလုံးကို ဖိုင်တွင် သိမ်းရန်",
+"Pasar a otro móvil con un código QR": "QR ကုဒ်ဖြင့် အခြားဖုန်းသို့ ရွှေ့ရန်",
+"No cabe en un código QR: usa el archivo.": "QR ကုဒ်တွင် မဆံ့ပါ။ ဖိုင်ကို သုံးပါ။",
+"Recuperar de un archivo": "ဖိုင်မှ ပြန်ယူရန်",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "မရှိသေးသည်များကို ထည့်ပြီး အရန်ဖိုင်၏ ဆက်တင်များကို သုံးပါမည်။ သင့်အရာ ဘာမှ မဖျက်ပါ။",
+"Copia del {fecha}": "{fecha} ၏ အရန်ဖိုင်",
+"Recuperar esta copia": "ဤအရန်ဖိုင်ကို ပြန်ယူရန်",
+"Un momento…": "ခဏစောင့်ပါ…",
+"Copia guardada. Déjala en un sitio seguro.": "အရန်ဖိုင် သိမ်းပြီးပါပြီ။ လုံခြုံသောနေရာတွင် ထားပါ။",
+"Listo, ya está todo en este aparato.": "ပြီးပါပြီ၊ အားလုံး ဤစက်တွင် ရှိနေပါပြီ။",
+"Este archivo no es una copia de estas apps o está incompleto.": "ဤဖိုင်သည် ဤအက်ပ်များ၏ အရန်ဖိုင် မဟုတ်ပါ သို့မဟုတ် မပြည့်စုံပါ။",
+"No queda sitio en este aparato para guardarlo todo.": "အားလုံးသိမ်းရန် ဤစက်တွင် နေရာမလောက်ပါ။",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "အသံမပါဘဲ သီချင်းတစ်ပုဒ်စီ၏ ထပ်ကျော့နှင့် တမ်ပိုကို သိမ်းပါသည်။",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone တွင် ထည့်သွင်းထားသော အက်ပ်တစ်ခုချင်းစီသည် ၎င်း၏ဒေတာကို သီးခြားသိမ်းပါသည်။",
+"Cerrar": "ပိတ်လိုက်"
+});

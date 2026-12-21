@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "بيڪ اپ",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "سڀني ايپس مان پنهنجو سڀ ڪجهه هڪ فائل ۾ محفوظ ڪريو، ته جيئن گم نه ٿئي يا ٻئي ڊوائيس تي کڻي وڃو. ڪنهن کي به نه موڪليو ويندو آهي.",
+"Canciones de Practica": "Practica جا گانا",
+"Repertorio de Directo": "Directo جي گانن جي فهرست",
+"Grabaciones y tomas": "رڪارڊنگون",
+"Sonidos, marcajes y secuencias propios": "توهان جا پنهنجا آواز، نمونا ۽ ترتيبون",
+"Ajustes, rutinas, lecciones y diario": "سيٽنگون، معمول، سبق ۽ ڊائري",
+"Guardar todo en un archivo": "سڀ ڪجهه فائل ۾ محفوظ ڪريو",
+"Pasar a otro móvil con un código QR": "QR ڪوڊ سان ٻئي فون تي منتقل ڪريو",
+"No cabe en un código QR: usa el archivo.": "QR ڪوڊ ۾ نٿو اچي: فائل استعمال ڪريو.",
+"Recuperar de un archivo": "فائل مان واپس آڻيو",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "جيڪو گهٽ آهي سو شامل ٿيندو ۽ بيڪ اپ جون سيٽنگون لاڳو ٿينديون. توهان جو ڪجهه به نه مٽبو.",
+"Copia del {fecha}": "{fecha} جو بيڪ اپ",
+"Recuperar esta copia": "هي بيڪ اپ واپس آڻيو",
+"Un momento…": "هڪ گهڙي…",
+"Copia guardada. Déjala en un sitio seguro.": "بيڪ اپ محفوظ ٿي ويو. ان کي محفوظ جاءِ تي رکو.",
+"Listo, ya está todo en este aparato.": "ٿي ويو، هاڻي سڀ ڪجهه هن ڊوائيس تي آهي.",
+"Este archivo no es una copia de estas apps o está incompleto.": "هي فائل انهن ايپس جو بيڪ اپ ناهي يا اڻپورو آهي.",
+"No queda sitio en este aparato para guardarlo todo.": "سڀ ڪجهه محفوظ ڪرڻ لاءِ هن ڊوائيس تي جاءِ ناهي.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "آڊيو کان سواءِ هر گاني جا لوپ ۽ ٽيمپو محفوظ ٿين ٿا.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone تي هر انسٽال ٿيل ايپ پنهنجو ڊيٽا الڳ رکي ٿي.",
+"Cerrar": "بند"
+});

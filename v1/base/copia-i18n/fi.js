@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Varmuuskopio",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Tallenna kaikki omasi kaikista sovelluksista yhteen tiedostoon, jotta se ei katoa tai voit siirtää sen toiselle laitteelle. Sitä ei lähetetä kenellekään.",
+"Canciones de Practica": "Practican kappaleet",
+"Repertorio de Directo": "Directon ohjelmisto",
+"Grabaciones y tomas": "Äänitykset ja otot",
+"Sonidos, marcajes y secuencias propios": "Omat äänet, kuviot ja sarjat",
+"Ajustes, rutinas, lecciones y diario": "Asetukset, harjoitusrutiinit, oppitunnit ja päiväkirja",
+"Guardar todo en un archivo": "Tallenna kaikki tiedostoon",
+"Pasar a otro móvil con un código QR": "Siirrä toiseen puhelimeen QR-koodilla",
+"No cabe en un código QR: usa el archivo.": "Ei mahdu QR-koodiin: käytä tiedostoa.",
+"Recuperar de un archivo": "Palauta tiedostosta",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Puuttuvat lisätään ja kopion asetukset otetaan käyttöön. Mitään omaasi ei poisteta.",
+"Copia del {fecha}": "Kopio {fecha}",
+"Recuperar esta copia": "Palauta tämä kopio",
+"Un momento…": "Hetkinen…",
+"Copia guardada. Déjala en un sitio seguro.": "Kopio tallennettu. Säilytä se turvallisessa paikassa.",
+"Listo, ya está todo en este aparato.": "Valmis, kaikki on nyt tällä laitteella.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Tämä tiedosto ei ole näiden sovellusten kopio tai se on vajaa.",
+"No queda sitio en este aparato para guardarlo todo.": "Tällä laitteella ei ole tilaa kaiken tallentamiseen.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ilman ääntä tallennetaan kunkin kappaleen silmukat ja tempo.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhonessa jokainen asennettu sovellus säilyttää tietonsa erikseen.",
+"Cerrar": "Sulje"
+});

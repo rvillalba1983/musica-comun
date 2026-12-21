@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Backup",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "I-save sa isang file ang lahat ng sa iyo mula sa lahat ng app, para hindi mawala o mailipat sa ibang device. Hindi ito ipinapadala kaninuman.",
+"Canciones de Practica": "Mga kanta sa Practica",
+"Repertorio de Directo": "Repertoire sa Directo",
+"Grabaciones y tomas": "Mga recording at take",
+"Sonidos, marcajes y secuencias propios": "Sarili mong mga tunog, pattern at sequence",
+"Ajustes, rutinas, lecciones y diario": "Mga setting, routine, aralin at talaarawan",
+"Guardar todo en un archivo": "I-save ang lahat sa isang file",
+"Pasar a otro móvil con un código QR": "Ilipat sa ibang telepono gamit ang QR code",
+"No cabe en un código QR: usa el archivo.": "Hindi kasya sa QR code: gamitin ang file.",
+"Recuperar de un archivo": "Ibalik mula sa file",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Idaragdag ang kulang at gagamitin ang mga setting ng backup. Walang mabubura sa iyo.",
+"Copia del {fecha}": "Backup noong {fecha}",
+"Recuperar esta copia": "Ibalik ang backup na ito",
+"Un momento…": "Sandali lang…",
+"Copia guardada. Déjala en un sitio seguro.": "Na-save ang backup. Itago sa ligtas na lugar.",
+"Listo, ya está todo en este aparato.": "Tapos na, nasa device na ito ang lahat.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Hindi backup ng mga app na ito ang file o kulang ito.",
+"No queda sitio en este aparato para guardarlo todo.": "Walang sapat na espasyo sa device na ito para ma-save ang lahat.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Kung walang audio, sine-save ang mga loop at tempo ng bawat kanta.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Sa iPhone, hiwalay ang data ng bawat naka-install na app.",
+"Cerrar": "Isara"
+});

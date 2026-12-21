@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "สำรองข้อมูล",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "บันทึกทุกอย่างของคุณจากทุกแอปไว้ในไฟล์เดียว เพื่อไม่ให้หายหรือย้ายไปเครื่องอื่น ไม่ส่งให้ใคร",
+"Canciones de Practica": "เพลงใน Practica",
+"Repertorio de Directo": "รายการเพลงใน Directo",
+"Grabaciones y tomas": "เสียงที่บันทึก",
+"Sonidos, marcajes y secuencias propios": "เสียง รูปแบบ และลำดับของคุณเอง",
+"Ajustes, rutinas, lecciones y diario": "การตั้งค่า ตารางฝึก บทเรียน และบันทึกการฝึก",
+"Guardar todo en un archivo": "บันทึกทั้งหมดลงไฟล์",
+"Pasar a otro móvil con un código QR": "ย้ายไปมือถืออีกเครื่องด้วยคิวอาร์โค้ด",
+"No cabe en un código QR: usa el archivo.": "ใส่ในคิวอาร์โค้ดไม่พอ ให้ใช้ไฟล์",
+"Recuperar de un archivo": "กู้คืนจากไฟล์",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "จะเพิ่มสิ่งที่ขาดและใช้การตั้งค่าจากข้อมูลสำรอง ไม่ลบอะไรของคุณ",
+"Copia del {fecha}": "ข้อมูลสำรองวันที่ {fecha}",
+"Recuperar esta copia": "กู้คืนข้อมูลสำรองนี้",
+"Un momento…": "รอสักครู่…",
+"Copia guardada. Déjala en un sitio seguro.": "บันทึกข้อมูลสำรองแล้ว เก็บไว้ในที่ปลอดภัย",
+"Listo, ya está todo en este aparato.": "เสร็จแล้ว ทุกอย่างอยู่ในเครื่องนี้แล้ว",
+"Este archivo no es una copia de estas apps o está incompleto.": "ไฟล์นี้ไม่ใช่ข้อมูลสำรองของแอปเหล่านี้หรือไม่สมบูรณ์",
+"No queda sitio en este aparato para guardarlo todo.": "เครื่องนี้มีพื้นที่ไม่พอที่จะบันทึกทั้งหมด",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "หากไม่มีเสียง จะบันทึกลูปและจังหวะของแต่ละเพลง",
+"En iPhone, cada app instalada guarda sus datos aparte.": "บน iPhone แต่ละแอปที่ติดตั้งจะเก็บข้อมูลแยกกัน",
+"Cerrar": "ปิด"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Cadhangan",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Simpen kabeh duwekmu saka kabeh aplikasi ing siji file, supaya ora ilang utawa kanggo dipindhah menyang piranti liya. Ora dikirim menyang sapa-sapa.",
+"Canciones de Practica": "Lagu Practica",
+"Repertorio de Directo": "Repertoar Directo",
+"Grabaciones y tomas": "Rekaman",
+"Sonidos, marcajes y secuencias propios": "Swara, pola lan urutan gaweanmu dhewe",
+"Ajustes, rutinas, lecciones y diario": "Setelan, rutinitas, wulangan lan cathetan",
+"Guardar todo en un archivo": "Simpen kabeh ing file",
+"Pasar a otro móvil con un código QR": "Pindhah menyang HP liya nganggo kode QR",
+"No cabe en un código QR: usa el archivo.": "Ora cukup ing kode QR: gunakna file.",
+"Recuperar de un archivo": "Balekna saka file",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Sing durung ana ditambahake lan setelan cadhangan dienggo. Ora ana duwekmu sing dibusak.",
+"Copia del {fecha}": "Cadhangan {fecha}",
+"Recuperar esta copia": "Balekna cadhangan iki",
+"Un momento…": "Sedhela…",
+"Copia guardada. Déjala en un sitio seguro.": "Cadhangan wis disimpen. Dokokna ing panggonan sing aman.",
+"Listo, ya está todo en este aparato.": "Rampung, kabeh wis ana ing piranti iki.",
+"Este archivo no es una copia de estas apps o está incompleto.": "File iki dudu cadhangan saka aplikasi iki utawa ora jangkep.",
+"No queda sitio en este aparato para guardarlo todo.": "Ora ana papan cukup ing piranti iki kanggo nyimpen kabeh.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Tanpa audio, loop lan tempo saben lagu tetep disimpen.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Ing iPhone, saben aplikasi sing dipasang nyimpen datane dhewe-dhewe.",
+"Cerrar": "Nutup"
+});

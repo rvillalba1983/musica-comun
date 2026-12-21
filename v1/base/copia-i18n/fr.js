@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Sauvegarde",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Enregistre dans un fichier tout ce qui est à toi dans toutes les apps, pour ne pas le perdre ou le passer sur un autre appareil. Rien n'est envoyé à personne.",
+"Canciones de Practica": "Morceaux de Practica",
+"Repertorio de Directo": "Répertoire de Directo",
+"Grabaciones y tomas": "Enregistrements et prises",
+"Sonidos, marcajes y secuencias propios": "Tes propres sons, motifs et séquences",
+"Ajustes, rutinas, lecciones y diario": "Réglages, routines, leçons et journal",
+"Guardar todo en un archivo": "Tout enregistrer dans un fichier",
+"Pasar a otro móvil con un código QR": "Passer sur un autre téléphone avec un code QR",
+"No cabe en un código QR: usa el archivo.": "Ça ne tient pas dans un code QR : utilise le fichier.",
+"Recuperar de un archivo": "Restaurer depuis un fichier",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Ce qui manque est ajouté et les réglages de la sauvegarde sont appliqués. Rien de ce qui est à toi n'est effacé.",
+"Copia del {fecha}": "Sauvegarde du {fecha}",
+"Recuperar esta copia": "Restaurer cette sauvegarde",
+"Un momento…": "Un instant…",
+"Copia guardada. Déjala en un sitio seguro.": "Sauvegarde enregistrée. Garde-la en lieu sûr.",
+"Listo, ya está todo en este aparato.": "C'est fait, tout est maintenant sur cet appareil.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Ce fichier n'est pas une sauvegarde de ces apps ou il est incomplet.",
+"No queda sitio en este aparato para guardarlo todo.": "Il n'y a pas assez de place sur cet appareil pour tout enregistrer.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Sans l'audio, les boucles et le tempo de chaque morceau sont enregistrés.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Sur iPhone, chaque appli installée garde ses données à part.",
+"Cerrar": "Fermer"
+});

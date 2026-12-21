@@ -1,0 +1,24 @@
+# Por probar en aparatos reales
+
+Lo que se ha publicado probándolo solo en local (Chromium de escritorio, con tamaño de móvil, micrófono y datos simulados).
+Al añadir una función, apuntar aquí lo que no se haya podido probar; al probarla en un aparato de verdad, quitarla de la lista.
+
+## Descargar audio (metrónomos, `v1/metronomo/exportar.js`, 21-12-2026)
+- [ ] Móvil Android: cuánto tarda en crear 5 y 10 minutos y si aguanta la memoria.
+- [ ] iPhone (Safari y app instalada): que se cree el archivo y que «Guardar» y «Compartir» funcionen.
+- [ ] Enviar el archivo por WhatsApp y abrirlo en otra app.
+
+## Mi práctica (`v1/base/diario.js`, 21-12-2026)
+- [ ] Que siga contando con la pantalla bloqueada mientras suena el metrónomo (Android y iPhone).
+- [ ] «Tu tempo más rápido y limpio» con una prueba real de «Revisa tu compás» y micrófono (se simuló el resultado).
+- [ ] Afina con un micrófono de verdad durante varios minutos.
+- [ ] Directo en un concierto o ensayo entero.
+
+## Copia de seguridad (`v1/base/copia.js`, 21-12-2026)
+- [ ] Guardar en un Android y recuperar en otro móvil o en el ordenador.
+- [ ] iPhone: guardar con la hoja de compartir («Guardar en Archivos») y recuperar en otra app instalada.
+- [ ] Copias grandes (cientos de MB, con muchas canciones y grabaciones).
+- [ ] Escanear el código QR con la cámara de otro móvil.
+
+## Traducciones
+- [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

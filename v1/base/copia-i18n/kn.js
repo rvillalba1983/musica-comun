@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "ಬ್ಯಾಕಪ್",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಲ್ಲಿರುವ ನಿಮ್ಮದೆಲ್ಲವನ್ನೂ ಒಂದು ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿ, ಕಳೆದುಹೋಗದಂತೆ ಅಥವಾ ಬೇರೆ ಸಾಧನಕ್ಕೆ ಸಾಗಿಸಲು. ಯಾರಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
+"Canciones de Practica": "Practica ಹಾಡುಗಳು",
+"Repertorio de Directo": "Directo ಹಾಡುಪಟ್ಟಿ",
+"Grabaciones y tomas": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
+"Sonidos, marcajes y secuencias propios": "ನಿಮ್ಮದೇ ಧ್ವನಿಗಳು, ಮಾದರಿಗಳು ಮತ್ತು ಸರಣಿಗಳು",
+"Ajustes, rutinas, lecciones y diario": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ದಿನಚರಿಗಳು, ಪಾಠಗಳು ಮತ್ತು ಡೈರಿ",
+"Guardar todo en un archivo": "ಎಲ್ಲವನ್ನೂ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿ",
+"Pasar a otro móvil con un código QR": "QR ಕೋಡ್‌ನಿಂದ ಬೇರೆ ಫೋನ್‌ಗೆ ಸಾಗಿಸಿ",
+"No cabe en un código QR: usa el archivo.": "QR ಕೋಡ್‌ನಲ್ಲಿ ಹಿಡಿಸುವುದಿಲ್ಲ: ಫೈಲ್ ಬಳಸಿ.",
+"Recuperar de un archivo": "ಫೈಲ್‌ನಿಂದ ಮರಳಿ ಪಡೆಯಿರಿ",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "ಇಲ್ಲದಿರುವುದನ್ನು ಸೇರಿಸಿ, ಬ್ಯಾಕಪ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮದು ಯಾವುದೂ ಅಳಿಸುವುದಿಲ್ಲ.",
+"Copia del {fecha}": "{fecha} ರ ಬ್ಯಾಕಪ್",
+"Recuperar esta copia": "ಈ ಬ್ಯಾಕಪ್ ಮರಳಿ ಪಡೆಯಿರಿ",
+"Un momento…": "ಒಂದು ಕ್ಷಣ…",
+"Copia guardada. Déjala en un sitio seguro.": "ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ. ಸುರಕ್ಷಿತ ಸ್ಥಳದಲ್ಲಿ ಇರಿಸಿ.",
+"Listo, ya está todo en este aparato.": "ಮುಗಿಯಿತು, ಈಗ ಎಲ್ಲವೂ ಈ ಸಾಧನದಲ್ಲಿದೆ.",
+"Este archivo no es una copia de estas apps o está incompleto.": "ಈ ಫೈಲ್ ಈ ಆ್ಯಪ್‌ಗಳ ಬ್ಯಾಕಪ್ ಅಲ್ಲ ಅಥವಾ ಅಪೂರ್ಣವಾಗಿದೆ.",
+"No queda sitio en este aparato para guardarlo todo.": "ಎಲ್ಲವನ್ನೂ ಉಳಿಸಲು ಈ ಸಾಧನದಲ್ಲಿ ಜಾಗವಿಲ್ಲ.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ಆಡಿಯೊ ಇಲ್ಲದೆ ಪ್ರತಿ ಹಾಡಿನ ಲೂಪ್‌ಗಳು ಮತ್ತು ಟೆಂಪೊ ಉಳಿಯುತ್ತವೆ.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhoneನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಪ್ರತಿ ಆ್ಯಪ್ ತನ್ನ ಡೇಟಾವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಇಡುತ್ತದೆ.",
+"Cerrar": "ಮುಚ್ಚಿ"
+});

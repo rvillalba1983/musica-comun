@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Αντίγραφο ασφαλείας",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Αποθήκευσε σε ένα αρχείο ό,τι είναι δικό σου από όλες τις εφαρμογές, για να μην το χάσεις ή να το περάσεις σε άλλη συσκευή. Δεν στέλνεται σε κανέναν.",
+"Canciones de Practica": "Τραγούδια του Practica",
+"Repertorio de Directo": "Ρεπερτόριο του Directo",
+"Grabaciones y tomas": "Ηχογραφήσεις",
+"Sonidos, marcajes y secuencias propios": "Δικοί σου ήχοι, μοτίβα και ακολουθίες",
+"Ajustes, rutinas, lecciones y diario": "Ρυθμίσεις, ρουτίνες, μαθήματα και ημερολόγιο",
+"Guardar todo en un archivo": "Αποθήκευση όλων σε αρχείο",
+"Pasar a otro móvil con un código QR": "Μεταφορά σε άλλο κινητό με κωδικό QR",
+"No cabe en un código QR: usa el archivo.": "Δεν χωράει σε κωδικό QR: χρησιμοποίησε το αρχείο.",
+"Recuperar de un archivo": "Επαναφορά από αρχείο",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Προστίθεται ό,τι λείπει και εφαρμόζονται οι ρυθμίσεις του αντιγράφου. Δεν διαγράφεται τίποτα δικό σου.",
+"Copia del {fecha}": "Αντίγραφο της {fecha}",
+"Recuperar esta copia": "Επαναφορά αυτού του αντιγράφου",
+"Un momento…": "Μια στιγμή…",
+"Copia guardada. Déjala en un sitio seguro.": "Το αντίγραφο αποθηκεύτηκε. Φύλαξέ το σε ασφαλές μέρος.",
+"Listo, ya está todo en este aparato.": "Έτοιμο, όλα είναι πλέον σε αυτή τη συσκευή.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Αυτό το αρχείο δεν είναι αντίγραφο αυτών των εφαρμογών ή είναι ελλιπές.",
+"No queda sitio en este aparato para guardarlo todo.": "Δεν υπάρχει χώρος σε αυτή τη συσκευή για να αποθηκευτούν όλα.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Χωρίς τον ήχο αποθηκεύονται οι λούπες και το τέμπο κάθε τραγουδιού.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Στο iPhone, κάθε εγκατεστημένη εφαρμογή κρατά χωριστά τα δεδομένα της.",
+"Cerrar": "Κλείσιμο"
+});

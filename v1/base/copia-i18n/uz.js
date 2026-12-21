@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Zaxira nusxa",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Barcha ilovalardagi hamma narsangizni bitta faylga saqlang: yo‘qolmasligi yoki boshqa qurilmaga o‘tkazish uchun. Hech kimga yuborilmaydi.",
+"Canciones de Practica": "Practica qo‘shiqlari",
+"Repertorio de Directo": "Directo repertuari",
+"Grabaciones y tomas": "Yozuvlar",
+"Sonidos, marcajes y secuencias propios": "O‘z tovushlaringiz, naqshlaringiz va ketma-ketliklaringiz",
+"Ajustes, rutinas, lecciones y diario": "Sozlamalar, tartiblar, darslar va kundalik",
+"Guardar todo en un archivo": "Hammasini faylga saqlash",
+"Pasar a otro móvil con un código QR": "QR kod bilan boshqa telefonga o‘tkazish",
+"No cabe en un código QR: usa el archivo.": "QR kodga sig‘maydi: fayldan foydalaning.",
+"Recuperar de un archivo": "Fayldan tiklash",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Yetishmagani qo‘shiladi va nusxadagi sozlamalar qo‘llanadi. Sizniki hech narsa o‘chirilmaydi.",
+"Copia del {fecha}": "{fecha} nusxasi",
+"Recuperar esta copia": "Bu nusxani tiklash",
+"Un momento…": "Bir lahza…",
+"Copia guardada. Déjala en un sitio seguro.": "Nusxa saqlandi. Uni xavfsiz joyda saqlang.",
+"Listo, ya está todo en este aparato.": "Tayyor, endi hammasi shu qurilmada.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Bu fayl shu ilovalarning nusxasi emas yoki to‘liq emas.",
+"No queda sitio en este aparato para guardarlo todo.": "Hammasini saqlash uchun bu qurilmada joy yetarli emas.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Audiosiz har bir qo‘shiqning takrorlari va tempi saqlanadi.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone’da har bir o‘rnatilgan ilova ma’lumotini alohida saqlaydi.",
+"Cerrar": "Yopish"
+});

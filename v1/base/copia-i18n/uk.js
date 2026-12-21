@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Резервна копія",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Збережи все своє з усіх застосунків в один файл, щоб не втратити або перенести на інший пристрій. Нікому не надсилається.",
+"Canciones de Practica": "Пісні Practica",
+"Repertorio de Directo": "Репертуар Directo",
+"Grabaciones y tomas": "Записи й дублі",
+"Sonidos, marcajes y secuencias propios": "Власні звуки, рисунки та послідовності",
+"Ajustes, rutinas, lecciones y diario": "Налаштування, плани занять, уроки та щоденник",
+"Guardar todo en un archivo": "Зберегти все у файл",
+"Pasar a otro móvil con un código QR": "Перенести на інший телефон за QR-кодом",
+"No cabe en un código QR: usa el archivo.": "Не вміщується в QR-код: скористайся файлом.",
+"Recuperar de un archivo": "Відновити з файлу",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Відсутнє додасться, налаштування візьмуться з копії. Нічого твого не видалиться.",
+"Copia del {fecha}": "Копія від {fecha}",
+"Recuperar esta copia": "Відновити цю копію",
+"Un momento…": "Хвилинку…",
+"Copia guardada. Déjala en un sitio seguro.": "Копію збережено. Тримай її в надійному місці.",
+"Listo, ya está todo en este aparato.": "Готово, тепер усе на цьому пристрої.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Цей файл не є копією цих застосунків або він неповний.",
+"No queda sitio en este aparato para guardarlo todo.": "На цьому пристрої бракує місця, щоб зберегти все.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Без аудіо зберігаються петлі й темп кожної пісні.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "На iPhone кожен установлений застосунок зберігає дані окремо.",
+"Cerrar": "Закрити"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Ndabere",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Chekwaa ihe gị niile dị n'ngwa niile n'otu faịlụ, ka ha ghara ifu ma ọ bụ ka i bufee ha n'ngwaọrụ ọzọ. Anaghị ezigara ya onye ọ bụla.",
+"Canciones de Practica": "Egwu Practica",
+"Repertorio de Directo": "Ndepụta egwu Directo",
+"Grabaciones y tomas": "Ndekọ",
+"Sonidos, marcajes y secuencias propios": "Ụda, usoro na nhazi nke gị",
+"Ajustes, rutinas, lecciones y diario": "Ntọala, usoro mmega, ihe mmụta na akwụkwọ ndetu",
+"Guardar todo en un archivo": "Chekwaa ihe niile na faịlụ",
+"Pasar a otro móvil con un código QR": "Bufee na ekwentị ọzọ site na koodu QR",
+"No cabe en un código QR: usa el archivo.": "Ọ baghị na koodu QR: jiri faịlụ.",
+"Recuperar de un archivo": "Weghachi site na faịlụ",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "A na-agbakwunye ihe na-adịghị ma tinye ntọala nke ndabere. A naghị ehichapụ ihe gị ọ bụla.",
+"Copia del {fecha}": "Ndabere nke {fecha}",
+"Recuperar esta copia": "Weghachi ndabere a",
+"Un momento…": "Chere ntakịrị…",
+"Copia guardada. Déjala en un sitio seguro.": "Echekwala ndabere. Debe ya n'ebe nchekwa.",
+"Listo, ya está todo en este aparato.": "Emechaala, ihe niile dị ugbu a na ngwaọrụ a.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Faịlụ a abụghị ndabere nke ngwa ndị a ma ọ bụ na ọ zughị ezu.",
+"No queda sitio en este aparato para guardarlo todo.": "Ohere adịghị na ngwaọrụ a iji chekwaa ihe niile.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Na-enweghị ụda, a na-echekwa ntughari na ọsọ nke egwu ọ bụla.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Na iPhone, ngwa ọ bụla arụnyere na-edebe data ya iche.",
+"Cerrar": "Mechie"
+});

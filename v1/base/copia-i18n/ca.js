@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Còpia de seguretat",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Desa en un fitxer tot el que és teu de totes les apps, per no perdre-ho o passar-ho a un altre aparell. No s'envia a ningú.",
+"Canciones de Practica": "Cançons de Practica",
+"Repertorio de Directo": "Repertori de Directo",
+"Grabaciones y tomas": "Gravacions i preses",
+"Sonidos, marcajes y secuencias propios": "Sons, patrons i seqüències propis",
+"Ajustes, rutinas, lecciones y diario": "Ajustos, rutines, lliçons i diari",
+"Guardar todo en un archivo": "Desar-ho tot en un fitxer",
+"Pasar a otro móvil con un código QR": "Passar a un altre mòbil amb un codi QR",
+"No cabe en un código QR: usa el archivo.": "No hi cap en un codi QR: fes servir el fitxer.",
+"Recuperar de un archivo": "Recuperar d'un fitxer",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "S'afegeix el que falti i es posen els ajustos de la còpia. No s'esborra res de teu.",
+"Copia del {fecha}": "Còpia del {fecha}",
+"Recuperar esta copia": "Recuperar aquesta còpia",
+"Un momento…": "Un moment…",
+"Copia guardada. Déjala en un sitio seguro.": "Còpia desada. Deixa-la en un lloc segur.",
+"Listo, ya está todo en este aparato.": "Fet, ja és tot en aquest aparell.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Aquest fitxer no és una còpia d'aquestes apps o està incomplet.",
+"No queda sitio en este aparato para guardarlo todo.": "No queda espai en aquest aparell per desar-ho tot.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Sense l'àudio, es desen els bucles i el tempo de cada cançó.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "A l’iPhone, cada app instal·lada desa les seves dades a part.",
+"Cerrar": "Tancar"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "Isipele",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "Londoloza konke okwakho kuzo zonke izinhlelo efayeleni elilodwa, ukuze kungalahleki noma ukuyise kwenye idivayisi. Akuthunyelwa kumuntu.",
+"Canciones de Practica": "Izingoma ze-Practica",
+"Repertorio de Directo": "Uhlu lwezingoma lwe-Directo",
+"Grabaciones y tomas": "Okurekhodiwe",
+"Sonidos, marcajes y secuencias propios": "Imisindo, amaphethini nokulandelana kwakho",
+"Ajustes, rutinas, lecciones y diario": "Izilungiselelo, izinhlelo, izifundo nedayari",
+"Guardar todo en un archivo": "Londoloza konke efayeleni",
+"Pasar a otro móvil con un código QR": "Yisa kwenye ifoni ngekhodi ye-QR",
+"No cabe en un código QR: usa el archivo.": "Akungeni kukhodi ye-QR: sebenzisa ifayela.",
+"Recuperar de un archivo": "Buyisela kusuka efayeleni",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "Okushodayo kuyengezwa futhi kusetshenziswe izilungiselelo zesipele. Akukho okwakho okususwayo.",
+"Copia del {fecha}": "Isipele sika-{fecha}",
+"Recuperar esta copia": "Buyisela lesi sipele",
+"Un momento…": "Umzuzwana…",
+"Copia guardada. Déjala en un sitio seguro.": "Isipele silondoloziwe. Sigcine endaweni ephephile.",
+"Listo, ya está todo en este aparato.": "Kuqediwe, konke sekukule divayisi.",
+"Este archivo no es una copia de estas apps o está incompleto.": "Leli fayela alisona isipele salezi zinhlelo noma aliphelele.",
+"No queda sitio en este aparato para guardarlo todo.": "Asikho isikhala esanele kule divayisi sokulondoloza konke.",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ngaphandle komsindo, kulondolozwa amaluphu nethempo yengoma ngayinye.",
+"En iPhone, cada app instalada guarda sus datos aparte.": "Ku-iPhone, uhlelo ngalunye olufakiwe lugcina idatha yalo ngokwehlukana.",
+"Cerrar": "Vala"
+});

@@ -1,0 +1,25 @@
+// Textos de copia.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Copia de seguridad": "ବ୍ୟାକଅପ୍",
+"Guarda en un archivo lo tuyo de todas las apps, para no perderlo o pasarlo a otro aparato. No se envía a nadie.": "ସବୁ ଆପ୍‌ରେ ଥିବା ଆପଣଙ୍କର ସବୁକିଛି ଗୋଟିଏ ଫାଇଲ୍‌ରେ ସାଇତନ୍ତୁ, ଯେପରି ନ ହଜେ କିମ୍ବା ଅନ୍ୟ ଡିଭାଇସ୍‌କୁ ନେଇହେବ। କାହାକୁ ପଠାଯାଏ ନାହିଁ।",
+"Canciones de Practica": "Practica ଗୀତ",
+"Repertorio de Directo": "Directo ଗୀତ ତାଲିକା",
+"Grabaciones y tomas": "ରେକର୍ଡିଂ",
+"Sonidos, marcajes y secuencias propios": "ଆପଣଙ୍କ ନିଜ ଧ୍ୱନି, ପାଟର୍ନ ଓ କ୍ରମ",
+"Ajustes, rutinas, lecciones y diario": "ସେଟିଂସ୍, ଦିନଚର୍ଯ୍ୟା, ପାଠ ଓ ଡାଏରୀ",
+"Guardar todo en un archivo": "ସବୁକିଛି ଫାଇଲ୍‌ରେ ସାଇତନ୍ତୁ",
+"Pasar a otro móvil con un código QR": "QR କୋଡ୍‌ରେ ଅନ୍ୟ ଫୋନ୍‌କୁ ନିଅନ୍ତୁ",
+"No cabe en un código QR: usa el archivo.": "QR କୋଡ୍‌ରେ ଧରୁନାହିଁ: ଫାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
+"Recuperar de un archivo": "ଫାଇଲ୍‌ରୁ ଫେରାନ୍ତୁ",
+"Se añade lo que falte y se ponen los ajustes de la copia. No se borra nada tuyo.": "ଯାହା ନାହିଁ ତାହା ଯୋଡ଼ାଯାଏ ଓ ବ୍ୟାକଅପ୍‌ର ସେଟିଂସ୍ ଲାଗୁ ହୁଏ। ଆପଣଙ୍କର କିଛି ଲିଭେ ନାହିଁ।",
+"Copia del {fecha}": "{fecha}ର ବ୍ୟାକଅପ୍",
+"Recuperar esta copia": "ଏହି ବ୍ୟାକଅପ୍ ଫେରାନ୍ତୁ",
+"Un momento…": "ଗୋଟିଏ ମୁହୂର୍ତ୍ତ…",
+"Copia guardada. Déjala en un sitio seguro.": "ବ୍ୟାକଅପ୍ ସାଇତାଗଲା। ସୁରକ୍ଷିତ ସ୍ଥାନରେ ରଖନ୍ତୁ।",
+"Listo, ya está todo en este aparato.": "ହୋଇଗଲା, ସବୁକିଛି ଏବେ ଏହି ଡିଭାଇସ୍‌ରେ ଅଛି।",
+"Este archivo no es una copia de estas apps o está incompleto.": "ଏହି ଫାଇଲ୍ ଏହି ଆପ୍‌ଗୁଡ଼ିକର ବ୍ୟାକଅପ୍ ନୁହେଁ କିମ୍ବା ଅସମ୍ପୂର୍ଣ୍ଣ।",
+"No queda sitio en este aparato para guardarlo todo.": "ସବୁକିଛି ସାଇତିବାକୁ ଏହି ଡିଭାଇସ୍‌ରେ ସ୍ଥାନ ନାହିଁ।",
+"Sin el audio, se guardan los bucles y el tempo de cada canción.": "ଅଡିଓ ବିନା ପ୍ରତ୍ୟେକ ଗୀତର ଲୁପ୍ ଓ ଟେମ୍ପୋ ସାଇତାଯାଏ।",
+"En iPhone, cada app instalada guarda sus datos aparte.": "iPhone ରେ ପ୍ରତ୍ୟେକ ଇନଷ୍ଟଲ୍ ଆପ୍ ନିଜ ଡାଟା ଅଲଗା ରଖେ।",
+"Cerrar": "ବନ୍ଦ"
+});
