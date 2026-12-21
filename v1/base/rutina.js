@@ -19,6 +19,8 @@
  * Un paso lleva un enlace normal del kit (?bpm=, ?nota=…#h-bordon, #c=, #d=…), así que cada app lo recibe
  * como ya lo hace: este archivo no toca ninguna app.
  *
+ * Rutinas preparadas (Lito, 22-dic): preparadas() da una lista ya hecha, con las de la app abierta primero.
+ *
  * window.Rutina = { abrir(), cerrar(), empezar(rutina), siguiente(), anterior(), salir(), enCurso() }
  */
 (function () {
@@ -167,6 +169,14 @@
 .ru-pasos{margin:8px 0 0;padding-inline-start:1.6em}
 .ru-pasos li{margin:4px 0}
 .ru-pasos .ru-app{font-weight:700}
+.ru-hecha{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-bottom:4px}
+.ru-hecha[open]{padding-bottom:16px}
+.ru-hecha summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:52px;cursor:pointer;list-style:none;
+  position:relative;padding-inline-end:28px}
+.ru-hecha summary::-webkit-details-marker{display:none}
+.ru-hecha summary::after{content:'▾';position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);color:var(--ru-acento);font-size:1.2rem}
+.ru-hecha[open] summary::after{content:'▴'}
+.ru-hecha summary:focus-visible{outline:2px solid var(--ru-acento);outline-offset:2px}
 .ru-vacio{opacity:.75;font-style:italic}
 .ru-editor label{display:block;font-weight:700;margin:12px 0 4px}
 .ru-editor input,.ru-editor select{font:inherit;color:inherit;background:color-mix(in srgb,var(--ru-fondo) 85%,currentColor 15%);
@@ -236,7 +246,7 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     if (c) try {
       const d = JSON.parse(atob(c[1].replace(/-/g, '+').replace(/_/g, '/')));
       const info = window.FlamencoMarcajes && FlamencoMarcajes.info && FlamencoMarcajes.info[d.p];
-      donde += ' · ' + (info && info.nombre ? tr(info.nombre) : String(d.p).charAt(0).toUpperCase() + String(d.p).slice(1).replace(/-/g, ' ')) + (d.b ? ' · ' + d.b + ' BPM' : '');
+      donde += ' · ' + (info && info.nombre ? tr(info.nombre) : ({ alegrias: 'Alegrías', bulerias: 'Bulerías' })[d.p] || String(d.p).charAt(0).toUpperCase() + String(d.p).slice(1).replace(/-/g, ' ')) + (d.b ? ' · ' + d.b + ' BPM' : '');
     } catch (e) {}
     return { app: a, donde, icono: a ? app(a)[2] : '📝' };
   }
@@ -399,7 +409,7 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
       capa.addEventListener('keydown', e => {
         if (e.key === 'Escape') { e.stopPropagation(); cerrar(true); }
         if (e.key === 'Tab') {
-          const f = capa.querySelectorAll('a[href],button:not([disabled]),input,select');
+          const f = capa.querySelectorAll('a[href],button:not([disabled]),input,select,summary');
           if (!f.length) return;
           const pri = f[0], ult = f[f.length - 1];
           if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
@@ -433,9 +443,7 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     const l = mias();
     if (!l.length) {
       caja.append(el('p', 'ru-vacio', tr('Aún no tienes rutinas.')));
-      const e = el('div', 'ru-acciones');
-      e.append(boton(tr('Añadir un ejemplo'), '', () => { guardar(ejemplo()); pintarPanel(lista); }));
-      caja.append(e);
+      pintarPreparadas(caja);
       return;
     }
     const ul = el('ul', 'ru-lista');
@@ -455,16 +463,77 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
       ul.append(li);
     });
     caja.append(ul);
+    pintarPreparadas(caja);
   }
 
-  // Ejemplo para empezar (textos en el idioma de la app)
-  function ejemplo() {
-    return { id: nuevoId(), n: tr('Calentamiento de guitarra'), p: [
-      { u: '/afina/#h-afinador', t: tr('Afina la guitarra'), m: 3 },
-      { u: '/metronomo-flamenco/#c=jeyJwIjoiYnVsZXJpYXMiLCJtIjoiYnVsZXJpYXMtY3VlbnRhIiwiYiI6MTIwfQ', t: tr('Compás de bulerías: empieza lento y sube poco a poco'), m: 10 },   // bulerías, «los 12 tiempos», 120
-      { u: '/practica/', t: tr('Tu tema al 80 % de velocidad'), m: 15 },
-      { u: '/aprende/', t: tr('Repasa una lección'), m: 5 }
-    ] };
+  // ---------- rutinas preparadas (Lito, 22-dic): para empezar sin tener que montar una ----------
+  // Primero las de la app abierta. No se guardan solas: «Empezar» las lanza y «Guardar» deja una copia editable.
+  // Si se abren desde un metrónomo, usan su estilo elegido y sus velocidades; desde otra app, los tangos.
+  const POR_ESTILO = {
+    'metronomo-flamenco': ['tangos', 'tangos-tradicional', 'soleares', 'solea-cuenta', 'alegrias', 'alegrias-cuenta', 'bulerias', 'bulerias-cuenta'],
+    'metronomo-latino': ['salsa', 'salsa-pulso', 'bachata', 'bachata-tradicional', 'cumbia', 'cumbia-colombiana', 'bossa', 'bossa-clave'],
+    'metronomo-cancion-autor': ['balada', 'balada-rasgueo', 'vals', 'vals-rasgueo', 'rumba', 'rumba-ventilador', 'bossa', 'bossa-guitarra'],
+    'metronomo-estilos': ['pop', 'pop-basico', 'rock', 'rock-basico', 'funk', 'funk-basico', 'blues', 'blues-shuffle']
+  };
+  const BPM = { tangos: 120, soleares: 140, alegrias: 180, bulerias: 220 };   // si el metrónomo no está cargado aquí
+  const enlaceCompas = (web, p, m, b) => '/' + web + '/#c=j' + btoa(JSON.stringify({ p, m, b })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  function preparadas() {
+    const web = /^metronomo/.test(AQUI) ? AQUI : 'metronomo-flamenco';
+    const info = (/^metronomo/.test(AQUI) && window.FlamencoMarcajes && FlamencoMarcajes.info) || {};
+    const defecto = p => (info[p] && info[p].bpm && info[p].bpm.defecto) || BPM[p] || 100;
+    const E = POR_ESTILO[web];
+    const cuatro = [0, 2, 4, 6].map(i => ({ u: enlaceCompas(web, E[i], E[i + 1], defecto(E[i])), t: tr('Toca sin parar; si te pierdes, vuelve a entrar en el 1'), m: 5 }));
+    // el estilo que hay puesto ahora en el metrónomo (un marcaje propio no viaja en el enlace: se usa el primero)
+    let palo = E[0], marcaje = E[1];
+    const e = info[palo] && window.FlamencoMotor && FlamencoMotor.estado && FlamencoMotor.estado();
+    if (e && info[e.palo]) {
+      const l = FlamencoMarcajes[e.palo] || [], m = l.find(x => x.id === e.marcaje && !x.propio) || l.find(x => !x.propio);
+      if (m) { palo = e.palo; marcaje = m.id; }
+    }
+    const normal = defecto(palo), lento = Math.round(((info[palo] ? info[palo].bpm.min : 80) + normal) / 10) * 5;
+    const ritmo = (t, m, b) => ({ u: enlaceCompas(web, palo, marcaje, b), t: tr(t), m });
+    const nombrePalo = info[palo] ? tr(info[palo].nombre) : 'Tangos';
+    const paso = (u, t, m) => ({ u, t: tr(t), m });
+    const afinar = m => paso('/afina/#h-afinador', 'Afina la guitarra', m);
+    const bordon = (n, t, m) => paso('/afina/?nota=' + n + '#h-bordon', t, m);
+    const lentoT = 'Lento: que cada golpe caiga en su sitio', medioT = 'A media velocidad, sin tensar las manos', normalT = 'A velocidad normal, como si acompañaras';
+    const tema80 = m => paso('/practica/#h-reproductor', 'Tu tema al 80 % de velocidad', m);
+    const nota = 'Canta la nota con la boca cerrada, sin forzar', repaso = 'Repasa el orden de los temas y tus notas';
+    // [apps donde sale primero, nombre, pasos]
+    const l = [
+      ['metronomo', tr('Tres velocidades') + ': ' + nombrePalo, [ritmo(lentoT, 5, lento), ritmo(medioT, 5, Math.round((lento + normal) / 2)), ritmo(normalT, 5, normal)]],
+      ['metronomo', tr('Cuatro ritmos en 20 minutos'), cuatro],
+      ['metronomo practica', tr('15 minutos al día'), [afinar(2), ritmo(medioT, 5, Math.round((lento + normal) / 2)), tema80(8)]],
+      ['afina aprende', tr('Calentamiento de guitarra'), [afinar(3),
+        { u: enlaceCompas('metronomo-flamenco', 'bulerias', 'bulerias-cuenta', 120), t: tr('Compás de bulerías: empieza lento y sube poco a poco'), m: 10 },
+        tema80(15), paso('/aprende/', 'Repasa una lección', 5)]],
+      ['afina directo', tr('Calentar la voz'), [bordon(9, nota, 3), paso('/afina/#h-voz', 'Canta una escala despacio y mira si afinas', 5), paso('/practica/#h-reproductor', 'Canta tu tema; baja el tono si hace falta', 7)]],
+      ['afina aprende', tr('Escalas sobre un bordón'), [afinar(2), bordon(9, 'Escala lenta: escucha cada nota contra el bordón', 8), ritmo('La misma escala con el metrónomo, dos notas por golpe', 5, lento)]],
+      ['practica', tr('Sacar un tema nuevo'), [paso('/practica/#h-reproductor', 'Escucha el tema entero y marca los trozos difíciles', 5),
+        paso('/practica/#h-reproductor', 'Repite en bucle el trozo más difícil al 60 %', 10), tema80(10), paso('/practica/#h-grabar', 'Grábate encima y escucha la toma', 5)]],
+      ['directo', tr('Preparar un bolo'), [afinar(3), paso('/directo/?atajo=concierto', repaso, 5), paso('/directo/#h-escenario', 'Toca el concierto entero sin parar', 45),
+        paso('/practica/#h-reproductor', 'Repasa el tema que peor haya salido', 10)]],
+      ['directo', tr('Antes de salir a tocar'), [afinar(3), bordon(9, nota, 3), paso('/directo/?atajo=concierto', repaso, 4)]],
+      ['aprende', tr('Una lección y a tocar'), [afinar(2), paso('/aprende/?atajo=leccion', 'Haz la siguiente lección', 8), bordon(4, 'Improvisa sobre el bordón con lo que has aprendido', 5)]]
+    ];
+    const aqui = /^metronomo/.test(AQUI) ? 'metronomo' : AQUI, mia = x => (x[0].split(' ').includes(aqui) ? 0 : 1);
+    return l.sort((a, b) => mia(a) - mia(b)).map(([, n, p]) => ({ id: '', n, p }));
+  }
+  function pintarPreparadas(caja) {
+    caja.append(el('h3', '', tr('Rutinas preparadas')));
+    caja.append(el('p', 'ru-intro', tr('Empiézalas tal cual o guárdalas para cambiarlas a tu gusto.')));
+    preparadas().forEach(r => {
+      const d = el('details', 'ru-hecha'), s = el('summary');
+      const n = el('span', 'ru-nombre', r.n); n.dir = 'auto';
+      s.append(n, el('span', 'ru-dato', resumen(r)));
+      const a = el('div', 'ru-acciones');
+      a.append(
+        boton('▶ ' + tr('Empezar'), 'ru-fuerte', () => { uso('rutina:preparada'); empezar(r); }),
+        boton('＋ ' + tr('Guardar en mis rutinas'), '', () => { guardar(Object.assign({}, r, { id: nuevoId() })); uso('rutina:guardar'); pintarPanel(lista); })
+      );
+      d.append(s, listaPasos(r), a);
+      caja.append(d);
+    });
   }
 
   // ---------- editor ----------
