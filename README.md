@@ -106,6 +106,11 @@ tarea diaria, privacidad y métricas) está en [`supabase/`](supabase/README.md)
 `instalar-desde-cero.sql` y `comprobar.sql`. Lo que se configuró a mano (Google, Redirect URLs, Pages) está en
 [`docs/CONFIGURACION.md`](docs/CONFIGURACION.md). Las webs no llevan copias del SQL.
 
+## Posibles siguientes pasos
+
+Qué haría falta, y qué cambiar en las apps, para publicarlas en Google Play y en la App Store de Apple
+(solo documentación, no está empezado): [`docs/SIGUIENTES-PASOS.md`](docs/SIGUIENTES-PASOS.md).
+
 ## Licencia
 
 El código propio de este proyecto se publica bajo la **BSD Zero Clause License
