@@ -19,6 +19,7 @@
  *    ARRIBA, un botón redondo con un calendario al lado de «Rutinas».
  * 8. Copia de seguridad: el enlace «Copia de seguridad» del pie pone #copia y carga copia.js (también si llega
  *    #copia=…, el enlace de su código QR).
+ * 9. Atajos del icono: si llega ?atajo= (los shortcuts del manifest de cada app), carga atajos.js.
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
@@ -530,6 +531,19 @@
   addEventListener('hashchange', copia);
   if (document.readyState === 'complete') copia();
   else addEventListener('load', copia, { once: true });
+
+  // 9. Atajos del icono de la app (?atajo=…, ver atajos.js)
+  function atajo() {
+    if (!DIR) return;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'atajos.js';
+    document.head.appendChild(s);
+  }
+  if (/[?&]atajo=/.test(location.search)) {
+    if (document.readyState === 'complete') atajo();
+    else addEventListener('load', atajo, { once: true });
+  }
 
   // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
   //    archivo o el SQL en Supabase, no pasa nada.
