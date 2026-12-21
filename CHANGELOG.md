@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- `v1/base/hoja.js`: hojas para imprimir o guardar en PDF, con vista previa, copiar el texto y descargar en CSV. Lo usa Directo.
 - «Mi práctica» no cuenta como práctica las pausas del concierto en Directo.
 - Atajos del icono (`v1/base/atajos.js`): recibe los `shortcuts` del manifest de cada app (palo o estilo, próximo concierto, seguir con la lección).
 - «Copia de seguridad» en todas las apps (`v1/base/copia.js`): guarda en un archivo ajustes, sonidos, marcajes, secuencias, rutinas, repertorio, lecciones, diario y, si se quiere, canciones y grabaciones; lo recupera en este u otro aparato sin borrar ni duplicar nada. Con pocos datos, también por código QR.
