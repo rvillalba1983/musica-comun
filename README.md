@@ -111,6 +111,8 @@ tarea diaria, privacidad y métricas) está en [`supabase/`](supabase/README.md)
 Qué haría falta, y qué cambiar en las apps, para publicarlas en Google Play y en la App Store de Apple
 (solo documentación, no está empezado): [`docs/SIGUIENTES-PASOS.md`](docs/SIGUIENTES-PASOS.md).
 
+Lo publicado que falta probar en aparatos reales: [`docs/POR-PROBAR.md`](docs/POR-PROBAR.md).
+
 ## Licencia
 
 El código propio de este proyecto se publica bajo la **BSD Zero Clause License

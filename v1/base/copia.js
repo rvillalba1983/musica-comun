@@ -134,7 +134,7 @@
     if (cab + n + fin > f.size) throw new Error('incompleto');
     return { datos, f, base: cab + n };
   }
-  const VISTAS = { Float32Array, Float64Array, Int16Array, Int32Array, Uint8Array, Int8Array, Uint16Array, Uint32Array, Uint8ClampedArray };
+  const VISTAS = new Map([Float32Array, Float64Array, Int16Array, Int32Array, Uint8Array, Int8Array, Uint16Array, Uint32Array, Uint8ClampedArray].map(V => [V.name, V]));
   async function desempacar(x, c) {
     if (!x || typeof x !== 'object') return x;
     if (Array.isArray(x.$b)) {
@@ -142,7 +142,8 @@
       const b = await c.f.slice(c.base + pos, c.base + pos + n).arrayBuffer();
       if (clase === 'File') return new File([b], nombre, { type: tipo, lastModified: fecha });
       if (clase === 'Blob') return new Blob([b], { type: tipo });
-      return VISTAS[clase] ? new VISTAS[clase](b) : b;
+      const Vista = VISTAS.get(clase);   // solo las de la lista: el nombre viene del archivo
+      return Vista ? new Vista(b) : b;
     }
     if (Array.isArray(x)) { const r = []; for (const v of x) r.push(await desempacar(v, c)); return r; }
     const r = {};
@@ -215,7 +216,7 @@
   async function recuperar(c) {
     const d = c.datos, ids = {};
     for (const base of Object.keys(d.db)) {
-      if (!BASES[base]) continue;
+      if (!Object.prototype.hasOwnProperty.call(BASES, base)) continue;
       const db = await abrirBase(base, true);
       try {
         for (const alm of BASES[base]) {
