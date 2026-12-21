@@ -37,5 +37,10 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Imprimir desde Android y desde iPhone (también con la app instalada) y guardar como PDF desde ahí.
 - [ ] Una impresora de verdad, en A4 y en tamaño carta.
 
+## Directo: obras tocadas (SGAE) y dar el tono (21-12-2026)
+- [ ] Notificar un concierto de verdad en la Sede Electrónica de SGAE con la hoja: no se ha podido entrar en «Notificaciones» para ver sus campos (pide usuario).
+- [ ] Que en un concierto real se marquen bien las tocadas (con cuenta o clic, o más de 40 segundos en pantalla).
+- [ ] Volumen de «dar el tono» con altavoz del móvil y con auriculares.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
