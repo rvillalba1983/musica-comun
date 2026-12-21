@@ -75,6 +75,20 @@ Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la ca
 - [ ] Hacer una entera en el móvil, pasando de una app a otra con «Siguiente paso» (también con las apps instaladas y en iPhone).
 - [ ] Si los minutos y las velocidades de cada paso son los que pondría un músico: los eligió Claude.
 
+## Practica: secciones y bajar la voz (22-12-2026)
+- [ ] «Bajar la voz» con canciones de verdad: solo se midió con un audio hecho para la prueba (la voz bajó 29 dB). Depende de la mezcla: quita lo que esté en el centro, deja la reverberación y no sirve con archivos mono.
+- [ ] En un móvil: que no dé tirones a velocidad reducida y cómo suena por un solo altavoz.
+- [ ] Marcar secciones mientras suena, con el dedo y en una canción larga.
+
+## Afina: «Tus cuerdas» (`v1/utilidades/cuerdas.js`, 22-12-2026)
+- [ ] La octavación con una guitarra y un micrófono de verdad: solo se probó con notas generadas (acertó +8, −6 y +1 cents). Ver si el armónico se oye bastante y si distingue bien el armónico de la nota pisada.
+- [ ] Si 3 cents es un buen límite para dar por bien octavada una cuerda, y si el consejo de mover el puente coincide con lo que haría un luthier.
+- [ ] En iPhone: micrófono y selector de fecha.
+
+## Metrónomos: «Silencios al azar» (`v1/metronomo/silencios.js`, 22-12-2026)
+- [ ] Practicar un rato en el móvil: si «pocos» (uno de cada cinco compases) y «muchos» (la mitad) son buenas cantidades, sobre todo en compases de 12.
+- [ ] Con la pantalla bloqueada, con Bluetooth, con secuencias y contando en voz alta.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

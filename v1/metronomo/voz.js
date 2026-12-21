@@ -148,7 +148,7 @@
   }
 
   function decir(item) {
-    if (!pref.activo || !cargado) return;
+    if (!pref.activo || !cargado || item.callado) return;   // silencios al azar: la voz también calla
     const M = window.FlamencoMotor, S = window.FlamencoSonidos, ctx = M.ctx;
     if (!ctx || item.t < ctx.currentTime) return;
     const m = marcajeDe(item);

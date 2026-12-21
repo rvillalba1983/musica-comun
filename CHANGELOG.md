@@ -10,6 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Silencios al azar» en los metrónomos (`v1/metronomo/silencios.js`): de vez en cuando el motor calla un compás entero (`Motor.silencios`, evento `callado`) para comprobar si se mantiene el pulso.
+- Utilidad «Tus cuerdas» (`v1/utilidades/cuerdas.js`): octavación con el micrófono y aviso de cambio de cuerdas por instrumento. La usa Afina.
 - «Rutinas preparadas» en el panel de Rutinas de todas las apps (`v1/base/rutina.js`): diez rutinas listas para empezar o guardar y cambiar, con las de la app abierta primero; en los metrónomos usan el estilo elegido.
 - `v1/utilidades/montar.js`: con `MusicaApp.grupos` la página y el índice se parten en grupos con título. Lo usa Aprende.
 - `v1/utilidades/afinar.js` + `afinar-i18n/`: afinador pequeño para meter dentro de otra pantalla. Lo usa Directo en el escenario.

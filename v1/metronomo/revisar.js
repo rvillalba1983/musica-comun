@@ -242,8 +242,8 @@
       f.innerHTML = `<h2>🎯 ${tr('Revisa tu compás')}</h2><p class="rv-vivo" aria-live="polite">${tr('Pidiendo el micrófono…')}</p>
         <div class="rv-fila"><button type="button" class="rv-cancelar">${tr('Cancelar')}</button></div>`;
       const vivo = f.querySelector('.rv-vivo');
-      const guardado = { humano: Motor.humano, jaleos: Motor.jaleos, cuenta: Motor.cuentaEntrada };
-      const restaurar = () => { Motor.humano = guardado.humano; Motor.jaleos = guardado.jaleos; Motor.cuentaEntrada = guardado.cuenta; };
+      const guardado = { humano: Motor.humano, jaleos: Motor.jaleos, cuenta: Motor.cuentaEntrada, silencios: Motor.silencios };
+      const restaurar = () => { Motor.humano = guardado.humano; Motor.jaleos = guardado.jaleos; Motor.cuentaEntrada = guardado.cuenta; Motor.silencios = guardado.silencios; };
       let rec = null, acabado = false, quitar = [];
       const limpiar = () => { quitar.forEach(fn => fn()); quitar = []; if (Motor.estado().sonando) Motor.stop(); restaurar(); };
       cancelar = () => { acabado = true; if (rec) rec.cancelar(); rec = null; limpiar(); cancelar = null; };
@@ -278,7 +278,7 @@
       let finT = null;
       Motor.on('compas', (n, t) => { if (!acabado && rec && n === compases && finT == null) finT = t; });
 
-      Motor.humano = 0; Motor.jaleos = false; Motor.cuentaEntrada = 1;
+      Motor.humano = 0; Motor.jaleos = false; Motor.cuentaEntrada = 1; Motor.silencios = 0;
       await Motor.start();
       // esperar a que suene el último compás y un poco más
       await new Promise(ok => {
