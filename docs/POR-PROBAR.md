@@ -20,5 +20,9 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Copias grandes (cientos de MB, con muchas canciones y grabaciones).
 - [ ] Escanear el código QR con la cámara de otro móvil.
 
+## Atajos del icono (`v1/base/atajos.js` y el manifest de cada app, 21-12-2026)
+- [ ] Android: dejar pulsado el icono de cada app instalada y abrir cada atajo. En apps ya instaladas pueden tardar unos días en salir (Chrome actualiza el manifest cuando quiere).
+- [ ] Ordenador (Chrome o Edge): botón derecho en el icono.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
