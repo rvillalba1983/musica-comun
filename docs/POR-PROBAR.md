@@ -64,6 +64,13 @@ Un dedo cuatro acordes, cejilla de un dedo, dos notas que valen por un acorde, e
 - [ ] Los retos con micrófono y guitarra de verdad, sobre todo «Encontrar la casa», donde la canción de la app suena a la vez y puede colarse por el micro (con auriculares no debería).
 - [ ] En un móvil: que el mástil se deslice solo hasta los puntos marcados.
 
+## Aprende: lecciones nuevas, tandas 2 y 3 (21-dic)
+Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la canción, tres notas, y las cinco por estilos (flamenco, blues, son, jazz y bossa, canción de autor).
+- [ ] Escucharlas con el oído: si cada frase suena de verdad a su estilo, sobre todo el son (pulso y adelantos), el blues y la bajada flamenca. Solo se comprobaron las notas.
+- [ ] «La forma de Mi»: si lo que la app llama «roza» o «brilla» coincide con lo que se oye.
+- [ ] Los retos con micrófono y guitarra de verdad.
+- [ ] En un móvil: que las casillas del son se enciendan a la vez que suenan, también con auriculares Bluetooth (retrasan el sonido).
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
