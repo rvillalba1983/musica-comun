@@ -123,9 +123,11 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // Claves = MusicaApp.web de cada app (js/config.js), que es lo que guarda metricas.js.
+  // Los metrónomos usan el nombre corto de la columna web de Supabase, no el del repo.
   const APPS = {
-    'metronomo-flamenco': 'Metrónomo flamenco', 'metronomo-latino': 'Metrónomo latino',
-    'metronomo-cancion-autor': 'Metrónomo de canción de autor', 'metronomo-estilos': 'Metrónomo de estilos',
+    flamenco: 'Metrónomo flamenco', latino: 'Metrónomo latino',
+    autor: 'Metrónomo de canción de autor', estilos: 'Metrónomo de estilos',
     afina: 'Afina', practica: 'Practica', directo: 'Directo', aprende: 'Aprende'
   };
   const nombreApp = a => APPS[a] || a;
