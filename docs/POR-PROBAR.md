@@ -71,6 +71,10 @@ Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la ca
 - [ ] Los retos con micrófono y guitarra de verdad.
 - [ ] En un móvil: que las casillas del son se enciendan a la vez que suenan, también con auriculares Bluetooth (retrasan el sonido).
 
+## Rutinas preparadas (`v1/base/rutina.js`, 22-12-2026)
+- [ ] Hacer una entera en el móvil, pasando de una app a otra con «Siguiente paso» (también con las apps instaladas y en iPhone).
+- [ ] Si los minutos y las velocidades de cada paso son los que pondría un músico: los eligió Claude.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
