@@ -52,5 +52,10 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] La batería que dice es la del móvil (en iPhone no sale: el navegador no la da).
 - [ ] Con un pedal real, al pisarlo dice qué hace.
 
+## Directo: afinador y reloj del concierto (21-dic)
+- [ ] Afinar una guitarra de verdad con el micro del móvil, también con ruido alrededor, y comparar con Afina.
+- [ ] En iPhone, que pida el micro dentro del modo escenario y que después siga sonando el clic.
+- [ ] En un ensayo: el reloj cuenta hacia atrás y la hora a la que dice que acabas se parece a la real.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
