@@ -152,22 +152,27 @@
     const M = window.FlamencoMotor, S = window.FlamencoSonidos, ctx = M.ctx;
     if (!ctx || item.t < ctx.currentTime) return;
     const m = marcajeDe(item);
-    if (!m || item.paso % m.subdivision !== 0) return;
+    if (!m) return;
+    ultima = decirEn(ctx, (S.destino && S.destino()) || ctx.destination, item, m, intervalo(item, m), ultima) || ultima;
+  }
+  // Programa el número de un pulso en cualquier AudioContext (también fuera de línea: exportar.js).
+  // previa: lo que devolvió la llamada anterior (se corta al llegar esta). null si este paso no lleva voz.
+  function decirEn(ctx, destino, item, m, dt, previa) {
+    if (!cargado || item.paso % m.subdivision !== 0) return null;
     const num = m.etiquetas ? m.etiquetas[item.pulso] : item.pulso + 1;
-    const dt = intervalo(item, m);
     // Si el número no cabe en su pulso se usa la versión rápida (misma voz y mismo tono, sin pitufos)
     const acento = (m.acentos || []).includes(num);
     let v = cargado.n[String(num)];
     const rapida = cargado.r[String(num)];
     if (v && rapida && v.b.duration - v.o > dt * 0.9) v = rapida;
-    if (!v) return;
+    if (!v) return null;
     const rate = 1;
     const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = v.b; src.playbackRate.value = rate;
     // La salida general refuerza ~10 dB y redondea los picos: con 0,6 el acento no llega a aplastarse
     const vol = (acento ? 0.6 : 0.17) * (item.entrada ? 0.8 : 1);   // el resto, bajito
     g.gain.value = vol;
-    src.connect(g).connect((S.destino && S.destino()) || ctx.destination);
+    src.connect(g).connect(destino);
     // Las consonantes largas de delante («s» de seis, siete) se recortan a 60 ms como mucho:
     // así la voz no se adelanta a la luz y la vocal sigue cayendo justo en el golpe
     const recorte = Math.max(0, v.o - 0.06);
@@ -175,17 +180,20 @@
     const salto = Math.max(0, ctx.currentTime - inicio);
     src.start(inicio + salto, recorte + salto * rate);
     if (recorte || salto) { g.gain.setValueAtTime(0, inicio + salto); g.gain.linearRampToValueAtTime(vol, inicio + salto + 0.006); }
-    if (ultima && ultima.fin > item.t - 0.01) {
+    if (previa && previa.fin > item.t - 0.01) {
       // la anterior se apaga justo antes de que empiece la vocal de esta
-      ultima.g.gain.setTargetAtTime(0, Math.max(ctx.currentTime, inicio - 0.02), 0.008);
-      ultima.src.stop(item.t + 0.05);
+      previa.g.gain.setTargetAtTime(0, Math.max(ctx.currentTime, inicio - 0.02), 0.008);
+      previa.src.stop(item.t + 0.05);
     }
-    ultima = { src, g, fin: inicio + (v.b.duration - recorte) / rate };
+    return { src, g, fin: inicio + (v.b.duration - recorte) / rate };
   }
 
   const API = {
     get activo() { return pref.activo; },
     _voces() { return cargado; },   // para pruebas
+    _decirEn: decirEn,
+    // Espera a que estén las voces del idioma (exportar.js): true si se puede contar
+    async _lista() { cargar(); if (cache[idiomaVoz()]) await cache[idiomaVoz()]; return !!cargado; },
     idioma: idiomaVoz,
     poner(on) {
       pref.activo = !!on; guardar(); cargar();
