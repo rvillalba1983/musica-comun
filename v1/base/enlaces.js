@@ -239,7 +239,7 @@
     const fondoP = document.createElement('div');
     fondoP.className = 'enlaces-qr'; fondoP.setAttribute('translate', 'no');
     fondoP.setAttribute('role', 'dialog'); fondoP.setAttribute('aria-modal', 'true');
-    fondoP.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+    fondoP.style.cssText = 'position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
     const caja = document.createElement('div');
     caja.style.cssText = 'background:#222;color:#fff;border-radius:14px;padding:18px;max-width:92vw;text-align:center;font:16px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px';
     const h = document.createElement('strong'); h.textContent = titulo || tr('Código QR');

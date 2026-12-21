@@ -5,6 +5,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Corregido
+- El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
+
 ### Añadido
 - `v1/utilidades/nylon.js` + `v1/utilidades/nylon/`: guitarra española con muestras de cuerdas de nailon (FluidR3_GM, CC BY 3.0). `Acordes.tocar` la usa si la app carga `nylon.js` (Directo).
 - Licencia 0BSD y documentación del Open Source Starter Kit.
