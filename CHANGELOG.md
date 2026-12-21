@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- `v1/utilidades/montar.js`: con `MusicaApp.grupos` la página y el índice se parten en grupos con título. Lo usa Aprende.
 - `v1/utilidades/afinar.js` + `afinar-i18n/`: afinador pequeño para meter dentro de otra pantalla. Lo usa Directo en el escenario.
 - `v1/base/comprobar.js`: mira si lo que usa una app está guardado para funcionar sin conexión (y guarda lo que falte), si la pantalla puede quedarse encendida y la batería. Lo usa Directo en «¿Todo listo?». `Nylon.archivos` da las direcciones de sus muestras.
 - `v1/base/hoja.js`: hojas para imprimir o guardar en PDF, con vista previa, copiar el texto y descargar en CSV. Lo usa Directo.

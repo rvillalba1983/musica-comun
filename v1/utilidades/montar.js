@@ -2,7 +2,8 @@
  * montar.js — Nivel 2 «utilidades». Monta la página con las utilidades que pide la web
  * (MusicaApp.herramientas, en su orden): un índice (#indice) y una sección por utilidad en #utilidades
  * (sin pestañas: todo en una página). Cada utilidad se apunta con Musica.registrar({id, titulo, icono,
- * resumen, crear(contenedor)}). Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
+ * resumen, crear(contenedor)}). Con MusicaApp.grupos [{nombre, desde: id}] la lista se parte en grupos con título
+ * (en la página y en el índice). Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
  */
 (function () {
   'use strict';
@@ -14,6 +15,11 @@
     const ids = (P.herramientas || Object.keys(M.herramientas)).filter(id => M.herramientas[id]);
     ids.forEach((id, i) => {
       const h = M.herramientas[id];
+      const gr = (P.grupos || []).find(g => g.desde === id);
+      if (gr) {
+        zona.insertAdjacentHTML('beforeend', `<h2 class="grupo">${gr.nombre}</h2>`);
+        indice.insertAdjacentHTML('beforeend', `<span class="ind-grupo">${gr.nombre}</span>`);
+      }
       const sec = document.createElement('section');
       sec.className = 'bloque herramienta';
       sec.id = 'h-' + id;
