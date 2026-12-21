@@ -42,5 +42,9 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Que en un concierto real se marquen bien las tocadas (con cuenta o clic, o más de 40 segundos en pantalla).
 - [ ] Volumen de «dar el tono» con altavoz del móvil y con auriculares.
 
+## Directo: ficha del bolo y avisos sobre el orden (21-12-2026)
+- [ ] «Ver en el mapa» en un móvil: que abra la app de mapas.
+- [ ] Si los límites de los avisos ayudan o molestan con listas de verdad (lenta = 80 BPM o menos; 3 tonos iguales; 4 cambios de cejilla; 2 de afinación).
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
