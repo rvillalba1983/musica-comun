@@ -15,6 +15,8 @@
  * 5. Rutinas: el enlace «Rutinas» pone #rutinas y carga rutina.js; también se carga si llega ?rutina= o hay
  *    una rutina en curso en esta pestaña (pasos de práctica entre apps; ver ese archivo).
  *    Además (20-dic) un botón «Rutinas» con icono ARRIBA, junto al selector de idioma, en todas las apps.
+ * 7. Diario de práctica: carga diario.js al terminar de cargar la app; «Mi práctica» (#mi-practica) está en el pie y
+ *    ARRIBA, un botón redondo con un calendario al lado de «Rutinas».
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
@@ -92,6 +94,19 @@
     ca: 'Rutines', eu: 'Errutinak', gl: 'Rutinas', sv: 'Övningsrutiner', fi: 'Harjoitusrutiinit', da: 'Øverutiner',
     no: 'Øverutiner', el: 'Ρουτίνες εξάσκησης', cs: 'Cvičební plány', hu: 'Gyakorlási rutinok', ro: 'Rutine de exersare',
     he: 'שגרות תרגול'
+  };
+  // «Mi práctica» (diario.js: diario de práctica automático) en los 62 idiomas
+  const DIARIO = {
+    es: 'Mi práctica', en: 'My practice', zh: '我的练习', 'zh-TW': '我的練習', hi: 'मेरा अभ्यास', ar: 'تمريني', fr: 'Ma pratique',
+    bn: 'আমার অনুশীলন', pt: 'Minha prática', ru: 'Мои занятия', ur: 'میری مشق', id: 'Latihanku', de: 'Meine Übung', ja: 'わたしの練習',
+    mr: 'माझा सराव', te: 'నా సాధన', tr: 'Çalışmalarım', ta: 'என் பயிற்சி', vi: 'Luyện tập của tôi', ko: '내 연습',
+    tl: 'Ang ensayo ko', fa: 'تمرین من', ha: 'Atisayena', sw: 'Mazoezi yangu', jv: 'Latihanku', it: 'La mia pratica',
+    pa: 'ਮੇਰਾ ਅਭਿਆਸ', gu: 'મારો અભ્યાસ', th: 'การฝึกของฉัน', kn: 'ನನ್ನ ಅಭ್ಯಾಸ', bho: 'हमार अभ्यास', am: 'ልምምዴ', yo: 'Ìdánrawò mi',
+    ms: 'Latihan saya', ps: 'زما تمرین', my: 'ကျွန်ုပ်၏ လေ့ကျင့်မှု', or: 'ମୋ ଅଭ୍ୟାସ', pl: 'Moje ćwiczenia', ml: 'എന്റെ പരിശീലനം',
+    mai: 'हमर अभ्यास', uz: 'Mening mashqim', sd: 'منهنجي مشق', uk: 'Мої заняття', su: 'Latihan kuring', ig: 'Mmega m',
+    ne: 'मेरो अभ्यास', az: 'Məşqim', zu: 'Ukuzilolonga kwami', ceb: 'Akong pagbansay', nl: 'Mijn oefening', ca: 'La meva pràctica',
+    eu: 'Nire praktika', gl: 'A miña práctica', sv: 'Min övning', fi: 'Harjoitteluni', da: 'Min øvning', no: 'Min øving',
+    el: 'Η εξάσκησή μου', cs: 'Moje cvičení', hu: 'A gyakorlásom', ro: 'Exersarea mea', he: 'התרגול שלי'
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -295,9 +310,10 @@
     c.className = 'sello-creditos';
     // y la página legal común (legal.html, en español o inglés según el idioma)
     const txt = PIE[lang] || PIE.es;
-    c.innerHTML = '<a href="#rutinas"></a> · <a href="#creditos"></a> · <a></a>';
-    c.firstChild.textContent = RUTINAS[lang] || RUTINAS.es;
-    c.children[1].textContent = txt[0];
+    c.innerHTML = '<a href="#mi-practica"></a> · <a href="#rutinas"></a> · <a href="#creditos"></a> · <a></a>';
+    c.firstChild.textContent = DIARIO[lang] || DIARIO.es;
+    c.children[1].textContent = RUTINAS[lang] || RUTINAS.es;
+    c.children[2].textContent = txt[0];
     c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
     c.lastChild.textContent = txt[1];
     caja.appendChild(c);
@@ -352,6 +368,7 @@
   //     (en los metrónomos la pastilla es .idioma; en las utilidades, .idioma-ico). Va al lado del idioma que
   //     mira hacia dentro de la pantalla y se recoloca al cambiar el tamaño. Sin .idioma: arriba a la derecha.
   const ICONO_RUTINAS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="18" rx="2.5"/><path d="M9 2.5h6v3H9z"/><path d="M7.5 11l1.6 1.6 2.6-2.8M14 11.2h3M7.5 16.5l1.6 1.6 2.6-2.8M14 16.7h3"/></svg>';
+  const ICONO_DIARIO = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-4.5"/></svg>';
   function botonArriba() {
     if (document.querySelector('.rutinas-arriba')) return;
     const b = document.createElement('a');
@@ -366,11 +383,22 @@
       // ya en #rutinas (panel cerrado a mano): volver a abrirlo
       if (location.hash === '#rutinas') { ev.preventDefault(); if (window.Rutina) window.Rutina.abrir(); else rutina(); }
     });
+    // «Mi práctica»: solo el icono, para que quepan los dos en un móvil estrecho
+    const m = document.createElement('a');
+    m.className = 'rutinas-arriba practica-arriba';
+    m.href = '#mi-practica';
+    m.innerHTML = ICONO_DIARIO;
+    m.title = DIARIO[lang] || DIARIO.es;
+    m.setAttribute('aria-label', m.title);
+    m.addEventListener('click', ev => {
+      if (location.hash === '#mi-practica') { ev.preventDefault(); if (window.Diario) window.Diario.abrir(); else diario(); }
+    });
     const est = document.createElement('style');
     est.textContent = '.rutinas-arriba{position:absolute;z-index:50;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;' +
       'text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1;max-width:calc(100vw - 24px)}' +
       '.rutinas-arriba span{overflow:hidden;text-overflow:ellipsis}' +
       '.rutinas-arriba svg{flex:none}' +
+      '.practica-arriba{justify-content:center}' +
       '.rutinas-arriba:hover{filter:brightness(1.15)}' +
       '.rutinas-arriba:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
       '@media print{.rutinas-arriba{display:none}}';
@@ -380,9 +408,13 @@
       Object.assign(b.style, { position: 'fixed', top: '10px', right: '12px', padding: '6px 12px', borderRadius: '999px',
         border: '1px solid currentColor', background: 'rgba(0,0,0,.35)', color: '#fff', font: '600 .8rem system-ui,sans-serif' });
       document.body.appendChild(b);
+      m.style.cssText = b.style.cssText;
+      m.style.padding = '6px 9px'; m.style.right = (b.offsetWidth + 20) + 'px';
+      document.body.appendChild(m);
       return;
     }
     idioma.parentNode.insertBefore(b, idioma.nextSibling);
+    b.parentNode.insertBefore(m, b.nextSibling);
     // aspecto: copia la pastilla del idioma
     const ico = idioma.querySelector('.idioma-ico');
     const ci = getComputedStyle(idioma);
@@ -397,6 +429,9 @@
     // el icono, del color de acento de la app (el de la línea pequeña sobre el título) para que se vea
     const kicker = document.querySelector('.hero-texto .kicker');
     if (kicker) b.firstChild.style.color = getComputedStyle(kicker).color;
+    m.style.cssText = b.style.cssText;
+    m.style.padding = '0';
+    m.firstChild.style.color = b.firstChild.style.color;
     const texto = document.querySelector('.hero-texto');
     function colocar() {
       const st = getComputedStyle(idioma);
@@ -405,18 +440,24 @@
       b.style.top = idioma.offsetTop + 'px';
       const ancho = document.documentElement.clientWidth;
       const izq = idioma.offsetLeft, der = izq + idioma.offsetWidth;
+      const lado = Math.max(36, idioma.offsetHeight), hueco = lado + 8;   // el botón redondo de «Mi práctica»
+      m.style.position = b.style.position; m.style.top = b.style.top; m.style.height = b.style.height; m.style.width = lado + 'px';
       // el idioma pegado a la izquierda → botón a su derecha; pegado a la derecha → a su izquierda
       if (izq + idioma.offsetWidth / 2 < ancho / 2) {
         b.style.left = (der + 8) + 'px'; b.style.right = 'auto';
-        b.style.maxWidth = Math.max(90, ancho - der - 20) + 'px';
+        b.style.maxWidth = Math.max(90, ancho - der - 20 - hueco) + 'px';
+        m.style.left = (der + 8 + b.offsetWidth + 8) + 'px'; m.style.right = 'auto';
       } else {
         b.style.right = (ancho - izq + 8) + 'px'; b.style.left = 'auto';
-        b.style.maxWidth = Math.max(90, izq - 20) + 'px';
+        b.style.maxWidth = Math.max(90, izq - 20 - hueco) + 'px';
+        m.style.right = (ancho - izq + 8 + b.offsetWidth + 8) + 'px'; m.style.left = 'auto';
       }
       // si la pastilla pisa el principio de la cabecera (metrónomos en ordenador), baja un poco el texto
       if (texto && texto.firstElementChild) {
         texto.style.paddingTop = '';
-        const br = b.getBoundingClientRect(), kr = texto.firstElementChild.getBoundingClientRect();
+        const r1 = b.getBoundingClientRect(), r2 = m.getBoundingClientRect();
+        const br = { left: Math.min(r1.left, r2.left), right: Math.max(r1.right, r2.right), top: r1.top, bottom: r1.bottom };
+        const kr = texto.firstElementChild.getBoundingClientRect();
         if (br.right > kr.left && br.left < kr.right && br.bottom + 8 > kr.top && br.top < kr.bottom) {
           texto.style.paddingTop = (parseFloat(getComputedStyle(texto).paddingTop) + br.bottom + 8 - kr.top) + 'px';
         }
@@ -444,6 +485,20 @@
     if (document.readyState === 'complete') enlaceCorto();
     else addEventListener('load', enlaceCorto, { once: true });
   }
+
+  // 7. Diario de práctica (diario.js): apunta en este aparato cuánto se practica. Si falta el archivo, nada falla.
+  let diarioPedido = false;
+  function diario() {
+    if (!DIR || window.Diario || diarioPedido) return;
+    diarioPedido = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'diario.js';
+    s.onerror = () => { diarioPedido = false; };
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') diario();
+  else addEventListener('load', diario, { once: true });
 
   // 4. Métricas de uso anónimas (metricas.js): se cargan cuando la app ya ha arrancado. Si falta el
   //    archivo o el SQL en Supabase, no pasa nada.
