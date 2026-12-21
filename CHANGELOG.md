@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Descargar audio» en los cuatro metrónomos (`v1/metronomo/exportar.js`): crea en segundos un archivo con lo que suena ahora (1-10 min) o con la secuencia entera, y lo deja en «Mis grabaciones».
 - `v1/utilidades/nylon.js` + `v1/utilidades/nylon/`: guitarra española con muestras de cuerdas de nailon (FluidR3_GM, CC BY 3.0). `Acordes.tocar` la usa si la app carga `nylon.js` (Directo).
 - Licencia 0BSD y documentación del Open Source Starter Kit.
 - `v1/utilidades/acordes.js`: leer, transportar y hacer sonar acordes (antes solo en Directo; ahora lo usan Directo y Aprende).

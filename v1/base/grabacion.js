@@ -11,6 +11,7 @@
  * window.Grabacion:
  *   microfono()                        -> MediaStream sin filtros (eco, ruido y ganancia apagados)
  *   grabar({ctx, fuente, flujo, maxSeg, alLimite})   maxSeg: 600 (MAX_SEG, 10 minutos) si no se dice
+ *   dialogo(clase, html)               ventana con el estilo del panel (la usa exportar.js)
  *   aviso(texto)                       aviso corto abajo de la pantalla
  *                                      -> grabador {segundos(), parar() -> Promise<toma>, cancelar()}
  *        fuente: AudioNode con lo que suena (se le engancha, no se corta nada); flujo: MediaStream
@@ -818,5 +819,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, retrasoPrevisto, alinear, grabarEncima, lista, ventanaGrabando, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
+                       biblioteca, ajustes, retrasoPrevisto, alinear, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();
