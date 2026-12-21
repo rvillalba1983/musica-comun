@@ -33,5 +33,9 @@ Al añadir una función, apuntar aquí lo que no se haya podido probar; al proba
 - [ ] Pedal Bluetooth pasando por pausas y bises (se simuló con teclas).
 - [ ] Un concierto o ensayo entero con saltos y descanso, con la pantalla encendida todo el rato.
 
+## Hojas en papel o PDF (`v1/base/hoja.js`, 21-12-2026)
+- [ ] Imprimir desde Android y desde iPhone (también con la app instalada) y guardar como PDF desde ahí.
+- [ ] Una impresora de verdad, en A4 y en tamaño carta.
+
 ## Traducciones
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
