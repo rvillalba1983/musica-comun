@@ -313,6 +313,9 @@
       const ad = G2.filter(x => x.err < -A_TIEMPO).length, re = G2.filter(x => x.err > A_TIEMPO).length;
       const media = G2.reduce((s, x) => s + x.err, 0) / G2.length;
       const ms = v => Math.round(Math.abs(v) * 1000);
+      // para el diario de práctica (diario.js)
+      const est = Motor.estado();
+      window.dispatchEvent(new CustomEvent('musica:revisado', { detail: { palo: est.palo, marcaje: est.marcaje, bpm: est.bpm, golpes: G2.length, aTiempo: ok / G2.length } }));
       let veredicto = Math.abs(media) <= 0.012 ? tr('De media vas a tiempo.')
         : media < 0 ? tr('De media vas ' + ms(media) + ' ms adelantado.') : tr('De media vas ' + ms(media) + ' ms retrasado.');
       // irregular: mucha diferencia entre unos golpes y otros, aunque la media salga bien
