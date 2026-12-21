@@ -52,6 +52,7 @@
     if (window.Practica && Practica.estado) return Practica.estado.sonando ? (Practica.cancion && Practica.cancion.nombre) || '' : null;
     if (APP === 'directo') {
       if (document.hidden || !document.documentElement.classList.contains('en-escena')) return null;
+      if (document.querySelector('.escena.en-pausa')) return null;
       const t = document.querySelector('.escena .e-titulo');
       return (t && t.textContent) || '';
     }
