@@ -223,7 +223,7 @@ Se probó en Chromium con cámara y micrófono simulados, en los cuatro metróno
 - [ ] En Android y iPhone de verdad: que la imagen y el sonido cuadren (dar una palmada mirando a la cámara), con altavoz, con auriculares y por Bluetooth.
 - [ ] Tomas de 5 a 10 minutos: calor, batería, espacio y que se pueda hacer el vídeo al acabar.
 - [ ] Compartir el MP4 por WhatsApp e Instagram.
-- [ ] Con el metrónomo «En fila» dentro: cuánto tarda en montarse una toma de varios minutos en un móvil, y si tapa las manos.
+- [ ] Con el metrónomo «En círculo» dentro: cuánto tarda en montarse una toma de varios minutos en un móvil, y si tapa las manos.
 - [ ] Con el móvil tumbado, y girándolo a mitad de la toma.
 
 ## Índices sin deslizar de lado (22-12-2026)

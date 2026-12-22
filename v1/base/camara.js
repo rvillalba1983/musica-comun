@@ -34,7 +34,7 @@
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cam-op[aria-pressed=true]{background:#fff;color:#000}
 .cam.vuelta video{transform:scaleX(-1)}
-.cam-arriba{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.cam-arriba{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:flex-end;align-items:center;gap:10px;direction:ltr;pointer-events:none}
 .cam-arriba>*{pointer-events:auto}
 .cam-reloj{padding:8px 16px;border-radius:999px;background:#c62020;font-weight:700;font-variant-numeric:tabular-nums}
 .cam button{font:inherit;font-weight:700;color:#fff;cursor:pointer;touch-action:manipulation}
