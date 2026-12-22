@@ -534,7 +534,7 @@
     s.onload = ok; s.onerror = () => mal(new Error(src)); document.head.appendChild(s);
   });
   const cargarVideo = async () => { if (!window.PanelKit) await guion('panel.js'); if (!window.Video) await guion('video.js'); return window.Video; };
-  // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En fila»), o nada
+  // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En círculo»), o nada
   async function hacerVideo(blob, tramos, pcm, sr, nombre, compas, alCerrar) {
     const V = await cargarVideo();
     if (compas && !window.CompasVideo) await guion('compas-video.js');
