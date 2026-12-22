@@ -6,6 +6,7 @@
  * el panel para cuadrar y compartir (WhatsApp, Drive…) o guardar; la toma queda en «Mis grabaciones»,
  * que comparten todas las apps (se puede abrir en Afina y cantar encima).
  * Carga también exportar.js («Descargar audio»: el ritmo en un archivo sin tocarlo en directo).
+ * y silencios.js («Silencios al azar»).
  * Los botones se ponen detrás de #contarVoz (o al final de .opciones-visual).
  */
 (function () {
@@ -114,9 +115,11 @@
       });
       d.showModal ? d.showModal() : d.setAttribute('open', '');
     };
-    const ex = document.createElement('script');
-    ex.charset = 'utf-8'; ex.src = BASE + 'exportar.js';
-    document.head.appendChild(ex);
+    ['exportar.js', 'silencios.js'].forEach(f => {
+      const ex = document.createElement('script');
+      ex.charset = 'utf-8'; ex.src = BASE + f;
+      document.head.appendChild(ex);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();

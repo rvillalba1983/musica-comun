@@ -9,6 +9,9 @@
      salida  GainNode por el que pasa todo lo que suena, antes de los altavoces (para grabar)
      preparar()  crea y reanuda el audio sin empezar (dentro de un toque)
      jaleos  true/false, humano  0..1 (variación de tiempo y fuerza)
+     silencios  0..1: probabilidad de que un compás suene en silencio (silencios.js). Nunca los dos primeros; tras un
+                silencio suena al menos otro tanto. En ellos no suena ni se ilumina nada ('paso' no llega y sí 'callado')
+                y los de 'programado' llevan callado:true
      avisar(texto)  voz de aviso inmediata (si avisos es true)
      cuentaEntrada  0 | 'mitad' | 1: antes del primer compás suena MusicaApp.cuenta (nudillos, clave…) en los últimos pulsos
                     (medio compás o uno entero); esos pasos llegan a 'paso' con entrada:true y compas -1
@@ -23,7 +26,7 @@
   const adelanto = () => (document.hidden ? ADELANTO_FONDO : ADELANTO);
   const TICK_MS = 25;
 
-  const oyentes = { compas: [], paso: [], stop: [], programado: [], start: [] };
+  const oyentes = { compas: [], paso: [], stop: [], programado: [], start: [], callado: [] };
   const emitir = (ev, ...a) => oyentes[ev].forEach(fn => { try { fn(...a); } catch (e) { console.error(e); } });
 
   let ctx = null, reloj = null;
@@ -33,6 +36,7 @@
   const actual = { palo: (App.inicio && App.inicio.palo) || 'tangos', marcaje: null, bpm: 100 };
   let pendiente = null;
   const cola = [];
+  let callado = false, resto = 0, largo = 0;   // silencios al azar: si este compás calla y cuántos más quedan así
   let jaleoTx = null;   // texto del jaleo programado en este paso (la parte visual lo muestra al sonar)
   // Jaleos esporádicos y propios de cada palo (lo decide marcajes.js)
   const jalear = window.FlamencoMarcajes && window.FlamencoMarcajes.crearJaleador
@@ -66,6 +70,13 @@
     }
   }
 
+  function sortearSilencio() {
+    if (!Motor.silencios || compas < 2) { callado = false; resto = 0; return; }
+    if (callado) { if (--resto > 0) return; callado = false; resto = largo - 1; return; }   // vuelve, y suena al menos otro tanto
+    if (resto > 0) { resto--; return; }
+    if (Math.random() < Motor.silencios) { callado = true; largo = resto = Motor.silencios > 0.4 && Math.random() < 0.4 ? 2 : 1; }
+  }
+
   function programar() {
     if (!sonando) return;
     const S = window.FlamencoSonidos;
@@ -83,6 +94,7 @@
           Object.assign(actual, pendiente); pendiente = null;
         }
         emitir('compas', compas, siguiente);
+        sortearSilencio();
       }
       const m = marcajeActual();
       if (!m) return;
@@ -91,19 +103,20 @@
       if (entrada) {
         // Cuenta de entrada: un golpe (App.cuenta) en cada pulso, más fuerte en el último antes del 1
         if (!perdido && paso % sub === 0) S.play(App.cuenta || 'nudillo', siguiente, { vel: paso / sub === m.pulsosPorCompas - 1 ? 0.95 : 0.6 });
-      } else if (!perdido) for (const inst in m.pistas) {
+      } else if (!perdido && !callado) for (const inst in m.pistas) {
         const vel = m.pistas[inst][paso] || 0;
         if (vel <= 0) continue;
         const desv = h ? (Math.random() - 0.5) * 0.012 * h : 0;
         const fuerza = h ? vel * (1 - Math.random() * 0.18 * h) : vel;
         S.play(inst, Math.max(ctx.currentTime, siguiente + desv), { vel: fuerza, humano: h });
       }
-      if (Motor.jaleos && jalear && !perdido && !entrada) {
+      if (Motor.jaleos && jalear && !perdido && !entrada && !callado) {
         const tx = jalear(actual.palo, m, paso, compas);
         if (tx) { S.play('jaleo', siguiente, { vel: 0.9, texto: tx, humano: h }); jaleoTx = tx; }
       }
       const item = { t: siguiente, paso, pulso: Math.floor(paso / sub), compas: entrada ? -1 : compas, palo: actual.palo, marcaje: m.id, jaleo: jaleoTx };
       if (entrada) item.entrada = true;
+      else if (callado) item.callado = true;
       if (!perdido) cola.push(item);   // lo que ya pasó no hace falta pintarlo
       jaleoTx = null;
       if (oyentes.programado.length) emitir('programado', item);
@@ -137,7 +150,7 @@
     const ahora = tiempoOido() - (Motor.retrasoLuz || 0);
     let ultimo = null;
     while (cola.length && cola[0].t <= ahora) ultimo = cola.shift();
-    if (ultimo) emitir('paso', ultimo);
+    if (ultimo) emitir(ultimo.callado ? 'callado' : 'paso', ultimo);
     requestAnimationFrame(dibujar);
   }
 
@@ -146,6 +159,7 @@
     jaleos: false,
     humano: 0.4,
     cuentaEntrada: 0,
+    silencios: 0,
     retrasoLuz: 0,
     // Segundos de retraso de salida que el navegador declara (y que la luz ya descuenta)
     latencia() { return ctx ? ctx.currentTime - tiempoOido() : 0; },
@@ -184,7 +198,7 @@
       if (sonando) return;
       await Motor.preparar();
       if (pendiente) { Object.assign(actual, pendiente); pendiente = null; }
-      sonando = true; paso = 0; compas = 0; cola.length = 0;
+      sonando = true; paso = 0; compas = 0; cola.length = 0; callado = false; resto = 0;
       if (jalear) jalear.reiniciar();
       siguiente = ctx.currentTime + 0.08;
       // Cuenta de entrada: se empieza en el pulso que toque para que el último nudillo caiga justo antes del 1
