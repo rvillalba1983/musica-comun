@@ -534,7 +534,8 @@
     s.onload = ok; s.onerror = () => mal(new Error(src)); document.head.appendChild(s);
   });
   const cargarVideo = async () => { if (!window.PanelKit) await guion('panel.js'); if (!window.Video) await guion('video.js'); return window.Video; };
-  // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En círculo»), o nada
+  // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En círculo» o «En fila»), o nada; conCompas es la vista elegida ('' sin él)
+  const conVista = x => (x.conCompas && x.compas ? Object.assign({}, x.compas, { vista: x.conCompas === 'fila' ? 'fila' : 'circulo' }) : null);
   async function hacerVideo(blob, tramos, pcm, sr, nombre, compas, alCerrar) {
     const V = await cargarVideo();
     if (compas && !window.CompasVideo) await guion('compas-video.js');
@@ -632,6 +633,10 @@
   .gr-vivo .gr-queda{margin:0;font-weight:600;color:var(--almagra,var(--rojo,#b33))}
   .gr-aviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;max-width:min(92vw,460px);
     padding:12px 18px;border-radius:12px;background:#1d1813;color:#f4eee3;font:inherit;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s}
+  .gr-vistas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+  .gr-vistas span{flex:1 1 100%}
+  .gr-panel .gr-vistas button{flex:1}
+  .gr-panel .gr-vistas button[aria-pressed=true]{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
   .gr-lista{display:grid;gap:12px}
   .gr-lista ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .gr-lista li{border:1.5px solid var(--linea,var(--raya,#ddd));border-radius:14px;padding:10px 12px;display:grid;gap:8px;background:rgba(255,255,255,.5)}
@@ -724,7 +729,7 @@
       <p class="gr-dur"></p>
       <label><span><b>${tr('Nombre')}</b></span><input type="text" class="gr-nombre" maxlength="80"></label>
       ${op.imagen ? `<button type="button" class="gr-principal gr-video">🎥 ${tr('Ver y compartir el vídeo')}</button>
-      ${op.imagen.compas ? `<label class="gr-sw"><input type="checkbox" class="gr-fila-v"> <span>${tr('El metrónomo en el vídeo')}</span></label>` : ''}` : ''}
+      ${op.imagen.compas ? `<div class="gr-vistas" role="group" aria-label="${tr('El metrónomo en el vídeo')}"><span>${tr('El metrónomo en el vídeo')}</span><button type="button" data-vista="circulo">${tr('En círculo')}</button><button type="button" data-vista="fila">${tr('En fila')}</button></div>` : ''}` : ''}
       <button type="button" class="gr-escuchar" autofocus>▶ ${tr('Escuchar')}</button>
       <div class="gr-ajustes"${doble ? '' : ' hidden'}>
       <label><span><b class="gr-vf"></b><output class="gr-vfo"></output></span>
@@ -774,7 +779,7 @@
     let imagenGuardada = !!op.id, sinSitio = false;
     async function guardarImagen() {
       if (!op.imagen || !id || borrado) return;
-      try { await imagenes.guardar({ id, blob: op.imagen.blob, tramos: tramos(), compas: op.imagen.compas, conCompas: !!op.imagen.conCompas }); if (!imagenGuardada) { imagenGuardada = true; avisarCambio(); } }
+      try { await imagenes.guardar({ id, blob: op.imagen.blob, tramos: tramos(), compas: op.imagen.compas, conCompas: op.imagen.conCompas }); if (!imagenGuardada) { imagenGuardada = true; avisarCambio(); } }
       catch (e) { console.warn('Grabacion: imagen', e); if (!sinSitio) { sinSitio = true; aviso(tr('No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.'), 9000); } }
     }
     async function preparar() {
@@ -820,10 +825,14 @@
     if (op.imagen) $('.gr-video').onclick = async () => {
       const b = $('.gr-video'); b.disabled = true;
       // al cerrar el vídeo se vuelve aquí, por si se quiere cambiar el volumen
-      try { await hacerVideo(op.imagen.blob, tramos(), pcm, toma.sr, nombre.value, op.imagen.conCompas && op.imagen.compas, () => panel(toma, Object.assign({}, op, { id, nombre: nombre.value }))); d.close(); }
+      try { await hacerVideo(op.imagen.blob, tramos(), pcm, toma.sr, nombre.value, conVista(op.imagen), () => panel(toma, Object.assign({}, op, { id, nombre: nombre.value }))); d.close(); }
       catch (e) { console.warn(e); b.disabled = false; }
     };
-    if (op.imagen && op.imagen.compas) { const c = $('.gr-fila-v'); c.checked = !!op.imagen.conCompas; c.onchange = () => { op.imagen.conCompas = c.checked; guardarImagen(); }; }
+    if (op.imagen && op.imagen.compas) {
+      const bs = d.querySelectorAll('[data-vista]'), ver = () => bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === op.imagen.conCompas)));
+      bs.forEach(b => { b.onclick = () => { op.imagen.conCompas = op.imagen.conCompas === b.dataset.vista ? '' : b.dataset.vista; ver(); guardarImagen(); }; });
+      ver();
+    }
     const btnB = $('.gr-borrar');
     btnB.hidden = !(doble || id || op.nueva);
     btnB.onclick = async () => {
@@ -960,7 +969,7 @@
           try {
             const [t, im] = await Promise.all([biblioteca.cargar(m.id), imagenes.cargar(m.id)]), dl = caja.closest('dialog');
             callar();
-            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, im.conCompas && im.compas);
+            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, conVista(im));
             if (dl) dl.close();   // la ventana de la lista taparía la del vídeo
           } catch (e) { error(e); }
           bv.disabled = false;

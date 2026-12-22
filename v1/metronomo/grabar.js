@@ -72,14 +72,18 @@
 
     // ---------- con la cámara ----------
     let vista = null;
-    // El metrónomo «En círculo» dentro del vídeo: se apunta a qué hora suena cada paso y compas-video.js lo dibuja al montarlo
-    const AJ_COMPAS = 'musica-comun:circulo-video';
+    // El metrónomo dentro del vídeo, «En círculo» o «En fila»: se apunta a qué hora suena cada paso y compas-video.js lo dibuja al montarlo
+    const AJ_COMPAS = 'musica-comun:compas-video';
     const dato = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
     let apunte = null, claves = null, luz = null;
+    const nombreInst = i => {
+      const S = window.FlamencoSonidos, c = (S.CATALOGO || []).find(x => x.id === i);
+      return tr(S.nombreDe ? S.nombreDe(i) : (c && c.nombre) || i);
+    };
     function apuntarNuevo() {
       claves = new Map(); luz = null;
-      apunte = { marcajes: [], golpes: [], estilo: {
-        celda: dato('--cal-2') || '#f2e8d5', linea: dato('--linea') || '#d9c6a6', tinta: dato('--tinta') || '#222', suave: '#f6e7c4',
+      apunte = { vista: '', compas: tr('Compás'), marcajes: [], golpes: [], estilo: {
+        fondo: '#fff', letra: dato('--body') || 'sans-serif', celda: dato('--cal-2') || '#f2e8d5', linea: dato('--linea') || '#d9c6a6', tinta: dato('--tinta') || '#222', suave: '#f6e7c4',
         azul: dato('--azul') || '#1d4c8f', almagra: dato('--almagra') || '#a8321f', ocre: dato('--ocre') || '#d49a2a', ocre2: dato('--ocre-2') || '#e9bc5c',
         cal: dato('--cal') || '#faf5ea', borde: dato('--cal-3') || '#e8d9be', polvo: dato('--polvo') || '#77604f', verde: dato('--verde') || '#2e6a4c', teja: dato('--teja') || '#b9643a',
         numeros: dato('--display') || 'sans-serif' } };
@@ -88,8 +92,9 @@
     function deMarcaje(palo) {
       const m = Motor.marcaje(), k = palo + JSON.stringify([m.id, m.pulsosPorCompas, m.subdivision, m.pistas]);
       if (!claves.has(k)) {
-        claves.set(k, apunte.marcajes.push({ pulsos: m.pulsosPorCompas, sub: m.subdivision, acentos: m.acentos || [1],
-          etiquetas: m.etiquetas || null, filas: Object.keys(m.pistas).map(i => [i, Array.from(m.pistas[i], v => +v || 0)]) }) - 1);
+        const M = window.FlamencoMarcajes, info = M && M.info && M.info[palo];
+        claves.set(k, apunte.marcajes.push({ titulo: tr((info && info.nombre) || palo || App.nombre || ''), pulsos: m.pulsosPorCompas, sub: m.subdivision, acentos: m.acentos || [1],
+          etiquetas: m.etiquetas || null, filas: Object.keys(m.pistas).map(i => [nombreInst(i), Array.from(m.pistas[i], v => +v || 0)]) }) - 1);
       }
       return claves.get(k);
     }
@@ -114,10 +119,12 @@
       ocupado = true;   // el botón Grabar espera
       if (window.CompasVideo) apuntarNuevo();
       const capa = apunte && {
-        nombre: tr('En círculo'), titulo: tr('El metrónomo en el vídeo'), puesta: localStorage.getItem(AJ_COMPAS) !== 'no',
-        alCambiar(si) { try { localStorage.setItem(AJ_COMPAS, si ? 'si' : 'no'); } catch (e) {} },
-        pintar(c, w, h) { CompasVideo.pintar(c, w, h, apunte, luz ? luz.m : deMarcaje(Motor.estado().palo), luz && luz.e); }
+        titulo: tr('El metrónomo en el vídeo'), vistas: [{ id: 'circulo', nombre: tr('En círculo') }, { id: 'fila', nombre: tr('En fila') }],
+        vista: 'circulo',
+        alCambiar(x) { try { localStorage.setItem(AJ_COMPAS, x || 'no'); } catch (e) {} },
+        pintar(c, w, h) { apunte.vista = capa.vista; CompasVideo.pintar(c, w, h, apunte, luz ? luz.m : deMarcaje(Motor.estado().palo), luz && luz.e); }
       };
+      if (capa) try { const x = localStorage.getItem(AJ_COMPAS); if (x) capa.vista = x === 'no' ? '' : x; } catch (e) {}
       Camara.ventana({
         maxSeg: MAX, capa,
         async empezar(v) {
@@ -169,7 +176,7 @@
               // las horas, contadas desde el principio de la toma
               const cero = toma.inicio + n / toma.sr, hasta = toma.fuente.length / toma.sr;
               apunte.golpes = apunte.golpes.map(g => [g[0] - cero, ...g.slice(1)]).filter(g => g[0] > -5 && g[0] < hasta);
-              imagen.compas = apunte; imagen.conCompas = capa.puesta;
+              imagen.compas = apunte; imagen.conCompas = capa.vista;
             }
           }
           setTimeout(() => resultado(toma, imagen), 0);   // con la pantalla de la cámara ya cerrada
