@@ -21,7 +21,7 @@ Ninguno de estos archivos lleva claves ni secretos. Nunca se toca `auth.users` (
 | 11 | `metronomo/privacidad.sql` | Solo nombre de pila y «Borrar mis datos» (`metronomo_borrar_mis_datos`) | 14-dic |
 | 12 | `metricas.sql` | Métricas de uso anónimas (`metricas_uso`, `metricas_sumar`, `metricas_resumen`) | 14-dic |
 | 13 | `enlaces-cortos.sql` | Enlaces cortos de todas las apps (`enlaces_cortos`, `enlace_crear`, `enlace_leer`): solo la dirección con datos, nunca audio; se borra al año sin abrirse | **PENDIENTE** (Lito) |
-| 14 | `avisos.sql` + `functions/avisos-practica/` | Avisos para practicar (`avisos_practica`, `avisos_clave`, `avisos_poner`, `avisos_quitar`, `avisos_publica`, `avisos_tomar`), tarea `avisos-practica` cada 5 minutos (pg_cron + pg_net) y la función que los manda. Pasos en [docs/CONFIGURACION.md](../docs/CONFIGURACION.md) | **PENDIENTE** (Lito) |
+| 14 | `avisos.sql` + `functions/avisos-practica/` | Avisos para practicar (`avisos_practica`, `avisos_clave`, `avisos_poner`, `avisos_quitar`, `avisos_publica`, `avisos_tomar`), tarea `avisos-practica` cada 5 minutos (pg_cron + pg_net) y la función que los manda. Pasos en [docs/CONFIGURACION.md](../docs/CONFIGURACION.md) | 22-dic |
 
 Cada archivo se puede repetir sin problema, **pero en este orden**: un archivo viejo suelto deshace lo que cambiaron los siguientes (por ejemplo, volver a ejecutar solo `limites.sql` quitaría los límites por web de `webs.sql`). Si hay que repetir algo, usa `instalar-desde-cero.sql`, que lo hace todo en orden.
 

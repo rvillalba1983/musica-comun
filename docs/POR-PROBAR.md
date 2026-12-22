@@ -90,7 +90,7 @@ Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la ca
 - [ ] Con la pantalla bloqueada, con Bluetooth, con secuencias y contando en voz alta.
 
 ## Recordatorio para practicar (`v1/base/avisos.js`, 22-12-2026)
-- [ ] Activar el servidor en Supabase (pasos en `docs/CONFIGURACION.md`, sección 3): el SQL y la función se probaron en local, con los servicios de Google, Apple y Mozilla simulados. Ningún aviso ha viajado todavía de verdad.
+- [x] Activar el servidor en Supabase (22-12-2026): la función responde y ha creado su clave. Los envíos solo se han probado simulando los servicios de Google, Apple y Mozilla: ningún aviso ha viajado todavía de verdad.
 - [ ] Android: activar el aviso, cerrar la app y que llegue a su hora (puede tardar hasta 5 minutos, y algo más con ahorro de batería).
 - [ ] iPhone: solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Que lo pida, que llegue y que al tocarlo abra la app.
 - [ ] «Google Calendar» y «Otro calendario» en un móvil: que el evento salga con sus días y su hora y que avise. En iPhone con la app instalada, que el archivo .ics se pueda abrir.
