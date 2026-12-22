@@ -209,3 +209,7 @@ Se probó en Chromium con cámaras simuladas: abrir, cambiar de cámara, dar la 
 - [ ] En Android y iPhone de verdad: que se vea bien la mano, el cambio entre la cámara de delante y la de detrás, y que no se caliente ni gaste mucho en 10 minutos.
 - [ ] En iPhone, con el reto escuchando por el micrófono a la vez: que la cámara no corte el micro ni el sonido.
 - [ ] Con el móvil tumbado y con una tableta en el atril: si el tamaño deja ver la lección.
+
+## Índices sin deslizar de lado (22-12-2026)
+Se probó en Chromium a 360 px: las 42 lecciones de Aprende se abren tocando, y los índices de Practica, Afina y Directo y los filtros de los cuatro metrónomos se ven enteros.
+- [ ] En Android y iPhone de verdad: abrir grupos y saltar a las últimas lecciones (la página es muy larga).
