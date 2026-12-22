@@ -1,0 +1,28 @@
+/*
+ * indice-grupos.css — Índice de montar.js en grupos plegables (nivel 2). Cada grupo trae su color en --g.
+ * La web puede poner --ig-fondo, --ig-tinta, --ig-suave y --ig-oscuro (tinta sobre el color del grupo).
+ * Nunca se desliza de lado: en el móvil, un grupo debajo de otro; con sitio, dos columnas.
+ */
+.indice.con-grupos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+@media (min-width: 760px) { .indice.con-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ind-g { border: 1px solid color-mix(in srgb, var(--g) 45%, transparent); border-inline-start: 6px solid var(--g); border-radius: 16px; background: var(--ig-fondo, #222); color: var(--ig-tinta, #fff); overflow: hidden; }
+.ind-g summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 14px 6px 10px; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.ind-g summary::-webkit-details-marker { display: none; }
+.ind-g summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -5px 4px 0; border: solid var(--g); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; }
+.ind-g[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.ind-g summary:focus-visible { outline-offset: -4px; }
+.ind-g[open] summary, .ind-g summary:hover { background: color-mix(in srgb, var(--g) 16%, transparent); }
+.ind-g-ico { flex: none; display: block; width: 52px; height: 52px; }
+.ind-g-ico svg { width: 100%; height: 100%; display: block; }
+.ind-g[open] summary .ind-g-ico { animation: ind-g-baila .5s ease-out; }
+@keyframes ind-g-baila { 30% { transform: rotate(-12deg) scale(1.08); } 65% { transform: rotate(9deg); } }
+.ind-g-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ind-g-n { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--g); color: var(--ig-oscuro, #111); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.ind-g-lista { display: grid; padding: 4px 8px 8px; }
+.ind-g .ind { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1.25; }
+.ind-g .ind + .ind { box-shadow: 0 -1px color-mix(in srgb, var(--ig-suave, #999) 22%, transparent); }
+.ind-g .ind > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ind-g .ind:hover, .ind-g .ind.aqui { background: color-mix(in srgb, var(--g) 22%, transparent); color: inherit; }
+.grupo-color { display: flex; align-items: center; gap: 14px; color: var(--g); }
+.grupo-color .ind-g-ico { width: 64px; height: 64px; }
+@media (prefers-reduced-motion: reduce) { .ind-g[open] summary .ind-g-ico { animation: none; } .ind-g summary::after { transition: none; } }
