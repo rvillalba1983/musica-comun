@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Erritmo gurutzatuak",
+"Cada sonido toca en los huecos que deja el otro.": "Soinu bakoitzak besteak uzten dituen hutsuneetan jotzen du.",
+"Relleno con golpes suaves": "Kolpe leunez betea",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Kolpe leun asko azentuen inguruan; azentuek nabarmen jarraitu behar dute.",
+"Remate y silencio": "Errematea eta isiltasuna",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Indarrez igotzen da, bat-batean mozten da eta hutsune bat uzten du berriro hasi aurretik.",
+"A tres voces": "Hiru ahotsetara",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Hiru soinu, bakoitza bere erritmoarekin, elkarrekin konpasa osatzen dutenak.",
+"Acentos cambiados": "Azentu aldatuak",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Azentuak ohiko lekutik irteten dira eta konpasaren hasieran itzultzen dira.",
+"Tres contra dos": "Hiru biren kontra",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Soinu bat hirunaka doa eta bestea binaka, aldi berean.",
+"Golpes dobles": "Kolpe bikoitzak",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Kolpe nagusi bakoitzak beste leun bat darama atzetik itsatsita, oihartzun bat bezala.",
+"Con redoble final": "Amaierako errepikarekin",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Konpasa normal doa eta hurrengorantz bultzatzen duen errepika batekin amaitzen da.",
+"El primer tiempo en silencio": "Lehen denbora isilik",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Konpasaren lehen denborak ez du jotzen: zuk sentitu behar duzu.",
+"Casi todo a contratiempo": "Ia dena kontratenporan",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Kolpe ia guztiak denboren artean erortzen dira. Markatu pultsua oinarekin.",
+"Conjunto completo": "Talde osoa",
+"Muchos sonidos a la vez, cada uno con su parte.": "Soinu asko batera, bakoitza bere zatiarekin."
+});

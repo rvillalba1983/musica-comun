@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "交錯節奏",
+"Cada sonido toca en los huecos que deja el otro.": "每種聲音都在另一種留下的空隙裡演奏。",
+"Relleno con golpes suaves": "輕擊填充",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "重音周圍有許多輕擊，但重音仍要突出。",
+"Remate y silencio": "強力收尾與靜默",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "力度漸強，戛然而止，留出空隙後再重新開始。",
+"A tres voces": "三個聲部",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "三種聲音各有各的節奏，合在一起構成一小節。",
+"Acentos cambiados": "重音移位",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "重音離開平常的位置，到小節開頭再回來。",
+"Tres contra dos": "三對二",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "一種聲音三個一組，另一種兩個一組，同時進行。",
+"Golpes dobles": "雙擊",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "每個主要擊打後面緊跟一個輕擊，像回聲一樣。",
+"Con redoble final": "結尾滾奏",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "小節照常進行，最後以滾奏推向下一小節。",
+"El primer tiempo en silencio": "第一拍靜音",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "小節的第一拍不發聲：要靠你自己感受。",
+"Casi todo a contratiempo": "幾乎全在反拍",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "幾乎所有擊打都落在拍與拍之間。用腳打出脈動。",
+"Conjunto completo": "完整樂隊",
+"Muchos sonidos a la vez, cada uno con su parte.": "多種聲音同時響起，各有各的部分。"
+});

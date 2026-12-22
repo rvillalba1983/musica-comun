@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ଗୁନ୍ଥା ଲୟ",
+"Cada sonido toca en los huecos que deja el otro.": "ପ୍ରତ୍ୟେକ ଶବ୍ଦ ଅନ୍ୟଟି ଛାଡ଼ିଥିବା ଖାଲି ସ୍ଥାନରେ ବାଜେ।",
+"Relleno con golpes suaves": "ହାଲୁକା ଆଘାତରେ ଭରା",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ଜୋରଦାର ଆଘାତ ଚାରିପାଖରେ ଅନେକ ହାଲୁକା ଆଘାତ, କିନ୍ତୁ ଜୋର ତଥାପି ସ୍ପଷ୍ଟ ରହିବା ଉଚିତ।",
+"Remate y silencio": "ଜୋରଦାର ଶେଷ ଓ ନୀରବତା",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ଜୋରରେ ବଢ଼େ, ହଠାତ୍ ଅଟକେ ଏବଂ ପୁଣି ଆରମ୍ଭ ପୂର୍ବରୁ ଖାଲି ସ୍ଥାନ ଛାଡ଼େ।",
+"A tres voces": "ତିନି ସ୍ୱରରେ",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ତିନୋଟି ଶବ୍ଦ, ପ୍ରତ୍ୟେକର ନିଜ ଲୟ, ଯାହା ମିଶି ତାଳର ଏକ ଚକ୍ର ଗଢ଼େ।",
+"Acentos cambiados": "ବଦଳିଥିବା ଜୋର",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ଜୋର ନିଜ ସାଧାରଣ ସ୍ଥାନରୁ ହଟେ ଏବଂ ଚକ୍ର ଆରମ୍ଭରେ ଫେରିଆସେ।",
+"Tres contra dos": "ଦୁଇ ବିପକ୍ଷରେ ତିନି",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ଗୋଟିଏ ଶବ୍ଦ ତିନି-ତିନି ଏବଂ ଅନ୍ୟଟି ଦୁଇ-ଦୁଇ ଦଳରେ, ଏକାସାଙ୍ଗରେ ଚାଲେ।",
+"Golpes dobles": "ଦ୍ୱୈତ ଆଘାତ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ପ୍ରତ୍ୟେକ ମୁଖ୍ୟ ଆଘାତ ପଛରେ ସଙ୍ଗେ ସଙ୍ଗେ ଏକ ହାଲୁକା ଆଘାତ ଆସେ, ପ୍ରତିଧ୍ୱନି ପରି।",
+"Con redoble final": "ଶେଷରେ ଦ୍ରୁତ ଆଘାତ ସହ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ଚକ୍ର ସାଧାରଣ ଭାବେ ଚାଲେ ଏବଂ ପରବର୍ତ୍ତୀ ଆଡ଼କୁ ଠେଲୁଥିବା ଦ୍ରୁତ ଆଘାତରେ ଶେଷ ହୁଏ।",
+"El primer tiempo en silencio": "ପ୍ରଥମ ମାତ୍ରା ନୀରବ",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ଚକ୍ରର ପ୍ରଥମ ମାତ୍ରା ବାଜେ ନାହିଁ: ତାହା ଆପଣଙ୍କୁ ନିଜେ ଅନୁଭବ କରିବାକୁ ହେବ।",
+"Casi todo a contratiempo": "ପ୍ରାୟ ସବୁ ମାତ୍ରା ମଝିରେ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ପ୍ରାୟ ସବୁ ଆଘାତ ମାତ୍ରା ମଝିରେ ପଡ଼େ। ପାଦରେ ତାଳ ଦିଅନ୍ତୁ।",
+"Conjunto completo": "ପୂରା ଦଳ",
+"Muchos sonidos a la vez, cada uno con su parte.": "ଏକାସାଙ୍ଗରେ ଅନେକ ଶବ୍ଦ, ପ୍ରତ୍ୟେକର ନିଜ ଅଂଶ।"
+});

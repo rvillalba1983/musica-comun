@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Перехресні ритми",
+"Cada sonido toca en los huecos que deja el otro.": "Кожен звук грає в паузах іншого.",
+"Relleno con golpes suaves": "Заповнення м'якими ударами",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Багато м'яких ударів навколо акцентів, які все одно мають вирізнятися.",
+"Remate y silencio": "Яскравий фінал і тиша",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Наростає, різко обривається й лишає паузу перед новим початком.",
+"A tres voces": "На три голоси",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Три звуки, кожен зі своїм ритмом, разом утворюють такт.",
+"Acentos cambiados": "Зміщені акценти",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Акценти сходять зі звичного місця й повертаються на початку такту.",
+"Tres contra dos": "Три проти двох",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Один звук іде групами по три, а інший групами по два, одночасно.",
+"Golpes dobles": "Подвійні удари",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "За кожним головним ударом одразу йде м'який, як луна.",
+"Con redoble final": "З дробом наприкінці",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Такт іде як завжди й закінчується дробом, що штовхає до наступного.",
+"El primer tiempo en silencio": "Перша доля мовчить",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Перша доля такту не звучить: її треба відчути самому.",
+"Casi todo a contratiempo": "Майже все між долями",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Майже всі удари припадають між долями. Відбивай пульс ногою.",
+"Conjunto completo": "Повний склад",
+"Muchos sonidos a la vez, cada uno con su parte.": "Багато звуків одразу, у кожного своя партія."
+});

@@ -12,30 +12,4 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
-- Pitido para cuadrar las grabaciones (`Eco.pitido`, `Eco.buscarPitido`, `Grabacion.pitido`): un chirrido corto antes y después de cada toma mide el retraso del micro, corrige la deriva y se recorta solo. Funciona con el altavoz y también acercando un auricular al micro; se puede apagar. Lo usan los metrónomos, «Grabar encima» y Practica.
-- Partituras y fotos (`v1/utilidades/partituras.js` + `partituras-i18n/`): guarda en el aparato las páginas de un PDF o fotos, ya reducidas y sin márgenes, y las enseña para tocar pasando páginas. Usa PDF.js (`v1/base/lib/pdfjs/`), que solo se carga al abrir un PDF. Entra en la copia de seguridad. Lo usa Directo.
-- «Audición de alumnos» (`v1/base/audicion.js` + `audicion-i18n/`, `#audicion`), para profesores: turnos con alumno, obra, autor, instrumento, duración y qué preparar; a qué hora sale cada uno; programa de mano y guion en papel, PDF o texto; y pantalla para la sala con «Ahora», «Siguiente» y «Que se prepare», que se puede llevar a un proyector en otra ventana. De serie solo se ve el nombre de pila. Se abre desde Directo y desde el cuaderno de alumnos. Solo en el aparato; entra en la copia de seguridad.
-- `PanelKit.abrir` y `Hoja.abrir` aceptan `alCerrar`, y `PanelKit.variables` está disponible para otras pantallas.
-- Rider técnico y plano de escenario (`v1/utilidades/plano.js`, `v1/utilidades/rider.js` + `rider-i18n/`): se colocan los músicos arrastrando dibujos y de ahí salen solos la lista de canales, los monitores y el material. En papel, PDF, imagen o texto. No guarda nada por su cuenta: lo hace la app. Lo usa Directo.
-- «Cuaderno de alumnos» en todas las apps (`v1/base/cuaderno.js` + `cuaderno-i18n/`), para profesores: obras de cada alumno con estado, tempo actual y objetivo, notas de clase y deberes. Los deberes son una rutina que se manda por enlace o QR, sin el nombre del alumno. Solo en el aparato; entra en la copia de seguridad. Está en el pie y en Rutinas. `Rutina.editar`, `pasos`, `compartir` y `qr` se pueden usar desde otras piezas.
-- Tarjeta «Hoy te propongo» (`v1/utilidades/propuesta.js` + `propuesta-i18n/`): una lección al día por sorteo con pesos (nueva, reto sin superar, repaso o sorpresa), con «Otra» y «Ocultar», sin cuenta ni servidor. La usa Aprende.
-- «Reloj MIDI» en los cuatro metrónomos (`v1/metronomo/reloj-midi.js`): una caja de ritmos, un teclado o un pedal de eco conectado sigue el tempo, y empieza y para con el metrónomo. El evento `programado` del motor dice ahora cuánto dura cada paso.
-- `v1/base/midi.js` + `midi-i18n/`: elegir un aparato MIDI y mandarle mensajes. Lo usan los metrónomos y Directo (cambio de sonido en cada canción).
-- Recordatorio para practicar en «Mi práctica» de todas las apps (`v1/base/avisos.js`): días y hora, en el calendario (Google Calendar o archivo .ics) o con una notificación aunque la app esté cerrada (`supabase/avisos.sql`, función `avisos-practica` y `push` en `sw-base.js`). La notificación solo se ofrece cuando el servidor está montado.
-- «Silencios al azar» en los metrónomos (`v1/metronomo/silencios.js`): de vez en cuando el motor calla un compás entero (`Motor.silencios`, evento `callado`) para comprobar si se mantiene el pulso.
-- Utilidad «Tus cuerdas» (`v1/utilidades/cuerdas.js`): octavación con el micrófono y aviso de cambio de cuerdas por instrumento. La usa Afina.
-- «Rutinas preparadas» en el panel de Rutinas de todas las apps (`v1/base/rutina.js`): diez rutinas listas para empezar o guardar y cambiar, con las de la app abierta primero; en los metrónomos usan el estilo elegido.
-- `v1/utilidades/montar.js`: con `MusicaApp.grupos` la página y el índice se parten en grupos con título. Lo usa Aprende.
-- `v1/utilidades/afinar.js` + `afinar-i18n/`: afinador pequeño para meter dentro de otra pantalla. Lo usa Directo en el escenario.
-- `v1/base/comprobar.js`: mira si lo que usa una app está guardado para funcionar sin conexión (y guarda lo que falte), si la pantalla puede quedarse encendida y la batería. Lo usa Directo en «¿Todo listo?». `Nylon.archivos` da las direcciones de sus muestras.
-- `v1/base/hoja.js`: hojas para imprimir o guardar en PDF, con vista previa, copiar el texto y descargar en CSV. Lo usa Directo.
-- «Mi práctica» no cuenta como práctica las pausas del concierto en Directo.
-- Atajos del icono (`v1/base/atajos.js`): recibe los `shortcuts` del manifest de cada app (palo o estilo, próximo concierto, seguir con la lección).
-- «Copia de seguridad» en todas las apps (`v1/base/copia.js`): guarda en un archivo ajustes, sonidos, marcajes, secuencias, rutinas, repertorio, lecciones, diario y, si se quiere, canciones y grabaciones; lo recupera en este u otro aparato sin borrar ni duplicar nada. Con pocos datos, también por código QR.
-- «Mi práctica» en todas las apps (`v1/base/diario.js`): apunta solo, en el aparato, cuánto se practica y qué; racha, objetivo diario, semana, mes y el tempo más rápido con una prueba limpia de «Revisa tu compás». Botón de calendario arriba y enlace al pie.
-- «Descargar audio» en los cuatro metrónomos (`v1/metronomo/exportar.js`): crea en segundos un archivo con lo que suena ahora (1-10 min) o con la secuencia entera, y lo deja en «Mis grabaciones».
-- `v1/utilidades/nylon.js` + `v1/utilidades/nylon/`: guitarra española con muestras de cuerdas de nailon (FluidR3_GM, CC BY 3.0). `Acordes.tocar` la usa si la app carga `nylon.js` (Directo).
-- Licencia 0BSD y documentación del Open Source Starter Kit.
-- `v1/utilidades/acordes.js`: leer, transportar y hacer sonar acordes (antes solo en Directo; ahora lo usan Directo y Aprende).
-- Aprende en la lista de apps del pie (`sello.js`), en Créditos (tipografías, sonidos, YIN) y en la página de métricas.
-- Créditos: guitarra española de Aprende (muestras de nailon FluidR3_GM, CC BY 3.0), en 61 idiomas.
+- Marcajes complejos (`v1/metronomo/complejos.js` + `complejos-i18n/`): once clases (ritmos cruzados, tres contra dos, remate y silencio…) con nombre, descripción y traducciones comunes; cada metrónomo pone los golpes en su `js/marcajes.js` con `MusicaComplejos.poner`.

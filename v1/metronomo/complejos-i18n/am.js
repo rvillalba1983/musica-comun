@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "የተጠላለፉ ምቶች",
+"Cada sonido toca en los huecos que deja el otro.": "እያንዳንዱ ድምፅ ሌላው በተወው ክፍተት ውስጥ ይጫወታል።",
+"Relleno con golpes suaves": "በለስላሳ ምቶች የተሞላ",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "በአጽንዖቶቹ ዙሪያ ብዙ ለስላሳ ምቶች፤ አጽንዖቶቹ ግን ጎልተው መሰማት አለባቸው።",
+"Remate y silencio": "ጠንካራ መዝጊያ እና ዝምታ",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "እየጠነከረ ይሄዳል፣ በድንገት ይቆማል፣ እንደገና ከመጀመሩ በፊት ክፍተት ይተዋል።",
+"A tres voces": "በሦስት ድምፆች",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "እያንዳንዳቸው የራሳቸው ምት ያላቸው ሦስት ድምፆች አብረው አንድ መስፈሪያ ይፈጥራሉ።",
+"Acentos cambiados": "የተዛወሩ አጽንዖቶች",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "አጽንዖቶቹ ከተለመደው ቦታቸው ይወጣሉ፣ በመስፈሪያው መጀመሪያ ይመለሳሉ።",
+"Tres contra dos": "ሦስት ከሁለት ጋር",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "አንድ ድምፅ በሦስት በሦስት፣ ሌላው በሁለት በሁለት በአንድ ጊዜ ይሄዳሉ።",
+"Golpes dobles": "ድርብ ምቶች",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ከእያንዳንዱ ዋና ምት በኋላ ወዲያው እንደ ማስተጋባት ለስላሳ ምት ይከተላል።",
+"Con redoble final": "በመጨረሻ ፈጣን ምቶች ያሉት",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "መስፈሪያው እንደተለመደው ይሄዳል፣ ወደሚቀጥለው በሚገፉ ፈጣን ምቶች ያበቃል።",
+"El primer tiempo en silencio": "የመጀመሪያው ምት ዝም",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "የመስፈሪያው የመጀመሪያ ምት አይሰማም፦ እራስዎ ሊሰማዎት ይገባል።",
+"Casi todo a contratiempo": "ሁሉም ማለት ይቻላል በምቶች መካከል",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ሁሉም ማለት ይቻላል በዋና ምቶቹ መካከል ይወድቃሉ። በእግርዎ ምቱን ይያዙ።",
+"Conjunto completo": "ሙሉ ቡድን",
+"Muchos sonidos a la vez, cada uno con su parte.": "ብዙ ድምፆች በአንድ ጊዜ፣ እያንዳንዱ የራሱ ክፍል አለው።"
+});

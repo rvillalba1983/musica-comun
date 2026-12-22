@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ریتم‌های درهم‌تنیده",
+"Cada sonido toca en los huecos que deja el otro.": "هر صدا در جاهای خالی صدای دیگر می‌نوازد.",
+"Relleno con golpes suaves": "پر شده با ضربه‌های نرم",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ضربه‌های نرم فراوان دور تأکیدها، که باید همچنان برجسته بمانند.",
+"Remate y silencio": "پایان قوی و سکوت",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "اوج می‌گیرد، ناگهان می‌ایستد و پیش از شروع دوباره جای خالی می‌گذارد.",
+"A tres voces": "سه‌صدایی",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "سه صدا، هر کدام با ریتم خود، که با هم میزان را می‌سازند.",
+"Acentos cambiados": "تأکیدهای جابه‌جا شده",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "تأکیدها از جای همیشگی خود بیرون می‌روند و در آغاز میزان برمی‌گردند.",
+"Tres contra dos": "سه در برابر دو",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "یک صدا در گروه‌های سه‌تایی و دیگری در گروه‌های دوتایی، هم‌زمان پیش می‌رود.",
+"Golpes dobles": "ضربه‌های دوتایی",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "درست پشت هر ضربهٔ اصلی یک ضربهٔ نرم می‌آید، مثل پژواک.",
+"Con redoble final": "با ریز پایانی",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "میزان عادی پیش می‌رود و با ریزی تمام می‌شود که به میزان بعدی هل می‌دهد.",
+"El primer tiempo en silencio": "ضرب اول در سکوت",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ضرب اول میزان صدا ندارد: خودت باید حسش کنی.",
+"Casi todo a contratiempo": "تقریباً همه ضدضرب",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "تقریباً همهٔ ضربه‌ها بین ضرب‌ها می‌افتند. نبض را با پا نگه دار.",
+"Conjunto completo": "گروه کامل",
+"Muchos sonidos a la vez, cada uno con su parte.": "صداهای زیاد با هم، هر کدام با بخش خود."
+});

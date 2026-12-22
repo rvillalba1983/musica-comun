@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "गाँसिएका लयहरू",
+"Cada sonido toca en los huecos que deja el otro.": "हरेक आवाज अर्कोले छोडेको खाली ठाउँमा बज्छ।",
+"Relleno con golpes suaves": "हल्का प्रहारले भरिएको",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "जोडदार प्रहारको वरिपरि धेरै हल्का प्रहार, तर जोड अझै छुट्टिनुपर्छ।",
+"Remate y silencio": "जोडदार अन्त्य र मौनता",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "जोडले बढ्छ, अचानक रोकिन्छ र फेरि सुरु हुनुअघि खाली ठाउँ छोड्छ।",
+"A tres voces": "तीन आवाजमा",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "तीन आवाज, हरेकको आफ्नै लय, जसले मिलेर तालको एक चक्र बनाउँछन्।",
+"Acentos cambiados": "सरेका जोडहरू",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "जोड आफ्नो सामान्य ठाउँबाट सर्छ र चक्रको सुरुमा फर्कन्छ।",
+"Tres contra dos": "दुई विरुद्ध तीन",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "एउटा आवाज तीन-तीनको समूहमा र अर्को दुई-दुईको समूहमा सँगै चल्छ।",
+"Golpes dobles": "दोहोरो प्रहार",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "हरेक मुख्य प्रहारको ठीक पछि हल्का प्रहार आउँछ, प्रतिध्वनिजस्तै।",
+"Con redoble final": "अन्त्यमा छिटा प्रहारसहित",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "चक्र सामान्य चल्छ र अर्कोतिर धकेल्ने छिटा प्रहारले सकिन्छ।",
+"El primer tiempo en silencio": "पहिलो मात्रा मौन",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "चक्रको पहिलो मात्रा बज्दैन: तपाईंले आफैं महसुस गर्नुपर्छ।",
+"Casi todo a contratiempo": "लगभग सबै मात्राको बीचमा",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "लगभग सबै प्रहार मात्राहरूको बीचमा पर्छन्। खुट्टाले ताल दिनुहोस्।",
+"Conjunto completo": "पूरा समूह",
+"Muchos sonidos a la vez, cada uno con su parte.": "एकैपटक धेरै आवाज, हरेकको आफ्नै भाग।"
+});

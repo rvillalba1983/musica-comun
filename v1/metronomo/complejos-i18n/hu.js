@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Egymásba fonódó ritmusok",
+"Cada sonido toca en los huecos que deja el otro.": "Mindkét hang a másik által hagyott résekben szól.",
+"Relleno con golpes suaves": "Lágy ütésekkel kitöltve",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Sok lágy ütés a hangsúlyok körül, amelyeknek továbbra is ki kell emelkedniük.",
+"Remate y silencio": "Erős lezárás és csend",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Erősödik, hirtelen megáll, és szünetet hagy, mielőtt újrakezdődik.",
+"A tres voces": "Három szólamban",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Három hang, mindegyik saját ritmussal, amelyek együtt alkotják az ütemet.",
+"Acentos cambiados": "Eltolt hangsúlyok",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "A hangsúlyok elhagyják megszokott helyüket, és az ütem elején térnek vissza.",
+"Tres contra dos": "Három a kettő ellen",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Az egyik hang hármas, a másik kettes csoportokban halad, egyszerre.",
+"Golpes dobles": "Dupla ütések",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Minden fő ütést rögtön egy lágy követ, mint egy visszhang.",
+"Con redoble final": "Pergéssel a végén",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Az ütem a szokásos módon halad, és pergéssel zárul, amely a következőbe lendít.",
+"El primer tiempo en silencio": "Néma első ütés",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Az ütem első ütése nem szól: neked kell érezned.",
+"Casi todo a contratiempo": "Szinte minden ütésen kívül",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Szinte minden ütés a fő ütések közé esik. Üsd a pulzust a lábaddal.",
+"Conjunto completo": "Teljes együttes",
+"Muchos sonidos a la vez, cada uno con su parte.": "Sok hang egyszerre, mindegyik a saját szólamával."
+});

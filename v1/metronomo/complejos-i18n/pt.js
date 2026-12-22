@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritmos cruzados",
+"Cada sonido toca en los huecos que deja el otro.": "Cada som toca nos espaços que o outro deixa.",
+"Relleno con golpes suaves": "Preenchido com toques suaves",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Muitos toques suaves à volta dos acentos, que devem continuar a destacar-se.",
+"Remate y silencio": "Remate e silêncio",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Sobe com força, corta a seco e deixa um espaço antes de recomeçar.",
+"A tres voces": "A três vozes",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Três sons, cada um com o seu ritmo, que juntos formam o compasso.",
+"Acentos cambiados": "Acentos deslocados",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Os acentos saem do lugar habitual e voltam no início do compasso.",
+"Tres contra dos": "Três contra dois",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Um som vai em grupos de três e outro em grupos de dois, ao mesmo tempo.",
+"Golpes dobles": "Toques duplos",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Cada toque principal leva outro suave logo atrás, como um eco.",
+"Con redoble final": "Com rufo final",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "O compasso segue normal e acaba com um rufo que empurra para o seguinte.",
+"El primer tiempo en silencio": "Primeiro tempo em silêncio",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "O primeiro tempo do compasso não soa: tens de o sentir tu.",
+"Casi todo a contratiempo": "Quase tudo em contratempo",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Quase todos os toques caem entre os tempos. Marca a pulsação com o pé.",
+"Conjunto completo": "Conjunto completo",
+"Muchos sonidos a la vez, cada uno con su parte.": "Muitos sons ao mesmo tempo, cada um com a sua parte."
+});

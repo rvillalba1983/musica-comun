@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Rentak bersilang",
+"Cada sonido toca en los huecos que deja el otro.": "Setiap bunyi dimainkan di celah yang ditinggalkan bunyi lain.",
+"Relleno con golpes suaves": "Isian pukulan lembut",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Banyak pukulan lembut di sekitar aksen, tetapi aksen mesti tetap menonjol.",
+"Remate y silencio": "Penutup kuat dan senyap",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Semakin kuat, berhenti mengejut, lalu meninggalkan ruang sebelum bermula semula.",
+"A tres voces": "Tiga suara",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tiga bunyi, masing-masing dengan rentaknya sendiri, yang bersama-sama membentuk bar.",
+"Acentos cambiados": "Aksen beralih",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksen keluar dari tempat biasanya dan kembali pada awal bar.",
+"Tres contra dos": "Tiga lawan dua",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Satu bunyi bergerak dalam kumpulan tiga dan satu lagi dalam kumpulan dua, serentak.",
+"Golpes dobles": "Pukulan berganda",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Setiap pukulan utama terus diikuti pukulan lembut, seperti gema.",
+"Con redoble final": "Dengan gulungan akhir",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Bar berjalan seperti biasa dan berakhir dengan gulungan yang menolak ke bar seterusnya.",
+"El primer tiempo en silencio": "Rentak pertama senyap",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Rentak pertama bar tidak berbunyi: anda perlu merasakannya sendiri.",
+"Casi todo a contratiempo": "Hampir semua di celah rentak",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Hampir semua pukulan jatuh di antara rentak. Kekalkan denyut dengan kaki.",
+"Conjunto completo": "Kumpulan penuh",
+"Muchos sonidos a la vez, cada uno con su parte.": "Banyak bunyi serentak, masing-masing dengan bahagiannya."
+});

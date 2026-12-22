@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Verzahnte Rhythmen",
+"Cada sonido toca en los huecos que deja el otro.": "Jeder Klang spielt in den Lücken des anderen.",
+"Relleno con golpes suaves": "Gefüllt mit leisen Schlägen",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Viele leise Schläge rund um die Akzente, die trotzdem hervortreten sollen.",
+"Remate y silencio": "Schlusssteigerung und Stille",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Es steigert sich, bricht abrupt ab und lässt eine Lücke, bevor es neu beginnt.",
+"A tres voces": "Dreistimmig",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Drei Klänge, jeder mit eigenem Rhythmus, die zusammen den Takt bilden.",
+"Acentos cambiados": "Verschobene Akzente",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Die Akzente verlassen ihren gewohnten Platz und kehren am Taktanfang zurück.",
+"Tres contra dos": "Drei gegen zwei",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Ein Klang läuft in Dreiergruppen und ein anderer in Zweiergruppen, gleichzeitig.",
+"Golpes dobles": "Doppelschläge",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Auf jeden Hauptschlag folgt direkt ein leiser, wie ein Echo.",
+"Con redoble final": "Mit Schlusswirbel",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Der Takt läuft normal und endet mit einem Wirbel, der in den nächsten treibt.",
+"El primer tiempo en silencio": "Stille auf der Eins",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Der erste Schlag des Taktes klingt nicht: Du musst ihn selbst fühlen.",
+"Casi todo a contratiempo": "Fast alles im Offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Fast alle Schläge fallen zwischen die Zählzeiten. Tippe den Puls mit dem Fuß.",
+"Conjunto completo": "Volles Ensemble",
+"Muchos sonidos a la vez, cada uno con su parte.": "Viele Klänge gleichzeitig, jeder mit seiner Stimme."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "गुंफलेल्या लयी",
+"Cada sonido toca en los huecos que deja el otro.": "प्रत्येक आवाज दुसऱ्याने सोडलेल्या मोकळ्या जागेत वाजतो.",
+"Relleno con golpes suaves": "हलक्या आघातांनी भरलेले",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "जोरदार आघातांभोवती अनेक हलके आघात, पण जोर तरीही उठून दिसला पाहिजे.",
+"Remate y silencio": "जोरदार शेवट आणि शांतता",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "जोराने वाढते, अचानक थांबते आणि पुन्हा सुरू होण्यापूर्वी मोकळी जागा सोडते.",
+"A tres voces": "तीन आवाजांत",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "तीन आवाज, प्रत्येकाची स्वतःची लय, जे मिळून तालाचे एक आवर्तन बनवतात.",
+"Acentos cambiados": "बदललेले जोर",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "जोर नेहमीच्या जागेवरून हलतो आणि आवर्तनाच्या सुरुवातीला परत येतो.",
+"Tres contra dos": "दोनाविरुद्ध तीन",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "एक आवाज तीन-तीनच्या गटात आणि दुसरा दोन-दोनच्या गटात, एकाच वेळी चालतो.",
+"Golpes dobles": "दुहेरी आघात",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "प्रत्येक मुख्य आघातामागे लगेच एक हलका आघात येतो, प्रतिध्वनीसारखा.",
+"Con redoble final": "शेवटी जलद आघातांसह",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "आवर्तन नेहमीसारखे चालते आणि पुढच्याकडे ढकलणाऱ्या जलद आघातांनी संपते.",
+"El primer tiempo en silencio": "पहिली मात्रा शांत",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "आवर्तनाची पहिली मात्रा वाजत नाही: ती तुम्हालाच जाणवली पाहिजे.",
+"Casi todo a contratiempo": "जवळजवळ सर्व मात्रांच्या मध्ये",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "जवळजवळ सर्व आघात मात्रांच्या मध्ये पडतात. पायाने ठेका धरा.",
+"Conjunto completo": "पूर्ण समूह",
+"Muchos sonidos a la vez, cada uno con su parte.": "एकाच वेळी अनेक आवाज, प्रत्येकाचा स्वतःचा भाग."
+});

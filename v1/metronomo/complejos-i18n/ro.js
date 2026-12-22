@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritmuri încrucișate",
+"Cada sonido toca en los huecos que deja el otro.": "Fiecare sunet cântă în golurile lăsate de celălalt.",
+"Relleno con golpes suaves": "Umplut cu lovituri ușoare",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Multe lovituri ușoare în jurul accentelor, care trebuie să iasă în continuare în evidență.",
+"Remate y silencio": "Final puternic și tăcere",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Crește în forță, se oprește brusc și lasă un gol înainte de a o lua de la capăt.",
+"A tres voces": "Pe trei voci",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Trei sunete, fiecare cu ritmul lui, care împreună formează măsura.",
+"Acentos cambiados": "Accente mutate",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Accentele ies din locul lor obișnuit și revin la începutul măsurii.",
+"Tres contra dos": "Trei contra doi",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Un sunet merge în grupuri de trei și altul în grupuri de doi, în același timp.",
+"Golpes dobles": "Lovituri duble",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Fiecare lovitură principală e urmată imediat de una ușoară, ca un ecou.",
+"Con redoble final": "Cu tremolo final",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Măsura merge normal și se termină cu un tremolo care împinge spre următoarea.",
+"El primer tiempo en silencio": "Primul timp în tăcere",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Primul timp al măsurii nu sună: trebuie să-l simți tu.",
+"Casi todo a contratiempo": "Aproape totul pe contratimp",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Aproape toate loviturile cad între timpi. Bate pulsul cu piciorul.",
+"Conjunto completo": "Ansamblu complet",
+"Muchos sonidos a la vez, cada uno con su parte.": "Multe sunete deodată, fiecare cu partea lui."
+});

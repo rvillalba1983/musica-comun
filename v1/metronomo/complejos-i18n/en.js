@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Interlocking rhythms",
+"Cada sonido toca en los huecos que deja el otro.": "Each sound plays in the gaps the other one leaves.",
+"Relleno con golpes suaves": "Filled with soft hits",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Lots of soft hits around the accents, which should still stand out.",
+"Remate y silencio": "Big ending and silence",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "It builds up, stops dead and leaves a gap before starting again.",
+"A tres voces": "Three voices",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Three sounds, each with its own rhythm, that together make up the bar.",
+"Acentos cambiados": "Shifted accents",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "The accents move away from their usual place and come back at the start of the bar.",
+"Tres contra dos": "Three against two",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "One sound goes in groups of three and another in groups of two, at the same time.",
+"Golpes dobles": "Double hits",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Each main hit has a soft one right behind it, like an echo.",
+"Con redoble final": "With a final roll",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "The bar goes along as usual and ends with a roll that pushes into the next one.",
+"El primer tiempo en silencio": "Silent first beat",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "The first beat of the bar makes no sound: you have to feel it yourself.",
+"Casi todo a contratiempo": "Almost all offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Almost all the hits fall between the beats. Tap the pulse with your foot.",
+"Conjunto completo": "Full ensemble",
+"Muchos sonidos a la vez, cada uno con su parte.": "Many sounds at once, each with its own part."
+});

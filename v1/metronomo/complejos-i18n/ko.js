@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "맞물리는 리듬",
+"Cada sonido toca en los huecos que deja el otro.": "각 소리가 다른 소리가 비운 자리에서 연주됩니다.",
+"Relleno con golpes suaves": "여린 타격으로 채우기",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "악센트 주변에 여린 타격이 많지만, 악센트는 여전히 도드라져야 합니다.",
+"Remate y silencio": "강한 마무리와 침묵",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "힘차게 올라가다 뚝 끊기고, 다시 시작하기 전에 빈 자리를 남깁니다.",
+"A tres voces": "세 성부",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "각자의 리듬을 가진 세 소리가 모여 한 마디를 이룹니다.",
+"Acentos cambiados": "옮겨진 악센트",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "악센트가 평소 자리에서 벗어났다가 마디가 시작될 때 돌아옵니다.",
+"Tres contra dos": "3 대 2",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "한 소리는 셋씩, 다른 소리는 둘씩 묶여 동시에 갑니다.",
+"Golpes dobles": "겹타격",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "주된 타격 바로 뒤에 메아리처럼 여린 타격이 붙습니다.",
+"Con redoble final": "끝에 롤",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "마디가 평소처럼 가다가 다음 마디로 밀어 주는 롤로 끝납니다.",
+"El primer tiempo en silencio": "첫 박은 무음",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "마디의 첫 박은 소리가 나지 않습니다. 스스로 느껴야 합니다.",
+"Casi todo a contratiempo": "거의 모두 엇박",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "거의 모든 타격이 박 사이에 떨어집니다. 발로 박을 짚으세요.",
+"Conjunto completo": "전체 합주",
+"Muchos sonidos a la vez, cada uno con su parte.": "여러 소리가 동시에, 각자 자기 파트를 연주합니다."
+});

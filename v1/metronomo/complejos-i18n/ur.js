@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "آپس میں گندھی تالیں",
+"Cada sonido toca en los huecos que deja el otro.": "ہر آواز دوسری کی چھوڑی ہوئی خالی جگہوں میں بجتی ہے۔",
+"Relleno con golpes suaves": "ہلکی ضربوں سے بھرا ہوا",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "زوردار ضربوں کے گرد بہت سی ہلکی ضربیں، مگر زور پھر بھی نمایاں رہے۔",
+"Remate y silencio": "زوردار اختتام اور خاموشی",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "زور سے بڑھتا ہے، اچانک رکتا ہے اور دوبارہ شروع ہونے سے پہلے خالی جگہ چھوڑتا ہے۔",
+"A tres voces": "تین آوازوں میں",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "تین آوازیں، ہر ایک کی اپنی تال، جو مل کر ایک بند بناتی ہیں۔",
+"Acentos cambiados": "بدلے ہوئے زور",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "زور اپنی معمول کی جگہ سے ہٹتا ہے اور بند کے شروع میں واپس آتا ہے۔",
+"Tres contra dos": "دو کے مقابل تین",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ایک آواز تین تین کے گروہوں میں اور دوسری دو دو کے گروہوں میں، ایک ساتھ چلتی ہے۔",
+"Golpes dobles": "دوہری ضربیں",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ہر بڑی ضرب کے فوراً پیچھے ایک ہلکی ضرب آتی ہے، گونج کی طرح۔",
+"Con redoble final": "آخر میں تیز ضربوں کے ساتھ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "بند معمول کے مطابق چلتا ہے اور تیز ضربوں پر ختم ہوتا ہے جو اگلے کی طرف دھکیلتی ہیں۔",
+"El primer tiempo en silencio": "پہلی ضرب خاموش",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "بند کی پہلی ضرب نہیں بجتی: اسے آپ کو خود محسوس کرنا ہے۔",
+"Casi todo a contratiempo": "تقریباً سب کچھ ضربوں کے بیچ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "تقریباً تمام آوازیں ضربوں کے درمیان آتی ہیں۔ پاؤں سے نبض دیتے رہیں۔",
+"Conjunto completo": "پورا گروہ",
+"Muchos sonidos a la vez, cada uno con su parte.": "ایک ساتھ بہت سی آوازیں، ہر ایک کا اپنا حصہ۔"
+});

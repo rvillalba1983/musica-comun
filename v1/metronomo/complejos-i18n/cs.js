@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Propletené rytmy",
+"Cada sonido toca en los huecos que deja el otro.": "Každý zvuk hraje v mezerách, které nechává ten druhý.",
+"Relleno con golpes suaves": "Vyplněno jemnými údery",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Spousta jemných úderů kolem přízvuků, které musí stále vyniknout.",
+"Remate y silencio": "Závěr a ticho",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Zesílí, náhle se zastaví a nechá mezeru, než začne znovu.",
+"A tres voces": "Tři hlasy",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tři zvuky, každý s vlastním rytmem, které společně tvoří takt.",
+"Acentos cambiados": "Posunuté přízvuky",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Přízvuky opustí své obvyklé místo a vrátí se na začátku taktu.",
+"Tres contra dos": "Tři proti dvěma",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Jeden zvuk jde ve skupinách po třech a druhý ve skupinách po dvou, současně.",
+"Golpes dobles": "Dvojité údery",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Každý hlavní úder má hned za sebou jemný, jako ozvěnu.",
+"Con redoble final": "S vířením na konci",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takt běží normálně a končí vířením, které žene do dalšího.",
+"El primer tiempo en silencio": "Tichá první doba",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "První doba taktu nezní: musíš ji cítit sám v sobě.",
+"Casi todo a contratiempo": "Téměř vše mimo doby",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Téměř všechny údery padají mezi doby. Vyťukávej puls nohou.",
+"Conjunto completo": "Celý soubor",
+"Muchos sonidos a la vez, cada uno con su parte.": "Mnoho zvuků najednou, každý se svým partem."
+});

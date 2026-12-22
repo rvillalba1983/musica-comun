@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ਗੁੰਦੀਆਂ ਤਾਲਾਂ",
+"Cada sonido toca en los huecos que deja el otro.": "ਹਰ ਆਵਾਜ਼ ਦੂਜੀ ਦੀ ਛੱਡੀ ਖਾਲੀ ਥਾਂ ਵਿੱਚ ਵੱਜਦੀ ਹੈ।",
+"Relleno con golpes suaves": "ਹਲਕੀਆਂ ਸੱਟਾਂ ਨਾਲ ਭਰਿਆ",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ਜ਼ੋਰ ਵਾਲੀਆਂ ਸੱਟਾਂ ਦੁਆਲੇ ਬਹੁਤ ਸਾਰੀਆਂ ਹਲਕੀਆਂ ਸੱਟਾਂ, ਪਰ ਜ਼ੋਰ ਫਿਰ ਵੀ ਉੱਭਰਿਆ ਰਹੇ।",
+"Remate y silencio": "ਜ਼ੋਰਦਾਰ ਅੰਤ ਅਤੇ ਚੁੱਪ",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ਜ਼ੋਰ ਨਾਲ ਚੜ੍ਹਦਾ ਹੈ, ਅਚਾਨਕ ਰੁਕਦਾ ਹੈ ਅਤੇ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਖਾਲੀ ਥਾਂ ਛੱਡਦਾ ਹੈ।",
+"A tres voces": "ਤਿੰਨ ਆਵਾਜ਼ਾਂ ਵਿੱਚ",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ਤਿੰਨ ਆਵਾਜ਼ਾਂ, ਹਰ ਇੱਕ ਦੀ ਆਪਣੀ ਤਾਲ, ਜੋ ਮਿਲ ਕੇ ਤਾਲ ਦਾ ਇੱਕ ਚੱਕਰ ਬਣਾਉਂਦੀਆਂ ਹਨ।",
+"Acentos cambiados": "ਬਦਲੇ ਹੋਏ ਜ਼ੋਰ",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ਜ਼ੋਰ ਆਪਣੀ ਆਮ ਥਾਂ ਤੋਂ ਹਟਦਾ ਹੈ ਅਤੇ ਚੱਕਰ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਮੁੜ ਆਉਂਦਾ ਹੈ।",
+"Tres contra dos": "ਦੋ ਦੇ ਮੁਕਾਬਲੇ ਤਿੰਨ",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ਇੱਕ ਆਵਾਜ਼ ਤਿੰਨ-ਤਿੰਨ ਦੇ ਸਮੂਹ ਵਿੱਚ ਅਤੇ ਦੂਜੀ ਦੋ-ਦੋ ਦੇ ਸਮੂਹ ਵਿੱਚ, ਇਕੱਠੀਆਂ ਚੱਲਦੀਆਂ ਹਨ।",
+"Golpes dobles": "ਦੋਹਰੀਆਂ ਸੱਟਾਂ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ਹਰ ਮੁੱਖ ਸੱਟ ਦੇ ਠੀਕ ਪਿੱਛੇ ਇੱਕ ਹਲਕੀ ਸੱਟ ਆਉਂਦੀ ਹੈ, ਗੂੰਜ ਵਾਂਗ।",
+"Con redoble final": "ਅੰਤ ਵਿੱਚ ਤੇਜ਼ ਸੱਟਾਂ ਨਾਲ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ਚੱਕਰ ਆਮ ਵਾਂਗ ਚੱਲਦਾ ਹੈ ਅਤੇ ਤੇਜ਼ ਸੱਟਾਂ ਨਾਲ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜੋ ਅਗਲੇ ਵੱਲ ਧੱਕਦੀਆਂ ਹਨ।",
+"El primer tiempo en silencio": "ਪਹਿਲੀ ਮਾਤਰਾ ਚੁੱਪ",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ਚੱਕਰ ਦੀ ਪਹਿਲੀ ਮਾਤਰਾ ਨਹੀਂ ਵੱਜਦੀ: ਉਹ ਤੁਸੀਂ ਆਪ ਮਹਿਸੂਸ ਕਰਨੀ ਹੈ।",
+"Casi todo a contratiempo": "ਲਗਭਗ ਸਭ ਮਾਤਰਾਵਾਂ ਵਿਚਕਾਰ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ਲਗਭਗ ਸਾਰੀਆਂ ਸੱਟਾਂ ਮਾਤਰਾਵਾਂ ਦੇ ਵਿਚਕਾਰ ਪੈਂਦੀਆਂ ਹਨ। ਪੈਰ ਨਾਲ ਤਾਲ ਦਿੰਦੇ ਰਹੋ।",
+"Conjunto completo": "ਪੂਰਾ ਸਮੂਹ",
+"Muchos sonidos a la vez, cada uno con su parte.": "ਇਕੱਠੀਆਂ ਬਹੁਤ ਸਾਰੀਆਂ ਆਵਾਜ਼ਾਂ, ਹਰ ਇੱਕ ਦਾ ਆਪਣਾ ਹਿੱਸਾ।"
+});
