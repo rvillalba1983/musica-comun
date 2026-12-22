@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Poista kaiuttimen naksahdus mikistä",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kuulokkeilla ei tarvita. Ilman niitä se poistaa sen, minkä mikrofoni kuuli kaiuttimesta.",
 "Limpiando el eco del altavoz…": "Puhdistetaan kaiuttimen kaikua…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Parempi kuulokkeilla: ilman niitä mikrofoni kuulee myös kaiuttimen naksahdukset."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Parempi kuulokkeilla: ilman niitä mikrofoni kuulee myös kaiuttimen naksahdukset.",
+"Pitido para cuadrar": "Äänimerkki tahdistukseen",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Soi hetken alussa ja lopussa, jotta oma osuutesi osuu yhteen taustan kanssa. Se ei jää äänitteeseen.",
+"Cuadrado con el pitido": "Tahdistettu äänimerkillä",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofoni ei kuullut äänimerkkiä. Jos käytät kuulokkeita, vie toinen lähelle mikrofonia aloittaessasi: yksi kerta riittää."
 });

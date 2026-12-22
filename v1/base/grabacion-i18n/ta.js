@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "மைக்கிலிருந்து ஸ்பீக்கரின் கிளிக்கை நீக்கவும்",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ஹெட்ஃபோனுடன் தேவையில்லை. இல்லாவிட்டால், மைக் ஸ்பீக்கரிலிருந்து கேட்டதை நீக்கும்.",
 "Limpiando el eco del altavoz…": "ஸ்பீக்கரின் எதிரொலி சுத்தம் செய்யப்படுகிறது…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ஹெட்ஃபோனுடன் சிறந்தது: இல்லாவிட்டால் மைக் ஸ்பீக்கரின் கிளிக்கையும் கேட்கும்."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ஹெட்ஃபோனுடன் சிறந்தது: இல்லாவிட்டால் மைக் ஸ்பீக்கரின் கிளிக்கையும் கேட்கும்.",
+"Pitido para cuadrar": "பொருத்துவதற்கான பீப்",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "உங்கள் பகுதியை அடிப்படை இசையுடன் பொருத்த, தொடக்கத்திலும் முடிவிலும் ஒரு கணம் ஒலிக்கும். பதிவில் இது இருக்காது.",
+"Cuadrado con el pitido": "பீப் மூலம் பொருத்தப்பட்டது",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "மைக் பீப்பைக் கேட்கவில்லை. ஹெட்ஃபோன் இருந்தால், தொடங்கும்போது ஒன்றை மைக் அருகே கொண்டு வாருங்கள்: ஒரு முறை செய்தால் போதும்."
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Mikrofondan dinamik klikini sil",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Qulaqlıqla lazım deyil. Onsuz mikrofonun dinamikdən eşitdiyini silir.",
 "Limpiando el eco del altavoz…": "Dinamik əksi-sədası təmizlənir…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Qulaqlıqla daha yaxşıdır: onsuz mikrofon dinamikin klikini də eşidir."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Qulaqlıqla daha yaxşıdır: onsuz mikrofon dinamikin klikini də eşidir.",
+"Pitido para cuadrar": "Uyğunlaşdırma siqnalı",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sənin ifanı əsasla uyğunlaşdırmaq üçün əvvəldə və sonda bir anlıq səslənir. Yazıda qalmır.",
+"Cuadrado con el pitido": "Siqnalla uyğunlaşdırıldı",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon siqnalı eşitmədi. Qulaqlıqla başlayanda birini mikrofona yaxınlaşdır: bir dəfə etmək kifayətdir."
 });

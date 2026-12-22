@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Odstranit z mikrofonu cvaknutí z reproduktoru",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Se sluchátky to není potřeba. Bez nich odstraní to, co mikrofon zaslechl z reproduktoru.",
 "Limpiando el eco del altavoz…": "Čistí se ozvěna z reproduktoru…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lepší se sluchátky: bez nich mikrofon slyší i cvakání z reproduktoru."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lepší se sluchátky: bez nich mikrofon slyší i cvakání z reproduktoru.",
+"Pitido para cuadrar": "Pípnutí pro sladění",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Zazní na chvíli na začátku a na konci, aby se tvůj part sladil s podkladem. V nahrávce nezůstane.",
+"Cuadrado con el pitido": "Sladěno pomocí pípnutí",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon pípnutí neslyšel. Se sluchátky na začátku přibliž jedno k mikrofonu: stačí to udělat jednou."
 });

@@ -161,3 +161,11 @@ Se probó en Chromium con pantalla de móvil, grabando los dos canales de salida
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
+
+## Pitido para cuadrar las grabaciones (`v1/base/eco.js` y `grabacion.js`, 22-12-2026)
+Se probó con simulaciones y en Chromium con un micrófono simulado (altavoz con retraso, ruido y voz a la vez).
+- [ ] Móvil Android e iPhone, por el altavoz: que el panel diga «✓ Cuadrado con el pitido» y que lo tocado cuadre con el metrónomo (los 4 metrónomos, «Grabar encima» y Practica).
+- [ ] Con auriculares de cable: acercar uno al micro al empezar, una vez; en la siguiente toma, sin acercarlo, tiene que seguir cuadrado.
+- [ ] Con auriculares Bluetooth: lo mismo, y ver si el retraso cambia de una vez a otra (entonces habría que acercarlo cada vez).
+- [ ] Si el volumen del pitido molesta, por altavoz y por auriculares.
+- [ ] Una toma de 5 a 10 minutos: que el final siga cuadrado (corrección de la deriva).

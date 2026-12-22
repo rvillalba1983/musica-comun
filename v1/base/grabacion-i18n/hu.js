@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "A hangszóró kattanásának eltávolítása a mikrofonból",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Fejhallgatóval nem kell. Nélküle eltávolítja, amit a mikrofon a hangszóróból hallott.",
 "Limpiando el eco del altavoz…": "A hangszóró visszhangjának tisztítása…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Fejhallgatóval jobb: nélküle a mikrofon a hangszóró kattanását is hallja."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Fejhallgatóval jobb: nélküle a mikrofon a hangszóró kattanását is hallja.",
+"Pitido para cuadrar": "Sípszó az igazításhoz",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Az elején és a végén szól egy pillanatra, hogy a te részed illeszkedjen az alaphoz. Nem marad benne a felvételben.",
+"Cuadrado con el pitido": "Igazítva a sípszóval",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "A mikrofon nem hallotta a sípszót. Fejhallgatóval tartsd az egyik felét a mikrofonhoz induláskor: elég egyszer megtenni."
 });

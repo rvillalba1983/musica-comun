@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "మైక్ నుండి స్పీకర్ క్లిక్‌ను తొలగించండి",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "హెడ్‌ఫోన్‌తో అవసరం లేదు. లేకపోతే, మైక్ స్పీకర్ నుండి విన్నదాన్ని తొలగిస్తుంది.",
 "Limpiando el eco del altavoz…": "స్పీకర్ ప్రతిధ్వనిని శుభ్రం చేస్తోంది…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "హెడ్‌ఫోన్‌తో మంచిది: లేకపోతే మైక్ స్పీకర్ క్లిక్‌ను కూడా వింటుంది."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "హెడ్‌ఫోన్‌తో మంచిది: లేకపోతే మైక్ స్పీకర్ క్లిక్‌ను కూడా వింటుంది.",
+"Pitido para cuadrar": "సరిపోల్చే బీప్",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "మీ భాగాన్ని ఆధార సంగీతంతో సరిపోల్చడానికి ఇది మొదట్లో, చివర్లో క్షణం పాటు మోగుతుంది. ఇది రికార్డింగ్‌లో ఉండదు.",
+"Cuadrado con el pitido": "బీప్‌తో సరిపోల్చబడింది",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "మైక్‌కు బీప్ వినిపించలేదు. హెడ్‌ఫోన్‌లు ఉంటే, మొదలుపెట్టేటప్పుడు ఒకదాన్ని మైక్ దగ్గరకు తీసుకురండి: ఒకసారి చేస్తే చాలు."
 });

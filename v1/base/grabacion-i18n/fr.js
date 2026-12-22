@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Retirer du micro le clic du haut-parleur",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Inutile avec un casque. Sans casque, cela retire ce que le micro a entendu du haut-parleur.",
 "Limpiando el eco del altavoz…": "Nettoyage de l’écho du haut-parleur…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mieux avec un casque : sans casque, le micro entend aussi le clic du haut-parleur."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mieux avec un casque : sans casque, le micro entend aussi le clic du haut-parleur.",
+"Pitido para cuadrar": "Bip de synchronisation",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Il sonne un instant au début et à la fin pour caler votre partie sur la base. Il ne reste pas dans l'enregistrement.",
+"Cuadrado con el pitido": "Synchronisé avec le bip",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Le micro n'a pas entendu le bip. Avec un casque, approchez un écouteur du micro au début : une seule fois suffit."
 });

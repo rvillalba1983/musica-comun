@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Hoparlör tıkını mikrofondan çıkar",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kulaklıkla gerekmez. Kulaklık yoksa mikrofonun hoparlörden duyduğunu çıkarır.",
 "Limpiando el eco del altavoz…": "Hoparlör yankısı temizleniyor…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kulaklıkla daha iyi: kulaklık yoksa mikrofon hoparlörün tıkını da duyar."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kulaklıkla daha iyi: kulaklık yoksa mikrofon hoparlörün tıkını da duyar.",
+"Pitido para cuadrar": "Eşitleme sesi",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Senin çaldığını altyapıyla eşitlemek için başta ve sonda kısa bir an duyulur. Kayıtta kalmaz.",
+"Cuadrado con el pitido": "Sesle eşitlendi",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon sesi duymadı. Kulaklık kullanıyorsan başlarken birini mikrofona yaklaştır: bir kez yapman yeterli."
 });

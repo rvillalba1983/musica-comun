@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "माइकबाट स्पिकरको क्लिक हटाउनुहोस्",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "हेडफोनसँग आवश्यक छैन। त्यसबिना माइकले स्पिकरबाट सुनेको कुरा हटाउँछ।",
 "Limpiando el eco del altavoz…": "स्पिकरको प्रतिध्वनि सफा गर्दै…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "हेडफोनसँग राम्रो: त्यसबिना माइकले स्पिकरको क्लिक पनि सुन्छ।"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "हेडफोनसँग राम्रो: त्यसबिना माइकले स्पिकरको क्लिक पनि सुन्छ।",
+"Pitido para cuadrar": "मिलाउने बिप",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "तपाईंको भागलाई आधार सङ्गीतसँग मिलाउन सुरु र अन्त्यमा एकछिन बज्छ। रेकर्डिङमा रहँदैन।",
+"Cuadrado con el pitido": "बिपले मिलाइयो",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "माइकले बिप सुनेन। हेडफोन छ भने सुरु गर्दा एउटा माइकको नजिक ल्याउनुहोस्: एक पटक गरे पुग्छ।"
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Quitar do micro o clic do altofalante",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Con auriculares non fai falta. Sen eles, quita o que o micro oíu do altofalante.",
 "Limpiando el eco del altavoz…": "Limpando o eco do altofalante…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mellor con auriculares: sen eles, o micro oe tamén o clic do altofalante."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mellor con auriculares: sen eles, o micro oe tamén o clic do altofalante.",
+"Pitido para cuadrar": "Asubío para cadrar",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Soa un momento ao comezar e ao rematar para cadrar o teu coa base. Non queda na gravación.",
+"Cuadrado con el pitido": "Cadrado co asubío",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "O micro non oíu o asubío. Con auriculares, achega un ao micro ao comezar: abonda con facelo unha vez."
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "ಮೈಕ್‌ನಿಂದ ಸ್ಪೀಕರ್ ಕ್ಲಿಕ್ ತೆಗೆದುಹಾಕಿ",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ ಬೇಕಿಲ್ಲ. ಇಲ್ಲದಿದ್ದರೆ, ಮೈಕ್ ಸ್ಪೀಕರ್‌ನಿಂದ ಕೇಳಿದ್ದನ್ನು ತೆಗೆಯುತ್ತದೆ.",
 "Limpiando el eco del altavoz…": "ಸ್ಪೀಕರ್ ಪ್ರತಿಧ್ವನಿ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ಹೆಡ್‌ಫೋನ್‌ನೊಂದಿಗೆ ಉತ್ತಮ: ಇಲ್ಲದಿದ್ದರೆ ಮೈಕ್ ಸ್ಪೀಕರ್‌ನ ಕ್ಲಿಕ್ ಅನ್ನೂ ಕೇಳುತ್ತದೆ."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ಹೆಡ್‌ಫೋನ್‌ನೊಂದಿಗೆ ಉತ್ತಮ: ಇಲ್ಲದಿದ್ದರೆ ಮೈಕ್ ಸ್ಪೀಕರ್‌ನ ಕ್ಲಿಕ್ ಅನ್ನೂ ಕೇಳುತ್ತದೆ.",
+"Pitido para cuadrar": "ಹೊಂದಿಸಲು ಬೀಪ್",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ನಿಮ್ಮ ಭಾಗವನ್ನು ಮೂಲ ಸಂಗೀತದೊಂದಿಗೆ ಹೊಂದಿಸಲು ಇದು ಆರಂಭದಲ್ಲಿ ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ಕ್ಷಣಕಾಲ ಕೇಳಿಸುತ್ತದೆ. ಇದು ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಉಳಿಯುವುದಿಲ್ಲ.",
+"Cuadrado con el pitido": "ಬೀಪ್‌ನಿಂದ ಹೊಂದಿಸಲಾಗಿದೆ",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ಮೈಕ್‌ಗೆ ಬೀಪ್ ಕೇಳಿಸಲಿಲ್ಲ. ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ಆರಂಭಿಸುವಾಗ ಒಂದನ್ನು ಮೈಕ್ ಹತ್ತಿರ ತನ್ನಿ: ಒಮ್ಮೆ ಮಾಡಿದರೆ ಸಾಕು."
 });

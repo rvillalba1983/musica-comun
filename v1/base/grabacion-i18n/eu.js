@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Kendu mikrofonotik bozgorailuaren klika",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Aurikularrekin ez da beharrezkoa. Gabe, mikrofonoak bozgorailutik entzun duena kentzen du.",
 "Limpiando el eco del altavoz…": "Bozgorailuaren oihartzuna garbitzen…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Hobe aurikularrekin: gabe, mikrofonoak bozgorailuaren klika ere entzuten du."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Hobe aurikularrekin: gabe, mikrofonoak bozgorailuaren klika ere entzuten du.",
+"Pitido para cuadrar": "Sinkronizatzeko txistua",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Une batez entzuten da hasieran eta amaieran, zurea oinarriarekin bat etortzeko. Ez da grabazioan geratzen.",
+"Cuadrado con el pitido": "Txistuarekin sinkronizatuta",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonoak ez du txistua entzun. Entzungailuekin, hurbildu bat mikrofonora hastean: behin egitea nahikoa da."
 });

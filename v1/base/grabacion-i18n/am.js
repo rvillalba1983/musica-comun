@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "የድምጽ ማጉያውን ጠቅታ ከማይክ አስወግድ",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "በጆሮ ማዳመጫ አያስፈልግም። ያለ እሱ ማይክ ከድምጽ ማጉያው የሰማውን ያስወግዳል።",
 "Limpiando el eco del altavoz…": "የድምጽ ማጉያውን ማሚቶ በማጽዳት ላይ…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "በጆሮ ማዳመጫ ይሻላል፤ ያለ እሱ ማይክ የድምጽ ማጉያውንም ጠቅታ ይሰማል።"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "በጆሮ ማዳመጫ ይሻላል፤ ያለ እሱ ማይክ የድምጽ ማጉያውንም ጠቅታ ይሰማል።",
+"Pitido para cuadrar": "ለማመሳሰል የሚሰማ ድምፅ",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "የእርስዎን ክፍል ከመሠረታዊው ሙዚቃ ጋር ለማመሳሰል በመጀመሪያና በመጨረሻ ለአፍታ ይሰማል። በቅጂው ውስጥ አይቀርም።",
+"Cuadrado con el pitido": "በድምፁ ተመሳስሏል",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ማይክሮፎኑ ድምፁን አልሰማም። የጆሮ ማዳመጫ ካለዎት ሲጀምሩ አንዱን ወደ ማይክሮፎኑ ያቅርቡ፦ አንድ ጊዜ ማድረግ በቂ ነው።"
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "ମାଇକ୍ରୁ ସ୍ପିକରର କ୍ଲିକ୍ ହଟାନ୍ତୁ",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ହେଡଫୋନ୍ ସହ ଦରକାର ନାହିଁ। ଏହା ବିନା ମାଇକ୍ ସ୍ପିକରରୁ ଯାହା ଶୁଣିଲା ତାହା ହଟାଏ।",
 "Limpiando el eco del altavoz…": "ସ୍ପିକରର ପ୍ରତିଧ୍ୱନି ସଫା ହେଉଛି…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ହେଡଫୋନ୍ ସହ ଭଲ: ଏହା ବିନା ମାଇକ୍ ସ୍ପିକରର କ୍ଲିକ୍ ମଧ୍ୟ ଶୁଣେ।"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ହେଡଫୋନ୍ ସହ ଭଲ: ଏହା ବିନା ମାଇକ୍ ସ୍ପିକରର କ୍ଲିକ୍ ମଧ୍ୟ ଶୁଣେ।",
+"Pitido para cuadrar": "ମେଳାଇବା ପାଇଁ ବିପ୍",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ଆପଣଙ୍କ ଅଂଶକୁ ମୂଳ ସଙ୍ଗୀତ ସହ ମେଳାଇବା ପାଇଁ ଏହା ଆରମ୍ଭରେ ଓ ଶେଷରେ କ୍ଷଣକ ପାଇଁ ବାଜେ। ଏହା ରେକର୍ଡିଂରେ ରହେ ନାହିଁ।",
+"Cuadrado con el pitido": "ବିପ୍ ଦ୍ୱାରା ମେଳାଗଲା",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ମାଇକ୍ ବିପ୍ ଶୁଣିପାରିଲା ନାହିଁ। ହେଡଫୋନ୍ ଥିଲେ ଆରମ୍ଭ କଲାବେଳେ ଗୋଟିଏକୁ ମାଇକ୍ ପାଖକୁ ଆଣନ୍ତୁ: ଥରେ କଲେ ଯଥେଷ୍ଟ।"
 });

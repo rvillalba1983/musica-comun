@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Elimină din microfon clicul difuzorului",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Cu căști nu e nevoie. Fără ele, elimină ce a auzit microfonul de la difuzor.",
 "Limpiando el eco del altavoz…": "Se curăță ecoul difuzorului…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mai bine cu căști: fără ele, microfonul aude și clicul difuzorului."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mai bine cu căști: fără ele, microfonul aude și clicul difuzorului.",
+"Pitido para cuadrar": "Bip pentru sincronizare",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sună o clipă la început și la sfârșit ca să potrivească partea ta cu baza. Nu rămâne în înregistrare.",
+"Cuadrado con el pitido": "Sincronizat cu bipul",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Microfonul nu a auzit bipul. Cu căști, apropie una de microfon la început: e de ajuns o singură dată."
 });

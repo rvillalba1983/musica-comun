@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Hapus bunyi klik speaker dari mikrofon",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Tidak perlu dengan headphone. Tanpa headphone, ini menghapus apa yang didengar mikrofon dari speaker.",
 "Limpiando el eco del altavoz…": "Membersihkan gema speaker…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lebih baik dengan headphone: tanpanya mikrofon juga mendengar klik dari speaker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lebih baik dengan headphone: tanpanya mikrofon juga mendengar klik dari speaker.",
+"Pitido para cuadrar": "Bunyi untuk menyelaraskan",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Berbunyi sebentar di awal dan di akhir untuk menyelaraskan bagianmu dengan musik dasar. Tidak tersisa di rekaman.",
+"Cuadrado con el pitido": "Diselaraskan dengan bunyi",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon tidak mendengar bunyinya. Jika memakai headphone, dekatkan salah satunya ke mikrofon saat mulai: cukup sekali saja."
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "မိုက်မှ စပီကာ၏ ကလစ်အသံကို ဖယ်ရှားပါ",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "နားကြပ်နှင့်ဆိုလျှင် မလိုပါ။ မပါလျှင် မိုက်က စပီကာမှ ကြားရသည်ကို ဖယ်ရှားပေးသည်။",
 "Limpiando el eco del altavoz…": "စပီကာ၏ ပဲ့တင်သံကို သန့်စင်နေသည်…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "နားကြပ်နှင့် ပိုကောင်းသည်၊ မပါလျှင် မိုက်သည် စပီကာ၏ ကလစ်အသံကိုပါ ကြားရသည်။"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "နားကြပ်နှင့် ပိုကောင်းသည်၊ မပါလျှင် မိုက်သည် စပီကာ၏ ကလစ်အသံကိုပါ ကြားရသည်။",
+"Pitido para cuadrar": "ချိန်ညှိရန် အသံ",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "သင့်အပိုင်းကို နောက်ခံတေးနှင့် ကိုက်ညီစေရန် အစနှင့် အဆုံးတွင် ခဏမြည်သည်။ အသံဖမ်းထဲတွင် မကျန်ပါ။",
+"Cuadrado con el pitido": "အသံဖြင့် ချိန်ညှိပြီး",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "မိုက်က ထိုအသံကို မကြားပါ။ နားကြပ်သုံးလျှင် စတင်ချိန်တွင် တစ်ဖက်ကို မိုက်အနီးသို့ ကပ်ပါ။ တစ်ကြိမ်လုပ်ရုံဖြင့် လုံလောက်သည်။"
 });

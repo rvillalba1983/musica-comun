@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "ลบเสียงคลิกของลำโพงออกจากไมค์",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ถ้าใช้หูฟังไม่ต้องเปิด ถ้าไม่ใช้หูฟังจะลบสิ่งที่ไมค์ได้ยินจากลำโพงออก",
 "Limpiando el eco del altavoz…": "กำลังกำจัดเสียงสะท้อนจากลำโพง…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ใช้หูฟังจะดีกว่า: ถ้าไม่ใช้ ไมค์จะได้ยินเสียงคลิกจากลำโพงด้วย"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ใช้หูฟังจะดีกว่า: ถ้าไม่ใช้ ไมค์จะได้ยินเสียงคลิกจากลำโพงด้วย",
+"Pitido para cuadrar": "เสียงสำหรับจัดให้ตรงกัน",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ดังสั้น ๆ ตอนเริ่มและตอนจบ เพื่อจัดส่วนของคุณให้ตรงกับดนตรีพื้นหลัง และจะไม่เหลืออยู่ในไฟล์บันทึก",
+"Cuadrado con el pitido": "จัดให้ตรงด้วยเสียงแล้ว",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ไมโครโฟนไม่ได้ยินเสียงสัญญาณ ถ้าใช้หูฟัง ให้นำข้างหนึ่งมาใกล้ไมโครโฟนตอนเริ่ม ทำครั้งเดียวก็พอ"
 });

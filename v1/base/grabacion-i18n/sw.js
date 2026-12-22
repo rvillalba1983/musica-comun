@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Ondoa mlio wa spika kwenye maikrofoni",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Haihitajiki kwa vipokea sauti. Bila hivyo, huondoa kile maikrofoni ilichosikia kutoka kwa spika.",
 "Limpiando el eco del altavoz…": "Inasafisha mwangwi wa spika…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Bora zaidi na vipokea sauti: bila hivyo maikrofoni husikia pia mlio wa spika."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Bora zaidi na vipokea sauti: bila hivyo maikrofoni husikia pia mlio wa spika.",
+"Pitido para cuadrar": "Mlio wa kulinganisha",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Husikika kwa muda mfupi mwanzoni na mwishoni ili kulinganisha sehemu yako na muziki wa msingi. Haubaki kwenye rekodi.",
+"Cuadrado con el pitido": "Imelinganishwa kwa mlio",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Maikrofoni haikusikia mlio. Ukiwa na vipokea sauti vya kichwani, sogeza kimoja karibu na maikrofoni unapoanza: mara moja inatosha."
 });

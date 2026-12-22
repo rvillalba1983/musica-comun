@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Lautsprecher-Klick aus dem Mikrofon entfernen",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Mit Kopfhörern nicht nötig. Ohne sie entfernt es, was das Mikrofon vom Lautsprecher gehört hat.",
 "Limpiando el eco del altavoz…": "Lautsprecher-Echo wird entfernt…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Besser mit Kopfhörern: ohne sie hört das Mikrofon auch den Klick aus dem Lautsprecher."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Besser mit Kopfhörern: ohne sie hört das Mikrofon auch den Klick aus dem Lautsprecher.",
+"Pitido para cuadrar": "Ton zum Abgleichen",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Er erklingt kurz am Anfang und am Ende, um deinen Part an die Begleitung anzupassen. In der Aufnahme bleibt er nicht.",
+"Cuadrado con el pitido": "Mit dem Ton abgeglichen",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Das Mikrofon hat den Ton nicht gehört. Halte bei Kopfhörern zu Beginn eine Seite ans Mikrofon: einmal genügt."
 });

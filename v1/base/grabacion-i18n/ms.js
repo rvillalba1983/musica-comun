@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Buang bunyi klik pembesar suara daripada mikrofon",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Tidak perlu dengan fon kepala. Tanpanya, ia membuang apa yang didengar mikrofon daripada pembesar suara.",
 "Limpiando el eco del altavoz…": "Membersihkan gema pembesar suara…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lebih baik dengan fon kepala: tanpanya mikrofon turut mendengar klik pembesar suara."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Lebih baik dengan fon kepala: tanpanya mikrofon turut mendengar klik pembesar suara.",
+"Pitido para cuadrar": "Bunyi untuk menyelaraskan",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Berbunyi seketika pada permulaan dan penghujung untuk menyelaraskan bahagian anda dengan muzik asas. Ia tidak kekal dalam rakaman.",
+"Cuadrado con el pitido": "Diselaraskan dengan bunyi",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon tidak mendengar bunyi itu. Jika memakai fon kepala, dekatkan sebelah pada mikrofon semasa bermula: cukup sekali sahaja."
 });

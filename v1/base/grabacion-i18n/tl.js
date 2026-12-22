@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Alisin sa mic ang click ng speaker",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Hindi kailangan kapag may headphones. Kung wala, inaalis nito ang narinig ng mic mula sa speaker.",
 "Limpiando el eco del altavoz…": "Nililinis ang echo ng speaker…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mas maganda kapag may headphones: kung wala, naririnig din ng mic ang click ng speaker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Mas maganda kapag may headphones: kung wala, naririnig din ng mic ang click ng speaker.",
+"Pitido para cuadrar": "Tunog para sa pagtutugma",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Tumutunog saglit sa simula at sa dulo para itugma ang bahagi mo sa saliw. Hindi ito naiiwan sa recording.",
+"Cuadrado con el pitido": "Naitugma gamit ang tunog",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Hindi narinig ng mikropono ang tunog. Kung naka-headphone, ilapit ang isa sa mikropono sa pagsisimula: sapat na ang isang beses."
 });
