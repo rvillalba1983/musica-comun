@@ -10,6 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Reloj MIDI» en los cuatro metrónomos (`v1/metronomo/reloj-midi.js`): una caja de ritmos, un teclado o un pedal de eco conectado sigue el tempo, y empieza y para con el metrónomo. El evento `programado` del motor dice ahora cuánto dura cada paso.
+- `v1/base/midi.js` + `midi-i18n/`: elegir un aparato MIDI y mandarle mensajes. Lo usan los metrónomos y Directo (cambio de sonido en cada canción).
 - Recordatorio para practicar en «Mi práctica» de todas las apps (`v1/base/avisos.js`): días y hora, en el calendario (Google Calendar o archivo .ics) o con una notificación aunque la app esté cerrada (`supabase/avisos.sql`, función `avisos-practica` y `push` en `sw-base.js`). La notificación solo se ofrece cuando el servidor está montado.
 - «Silencios al azar» en los metrónomos (`v1/metronomo/silencios.js`): de vez en cuando el motor calla un compás entero (`Motor.silencios`, evento `callado`) para comprobar si se mantiene el pulso.
 - Utilidad «Tus cuerdas» (`v1/utilidades/cuerdas.js`): octavación con el micrófono y aviso de cambio de cuerdas por instrumento. La usa Afina.
