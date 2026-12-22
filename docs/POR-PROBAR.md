@@ -125,6 +125,14 @@ Se probaron en Chromium con pantalla de móvil: los botones, los retos enteros, 
 - [ ] En un móvil de verdad (Android y iPhone): que la luz vaya con el sonido. Con auriculares Bluetooth puede ir desfasada.
 - [ ] Que un guitarrista dé por buenos los ritmos: son versiones sencillas. Sobre todo la chacarera, la seguiriya y los dedos del rasgueo de tres.
 
+## Aprende: trucos de guitarrista, solos y canciones, tanda 1 (22-12-2026)
+Cambia el bajo, la línea que baja, el muelle con dos salidas, el arpa de armónicos, una idea cinco disfraces, el mapa de un solo, la misma melodía y esconder la casa. Se probaron en Chromium con pantalla de móvil: todos los botones, los ocho retos enteros y que cada postura lleva las notas de su nombre.
+- [ ] De oído, las ocho: que la nota que se mueve destaque, que el armónico y la nota normal suenen parejos en el arpa y que los solos que improvisa la app se entiendan.
+- [ ] Con la guitarra: si las posturas son cómodas, sobre todo la línea en Do mayor (trastes 7 a 10) y los bajos en la 6ª con la forma de Re.
+- [ ] El arpa con la mano de verdad, y si el micrófono reconoce los armónicos en su reto.
+- [ ] En un móvil de verdad (Android y iPhone): que las luces del dibujo vayan con el sonido.
+- [ ] Si los textos de ánimo (clara, triste, a medias) coinciden con lo que oye Lito.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
