@@ -12,6 +12,8 @@
      silencios  0..1: probabilidad de que un compás suene en silencio (silencios.js). Nunca los dos primeros; tras un
                 silencio suena al menos otro tanto. En ellos no suena ni se ilumina nada ('paso' no llega y sí 'callado')
                 y los de 'programado' llevan callado:true
+     on('programado', fn({t, paso, dura, parte, …}))  al programar cada paso: t en el reloj de audio, dura en segundos y
+                parte = qué fracción de un tiempo de metrónomo es (lo usa reloj-midi.js)
      avisar(texto)  voz de aviso inmediata (si avisos es true)
      cuentaEntrada  0 | 'mitad' | 1: antes del primer compás suena MusicaApp.cuenta (nudillos, clave…) en los últimos pulsos
                     (medio compás o uno entero); esos pasos llegan a 'paso' con entrada:true y compas -1
@@ -119,8 +121,10 @@
       else if (callado) item.callado = true;
       if (!perdido) cola.push(item);   // lo que ya pasó no hace falta pintarlo
       jaleoTx = null;
+      const dura = 60 / (actual.bpm * porTiempo(m)) / sub;
+      item.dura = dura; item.parte = 1 / (porTiempo(m) * sub);
       if (oyentes.programado.length) emitir('programado', item);
-      siguiente += 60 / (actual.bpm * porTiempo(m)) / sub;
+      siguiente += dura;
       paso++;
       if (paso >= total) { paso = 0; if (entrada) entrada = false; else compas++; }
     }

@@ -95,6 +95,19 @@ Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la ca
 - [ ] iPhone: solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Que lo pida, que llegue y que al tocarlo abra la app.
 - [ ] «Google Calendar» y «Otro calendario» en un móvil: que el evento salga con sus días y su hora y que avise. En iPhone con la app instalada, que el archivo .ics se pueda abrir.
 
+## Directo: cambio de sonido por MIDI (`v1/base/midi.js`, 22-12-2026)
+Se probó con aparatos simulados: qué mensajes salen y cuándo, no que un aparato los entienda. En iPhone y iPad no existe (los navegadores no tienen MIDI).
+- [ ] Una pedalera o un teclado de verdad por USB, en ordenador y en Android con adaptador: que cambie de sonido al llegar a cada canción.
+- [ ] Que el número coincida con el del aparato (algunos cuentan desde 0) y que el banco sea el bueno: cada marca lo usa a su manera.
+- [ ] Desenchufar y volver a enchufar a mitad de un ensayo.
+
+## Reloj MIDI de los metrónomos (`v1/metronomo/reloj-midi.js`, 22-12-2026)
+Se probó con aparatos simulados: el tempo que se manda y que los pulsos salgan regulares (menos de 1 ms de baile). En iPhone y iPad no existe.
+- [ ] Una caja de ritmos, un teclado o un pedal de eco de verdad en reloj externo: que coja el tempo, que empiece en el 1 y que pare.
+- [ ] De oído, que el aparato y el metrónomo suenen a la vez (también con auriculares Bluetooth, tras «Ajustar con toques»).
+- [ ] Con la pantalla del móvil bloqueada.
+- [ ] En palos de 12 y en tanguillos: que al aparato le sirva el tiempo que marca la app.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
