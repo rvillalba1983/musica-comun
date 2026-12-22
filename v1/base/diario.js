@@ -113,10 +113,12 @@
   let cargando = null;
   function abrir() {
     tic(); volcar();
-    cargando = cargando || Promise.all([window.PanelKit ? 0 : cargar('panel.js'), cargar('diario-ver.js')]);
+    cargando = cargando || Promise.all([window.PanelKit ? 0 : cargar('panel.js'), cargar('diario-ver.js'), window.Avisos ? 0 : cargar('avisos.js')]);
     cargando.then(() => { if (window.DiarioVer && window.PanelKit) DiarioVer.abrir(); else cargando = null; });
   }
   window.Diario = { datos, guardar, dia, META, abrir };
+  // recordatorio (avisos.js): si hay uno puesto, se le deja lo practicado hoy y se comprueba que sigue vivo
+  try { if ((JSON.parse(localStorage.getItem('musica-comun:aviso')) || {}).punto) cargar('avisos.js'); } catch (e) {}
   addEventListener('hashchange', () => { if (location.hash === '#mi-practica') abrir(); });
   if (location.hash === '#mi-practica') abrir();
 })();
