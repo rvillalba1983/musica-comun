@@ -233,6 +233,10 @@
 </svg>`;
   }
 
+  // Los usa marca.js: el icono de la app y este sello en las fotos y los vídeos
+  window.SelloSvg = sello;
+  window.AppsLito = APPS;
+
   const frasePie = frase || 'Creada por ' + NOMBRE;
   const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

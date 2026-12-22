@@ -17,9 +17,11 @@
  *     o.tramos           qué trozo del vídeo va en cada momento: [{t, pos, rate, a, b} | {t, fin: true}], en segundos: desde t se
  *                        ve desde pos a esa velocidad, repitiendo de a a b si b > a; con fin, la imagen se queda quieta
  *     o.margen           cuánto puede moverse el principio (s) con tal de copiar la imagen desde un fotograma clave (0,05)
+ *     o.encima(ctx, ancho, alto, t)   algo dibujado en cada fotograma
+ *     o.web              carpeta de la app que lo hizo, para la marca de la esquina (marca.js); sin ella, la que está abierta
  *     o.progreso(0..1), o.senal (AbortSignal)
- *     Si es un solo trozo seguido que empieza en un fotograma clave de un H.264/HEVC, se copia la imagen sin tocarla (rápido y sin
- *     perder calidad). Si no, se vuelve a codificar aquí mismo, como mucho a 720p. MP4 (H.264 + AAC) donde se pueda; si no, WebM.
+ *     La marca obliga a volver a codificar la imagen, aquí mismo y como mucho a 720p. Si el aparato no puede y es un solo trozo
+ *     seguido que empieza en un fotograma clave de un H.264/HEVC, se copia la imagen sin tocarla, y entonces va sin marca. MP4 (H.264 + AAC) donde se pueda; si no, WebM.
  *   panel(o)             pantalla con la barra, la vista previa y Compartir o Guardar: {nombre, preparar() -> lo de montar, alCerrar()}
  *   mediabunny() -> Promise<Mediabunny>   la librería, para quien la necesite (camara.js)
  */
@@ -43,6 +45,17 @@
       s.onerror = () => { mb = null; mal(new Error('mediabunny')); };
       document.head.appendChild(s);
     }));
+  }
+
+  // La marca de la app (marca.js). Si no se puede cargar, el vídeo sale sin ella
+  async function marca(web) {
+    try {
+      if (!window.Marca) await new Promise((ok, mal) => {
+        const s = document.createElement('script'); s.charset = 'utf-8'; s.src = BASE + 'marca.js';
+        s.onload = ok; s.onerror = () => mal(new Error('marca.js')); document.head.appendChild(s);
+      });
+      return await window.Marca.video(web);
+    } catch (e) { console.warn('marca', e); return null; }
   }
 
   // ---------- sonido ----------
@@ -144,7 +157,18 @@
     return 'opus';
   }
 
+  // Con la marca hay que volver a codificar: si este aparato no puede, el vídeo se hace como antes, sin ella
   async function montar(o) {
+    const sello = await marca(o.web);
+    if (!sello) return hacer(o, null);
+    try { return await hacer(o, sello); }
+    catch (e) {
+      if ((o.senal && o.senal.aborted) || (e && e.name === 'AbortError')) throw e;
+      console.warn('vídeo con marca', e);
+      return hacer(o, null);
+    }
+  }
+  async function hacer(o, sello) {
     const B = await mediabunny();
     const input = new B.Input({ source: new B.BlobSource(o.archivo), formats: B.ALL_FORMATS });
     let output = null;
@@ -161,7 +185,7 @@
       // ¿se puede copiar la imagen tal cual?
       const paquetes = new B.EncodedPacketSink(pista);
       let clave = null;
-      if (!o.encima && uno && uno.o < Math.max(0.5, margen) && /^(avc|hevc)$/.test(codec)) {
+      if (!o.encima && !sello && uno && uno.o < Math.max(0.5, margen) && /^(avc|hevc)$/.test(codec)) {
         clave = await paquetes.getKeyPacket(uno.pos + 0.05, { verifyKeyPackets: true });
         if (clave && Math.abs(clave.timestamp - uno.pos) > margen && uno.pos > 0.05) clave = null;
         if (!clave && uno.pos <= 0.05) clave = await paquetes.getFirstKeyPacket({ verifyKeyPackets: true });
@@ -212,7 +236,9 @@
             // el primero de todos, desde 0; y no más de 30 por segundo
             const t = ult < 0 ? 0 : x.o + Math.max(0, c.timestamp - x.pos) / x.rate;
             if (ult >= 0 && t - ult < 1 / 45) continue;   // con holgura: las cámaras no van exactas a 1/30
-            if (o.encima) o.encima(c.canvas.getContext('2d'), width, height, t);
+            const g = c.canvas.getContext('2d');
+            if (o.encima) o.encima(g, width, height, t);
+            if (sello) sello(g, width, height);
             const s = new B.VideoSample(c.canvas, { timestamp: t, duration: Math.max(1 / 60, c.duration / x.rate) });
             try { await fv.add(s); } finally { s.close(); }
             ult = t; avisar(t);

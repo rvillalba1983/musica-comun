@@ -265,3 +265,9 @@ Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas
 - [ ] En un ensayo de verdad, con el móvil o la tableta en el atril: si se ve bien al grupo y si el sonido fuerte no satura.
 - [ ] En Android y iPhone: que la letra siga yendo fina mientras graba, y calor y batería con varias canciones seguidas.
 - [ ] Con una base sonando por altavoz y por auriculares: que cuadre con lo que se toca.
+
+## Icono de la app y sello en fotos y vídeos (`v1/base/marca.js`, 22-12-2026)
+
+- [ ] En Android y iPhone de verdad: que salgan los dos, arriba a la derecha, y se distingan bien en la pantalla del móvil.
+- [ ] Cuánto tarda en prepararse un vídeo de varios minutos: ahora se vuelve a codificar siempre, también sin metrónomo (en ordenador, 1 minuto de 1080p tardó unos 19 s).
+- [ ] La imagen del plano de escenario, enviada por WhatsApp.
