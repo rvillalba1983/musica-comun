@@ -216,3 +216,7 @@ Se probó en Chromium con cámara y micrófono simulados, en los cuatro metróno
 - [ ] Tomas de 5 a 10 minutos: calor, batería, espacio y que se pueda hacer el vídeo al acabar.
 - [ ] Compartir el MP4 por WhatsApp e Instagram.
 - [ ] Con el móvil tumbado, y girándolo a mitad de la toma.
+
+## Índices sin deslizar de lado (22-12-2026)
+Se probó en Chromium a 360 px: las 42 lecciones de Aprende se abren tocando, y los índices de Practica, Afina y Directo y los filtros de los cuatro metrónomos se ven enteros.
+- [ ] En Android y iPhone de verdad: abrir grupos y saltar a las últimas lecciones (la página es muy larga).

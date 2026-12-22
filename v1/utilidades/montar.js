@@ -3,7 +3,9 @@
  * (MusicaApp.herramientas, en su orden): un índice (#indice) y una sección por utilidad en #utilidades
  * (sin pestañas: todo en una página). Cada utilidad se apunta con Musica.registrar({id, titulo, icono,
  * resumen, crear(contenedor)}). Con MusicaApp.grupos [{nombre, desde: id}] la lista se parte en grupos con título
- * (en la página y en el índice). Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
+ * (en la página y en el índice). Si los grupos llevan además {color, icono: '<svg…>'}, el índice sale en grupos
+ * plegables de su color (estilos en indice-grupos.css) y cada sección recibe --g con el color de su grupo;
+ * el contador .ind-g-n lo puede cambiar la app. Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
  */
 (function () {
   'use strict';
@@ -13,16 +15,25 @@
     const indice = document.getElementById('indice');
     const zona = document.getElementById('utilidades');
     const ids = (P.herramientas || Object.keys(M.herramientas)).filter(id => M.herramientas[id]);
-    ids.forEach((id, i) => {
+    let grupo = null, lista = indice;       // grupo con color en curso y dónde van sus enlaces
+    ids.forEach(id => {
       const h = M.herramientas[id];
       const gr = (P.grupos || []).find(g => g.desde === id);
-      if (gr) {
+      if (gr && gr.icono) {
+        grupo = gr;
+        zona.insertAdjacentHTML('beforeend', `<h2 class="grupo grupo-color" style="--g:${gr.color}"><span class="ind-g-ico" aria-hidden="true">${gr.icono}</span><span>${gr.nombre}</span></h2>`);
+        indice.classList.add('con-grupos');
+        indice.insertAdjacentHTML('beforeend', `<details class="ind-g" style="--g:${gr.color}"><summary><span class="ind-g-ico" aria-hidden="true">${gr.icono}</span><span class="ind-g-t">${gr.nombre}</span><span class="ind-g-n" translate="no"></span></summary><div class="ind-g-lista"></div></details>`);
+        lista = indice.lastElementChild.querySelector('.ind-g-lista');
+      } else if (gr) {
+        grupo = null; lista = indice;
         zona.insertAdjacentHTML('beforeend', `<h2 class="grupo">${gr.nombre}</h2>`);
         indice.insertAdjacentHTML('beforeend', `<span class="ind-grupo">${gr.nombre}</span>`);
       }
       const sec = document.createElement('section');
       sec.className = 'bloque herramienta';
       sec.id = 'h-' + id;
+      if (grupo) sec.style.setProperty('--g', grupo.color);
       sec.setAttribute('aria-labelledby', 't-' + id);
       sec.innerHTML = `<header class="bloque-cab"><span class="ico" aria-hidden="true">${h.icono || ''}</span>
         <div><h2 id="t-${id}">${h.titulo}</h2><p>${h.resumen || ''}</p></div></header><div class="cuerpo"></div>`;
@@ -34,8 +45,9 @@
       a.href = '#h-' + id;
       a.className = 'ind';
       a.innerHTML = `<span class="ico" aria-hidden="true">${h.icono || ''}</span><span>${h.titulo}</span>`;
-      indice.appendChild(a);
+      lista.appendChild(a);
     });
+    indice.querySelectorAll('.ind-g').forEach(g => { g.querySelector('.ind-g-n').textContent = g.querySelectorAll('.ind').length; });
 
     // índice: marcar la sección a la vista
     if ('IntersectionObserver' in window) {
@@ -43,6 +55,7 @@
         es.forEach(e => {
           if (!e.isIntersecting) return;
           indice.querySelectorAll('.ind').forEach(a => a.classList.toggle('aqui', a.getAttribute('href') === '#' + e.target.id));
+          indice.querySelectorAll('.ind-g').forEach(g => g.classList.toggle('aqui', !!g.querySelector('.ind.aqui')));
         });
       }, { rootMargin: '-40% 0px -55% 0px' });
       zona.querySelectorAll('.herramienta').forEach(s => io.observe(s));
