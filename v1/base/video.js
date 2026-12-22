@@ -16,10 +16,12 @@
  *     o.canales, o.sr    el sonido nuevo (Float32Array por canal); manda su duración
  *     o.tramos           qué trozo del vídeo va en cada momento: [{t, pos, rate, a, b} | {t, fin: true}], en segundos: desde t se
  *                        ve desde pos a esa velocidad, repitiendo de a a b si b > a; con fin, la imagen se queda quieta
+ *     o.margen           cuánto puede moverse el principio (s) con tal de copiar la imagen desde un fotograma clave (0,05)
  *     o.progreso(0..1), o.senal (AbortSignal)
  *     Si es un solo trozo seguido que empieza en un fotograma clave de un H.264/HEVC, se copia la imagen sin tocarla (rápido y sin
  *     perder calidad). Si no, se vuelve a codificar aquí mismo, como mucho a 720p. MP4 (H.264 + AAC) donde se pueda; si no, WebM.
- *   panel(o)             pantalla con la barra, la vista previa y Compartir o Guardar: {nombre, preparar() -> lo de montar}
+ *   panel(o)             pantalla con la barra, la vista previa y Compartir o Guardar: {nombre, preparar() -> lo de montar, alCerrar()}
+ *   mediabunny() -> Promise<Mediabunny>   la librería, para quien la necesite (camara.js)
  */
 (function () {
   'use strict';
@@ -153,15 +155,15 @@
       const codec = await pista.getCodec(), sr = o.sr, nc = o.canales.length;
       const lista = enLinea(o.tramos, o.canales[0].length / sr, await pista.computeDuration());
       if (!lista.length) throw new Error('sin tramos');
-      const uno = lista.length === 1 ? lista[0] : null;
+      const uno = lista.length === 1 ? lista[0] : null, margen = o.margen || 0.05;
       let quitar = 0, total = o.canales[0].length / sr;
 
       // ¿se puede copiar la imagen tal cual?
       const paquetes = new B.EncodedPacketSink(pista);
       let clave = null;
-      if (uno && uno.o < 0.5 && /^(avc|hevc)$/.test(codec)) {
+      if (uno && uno.o < Math.max(0.5, margen) && /^(avc|hevc)$/.test(codec)) {
         clave = await paquetes.getKeyPacket(uno.pos + 0.05, { verifyKeyPackets: true });
-        if (clave && Math.abs(clave.timestamp - uno.pos) > 0.05 && uno.pos > 0.05) clave = null;
+        if (clave && Math.abs(clave.timestamp - uno.pos) > margen && uno.pos > 0.05) clave = null;
         if (!clave && uno.pos <= 0.05) clave = await paquetes.getFirstKeyPacket({ verifyKeyPackets: true });
       }
 
@@ -221,13 +223,14 @@
         const n = o.canales[0].length, paso = sr;
         for (let i = quitar; i < n; i += paso) {
           sigue();
-          const m = Math.min(paso, n - i), data = new Float32Array(m * nc);
-          o.canales.forEach((c, j) => data.set(c.subarray(i, i + m), j * m));
+          const m = Math.min(paso, n - i), data = new Float32Array(m * nc), falta = Math.min(m, Math.max(0, -i));   // antes de 0, silencio
+          o.canales.forEach((c, j) => data.set(c.subarray(i + falta, i + m), j * m + falta));
           const s = new B.AudioSample({ data, format: 'f32-planar', numberOfChannels: nc, sampleRate: sr, timestamp: (i - quitar) / sr });
           try { await fa.add(s); } finally { s.close(); }
         }
       }
-      if (clave) { quitar = Math.round(uno.o * sr); total -= uno.o; }
+      // la imagen copiada empieza en su fotograma clave: el sonido se recorta (o espera en silencio) lo que haga falta
+      if (clave) { const d = Math.max(-margen, uno.o + (clave.timestamp - uno.pos) / uno.rate); quitar = Math.round(d * sr); total -= d; }
       const cerrar = (p, f) => p.then(() => f.close());
       const r = await Promise.allSettled([cerrar(clave ? imagenCopiada() : imagenNueva(), fv), cerrar(sonidoNuevo(), fa)]);
       const malo = r.find(x => x.status === 'rejected');
@@ -249,7 +252,7 @@
     let url = '';
     K.abrir({
       titulo: tr('Vídeo con tu toma'),
-      alCerrar() { corta.abort(); if (url) URL.revokeObjectURL(url); },
+      alCerrar() { corta.abort(); if (url) URL.revokeObjectURL(url); if (o.alCerrar) o.alCerrar(); },
       pintar(caja) {
         const barra = document.createElement('progress');
         barra.max = 1; barra.value = 0; barra.style.cssText = 'width:100%;height:14px;accent-color:var(--pk-acento)';
@@ -423,5 +426,5 @@ html.vid-abierto,html.vid-abierto body{overflow:hidden}`;
     };
   }
 
-  window.Video = { es, sonido, visor, montar, panel, listo };
+  window.Video = { mediabunny, es, sonido, visor, montar, panel, listo };
 })();

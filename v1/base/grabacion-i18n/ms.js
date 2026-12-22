@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Tonton dan kongsi video",
+"Vídeo": "Video",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Tiada ruang pada peranti ini untuk menyimpan video. Kongsi atau muat turun sekarang.",
 "Abriendo…": "Membuka…",
 "Abrir un audio…": "Buka fail audio…",
 "Ajustar a tiempo": "Segerakkan dengan rentak",

@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Bideoa ikusi eta partekatu",
+"Vídeo": "Bideoa",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Ez dago lekurik gailu honetan bideoa gordetzeko. Partekatu edo deskargatu orain.",
 "Abriendo…": "Irekitzen…",
 "Abrir un audio…": "Ireki audio fitxategi bat...",
 "Ajustar a tiempo": "Sinkronizatu erritmoarekin",

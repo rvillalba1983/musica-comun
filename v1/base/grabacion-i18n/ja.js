@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "動画を見て共有する",
+"Vídeo": "動画",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "この端末には動画を保存する空きがありません。今すぐ共有するかダウンロードしてください。",
 "Abriendo…": "オープニング…",
 "Abrir un audio…": "音声ファイルを開きます…",
 "Ajustar a tiempo": "ビートと同期する",

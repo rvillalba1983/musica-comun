@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Panoorin at ibahagi ang video",
+"Vídeo": "Video",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Wala nang espasyo sa device na ito para i-save ang video. Ibahagi o i-download ito ngayon.",
 "Abriendo…": "Binubuksan…",
 "Abrir un audio…": "Magbukas ng audio file...",
 "Ajustar a tiempo": "I-sync sa beat",

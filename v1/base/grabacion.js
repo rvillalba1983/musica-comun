@@ -27,7 +27,8 @@
  *   panel(toma, {titulo, fuenteNombre, nombre, texto, id, datos, clave, volFuente})
  *        ventana con escuchar, volumen de lo que suena, «Ajustar a tiempo», Compartir, Guardar en el
  *        dispositivo y Borrar. La mezcla se guarda sola en «Mis grabaciones» (id: la toma ya guardada;
- *        toma.mic null = una sola pista, sin ajustes).
+ *        toma.mic null = una sola pista, sin ajustes). imagen: {blob, t0, rate} = lo grabado con la cámara (camara.js): botón
+ *        «Vídeo», y se guarda con la toma (base 'musica-imagenes')
  *
  * «Mis grabaciones», compartidas por TODAS las apps (mismo origen rvillalba1983.github.io = misma
  * IndexedDB 'musica-grabaciones'): se graba el ritmo en un metrónomo y se canta encima en Afina.
@@ -187,6 +188,7 @@
     const tIni = ctx.currentTime;
     if (o.pitido) pit = await pitido.tocar(ctx, mA, P_ESPERA);
     return {
+      flujo,                 // el micro (para grabar además con la cámara)
       conPitido: !!pit,
       desde: pit ? pit.desde : 0,
       listo: pit ? pit.listo : Promise.resolve(),
@@ -198,10 +200,11 @@
         await cap.fin();
         parado = true;
         desmontar();
-        const toma = { sr, fuente: unir(trozosA), mic: unir(trozosB), salida, latencia: previsto };
+        const toma = { sr, fuente: unir(trozosA), mic: unir(trozosB), salida, latencia: previsto, inicio: tIni };   // inicio: hora del ctx de la primera muestra
         if (pit) {
           const i = t => Math.round((t - tIni) * sr);
           const c = pitido.cuadrar(toma.mic, toma.fuente, sr, i(pit.t), fin ? i(fin.t) : null, previsto, salida);
+          toma.inicio += c.desde / sr;
           toma.fuente = toma.fuente.subarray(c.desde, c.hasta);
           toma.mic = c.mic.subarray(c.desde, c.hasta + Math.round((c.seg == null ? previsto : c.seg) * sr));
           toma.pitido = { oido: c.seg != null, derivaMs: c.derivaMs };
@@ -505,6 +508,37 @@
   const deI16 = x => { const r = new Float32Array(x.length); for (let i = 0; i < x.length; i++) r[i] = x[i] / 32768; return r; };
   const APPN = () => (window.MusicaApp && window.MusicaApp.nombre) || document.title;
 
+  // La imagen de lo grabado con la cámara va en otra base (así las versiones de esta página que estén en la caché
+  // siguen abriendo la de siempre): {id: el de la grabación, blob, tramos (los de Video.montar)}
+  let dbi = null;
+  const imagenes = {
+    tx(modo, fn) {
+      dbi = dbi || new Promise((ok, mal) => {
+        const r = indexedDB.open('musica-imagenes', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('imagen', { keyPath: 'id' });
+        r.onsuccess = () => ok(r.result); r.onerror = () => { dbi = null; mal(r.error); };
+      });
+      return dbi.then(d => new Promise((ok, mal) => {
+        const t = d.transaction('imagen', modo), r = fn(t.objectStore('imagen'));
+        t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => mal(t.error);
+      }));
+    },
+    guardar: x => imagenes.tx('readwrite', s => s.put(x)),
+    cargar: id => imagenes.tx('readonly', s => s.get(id)),
+    borrar: id => imagenes.tx('readwrite', s => s.delete(id)),
+    ids: () => imagenes.tx('readonly', s => s.getAllKeys()).then(l => l || [], () => [])
+  };
+  // video.js (con panel.js) solo se carga al hacer un vídeo
+  const guion = src => new Promise((ok, mal) => {
+    const s = document.createElement('script'); s.charset = 'utf-8'; s.src = new URL(src, BASE).href;
+    s.onload = ok; s.onerror = () => mal(new Error(src)); document.head.appendChild(s);
+  });
+  const cargarVideo = async () => { if (!window.PanelKit) await guion('panel.js'); if (!window.Video) await guion('video.js'); return window.Video; };
+  async function hacerVideo(blob, tramos, pcm, sr, nombre, alCerrar) {
+    const V = await cargarVideo();
+    return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, progreso, senal }) });
+  }
+
   const biblioteca = {
     async guardar(o) {
       const id = o.id || ('g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
@@ -523,7 +557,7 @@
       if (!r.m.result || !r.a.result) return null;
       return Object.assign({}, r.m.result, { sr: r.a.result.sr, pcm: deI16(new Int16Array(r.a.result.pcm)) });
     },
-    async borrar(id) { await txDB('readwrite', (m, a) => { m.delete(id); a.delete(id); }); avisarCambio(); },
+    async borrar(id) { await txDB('readwrite', (m, a) => { m.delete(id); a.delete(id); }); await imagenes.borrar(id).catch(() => {}); avisarCambio(); },
     async renombrar(id, nombre) {
       const m0 = await txDB('readonly', m => m.get(id));
       if (!m0) return;
@@ -686,6 +720,7 @@
       <h2></h2>
       <p class="gr-dur"></p>
       <label><span><b>${tr('Nombre')}</b></span><input type="text" class="gr-nombre" maxlength="80"></label>
+      ${op.imagen ? `<button type="button" class="gr-principal gr-video">🎥 ${tr('Ver y compartir el vídeo')}</button>` : ''}
       <button type="button" class="gr-escuchar" autofocus>▶ ${tr('Escuchar')}</button>
       <div class="gr-ajustes"${doble ? '' : ' hidden'}>
       <label><span><b class="gr-vf"></b><output class="gr-vfo"></output></span>
@@ -730,6 +765,14 @@
     const btnC = $('.gr-compartir'), btnG = $('.gr-guardar'), btnO = $('.gr-escuchar');
     const nota = () => tr('Guardada en Mis grabaciones: ábrela en cualquier app (metrónomos, Afina…) para grabar encima.');
     function rehacer() { pcm = mezclar(toma, aj); $('.gr-dur').textContent = mmss(pcm.length / toma.sr); }
+    // qué trozo de la imagen va con la mezcla: el micro se adelanta su retraso, y la imagen con él
+    const tramos = () => [{ t: op.imagen.t0 - toma.latencia - aj.desfaseMs / 1000, pos: 0, rate: op.imagen.rate }];
+    let imagenGuardada = !!op.id, sinSitio = false;
+    async function guardarImagen() {
+      if (!op.imagen || !id || borrado) return;
+      try { await imagenes.guardar({ id, blob: op.imagen.blob, tramos: tramos() }); if (!imagenGuardada) { imagenGuardada = true; avisarCambio(); } }
+      catch (e) { console.warn('Grabacion: imagen', e); if (!sinSitio) { sinSitio = true; aviso(tr('No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.'), 9000); } }
+    }
     async function preparar() {
       const v = ++version;
       archivo = null; btnC.disabled = btnG.disabled = true;
@@ -737,6 +780,7 @@
       if ((doble || op.nueva) && !borrado) {
         try { id = await biblioteca.guardar({ id: id || idNuevo, nombre: nombre.value.trim() || tr('Grabación'), pcm, sr: toma.sr, datos: op.datos }); }
         catch (e) { console.warn('Grabacion: no se pudo guardar', e); }
+        guardarImagen();
       }
       const r = await codificar(pcm, toma.sr);
       if (v !== version) return;
@@ -769,6 +813,12 @@
       if (r === 'descargado') estado.textContent = tr('Guardado en Descargas.');
     };
     btnG.onclick = () => { if (archivo) { descargar(archivo.blob, nombreArchivo()); estado.textContent = tr('Guardado en Descargas.'); } };
+    if (op.imagen) $('.gr-video').onclick = async () => {
+      const b = $('.gr-video'); b.disabled = true;
+      // al cerrar el vídeo se vuelve aquí, por si se quiere cambiar el volumen
+      try { await hacerVideo(op.imagen.blob, tramos(), pcm, toma.sr, nombre.value, () => panel(toma, Object.assign({}, op, { id, nombre: nombre.value }))); d.close(); }
+      catch (e) { console.warn(e); b.disabled = false; }
+    };
     const btnB = $('.gr-borrar');
     btnB.hidden = !(doble || id || op.nueva);
     btnB.onclick = async () => {
@@ -878,13 +928,14 @@
     const nueva = caja.querySelector('.gr-nueva');
     if (nueva) nueva.onclick = () => { estado.textContent = ''; callar(); grabarEncima(null, op).catch(error); };
     async function pintar() {
-      const l = await biblioteca.lista().catch(() => []);
+      const l = await biblioteca.lista().catch(() => []), conVideo = await imagenes.ids();
       caja.querySelector('.gr-vacia').hidden = l.length > 0;
       ul.innerHTML = '';
       l.forEach(m => {
         const li = document.createElement('li');
         li.innerHTML = `<div><b></b><small></small></div><div class="gr-acc">
           <button type="button" class="gr-oir">▶ ${tr('Escuchar')}</button>
+          ${conVideo.includes(m.id) ? `<button type="button" class="gr-ver">🎥 ${tr('Vídeo')}</button>` : ''}
           <button type="button" class="gr-encima">🎙 ${tr('Grabar encima')}</button>
           <button type="button" class="gr-comp">⤴ ${tr('Compartir')}</button>
           <button type="button" class="gr-del" aria-label="${tr('Borrar')}">🗑</button></div>`;
@@ -897,6 +948,17 @@
           caja.querySelectorAll('.gr-oir').forEach(x => { delete x.dataset.on; x.textContent = '▶ ' + tr('Escuchar'); });
           oir(t.pcm, t.sr, () => { delete bo.dataset.on; bo.textContent = '▶ ' + tr('Escuchar'); });
           bo.dataset.on = 1; bo.textContent = '■ ' + tr('Parar');
+        };
+        const bv = li.querySelector('.gr-ver');
+        if (bv) bv.onclick = async () => {
+          bv.disabled = true;
+          try {
+            const [t, im] = await Promise.all([biblioteca.cargar(m.id), imagenes.cargar(m.id)]), dl = caja.closest('dialog');
+            callar();
+            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre);
+            if (dl) dl.close();   // la ventana de la lista taparía la del vídeo
+          } catch (e) { error(e); }
+          bv.disabled = false;
         };
         li.querySelector('.gr-encima').onclick = () => {
           estado.textContent = '';
@@ -928,5 +990,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, retrasoPrevisto, alinear, pitido, enchufarPitido, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
+                       biblioteca, ajustes, cargarVideo, retrasoPrevisto, alinear, pitido, enchufarPitido, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();

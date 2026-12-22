@@ -97,6 +97,8 @@ Todas las webs están en el mismo origen (rvillalba1983.github.io), así que la 
 `musica-grabaciones` de `v1/base/grabacion.js` es la misma para todas: lo que se graba en un metrónomo
 aparece en «Mis grabaciones» de Afina (o Practica) y se puede grabar encima. En iPhone cada PWA
 instalada guarda aparte: ahí se pasa con «Guardar en el dispositivo» y «Abrir un audio…».
+«Grabar en vídeo» (metrónomos, `v1/base/camara.js`) guarda además la imagen en la IndexedDB `musica-imagenes`, con el
+mismo id que la grabación; no entra en la copia de seguridad.
 El «Ajustar a tiempo» se recuerda en `localStorage['musica-comun:grabacion']`, uno para todas las apps.
 
 ## Supabase y configuración

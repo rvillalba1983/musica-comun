@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Grabar en vídeo» en los metrónomos (`v1/base/camara.js` + `camara-i18n/`): graba con la cámara mientras suena el metrónomo, con cuenta atrás, cámara de delante o de detrás y 480p o 720p. La imagen se cuadra sola con el sonido y sale un MP4 para compartir o guardar; queda también en «Mis grabaciones» (base aparte, `musica-imagenes`). Nada sale del aparato. La copia de seguridad lleva el sonido, no la imagen. `Video.montar` admite `margen`.
 - Índice en grupos plegables (`v1/utilidades/montar.js` + `indice-grupos.css`): si los grupos de `config.js` llevan `color` e `icono`, el índice sale por grupos, sin deslizar de lado, y cada sección recibe el color del suyo. Lo usa Aprende.
 - Espejo (`v1/utilidades/espejo.js` + `espejo-i18n/`): la cámara en directo para verse las manos mientras se toca, con cámara de delante o de detrás, vuelta de la imagen, congelar y ver en grande. No graba ni envía nada, y se apaga al cerrarlo o al salir. Lo usa Aprende. Párrafo de la cámara en la página legal.
 - `Video.montar` y `Video.panel` (`v1/base/video.js`): ponen otro sonido a un vídeo y lo dejan listo para compartir en MP4. Si es un trozo seguido copia la imagen sin tocarla; con saltos o vueltas la vuelve a codificar, a 720p como mucho. Todo en el aparato. Lo usa Practica.

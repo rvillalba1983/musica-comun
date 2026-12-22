@@ -5,6 +5,7 @@
  * micrófono, con la pieza común v1/base/grabacion.js (Web Audio, sin MediaRecorder). Al parar sale
  * el panel para cuadrar y compartir (WhatsApp, Drive…) o guardar; la toma queda en «Mis grabaciones»,
  * que comparten todas las apps (se puede abrir en Afina y cantar encima).
+ * «Grabar en vídeo» hace lo mismo con la cámara (v1/base/camara.js, que se carga al pulsarlo) y añade el vídeo al panel.
  * Carga también exportar.js («Descargar audio»: el ritmo en un archivo sin tocarlo en directo).
  *, silencios.js («Silencios al azar») y reloj-midi.js («Reloj MIDI»).
  * Los botones se ponen detrás de #contarVoz (o al final de .opciones-visual).
@@ -17,6 +18,10 @@
   const App = window.MusicaApp || {};
 
   const BASE = ((document.currentScript && document.currentScript.src) || (location.origin + '/musica-comun/v1/metronomo/grabar.js')).replace(/[^/]*$/, '');
+
+  if (window.I18N && I18N.lang !== 'es' && document.readyState === 'loading') {
+    document.write('<script charset="utf-8" src="' + new URL('../base/camara-i18n/' + encodeURIComponent(I18N.lang) + '.js', BASE).href + '"><\/script>');
+  }
 
   const css = document.createElement('style');
   css.textContent = `.conmutar.grabar-toma .punto{color:#d22}
@@ -36,7 +41,12 @@
     mis.type = 'button'; mis.className = 'conmutar'; mis.id = 'misGrabaciones';
     mis.textContent = '🎧 ' + tr('Mis grabaciones');
     mis.title = tr('Lo que has grabado en esta app y en las demás (Afina…): escuchar, compartir o grabar encima');
-    if (ref) { ref.after(b); b.after(mis); } else { zona.appendChild(b); zona.appendChild(mis); }
+    const cam = document.createElement('button');
+    cam.type = 'button'; cam.className = 'conmutar'; cam.id = 'grabarVideo';
+    cam.textContent = '🎥 ' + tr('Grabar en vídeo');
+    cam.title = tr('Te graba con la cámara mientras suena el metrónomo, para compartirlo o guardarlo');
+    cam.hidden = !(G.cargarVideo && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    if (ref) { ref.after(b); b.after(cam); cam.after(mis); } else zona.append(b, cam, mis);
 
     let rec = null, arrancado = false, reloj = 0, ocupado = false;
     // 10 minutos por grabación (Lito, 20-dic); con un grabacion.js anterior en caché, sin aviso
@@ -52,6 +62,80 @@
       const palo = (info && info.nombre) || e.palo || '';
       return [palo ? tr(palo) : App.nombre, e.bpm ? Math.round(e.bpm) + ' bpm' : ''].filter(Boolean).join(' · ');
     }
+
+    // el panel con lo grabado
+    function resultado(toma, imagen) {
+      const e = Motor.estado();
+      G.panel(toma, { nombre: nombreToma(), datos: { palo: e.palo, marcaje: e.marcaje, bpm: e.bpm }, fuenteNombre: tr('Metrónomo'), clave: App.prefijo, conPitido: true,
+                      texto: (App.nombre || '') + ' · ' + location.origin + location.pathname, imagen });
+    }
+
+    // ---------- con la cámara ----------
+    let vista = null;
+    Motor.on('paso', p => { if (vista && !(p.paso % ((Motor.marcaje() || {}).subdivision || 1))) vista.pulso(p.pulso + 1); });
+    async function conCamara() {
+      if (ocupado || rec) return;
+      cam.disabled = true;
+      try {
+        if (!window.Camara) await new Promise((ok, mal) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = BASE + '../base/camara.js'; s.onload = ok; s.onerror = () => mal(new Error('camara.js')); document.head.appendChild(s); });
+      } catch (e) { avisar(tr('No se ha podido encender la cámara. Cierra otras apps que la estén usando y prueba otra vez.')); return; } finally { cam.disabled = false; }
+      if (ocupado || rec) return;
+      let r = null, im = null, mio = false, ctxIm = 0;
+      ocupado = true;   // el botón Grabar espera
+      Camara.ventana({
+        maxSeg: MAX,
+        async empezar(v) {
+          const listo = Motor.preparar();   // dentro del toque
+          G.cargarVideo().then(V => V.mediabunny()).catch(() => {});   // para tenerlo a mano al acabar
+          let flujo = null;
+          try {
+            flujo = await G.microfono();
+            await listo;
+            if (!(await v.esperar())) { flujo.getTracks().forEach(t => t.stop()); return; }
+            const yaSonaba = Motor.estado().sonando;
+            r = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: MAX, pitido: true, alLimite: () => { v.parar(); avisar(tr('Máximo 10 minutos por grabación')); } });
+            flujo = null;   // desde aquí lo apaga la grabación
+            if (r.conPitido) { v.estado(tr('Pitido para cuadrar') + '…'); await r.listo; }
+            if (v.cerrada) { r.cancelar(); r = null; return; }
+            im = await Camara.grabar(v.flujo, r.flujo);
+            ctxIm = Motor.ctx.currentTime;
+            if (v.cerrada) { im.parar(); r.cancelar(); r = null; return; }
+            vista = v;
+            v.grabando(() => r ? r.segundos() : 0);
+            mio = !yaSonaba;
+            if (!Motor.estado().sonando) await Motor.start();
+          } catch (e) {
+            if (flujo) flujo.getTracks().forEach(t => t.stop());
+            if (r) { r.cancelar(); r = null; }
+            throw e;
+          }
+        },
+        async parar() {
+          vista = null;
+          const g = r; r = null;
+          await new Promise(ok => setTimeout(ok, 300));
+          const lat = Motor.latencia ? Motor.latencia() : 0, acaba = im.parar();
+          if (mio && Motor.estado().sonando) Motor.stop();
+          const blob = await acaba;
+          const toma = await g.parar(lat);
+          if (toma.fuente.length < 0.5 * toma.sr) return;
+          let imagen = null;
+          if (blob.size) {
+            await G.cargarVideo().catch(() => {});
+            const c = await Camara.cuadrar(blob, toma, ctxIm - toma.inicio);
+            // fuera lo de antes de que hubiera imagen: el sonido y el vídeo empiezan a la vez
+            const n = Math.max(0, Math.min(toma.fuente.length >> 1, Math.round((c.t0 - toma.latencia) * toma.sr)));
+            // y acaban a la vez
+            const fin = c.dur ? Math.max(n, Math.round((c.t0 + c.dur / c.rate - toma.latencia) * toma.sr)) : toma.fuente.length;
+            toma.fuente = toma.fuente.subarray(n, fin); toma.mic = toma.mic.subarray(n);
+            imagen = { blob, t0: c.t0 - n / toma.sr, rate: c.rate };
+          }
+          setTimeout(() => resultado(toma, imagen), 0);   // con la pantalla de la cámara ya cerrada
+        },
+        alCerrar() { vista = null; ocupado = false; if (mio && r && Motor.estado().sonando) Motor.stop(); }
+      });
+    }
+    cam.onclick = conCamara;
 
     async function empezar() {
       ocupado = true;
@@ -101,9 +185,7 @@
       const toma = await r.parar(lat);
       arrancado = false; ocupado = false; reposo();
       if (toma.fuente.length < 0.3 * toma.sr) return;   // parada casi al empezar: no hay nada
-      const e = Motor.estado();
-      G.panel(toma, { nombre: nombreToma(), datos: { palo: e.palo, marcaje: e.marcaje, bpm: e.bpm }, fuenteNombre: tr('Metrónomo'), clave: App.prefijo, conPitido: true,
-                      texto: (App.nombre || '') + ' · ' + location.origin + location.pathname });
+      resultado(toma);
     }
     b.onclick = () => { if (ocupado) return; if (rec) parar(); else empezar(); };
 

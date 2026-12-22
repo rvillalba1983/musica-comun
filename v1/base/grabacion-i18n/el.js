@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Προβολή και κοινοποίηση του βίντεο",
+"Vídeo": "Βίντεο",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Δεν υπάρχει χώρος σε αυτή τη συσκευή για το βίντεο. Κοινοποιήστε το ή κατεβάστε το τώρα.",
 "Abriendo…": "Άνοιγμα…",
 "Abrir un audio…": "Άνοιγμα αρχείου ήχου…",
 "Ajustar a tiempo": "Συγχρονισμός με το ρυθμό",

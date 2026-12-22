@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "觀看並分享影片",
+"Vídeo": "影片",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "此裝置沒有空間儲存影片。請立即分享或下載。",
 "Abriendo…": "開幕…",
 "Abrir un audio…": "開啟音訊檔案...",
 "Ajustar a tiempo": "與節拍同步",

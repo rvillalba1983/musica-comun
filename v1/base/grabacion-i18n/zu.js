@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Buka wabelane ngevidiyo",
+"Vídeo": "Ividiyo",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Asikho isikhala kule divayisi sokugcina ividiyo. Yabelane ngayo noma uyilande manje.",
 "Abriendo…": "Iyavula...",
 "Abrir un audio…": "Vula ifayela lomsindo...",
 "Ajustar a tiempo": "Vumelanisa ngesigqi",
