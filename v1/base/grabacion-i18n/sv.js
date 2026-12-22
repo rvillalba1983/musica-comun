@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Ta bort högtalarens klick från mikrofonen",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Behövs inte med hörlurar. Utan dem tar det bort det mikrofonen hörde från högtalaren.",
 "Limpiando el eco del altavoz…": "Rensar högtalarens eko…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Bäst med hörlurar: utan dem hör mikrofonen även klicket från högtalaren."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Bäst med hörlurar: utan dem hör mikrofonen även klicket från högtalaren.",
+"Pitido para cuadrar": "Pip för synkning",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Hörs en kort stund i början och slutet för att passa ihop din del med grunden. Det finns inte kvar i inspelningen.",
+"Cuadrado con el pitido": "Synkad med pipet",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonen hörde inte pipet. Med hörlurar håller du den ena nära mikrofonen när du börjar: en gång räcker."
 });

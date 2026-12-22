@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Wepụ ụda ọkụ ihe mgbasa ụda na mikrofon",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Achọghị ya na headphone. Na-enweghị ha, ọ na-ewepụ ihe mikrofon nụrụ site na ihe mgbasa ụda.",
 "Limpiando el eco del altavoz…": "Na-asachapụ mkpọtụ ihe mgbasa ụda…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ọ ka mma na headphone: na-enweghị ha mikrofon na-anụkwa ụda ọkụ ihe mgbasa ụda."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ọ ka mma na headphone: na-enweghị ha mikrofon na-anụkwa ụda ọkụ ihe mgbasa ụda.",
+"Pitido para cuadrar": "Ụda maka nhazi",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ọ na-ada nwa oge na mmalite na na njedebe iji hazie akụkụ gị ka ya na egwu ntọala daba. Ọ naghị adị na ndekọ ahụ.",
+"Cuadrado con el pitido": "Ejirila ụda hazie ya",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Igwe okwu anụghị ụda ahụ. Ọ bụrụ na i ji ekweisi, bute otu nso igwe okwu mgbe ị na-amalite: otu ugboro zuru ezu."
 });

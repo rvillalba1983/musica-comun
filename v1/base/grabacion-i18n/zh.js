@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "去掉麦克风里扬声器的咔嗒声",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "戴耳机时无需开启。不戴耳机时，会去掉麦克风从扬声器听到的声音。",
 "Limpiando el eco del altavoz…": "正在清除扬声器回声…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "戴耳机更好：不戴耳机时，麦克风也会录到扬声器的咔嗒声。"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "戴耳机更好：不戴耳机时，麦克风也会录到扬声器的咔嗒声。",
+"Pitido para cuadrar": "对齐提示音",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "开始和结束时各响一下，用来把你的部分与伴奏对齐。录音里不会保留。",
+"Cuadrado con el pitido": "已用提示音对齐",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "麦克风没有听到提示音。使用耳机时，请在开始时把一侧靠近麦克风：做一次就够了。"
 });

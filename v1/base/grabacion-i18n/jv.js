@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Busak swara klik speaker saka mikrofon",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Ora perlu nganggo headphone. Tanpa headphone, iki mbusak apa sing dirungokake mikrofon saka speaker.",
 "Limpiando el eco del altavoz…": "Ngresiki gema speaker…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Luwih apik nganggo headphone: tanpa iku mikrofon uga krungu klik saka speaker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Luwih apik nganggo headphone: tanpa iku mikrofon uga krungu klik saka speaker.",
+"Pitido para cuadrar": "Swara kanggo nyelarasake",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Muni sedhela ing wiwitan lan pungkasan kanggo nyelarasake bagianmu karo musik dhasar. Ora katut ing rekaman.",
+"Cuadrado con el pitido": "Diselarasake nganggo swara",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon ora krungu swarane. Yen nganggo headphone, cedhakna salah siji menyang mikrofon nalika miwiti: cukup sepisan wae."
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "去掉麥克風裡揚聲器的喀嗒聲",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "戴耳機時不需要。不戴耳機時，會去掉麥克風從揚聲器聽到的聲音。",
 "Limpiando el eco del altavoz…": "正在清除揚聲器回音…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "戴耳機更好：不戴耳機時，麥克風也會錄到揚聲器的喀嗒聲。"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "戴耳機更好：不戴耳機時，麥克風也會錄到揚聲器的喀嗒聲。",
+"Pitido para cuadrar": "對齊提示音",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "開始和結束時各響一下，用來把你的部分與伴奏對齊。錄音裡不會保留。",
+"Cuadrado con el pitido": "已用提示音對齊",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "麥克風沒有聽到提示音。使用耳機時，請在開始時把一側靠近麥克風：做一次就夠了。"
 });

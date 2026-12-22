@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Xóa tiếng tách của loa khỏi micro",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Không cần khi dùng tai nghe. Nếu không có tai nghe, nó xóa những gì micro nghe được từ loa.",
 "Limpiando el eco del altavoz…": "Đang xóa tiếng vang của loa…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Tốt hơn khi dùng tai nghe: nếu không, micro cũng nghe thấy tiếng tách từ loa."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Tốt hơn khi dùng tai nghe: nếu không, micro cũng nghe thấy tiếng tách từ loa.",
+"Pitido para cuadrar": "Tiếng bíp để khớp nhịp",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Vang lên một thoáng lúc bắt đầu và lúc kết thúc để khớp phần của bạn với nhạc nền. Nó không còn trong bản thu.",
+"Cuadrado con el pitido": "Đã khớp bằng tiếng bíp",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Micro không nghe thấy tiếng bíp. Nếu dùng tai nghe, hãy đưa một bên lại gần micro khi bắt đầu: chỉ cần làm một lần."
 });

@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "له مایک څخه د سپیکر کلیک لرې کړئ",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "د هیډفون سره اړتیا نشته. له هغه پرته، هغه څه لرې کوي چې مایک له سپیکر اوریدلي.",
 "Limpiando el eco del altavoz…": "د سپیکر انګازه پاکېږي…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "د هیډفون سره ښه دی: له هغه پرته مایک د سپیکر کلیک هم اوري."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "د هیډفون سره ښه دی: له هغه پرته مایک د سپیکر کلیک هم اوري.",
+"Pitido para cuadrar": "د برابرولو غږ",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "په پیل او پای کې د یوې شېبې لپاره غږېږي څو ستاسو برخه له بنسټیزې موسیقۍ سره برابره کړي. په ثبت کې نه پاتې کېږي.",
+"Cuadrado con el pitido": "په غږ برابر شو",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "مایک دا غږ وانه ورېد. که هېډفون لرئ، د پیل پر مهال یو یې مایک ته نږدې کړئ: یو ځل بس دی."
 });

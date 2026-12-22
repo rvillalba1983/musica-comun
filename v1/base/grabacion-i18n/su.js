@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Piceun sora klik spiker tina mikropon",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Teu kudu mun maké headphone. Tanpa éta, ngaleungitkeun nu kadéngé ku mikropon ti spiker.",
 "Limpiando el eco del altavoz…": "Ngabersihan gema spiker…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Leuwih alus maké headphone: tanpa éta mikropon ogé ngadéngé klik ti spiker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Leuwih alus maké headphone: tanpa éta mikropon ogé ngadéngé klik ti spiker.",
+"Pitido para cuadrar": "Sora pikeun nyaluyukeun",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Disada sakeudeung di awal jeung di ahir pikeun nyaluyukeun bagian anjeun jeung musik dasar. Henteu tinggal dina rekaman.",
+"Cuadrado con el pitido": "Disaluyukeun ku sora",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikropon teu ngadéngé sorana. Mun maké headphone, deukeutkeun salah sahijina kana mikropon nalika ngamimitian: cukup sakali."
 });

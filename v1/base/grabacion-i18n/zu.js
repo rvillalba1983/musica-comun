@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Susa ukuchofoza kwesipikha kunkundla yomsindo",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Akudingeki nge-headphone. Ngaphandle kwazo, isusa lokho okuzwiwe i-mic esipikheni.",
 "Limpiando el eco del altavoz…": "Kuhlanzwa ukubuyisa komsindo kwesipikha…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kungcono nge-headphone: ngaphandle kwazo i-mic izwa nokuchofoza kwesipikha."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Kungcono nge-headphone: ngaphandle kwazo i-mic izwa nokuchofoza kwesipikha.",
+"Pitido para cuadrar": "Umsindo wokuvumelanisa",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Uzwakala umzuzwana ekuqaleni nasekugcineni ukuze ingxenye yakho ivumelane nomculo oyisisekelo. Awusali ekurekhodweni.",
+"Cuadrado con el pitido": "Kuvunyelaniswe ngomsindo",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Imakrofoni ayiwuzwanga umsindo. Uma usebenzisa ama-headphone, sondeza eyodwa emakrofonini uma uqala: kwanele ukukwenza kanye."
 });

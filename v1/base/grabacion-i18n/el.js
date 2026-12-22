@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Αφαίρεση του κλικ του ηχείου από το μικρόφωνο",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Με ακουστικά δεν χρειάζεται. Χωρίς αυτά, αφαιρεί ό,τι άκουσε το μικρόφωνο από το ηχείο.",
 "Limpiando el eco del altavoz…": "Καθαρισμός της ηχούς του ηχείου…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Καλύτερα με ακουστικά: χωρίς αυτά το μικρόφωνο ακούει και το κλικ του ηχείου."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Καλύτερα με ακουστικά: χωρίς αυτά το μικρόφωνο ακούει και το κλικ του ηχείου.",
+"Pitido para cuadrar": "Ήχος συγχρονισμού",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ακούγεται για λίγο στην αρχή και στο τέλος για να ταιριάξει το μέρος σου με τη βάση. Δεν μένει στην ηχογράφηση.",
+"Cuadrado con el pitido": "Συγχρονίστηκε με τον ήχο",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Το μικρόφωνο δεν άκουσε τον ήχο. Με ακουστικά, πλησίασε το ένα στο μικρόφωνο όταν ξεκινάς: αρκεί μία φορά."
 });

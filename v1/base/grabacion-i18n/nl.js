@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Klik van de luidspreker uit de microfoon halen",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Met koptelefoon niet nodig. Zonder haalt het weg wat de microfoon van de luidspreker hoorde.",
 "Limpiando el eco del altavoz…": "Echo van de luidspreker wordt weggehaald…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Beter met koptelefoon: zonder hoort de microfoon ook de klik van de luidspreker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Beter met koptelefoon: zonder hoort de microfoon ook de klik van de luidspreker.",
+"Pitido para cuadrar": "Piep om gelijk te zetten",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Klinkt even aan het begin en aan het eind om jouw partij gelijk te zetten met de basis. Hij blijft niet in de opname.",
+"Cuadrado con el pitido": "Gelijkgezet met de piep",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "De microfoon heeft de piep niet gehoord. Houd met een koptelefoon één kant bij de microfoon als je begint: één keer is genoeg."
 });

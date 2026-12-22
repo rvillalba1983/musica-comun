@@ -10,7 +10,9 @@
  *
  * window.Grabacion:
  *   microfono()                        -> MediaStream sin filtros (eco, ruido y ganancia apagados)
- *   grabar({ctx, fuente, flujo, maxSeg, alLimite})   maxSeg: 600 (MAX_SEG, 10 minutos) si no se dice
+ *   grabar({ctx, fuente, flujo, maxSeg, alLimite, pitido})   maxSeg: 600 (MAX_SEG, 10 minutos) si no se dice
+ *        pitido: true = pitido corto antes y después para cuadrar el micro (si no está apagado en ajustes);
+ *        se recorta solo. La base debe empezar en grabador.desde (hora del ctx) o tras await grabador.listo
  *   dialogo(clase, html)               ventana con el estilo del panel (la usa exportar.js)
  *   aviso(texto)                       aviso corto abajo de la pantalla
  *                                      -> grabador {segundos(), parar() -> Promise<toma>, cancelar()}
@@ -40,6 +42,14 @@
  *        auriculares Bluetooth), si no lo que dice el navegador
  *   alinear(toma) -> Promise<bool>  mide el retraso real en la propia toma (lo que el micro oyó de la
  *        base) y lo pone en toma.latencia; false si no se pudo (auriculares): queda el previsto
+ *   pitido                             el pitido para cuadrar, para quien capture por su cuenta (Practica):
+ *        activo() / poner(bool)        ajuste común a todas las apps (de serie, encendido)
+ *        tocar(ctx, pista, espera) -> Promise<{t, desde, listo, oido(previsto)} | null>   suena en t y se manda
+ *             también a pista (AudioNode: lo que se captura como base); desde: hora en que puede empezar la base
+ *        enchufarPitido(caja) (en Grabacion)   pone en marcha el interruptor input.gr-pit que haya en caja
+ *        cuadrar(mic, pista, sr, i0, i1, previsto, salida) -> {seg, mic, desde, hasta, derivaMs}
+ *             i0/i1: muestra aproximada de cada pitido (la exacta se busca en la pista digital);
+ *             seg: retraso medido (null si no se oyó); mic: con la deriva corregida; desde/hasta: recorte
  *   biblioteca.on('cambio', fn)   avisa al guardar o borrar (también desde otras pestañas)
  *   grabarEncima(id, {ctx, salida, texto})  suena esa grabación, se graba el micro encima y sale el panel
  *                                      (id null: graba solo el micrófono). ctx puede ser una función
@@ -60,6 +70,7 @@
 
   // ---------- micrófono ----------
   async function microfono() {
+    if (pitido.activo()) cargarEco().catch(() => {});   // para tenerlo a mano al empezar
     if (window.Musica && window.Musica.microfono) return window.Musica.microfono.pedir('grabacion');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error(tr('Este navegador no deja usar el micrófono.'));
     try {
@@ -140,12 +151,12 @@
     const flujo = o.flujo || await microfono();
     if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
     const trozosA = [], trozosB = [];
-    let muestras = 0, parado = false;
-    const maxSeg = o.maxSeg || MAX_SEG;
+    let muestras = 0, parado = false, pit = null;
+    const maxSeg = o.maxSeg || MAX_SEG, previo = () => (pit ? P_ESPERA + P_CORTE : 0);
     const cap = await nodoCaptura(ctx, (a, b) => {
       if (parado) return;
       trozosA.push(a); trozosB.push(b); muestras += a.length;
-      if (muestras >= maxSeg * ctx.sampleRate && o.alLimite) { const f = o.alLimite; o.alLimite = null; f(); }
+      if (muestras >= (maxSeg + previo()) * ctx.sampleRate && o.alLimite) { const f = o.alLimite; o.alLimite = null; f(); }
     });
     // Cada pista a mono por separado y luego juntas en dos canales
     const mono = () => { const g = ctx.createGain(); g.channelCount = 1; g.channelCountMode = 'explicit'; g.channelInterpretation = 'speakers'; return g; };
@@ -173,14 +184,30 @@
       for (const x of l) { for (let k = 0; k < x.length; k++) f[p + k] = x[k] / 32768; p += x.length; }
       return f;
     };
+    const tIni = ctx.currentTime;
+    if (o.pitido) pit = await pitido.tocar(ctx, mA, P_ESPERA);
     return {
-      segundos: () => muestras / ctx.sampleRate,
+      conPitido: !!pit,
+      desde: pit ? pit.desde : 0,
+      listo: pit ? pit.listo : Promise.resolve(),
+      segundos: () => Math.max(0, muestras / ctx.sampleRate - previo()),
       async parar(latenciaSalida) {
+        const sr = ctx.sampleRate, salida = salidaNav(ctx), previsto = retrasoPrevisto(ctx, latenciaSalida, entrada);
+        const fin = pit ? await pitido.tocar(ctx, mA) : null;
+        if (fin) await fin.oido(previsto);
         await cap.fin();
         parado = true;
         desmontar();
-        return { sr: ctx.sampleRate, fuente: unir(trozosA), mic: unir(trozosB), salida: salidaNav(ctx),
-                 latencia: retrasoPrevisto(ctx, latenciaSalida, entrada) };
+        const toma = { sr, fuente: unir(trozosA), mic: unir(trozosB), salida, latencia: previsto };
+        if (pit) {
+          const i = t => Math.round((t - tIni) * sr);
+          const c = pitido.cuadrar(toma.mic, toma.fuente, sr, i(pit.t), fin ? i(fin.t) : null, previsto, salida);
+          toma.fuente = toma.fuente.subarray(c.desde, c.hasta);
+          toma.mic = c.mic.subarray(c.desde, c.hasta + Math.round((c.seg == null ? previsto : c.seg) * sr));
+          toma.pitido = { oido: c.seg != null, derivaMs: c.derivaMs };
+          if (c.seg != null) { toma.latencia = c.seg; toma.latenciaAuto = true; }
+        }
+        return toma;
       },
       cancelar() { parado = true; desmontar(); trozosA.length = trozosB.length = 0; }
     };
@@ -197,18 +224,78 @@
     if (r && r.ms > 0) return Math.max(0, Math.min(0.8, r.ms / 1000 + salidaNav(ctx) - (r.salidaMs || 0) / 1000));
     return Math.max(0, (latSalida == null ? salidaNav(ctx) : latSalida) + (entrada == null ? 0.02 : entrada));
   }
+  function recordarRetraso(seg, salida) {
+    ajustes.set({ retraso: { ms: Math.round(seg * 10000) / 10, salidaMs: Math.round((salida || 0) * 10000) / 10 } });
+  }
   async function alinear(toma) {
     if (!toma || !toma.mic || !toma.fuente || !toma.fuente.length) return false;
     if (toma.latenciaAuto) return true;
+    // el pitido se oye mucho mejor que la base: si no se oyó, lo que saliera de la base sería inventado
+    if (toma.pitido) return false;
     let r = null;
     try { r = (await cargarEco()).medir(toma.fuente, toma.mic, toma.sr, toma.latencia); } catch (e) { console.warn('Grabacion: alinear', e); }
     if (!r) return false;
     toma.latenciaPrevista = toma.latencia;
     toma.latencia = r.seg;
     toma.latenciaAuto = true;
-    ajustes.set({ retraso: { ms: Math.round(r.seg * 10000) / 10, salidaMs: Math.round((toma.salida || 0) * 10000) / 10 } });
+    recordarRetraso(r.seg, toma.salida);
     return true;
   }
+
+  // ---------- pitido para cuadrar (idea de Lito, 22-dic) ----------
+  // Un chirrido corto que no se parece a nada musical, antes y después de lo que se graba. El primero dice
+  // el retraso del micro sin dudas (con un clic que se repite, la base sola puede confundir un golpe con el
+  // siguiente); el segundo, si el micro y el altavoz se han ido separando. Eco.pitido / Eco.buscarPitido.
+  const P_CORTE = 0.6, P_BASE = 0.75, P_ESPERA = 0.3;   // s desde el pitido: hasta dónde se recorta y cuándo empieza la base;
+  // espera: el micro recién abierto tarda un momento en asentarse (el retraso puede saltar unos ms)
+  const pitido = {
+    activo: () => ajustes.get().pitido !== false,
+    poner: si => ajustes.set({ pitido: !!si }),
+    async tocar(ctx, pista, espera) {
+      if (!pitido.activo()) return null;
+      let E = null;
+      try { E = await Promise.race([cargarEco(), new Promise(ok => setTimeout(ok, 1500))]); } catch (e) {}
+      if (!E || !E.pitido || ctx.state !== 'running') return null;   // eco.js de antes, aún en la caché
+      const sr = ctx.sampleRate, x = E.pitido(sr), b = ctx.createBuffer(1, x.length, sr);
+      b.getChannelData(0).set(x);
+      const s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = b; g.gain.value = 0.35; s.connect(g); g.connect(ctx.destination);
+      if (pista) g.connect(pista);   // también en la pista digital: ahí se ve en qué muestra exacta sonó
+      const t = Math.ceil((ctx.currentTime + (espera || 0.08)) * sr) / sr;
+      s.start(t);
+      const hasta = h => new Promise(ok => setTimeout(ok, Math.max(0, (h - ctx.currentTime) * 1000)));
+      return { t, desde: t + P_BASE, listo: hasta(t + P_BASE - 0.05),
+               oido: previsto => hasta(t + x.length / sr + Math.min(0.8, (previsto || 0) + 0.25)) };
+    },
+    cuadrar(mic, pista, sr, i0, i1, previsto, salida) {
+      const E = window.Eco, n = mic.length;
+      // La hora del ctx no vale como posición: al arrancar, el navegador se salta trozos (~10 ms)
+      const exacta = i => {
+        const a = Math.max(0, i - Math.round(0.3 * sr)), p = E.buscarPitido(pista, sr, a, 0, 0.6, true);
+        return p ? a + Math.round(p.seg * sr) : i;
+      };
+      i0 = exacta(i0); if (i1 != null) i1 = exacta(i1);
+      const desde = Math.min(n, Math.max(0, i0 + Math.round(P_CORTE * sr)));
+      const r = { seg: null, mic, desde, hasta: i1 == null ? n : Math.max(desde, Math.min(n, i1)), derivaMs: 0 };
+      try {
+        const a = E.buscarPitido(mic, sr, i0, 0, 0.8);
+        const b = i1 == null ? null : a ? E.buscarPitido(mic, sr, i1, Math.max(0, a.seg - 0.12), a.seg + 0.12) : E.buscarPitido(mic, sr, i1, 0, 0.8);
+        if (a || b) { r.seg = (a || b).seg; recordarRetraso(r.seg, salida); }
+        // deriva: se han separado poco a poco (como mucho 0,4 ms por segundo). Un salto mayor es un corte
+        // suelto y no se sabe dónde fue: no se toca.
+        const dif = a && b ? b.seg - a.seg : 0, largo = (i1 - i0) / sr;
+        if (Math.abs(dif) > 0.003 && Math.abs(dif) <= 0.005 + largo * 0.0004) {
+          const out = new Float32Array(n), k = dif * sr / (i1 - i0);
+          for (let i = 0; i < n; i++) {
+            const x = i + k * (i - i0), j = Math.floor(x), f = x - j;
+            out[i] = j >= 0 && j < n - 1 ? mic[j] * (1 - f) + mic[j + 1] * f : 0;
+          }
+          r.mic = out; r.derivaMs = Math.round(dif * 10000) / 10;
+        }
+      } catch (e) { console.warn('Grabacion: pitido', e); }
+      return r;
+    }
+  };
 
   // ---------- mezcla ----------
   function pico(x) { let m = 0; for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > m) m = v; } return m; }
@@ -577,6 +664,13 @@
     };
   }
 
+  // interruptor del pitido (panel del resultado y «Ajustar el retraso» de Practica)
+  function htmlPitido() {
+    return `<label class="gr-sw"><input type="checkbox" class="gr-pit"> <span>${tr('Pitido para cuadrar')}</span></label>
+      <p class="gr-ayuda" style="margin-top:2px">${tr('Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.')}</p>`;
+  }
+  function enchufarPitido(caja) { const c = caja.querySelector('.gr-pit'); if (c) { c.checked = pitido.activo(); c.onchange = () => pitido.poner(c.checked); } }
+
   // ---------- panel con el resultado ----------
   function panel(toma, op) {
     op = op || {};
@@ -598,9 +692,11 @@
       <label style="margin-top:12px"><span><b>${tr('Ajustar a tiempo')}</b><output class="gr-dso"></output></span>
         <input type="range" class="gr-des" min="-400" max="400" step="10"></label>
       <p class="gr-ayuda" style="margin-top:4px">${tr('Si lo que tocas o cantas va adelantado o atrasado, mueve esto hasta que cuadre.')}</p>
+      <p class="gr-ayuda gr-pit-res" style="margin-top:4px" hidden></p>
       <label class="gr-sw"><input type="checkbox" class="gr-dig"> <span>${tr('Mezclar la pista digital limpia')}</span></label>
       <label class="gr-sw gr-sw-eco" hidden><input type="checkbox" class="gr-eco"> <span>${tr('Quitar del micro el clic del altavoz')}</span></label>
       <p class="gr-ayuda gr-ayuda-eco" hidden>${tr('Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.')}</p>
+      ${toma.pitido || op.conPitido ? htmlPitido() : ''}
       </div>
       <p class="gr-estado" role="status"></p>
       <div class="gr-botones">
@@ -617,10 +713,19 @@
     const dig = $('.gr-dig'), eco = $('.gr-eco');
     dig.checked = aj.pistaDigital; eco.checked = aj.eco;
     nombre.value = op.nombre || tr('Grabación');
+    enchufarPitido(d);
+    if (toma.pitido) {
+      const p = $('.gr-pit-res');
+      if (toma.pitido.oido) p.textContent = '✓ ' + tr('Cuadrado con el pitido') + ': ' + Math.round(toma.latencia * 1000) + ' ms';
+      else if (!comun.retraso) p.textContent = tr('El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.');
+      p.hidden = !p.textContent;
+    }
     const pintar = () => { $('.gr-vfo').textContent = vol.value + ' %'; $('.gr-dso').textContent = (des.value > 0 ? '+' : '') + des.value + ' ms'; };
     pintar();
 
     let pcm = null, archivo = null, version = 0, temporizador = null, id = op.id || null, borrado = false;
+    // el nombre de la ficha se fija ya: si se prepara dos veces seguidas no se guarda por duplicado
+    const idNuevo = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const btnC = $('.gr-compartir'), btnG = $('.gr-guardar'), btnO = $('.gr-escuchar');
     const nota = () => tr('Guardada en Mis grabaciones: ábrela en cualquier app (metrónomos, Afina…) para grabar encima.');
     function rehacer() { pcm = mezclar(toma, aj); $('.gr-dur').textContent = mmss(pcm.length / toma.sr); }
@@ -629,7 +734,7 @@
       archivo = null; btnC.disabled = btnG.disabled = true;
       estado.textContent = tr('Preparando el archivo…');
       if ((doble || op.nueva) && !borrado) {
-        try { id = await biblioteca.guardar({ id, nombre: nombre.value.trim() || tr('Grabación'), pcm, sr: toma.sr, datos: op.datos }); }
+        try { id = await biblioteca.guardar({ id: id || idNuevo, nombre: nombre.value.trim() || tr('Grabación'), pcm, sr: toma.sr, datos: op.datos }); }
         catch (e) { console.warn('Grabacion: no se pudo guardar', e); }
       }
       const r = await codificar(pcm, toma.sr);
@@ -679,7 +784,8 @@
     if (doble && toma.micLimpio === undefined && toma.fuente && toma.fuente.length) {
       toma.micLimpio = null;
       // primero el retraso real del micro (si oyó la base): la mezcla se rehace ya cuadrada
-      alinear(toma).then(ok => { if (ok && !borrado) { rehacer(); if (oido) escuchar(); preparar(); } })
+      const ya = !!toma.latenciaAuto;   // con el pitido viene cuadrada: no hay que rehacer la mezcla
+      alinear(toma).then(ok => { if (ok && !ya && !borrado) { rehacer(); if (oido) escuchar(); preparar(); } })
         .then(cargarEco).then(E => E.limpiar(toma.fuente, toma.mic, toma.sr, p => { if (!borrado && !toma.micLimpio) estado.textContent = tr('Limpiando el eco del altavoz…') + ' ' + Math.round(p * 100) + ' %'; }))
         .then(r => {
           if (!r || borrado) return;
@@ -739,20 +845,22 @@
       try { g.disconnect(); } catch (e) {}
       v.cerrar();
       if (alTope) aviso(tr('Máximo 10 minutos por grabación'));
+      if (toma.fuente.length < 0.3 * toma.sr) { if (op.alCerrar) op.alCerrar(); return; }   // parada antes de empezar
       // fuera el silencio de antes de arrancar (se deja un poco)
-      const n0 = Math.round(0.3 * toma.sr);
+      const n0 = toma.pitido ? 0 : Math.round(0.3 * toma.sr);   // con pitido ya viene recortada
       toma.fuente = toma.fuente.subarray(n0); toma.mic = toma.mic.subarray(n0);
       if (sola) { panel({ sr: toma.sr, fuente: toma.mic, mic: null }, { nueva: true, nombre: base.nombre, texto: op.texto, alCerrar: op.alCerrar }); return; }
-      panel(toma, { fuenteNombre: base.nombre, nombre: base.nombre + ' + 🎙', clave: 'musica-encima', volFuente: 0.8,
+      panel(toma, { fuenteNombre: base.nombre, nombre: base.nombre + ' + 🎙', clave: 'musica-encima', volFuente: 0.8, conPitido: true,
                     texto: op.texto, alCerrar: op.alCerrar });
     };
     const v = ventanaGrabando(sola ? tr('Grabando') : tr('Grabando encima'), sola ? '' : base.nombre + ' · ' + tr('Con auriculares queda más limpio.'), terminar, maxSeg >= MAX_SEG ? MAX_SEG : 0);
     try {
-      rec = await grabar({ ctx, fuente: g, flujo, maxSeg, alLimite: () => { alTope = maxSeg >= MAX_SEG; terminar(); } });
+      rec = await grabar({ ctx, fuente: g, flujo, maxSeg, pitido: !sola, alLimite: () => { alTope = maxSeg >= MAX_SEG; terminar(); } });
     } catch (e) { v.cerrar(); try { src.disconnect(); } catch (e2) {} throw e; }
+    if (acabado) { rec.cancelar(); try { src.disconnect(); g.disconnect(); } catch (e) {} return; }   // «Parar» durante el pitido
     if (!sola) src.onended = () => setTimeout(terminar, 700);
-    src.start(ctx.currentTime + 0.4);
-    reloj = setInterval(() => v.tick(Math.max(0, rec.segundos() - 0.4)), 250);
+    src.start(Math.max(ctx.currentTime + (rec.conPitido ? 0 : 0.4), rec.desde));
+    reloj = setInterval(() => v.tick(Math.max(0, rec.segundos() - (rec.conPitido ? 0.15 : 0.4))), 250);
   }
 
   // ---------- lista «Mis grabaciones» ----------
@@ -819,5 +927,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, retrasoPrevisto, alinear, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
+                       biblioteca, ajustes, retrasoPrevisto, alinear, pitido, enchufarPitido, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();

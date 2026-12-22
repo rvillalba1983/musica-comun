@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "마이크에서 스피커 클릭 소리 제거",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "헤드폰을 쓰면 필요 없습니다. 쓰지 않을 때는 마이크가 스피커에서 들은 소리를 제거합니다.",
 "Limpiando el eco del altavoz…": "스피커 에코를 제거하는 중…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "헤드폰을 쓰면 더 좋습니다. 없으면 마이크가 스피커의 클릭 소리도 듣습니다."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "헤드폰을 쓰면 더 좋습니다. 없으면 마이크가 스피커의 클릭 소리도 듣습니다.",
+"Pitido para cuadrar": "맞춤용 신호음",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "시작과 끝에 잠깐 울려서 내 연주를 반주와 맞춥니다. 녹음에는 남지 않습니다.",
+"Cuadrado con el pitido": "신호음으로 맞춤",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "마이크가 신호음을 듣지 못했습니다. 헤드폰을 쓴다면 시작할 때 한쪽을 마이크에 가까이 대세요. 한 번만 하면 됩니다."
 });

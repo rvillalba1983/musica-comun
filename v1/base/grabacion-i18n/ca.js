@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Treu del micro el clic de l’altaveu",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Amb auriculars no cal. Sense, treu el que el micro ha sentit de l’altaveu.",
 "Limpiando el eco del altavoz…": "Netejant l’eco de l’altaveu…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Millor amb auriculars: sense, el micro sent també el clic de l’altaveu."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Millor amb auriculars: sense, el micro sent també el clic de l’altaveu.",
+"Pitido para cuadrar": "Xiulet per quadrar",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sona un moment en començar i en acabar per quadrar la teva part amb la base. No queda a l'enregistrament.",
+"Cuadrado con el pitido": "Quadrat amb el xiulet",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "El micro no ha sentit el xiulet. Amb auriculars, acosta'n un al micro en començar: n'hi ha prou de fer-ho una vegada."
 });

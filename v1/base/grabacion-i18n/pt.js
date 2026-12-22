@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Tirar do microfone o clique do alto-falante",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Com fones não é necessário. Sem eles, tira o que o microfone ouviu do alto-falante.",
 "Limpiando el eco del altavoz…": "Limpando o eco do alto-falante…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Melhor com fones: sem eles o microfone também ouve o clique do alto-falante."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Melhor com fones: sem eles o microfone também ouve o clique do alto-falante.",
+"Pitido para cuadrar": "Bipe para sincronizar",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Soa por um momento no início e no fim para acertar a sua parte com a base. Não fica na gravação.",
+"Cuadrado con el pitido": "Sincronizado com o bipe",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "O microfone não ouviu o bipe. Com fones, aproxime um deles do microfone ao começar: basta fazer isso uma vez."
 });

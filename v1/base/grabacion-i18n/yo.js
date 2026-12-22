@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Yọ ìró títẹ̀ agbọ́hùn kúrò nínú gbohùngbohùn",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Kò pọn dandan pẹ̀lú ẹ̀rọ ìgbóhùn-etí. Láìsí wọn, ó yọ ohun tí gbohùngbohùn gbọ́ láti agbọ́hùn kúrò.",
 "Limpiando el eco del altavoz…": "A ń fọ ìró ìdáhùn agbọ́hùn mọ́…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ó dára jù pẹ̀lú ẹ̀rọ ìgbóhùn-etí: láìsí wọn gbohùngbohùn tún ń gbọ́ ìró títẹ̀ agbọ́hùn."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ó dára jù pẹ̀lú ẹ̀rọ ìgbóhùn-etí: láìsí wọn gbohùngbohùn tún ń gbọ́ ìró títẹ̀ agbọ́hùn.",
+"Pitido para cuadrar": "Ohùn fún ìbáramu",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ó máa ń dún fún ìgbà díẹ̀ ní ìbẹ̀rẹ̀ àti ní ìparí láti mú apá tìrẹ bá orin ìpìlẹ̀ mu. Kì í wà nínú ìgbàsílẹ̀.",
+"Cuadrado con el pitido": "A ti mú un bára mu pẹ̀lú ohùn",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Gbohùngbohùn kò gbọ́ ohùn náà. Bí o bá ń lo agbọ́rọ̀sọ etí, gbé ọ̀kan sún mọ́ gbohùngbohùn nígbà tí o bá ń bẹ̀rẹ̀: ẹ̀ẹ̀kan ti tó."
 });

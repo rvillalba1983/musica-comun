@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Cire dannan lasifika daga makirufo",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Ba a buƙata da belun kunne. Ba tare da su ba, yana cire abin da makirufo ya ji daga lasifika.",
 "Limpiando el eco del altavoz…": "Ana tsabtace amon lasifika…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ya fi kyau da belun kunne: ba tare da su ba makirufo yana jin dannan lasifika ma."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Ya fi kyau da belun kunne: ba tare da su ba makirufo yana jin dannan lasifika ma.",
+"Pitido para cuadrar": "Ƙarar daidaitawa",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Tana yin sauti na ɗan lokaci a farko da a ƙarshe don daidaita naka ɓangaren da kiɗan tushe. Ba ta zama a cikin rikodin.",
+"Cuadrado con el pitido": "An daidaita da ƙarar",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Makirufo bai ji ƙarar ba. Idan kana da belun kunne, matso da ɗaya kusa da makirufo lokacin farawa: sau ɗaya ya isa."
 });

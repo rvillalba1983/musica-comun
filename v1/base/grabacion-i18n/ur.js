@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "مائیک سے اسپیکر کی کلک ہٹائیں",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ہیڈ فون کے ساتھ ضرورت نہیں۔ ان کے بغیر مائیک نے اسپیکر سے جو سنا وہ ہٹاتا ہے۔",
 "Limpiando el eco del altavoz…": "اسپیکر کی گونج صاف ہو رہی ہے…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ہیڈ فون کے ساتھ بہتر: ان کے بغیر مائیک اسپیکر کی کلک بھی سنتا ہے۔"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ہیڈ فون کے ساتھ بہتر: ان کے بغیر مائیک اسپیکر کی کلک بھی سنتا ہے۔",
+"Pitido para cuadrar": "ملانے کی بیپ",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "یہ شروع اور آخر میں لمحہ بھر بجتی ہے تاکہ آپ کا حصہ بنیادی موسیقی سے مل جائے۔ یہ ریکارڈنگ میں نہیں رہتی۔",
+"Cuadrado con el pitido": "بیپ سے ملایا گیا",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "مائیک نے بیپ نہیں سنی۔ ہیڈفون ہوں تو شروع کرتے وقت ایک کو مائیک کے قریب لائیں: ایک بار کرنا کافی ہے۔"
 });

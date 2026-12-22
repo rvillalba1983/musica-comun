@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "إزالة نقرة السماعة من الميكروفون",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "لا حاجة إليه مع سماعات الرأس. بدونها يزيل ما سمعه الميكروفون من السماعة.",
 "Limpiando el eco del altavoz…": "جارٍ تنظيف صدى السماعة…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "الأفضل مع سماعات الرأس: بدونها يلتقط الميكروفون نقرة السماعة أيضًا."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "الأفضل مع سماعات الرأس: بدونها يلتقط الميكروفون نقرة السماعة أيضًا.",
+"Pitido para cuadrar": "صفارة للمزامنة",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "تُسمع لحظة في البداية وفي النهاية لمطابقة ما تؤديه مع الأساس. لا تبقى في التسجيل.",
+"Cuadrado con el pitido": "تمت المزامنة بالصفارة",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "لم يسمع الميكروفون الصفارة. مع سماعات الرأس، قرّب إحداهما من الميكروفون عند البدء: تكفي مرة واحدة."
 });

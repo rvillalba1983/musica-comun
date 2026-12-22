@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Remove the speaker click from the mic",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Not needed with headphones. Without them, it removes what the mic heard from the speaker.",
 "Limpiando el eco del altavoz…": "Cleaning the speaker echo…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Better with headphones: without them the mic also hears the click from the speaker."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Better with headphones: without them the mic also hears the click from the speaker.",
+"Pitido para cuadrar": "Sync beep",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "It sounds briefly at the start and at the end to line up your part with the backing. It is not kept in the recording.",
+"Cuadrado con el pitido": "Synced with the beep",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "The mic didn't hear the beep. With headphones, hold one near the mic when you start: doing it once is enough."
 });

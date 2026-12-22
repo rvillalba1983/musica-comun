@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "マイクからスピーカーのクリック音を除去",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "ヘッドホンなら不要です。ヘッドホンがないときは、マイクがスピーカーから拾った音を取り除きます。",
 "Limpiando el eco del altavoz…": "スピーカーのエコーを除去しています…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ヘッドホン推奨：ないとマイクがスピーカーのクリック音も拾います。"
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "ヘッドホン推奨：ないとマイクがスピーカーのクリック音も拾います。",
+"Pitido para cuadrar": "タイミング合わせの音",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "最初と最後に一瞬鳴り、あなたの演奏を伴奏に合わせます。録音には残りません。",
+"Cuadrado con el pitido": "合図の音で合わせました",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "マイクが合図の音を拾えませんでした。ヘッドホンの場合は、開始時に片方をマイクに近づけてください。一度だけで十分です。"
 });

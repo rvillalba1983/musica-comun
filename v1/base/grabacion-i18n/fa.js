@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "حذف کلیک بلندگو از میکروفون",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "با هدفون لازم نیست. بدون آن، آنچه میکروفون از بلندگو شنیده را حذف می‌کند.",
 "Limpiando el eco del altavoz…": "در حال پاک‌سازی پژواک بلندگو…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "با هدفون بهتر است: بدون آن میکروفون کلیک بلندگو را هم می‌شنود."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "با هدفون بهتر است: بدون آن میکروفون کلیک بلندگو را هم می‌شنود.",
+"Pitido para cuadrar": "بوق هماهنگ‌سازی",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "در آغاز و پایان لحظه‌ای پخش می‌شود تا بخش شما با موسیقی زمینه هماهنگ شود. در فایل ضبط‌شده نمی‌ماند.",
+"Cuadrado con el pitido": "با بوق هماهنگ شد",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "میکروفون بوق را نشنید. اگر هدفون دارید، هنگام شروع یکی را به میکروفون نزدیک کنید: یک بار کافی است."
 });

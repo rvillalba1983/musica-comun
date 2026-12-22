@@ -6,11 +6,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Corregido
+- Una toma podía quedar guardada dos veces en «Mis grabaciones».
 - Aviso para practicar: el texto dice ahora de qué app es y el objetivo del día, y las apps ya instaladas se ponen al día antes de activarlo (`updateViaCache: 'none'`), para que no llegue sin texto.
 - Copia de seguridad: al recuperar, cuenta también cuándo se cambió lo que en Directo es solo de cada músico.
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- Pitido para cuadrar las grabaciones (`Eco.pitido`, `Eco.buscarPitido`, `Grabacion.pitido`): un chirrido corto antes y después de cada toma mide el retraso del micro, corrige la deriva y se recorta solo. Funciona con el altavoz y también acercando un auricular al micro; se puede apagar. Lo usan los metrónomos, «Grabar encima» y Practica.
 - Partituras y fotos (`v1/utilidades/partituras.js` + `partituras-i18n/`): guarda en el aparato las páginas de un PDF o fotos, ya reducidas y sin márgenes, y las enseña para tocar pasando páginas. Usa PDF.js (`v1/base/lib/pdfjs/`), que solo se carga al abrir un PDF. Entra en la copia de seguridad. Lo usa Directo.
 - «Audición de alumnos» (`v1/base/audicion.js` + `audicion-i18n/`, `#audicion`), para profesores: turnos con alumno, obra, autor, instrumento, duración y qué preparar; a qué hora sale cada uno; programa de mano y guion en papel, PDF o texto; y pantalla para la sala con «Ahora», «Siguiente» y «Que se prepare», que se puede llevar a un proyector en otra ventana. De serie solo se ve el nombre de pila. Se abre desde Directo y desde el cuaderno de alumnos. Solo en el aparato; entra en la copia de seguridad.
 - `PanelKit.abrir` y `Hoja.abrir` aceptan `alCerrar`, y `PanelKit.variables` está disponible para otras pantallas.

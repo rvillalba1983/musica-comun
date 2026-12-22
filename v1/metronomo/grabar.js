@@ -64,8 +64,10 @@
           : Motor.ctx ? Motor.ctx.resume() : Motor.start();
         const flujo = await G.microfono();
         await listo;
-        rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: MAX, alLimite: () => { parar(); avisar(tr('Máximo 10 minutos por grabación')); } });
+        rec = await G.grabar({ ctx: Motor.ctx, fuente: fuente(), flujo, maxSeg: MAX, pitido: true, alLimite: () => { parar(); avisar(tr('Máximo 10 minutos por grabación')); } });
         if (G.consejoAuriculares) G.consejoAuriculares();
+        // pitido para cuadrar: el metrónomo arranca cuando acaba (con un grabacion.js anterior no hay)
+        if (rec.conPitido && !yaSonaba) { b.textContent = '⏺ ' + tr('Pitido para cuadrar') + '…'; await rec.listo; }
       } catch (e) {
         ocupado = false; reposo();
         if (!yaSonaba && Motor.estado().sonando) Motor.stop();
@@ -93,11 +95,14 @@
       const r = rec; rec = null;
       // un poco más de cola para que entre el último golpe
       await new Promise(ok => setTimeout(ok, 300));
-      const toma = await r.parar(Motor.latencia ? Motor.latencia() : 0);
+      // se para antes de cerrar la toma: así el pitido del final suena solo
+      const lat = Motor.latencia ? Motor.latencia() : 0;
       if (arrancado && Motor.estado().sonando) Motor.stop();
+      const toma = await r.parar(lat);
       arrancado = false; ocupado = false; reposo();
+      if (toma.fuente.length < 0.3 * toma.sr) return;   // parada casi al empezar: no hay nada
       const e = Motor.estado();
-      G.panel(toma, { nombre: nombreToma(), datos: { palo: e.palo, marcaje: e.marcaje, bpm: e.bpm }, fuenteNombre: tr('Metrónomo'), clave: App.prefijo,
+      G.panel(toma, { nombre: nombreToma(), datos: { palo: e.palo, marcaje: e.marcaje, bpm: e.bpm }, fuenteNombre: tr('Metrónomo'), clave: App.prefijo, conPitido: true,
                       texto: (App.nombre || '') + ' · ' + location.origin + location.pathname });
     }
     b.onclick = () => { if (ocupado) return; if (rec) parar(); else empezar(); };

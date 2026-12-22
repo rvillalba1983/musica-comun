@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Убрать из микрофона щелчок динамика",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "С наушниками не нужно. Без них убирает то, что микрофон услышал из динамика.",
 "Limpiando el eco del altavoz…": "Убираем эхо динамика…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Лучше в наушниках: без них микрофон слышит и щелчок из динамика."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Лучше в наушниках: без них микрофон слышит и щелчок из динамика.",
+"Pitido para cuadrar": "Сигнал для синхронизации",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Звучит на мгновение в начале и в конце, чтобы совместить вашу партию с основой. В записи он не остаётся.",
+"Cuadrado con el pitido": "Синхронизировано по сигналу",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Микрофон не услышал сигнал. В наушниках поднесите один из них к микрофону в начале: достаточно сделать это один раз."
 });

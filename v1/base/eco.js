@@ -16,6 +16,13 @@
  *     el micro oyó del altavoz. Es justo lo que hay que adelantar el micro para que lo tocado encima cuadre
  *     con la base. null si el micro no oyó la base (auriculares). Si hay varios picos parecidos (un clic
  *     que se repite igual), se queda con el más cercano al retraso previsto.
+ *   Eco.pitido(sr) -> Float32Array   chirrido corto (0,22 s: uno que sube y otro que baja, de 1,5 a 7 kHz) para
+ *     cuadrar pistas: se toca justo antes y justo después de lo que se graba y luego se recorta.
+ *   Eco.buscarPitido(mic, sr, i0, min, max, digital) -> {seg, confianza} | null
+ *     Cuánto tardó en llegar al micro el pitido que sonó en la muestra i0 (entre min y max segundos). Se
+ *     oye aunque llegue unos 45 dB por debajo de la voz: basta con acercar un auricular al micro. Los dos
+ *     chirridos tienen que dar lo mismo; si no, null (mejor nada que un retraso falso).
+ *     digital: se busca en la pista digital (vale un retraso de 0).
  */
 (function () {
   'use strict';
@@ -194,7 +201,86 @@
     return { mic: out, reduccionDb: red, retardoMs: Math.round(rt.lag * 1000 / sr) };
   }
 
-  const Eco = { limpiar, medir };
+  // ---------- pitido para cuadrar ----------
+  const P_DUR = 0.09, P_HUECO = 0.04, P_F0 = 1500, P_F1 = 7000;
+  function chirridos(sr) {
+    const n = Math.round(sr * P_DUR), r = Math.round(sr * 0.008), sube = new Float32Array(n), baja = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, w = Math.min(1, i / r, (n - 1 - i) / r);
+      sube[i] = w * Math.sin(2 * Math.PI * (P_F0 * t + (P_F1 - P_F0) * t * t / (2 * P_DUR)));
+      baja[i] = w * Math.sin(2 * Math.PI * (P_F1 * t - (P_F1 - P_F0) * t * t / (2 * P_DUR)));
+    }
+    return { sube, baja, salto: n + Math.round(sr * P_HUECO) };
+  }
+  function pitido(sr) {
+    const c = chirridos(sr), x = new Float32Array(c.salto + c.baja.length);
+    x.set(c.sube, 0); x.set(c.baja, c.salto);
+    return x;
+  }
+  function buscarPitido(M, sr, i0, min, max, digital) {
+    min = min || 0; max = max || 0.8;
+    const c = chirridos(sr), a0 = Math.max(0, i0 + Math.round(min * sr)), K = Math.round((max - min) * sr);
+    const W = K + c.salto + c.baja.length, N = pot2(W + c.sube.length);
+    if (a0 + c.salto + c.baja.length > M.length) return null;
+    const mr = new Float64Array(N), mi = new Float64Array(N);
+    for (let i = 0; i < W && a0 + i < M.length; i++) mr[i] = M[a0 + i];
+    fft(mr, mi, false);
+    // cada banda pesa según lo limpia que esté: la voz o la guitarra que suenen a la vez estorban menos
+    const ac = new Float64Array(N + 1), R = 64;
+    for (let i = 0; i < N; i++) ac[i + 1] = ac[i] + mr[i] * mr[i] + mi[i] * mi[i];
+    if (!(ac[N] > 0)) return null;
+    const suelo = ac[N] / N * 1e-6 + 1e-20;
+    const peso = new Float64Array(N);
+    for (let i = 0; i < N; i++) {
+      const a = Math.max(0, i - R), b = Math.min(N, i + R + 1);
+      peso[i] = 1 / Math.sqrt((ac[b] - ac[a]) / (b - a) + suelo);
+      mr[i] *= peso[i]; mi[i] *= peso[i];
+    }
+    // energía del micro (ya igualada) alrededor de cada punto: sin dividir por ella, un golpe o una voz que
+    // arranca dentro de la ventana parecería un pitido
+    const er = Float64Array.from(mr), ei = Float64Array.from(mi), ae = new Float64Array(N + 1), n = c.sube.length;
+    fft(er, ei, true);
+    for (let i = 0; i < N; i++) ae[i + 1] = ae[i] + er[i] * er[i];
+    const filtrar = (ch, salto) => {
+      const cr = new Float64Array(N), ci = new Float64Array(N);
+      cr.set(ch); fft(cr, ci, false);
+      for (let i = 0; i < N; i++) {
+        const w = peso[i], r = (mr[i] * cr[i] + mi[i] * ci[i]) * w, m = (mi[i] * cr[i] - mr[i] * ci[i]) * w;
+        cr[i] = r; ci[i] = m;
+      }
+      fft(cr, ci, true);
+      const x = new Float64Array(K), suelo2 = ae[N] / N * n * 0.01 + 1e-30;
+      let e = 0;
+      for (let i = 0; i < K; i++) { x[i] = Math.abs(cr[i + salto]) / Math.sqrt(ae[i + salto + n] - ae[i + salto] + suelo2); e += x[i] * x[i]; }
+      e = Math.sqrt(e / K) + 1e-30;
+      for (let i = 0; i < K; i++) x[i] /= e;
+      return x;
+    };
+    const s = filtrar(c.sube, 0), b = filtrar(c.baja, c.salto);
+    // los dos a la vez: en cada retraso manda el peor de los dos (con 0,25 ms de margen)
+    const g = Math.max(1, Math.round(sr * 0.00025)), junto = new Float64Array(K);
+    let pico = 0, k = 0;
+    for (let i = 0; i < K; i++) {
+      let x = 0, y = 0;
+      for (let j = Math.max(0, i - g); j <= Math.min(K - 1, i + g); j++) { if (s[j] > x) x = s[j]; if (b[j] > y) y = b[j]; }
+      junto[i] = Math.min(x, y);
+      if (junto[i] > pico) { pico = junto[i]; k = i; }
+    }
+    // el siguiente mejor, lejos del pico (más allá de los rebotes de la habitación)
+    const lejos = Math.min(Math.round(sr * 0.04), K >> 2);
+    let otro = 0;
+    for (let i = 0; i < K; i++) if (Math.abs(i - k) > lejos && junto[i] > otro) otro = junto[i];
+    const confianza = pico / (otro + 1e-30);
+    if (pico < 6 || confianza < 2) return null;
+    // si un rebote llega más fuerte que el sonido directo, vale el primero
+    for (let i = Math.max(0, k - Math.round(sr * 0.02)); i < k; i++) if (junto[i] > pico * 0.6) { k = i; break; }
+    let fin = k;
+    for (let i = k; i <= Math.min(K - 1, k + 2 * g); i++) if (s[i] + b[i] > s[fin] + b[fin]) fin = i;
+    const seg = (a0 - i0 + fin) / sr;
+    return seg < 0.002 && !digital ? null : { seg, confianza };
+  }
+
+  const Eco = { limpiar, medir, pitido, buscarPitido };
   if (typeof window !== 'undefined') window.Eco = Eco;
   if (typeof module !== 'undefined') module.exports = Eco;
 })();

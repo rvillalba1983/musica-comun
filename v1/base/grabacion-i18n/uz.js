@@ -46,5 +46,9 @@ window.I18N && I18N.add({
 "Quitar del micro el clic del altavoz": "Mikrofondan karnay chertishini olib tashlash",
 "Con auriculares no hace falta. Sin ellos, quita lo que el micro oyó del altavoz.": "Quloqchin bilan kerak emas. Usiz mikrofon karnaydan eshitganini olib tashlaydi.",
 "Limpiando el eco del altavoz…": "Karnay aks-sadosi tozalanmoqda…",
-"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Quloqchin bilan yaxshiroq: usiz mikrofon karnayning chertishini ham eshitadi."
+"Mejor con auriculares: sin ellos el micro oye también el clic del altavoz.": "Quloqchin bilan yaxshiroq: usiz mikrofon karnayning chertishini ham eshitadi.",
+"Pitido para cuadrar": "Moslash signali",
+"Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sizning ijrongizni asos bilan moslash uchun boshida va oxirida bir lahza yangraydi. Yozuvda qolmaydi.",
+"Cuadrado con el pitido": "Signal bilan moslandi",
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon signalni eshitmadi. Quloqchin bilan boshlaganda bittasini mikrofonga yaqinlashtiring: bir marta qilish kifoya."
 });
