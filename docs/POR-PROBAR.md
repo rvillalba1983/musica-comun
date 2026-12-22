@@ -174,6 +174,14 @@ Se probó en Chromium con vídeos hechos para la prueba, con el número de fotog
 - [ ] «Ver en grande» en iPhone, y girar el móvil.
 - [ ] Compartir un vídeo desde la galería a Practica instalada (Android; el menú tarda en actualizarse).
 
+## Practica: «Vídeo con tu toma» (`Video.montar`, 22-12-2026)
+Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms desde el principio, desde la mitad, al 70 %, en bucle y con saltos, pausas y cambios de velocidad en la misma toma. Un vídeo de 3 minutos (278 MB) se copia en 3 segundos en un ordenador.
+- [ ] Grabar con un micro de verdad encima de un vídeo, en Android y iPhone, y ver si todo cuadra.
+- [ ] Mandar el resultado por WhatsApp e Instagram, y guardarlo en Fotos (iPhone).
+- [ ] Cuánto tarda, y si se calienta, una toma larga en bucle en un móvil modesto (ahí hay que volver a codificar la imagen).
+- [ ] iPhone anterior a iOS 26 y Firefox: usan el codificador AAC aparte.
+- [ ] Vídeos de cámara en HEVC o HDR: si el resultado se ve bien de color.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

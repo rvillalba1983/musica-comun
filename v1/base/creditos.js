@@ -25,6 +25,7 @@
     mit: ['MIT', 'https://opensource.org/license/mit'],
     apache: ['Apache 2.0', 'https://www.apache.org/licenses/LICENSE-2.0'],
     mpl2: ['MPL-2.0', 'https://www.mozilla.org/MPL/2.0/'],
+    lgpl21: ['LGPL-2.1', 'https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html'],
     lgpl: ['LGPL-3.0', 'https://www.gnu.org/licenses/lgpl-3.0.html'],
     cc0: ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
     ccby3: ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/']
@@ -114,6 +115,8 @@
       [[tr('Licencia'), BASE + 'lib/pdfjs/LICENSE'], ['Foxit', BASE + 'lib/pdfjs/standard_fonts/LICENSE_FOXIT'], ['Liberation', BASE + 'lib/pdfjs/standard_fonts/LICENSE_LIBERATION']]]);
     L.push(['Librerías', 'Mediabunny 1.66.8', 'Leer y montar los vídeos', 'mpl2', 'https://github.com/Vanilagy/mediabunny', ['practica'],
       [[tr('Licencia'), BASE + 'lib/mediabunny/LICENSE']]]);
+    L.push(['Librerías', '@mediabunny/aac-encoder 1.66.8 · FFmpeg', 'Leer y montar los vídeos', 'lgpl21', 'https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder', ['practica'],
+      [['FFmpeg', 'https://ffmpeg.org/'], [tr('Licencia'), BASE + 'lib/mediabunny/LEEME.txt']]]);
     L.push(['Librerías', 'Signalsmith Stretch', 'Cambiar la velocidad sin cambiar el tono, y el tono sin cambiar la velocidad', 'mit',
       'https://signalsmith-audio.co.uk/code/stretch/', ['practica']]);
     // Ideas y métodos

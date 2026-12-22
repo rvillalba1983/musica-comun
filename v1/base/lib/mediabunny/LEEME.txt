@@ -3,4 +3,11 @@ Copia exacta, sin modificar, de dist/bundles/mediabunny.min.cjs del paquete npm 
 (solo cambia el nombre del archivo). Licencia: Mozilla Public License 2.0 (LICENSE).
 Código fuente: https://github.com/Vanilagy/mediabunny
 
-Lo carga video.js solo cuando hace falta.
+mediabunny-aac-encoder.min.js = @mediabunny/aac-encoder 1.66.8 (codificador de sonido AAC).
+Copia exacta, sin modificar, de dist/bundles/ del paquete npm "@mediabunny/aac-encoder" 1.66.8.
+Licencia: MPL 2.0 (LICENSE). Lleva dentro el codificador AAC de FFmpeg compilado a WebAssembly, con
+licencia LGPL 2.1 o posterior (LICENSE-ffmpeg-LGPL-2.1.txt).
+Código fuente e instrucciones para compilarlo: https://github.com/Vanilagy/mediabunny (packages/aac-encoder)
+y https://ffmpeg.org/. Es un archivo aparte: cualquiera puede sustituirlo por otra versión.
+
+Los carga video.js solo cuando hacen falta; el de AAC, solo si el navegador no sabe hacerlo.
