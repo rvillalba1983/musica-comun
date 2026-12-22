@@ -161,6 +161,12 @@ Campanelas, que cante una sola nota, el bajo que anda, dos guitarras sin pisarse
 - [ ] Con guitarra: que la bajada en campanelas (8, 11, al aire, 7, 10, al aire, 7, al aire) se toque cómoda y que los paseos del bajo dejen tiempo para pellizcar el acorde.
 - [ ] En un móvil real: los tres mandos de volumen y montar el ritmo mientras suena.
 
+## Aprende: improvisar y crear canciones (22-12-2026)
+Contar la canción con otras palabras, dónde empieza la frase, el reloj de los acordes, estrofa y estribillo, y el puente. Se probaron en Chromium con pantalla de móvil: los botones y los cinco retos enteros.
+- [ ] De oído, las cinco. Sobre todo si en «¿Dónde empieza la frase?» se distingue el uno de los demás golpes y si en «La estrofa habla» se nota cuál suena más fuerte.
+- [ ] Con guitarra: tocar encima de las ruedas del último paso.
+- [ ] En un móvil real: estirar y encoger acordes con el dedo en «El reloj de los acordes».
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
