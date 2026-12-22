@@ -109,5 +109,5 @@ Se probó con aparatos simulados: el tempo que se manda y que los pulsos salgan 
 - [ ] En palos de 12 y en tanguillos: que al aparato le sirva el tiempo que marca la app.
 
 ## Traducciones
-- [ ] Las lecciones nuevas de Aprende (21-dic) están en español e inglés; en los otros 60 idiomas salen en inglés hasta traducirlas.
+- [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
