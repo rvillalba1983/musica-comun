@@ -6,6 +6,8 @@
  * window.Camara:
  *   ventana(o) -> v      pantalla con la cámara, antes y durante la grabación
  *     o.maxSeg, o.empezar(v), o.parar(v), o.alCerrar()
+ *     o.capa: {nombre, titulo, puesta, pintar(ctx, w, h), alCambiar(si)}   algo dibujado encima de la imagen, con su botón; al vídeo lo
+ *        pone quien lo monta. v.repintar() lo vuelve a dibujar
  *     v: flujo (MediaStream de la cámara), estado(texto) mientras se prepara, grabando(segundos()) enciende el reloj, pulso(n) enseña el
  *        número del tiempo, cerrar(). Si la persona se va a otra app grabando, se para y se guarda lo que haya.
  *   grabar(flujo, micro) -> Promise<{parar() -> Promise<Blob>, empezo}>   graba la imagen, con el sonido del micro dentro solo para
@@ -28,7 +30,9 @@
   const CSS = `
 .cam{position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;background:#000;color:#fff;font:inherit}
 .cam [hidden]{display:none!important}
-.cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.cam-marco{position:relative;flex:1;min-height:0}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cam-op[aria-pressed=true]{background:#fff;color:#000}
 .cam.vuelta video{transform:scaleX(-1)}
 .cam-arriba{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
 .cam-arriba>*{pointer-events:auto}
@@ -57,28 +61,45 @@
     const foco = document.activeElement;
     caja.className = 'cam'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('translate', 'no');
     caja.setAttribute('aria-label', tr('Grabar en vídeo'));
-    caja.innerHTML = `<video autoplay muted playsinline></video>
+    caja.innerHTML = `<div class="cam-marco"><video autoplay muted playsinline></video><canvas aria-hidden="true" hidden></canvas></div>
       <div class="cam-cuenta" aria-live="assertive" hidden></div>
       <div class="cam-arriba"><span class="cam-reloj" hidden></span><button type="button" class="cam-cerrar">✕ <span></span></button></div>
       <p class="cam-nota" role="status"></p>
       <div class="cam-abajo"><button type="button" class="cam-op cam-lado">${CAMBIAR}</button><button type="button" class="cam-op cam-alto"></button>
-        <button type="button" class="cam-op cam-espera"></button><span class="cam-pulso" aria-hidden="true" hidden></span><button type="button" class="cam-rec"></button></div>`;
+        <button type="button" class="cam-op cam-espera"></button><button type="button" class="cam-op cam-capa" hidden></button><span class="cam-pulso" aria-hidden="true" hidden></span><button type="button" class="cam-rec"></button></div>`;
     const $ = s => caja.querySelector(s), video = $('video'), rec = $('.cam-rec');
     video.muted = true;
     $('.cam-cerrar span').textContent = tr('Cerrar');
     $('.cam-lado').title = tr('Cambiar de cámara'); $('.cam-lado').setAttribute('aria-label', tr('Cambiar de cámara'));
     $('.cam-espera').title = tr('Cuenta atrás antes de grabar');
-    const v = { flujo: null, estado, grabando, pulso, cerrar };
+    const v = { flujo: null, estado, grabando, pulso, cerrar, repintar };
+    // la capa de encima, del tamaño de la imagen: se ve donde quedará en el vídeo
+    const capa = o.capa, lienzo = $('canvas');
+    function repintar() {
+      lienzo.hidden = !(capa && capa.puesta && v.flujo && video.videoWidth);
+      if (lienzo.hidden) return;
+      if (lienzo.width !== video.videoWidth || lienzo.height !== video.videoHeight) { lienzo.width = video.videoWidth; lienzo.height = video.videoHeight; }
+      const c = lienzo.getContext('2d');
+      c.clearRect(0, 0, lienzo.width, lienzo.height); capa.pintar(c, lienzo.width, lienzo.height);
+    }
+    video.addEventListener('resize', repintar); video.addEventListener('loadeddata', repintar);
+    if (capa) {
+      const b = $('.cam-capa');
+      b.textContent = capa.nombre; b.title = capa.titulo; b.setAttribute('aria-label', capa.titulo);
+      b.onclick = () => { capa.puesta = !capa.puesta; if (capa.alCambiar) capa.alCambiar(capa.puesta); pintar(); };
+    }
 
     function pintar() {
       const quieta = fase === 'lista';
       caja.classList.toggle('vuelta', lado === 'user');   // como un espejo; en el vídeo sale del derecho
       $('.cam-lado').hidden = !quieta || camaras.length < 2; $('.cam-alto').hidden = $('.cam-espera').hidden = !quieta;
+      $('.cam-capa').hidden = !quieta || !capa; $('.cam-capa').setAttribute('aria-pressed', String(!!(capa && capa.puesta)));
       $('.cam-alto').textContent = alto + 'p';
       $('.cam-espera').textContent = '⏱ ' + espera + ' s';
       $('.cam-espera').setAttribute('aria-label', tr('Cuenta atrás antes de grabar') + ': ' + espera + ' s');
       $('.cam-cerrar').hidden = fase === 'grabando' || fase === 'guardando';
-      $('.cam-reloj').hidden = $('.cam-pulso').hidden = fase !== 'grabando';
+      $('.cam-reloj').hidden = fase !== 'grabando'; $('.cam-pulso').hidden = fase !== 'grabando' || !!(capa && capa.puesta);
+      repintar();
       rec.disabled = !v.flujo || fase === 'preparando' || fase === 'guardando';
       if (fase === 'lista') rec.textContent = '● ' + tr('Grabar');
       if (fase === 'grabando') rec.textContent = '■ ' + tr('Parar');

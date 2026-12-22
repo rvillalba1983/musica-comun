@@ -534,9 +534,12 @@
     s.onload = ok; s.onerror = () => mal(new Error(src)); document.head.appendChild(s);
   });
   const cargarVideo = async () => { if (!window.PanelKit) await guion('panel.js'); if (!window.Video) await guion('video.js'); return window.Video; };
-  async function hacerVideo(blob, tramos, pcm, sr, nombre, alCerrar) {
+  // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En fila»), o nada
+  async function hacerVideo(blob, tramos, pcm, sr, nombre, compas, alCerrar) {
     const V = await cargarVideo();
-    return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, progreso, senal }) });
+    if (compas && !window.CompasVideo) await guion('compas-video.js');
+    const encima = compas ? window.CompasVideo.crear(compas) : null;
+    return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, encima, progreso, senal }) });
   }
 
   const biblioteca = {
@@ -720,7 +723,8 @@
       <h2></h2>
       <p class="gr-dur"></p>
       <label><span><b>${tr('Nombre')}</b></span><input type="text" class="gr-nombre" maxlength="80"></label>
-      ${op.imagen ? `<button type="button" class="gr-principal gr-video">🎥 ${tr('Ver y compartir el vídeo')}</button>` : ''}
+      ${op.imagen ? `<button type="button" class="gr-principal gr-video">🎥 ${tr('Ver y compartir el vídeo')}</button>
+      ${op.imagen.compas ? `<label class="gr-sw"><input type="checkbox" class="gr-fila-v"> <span>${tr('El metrónomo en el vídeo')}</span></label>` : ''}` : ''}
       <button type="button" class="gr-escuchar" autofocus>▶ ${tr('Escuchar')}</button>
       <div class="gr-ajustes"${doble ? '' : ' hidden'}>
       <label><span><b class="gr-vf"></b><output class="gr-vfo"></output></span>
@@ -770,7 +774,7 @@
     let imagenGuardada = !!op.id, sinSitio = false;
     async function guardarImagen() {
       if (!op.imagen || !id || borrado) return;
-      try { await imagenes.guardar({ id, blob: op.imagen.blob, tramos: tramos() }); if (!imagenGuardada) { imagenGuardada = true; avisarCambio(); } }
+      try { await imagenes.guardar({ id, blob: op.imagen.blob, tramos: tramos(), compas: op.imagen.compas, conCompas: !!op.imagen.conCompas }); if (!imagenGuardada) { imagenGuardada = true; avisarCambio(); } }
       catch (e) { console.warn('Grabacion: imagen', e); if (!sinSitio) { sinSitio = true; aviso(tr('No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.'), 9000); } }
     }
     async function preparar() {
@@ -816,9 +820,10 @@
     if (op.imagen) $('.gr-video').onclick = async () => {
       const b = $('.gr-video'); b.disabled = true;
       // al cerrar el vídeo se vuelve aquí, por si se quiere cambiar el volumen
-      try { await hacerVideo(op.imagen.blob, tramos(), pcm, toma.sr, nombre.value, () => panel(toma, Object.assign({}, op, { id, nombre: nombre.value }))); d.close(); }
+      try { await hacerVideo(op.imagen.blob, tramos(), pcm, toma.sr, nombre.value, op.imagen.conCompas && op.imagen.compas, () => panel(toma, Object.assign({}, op, { id, nombre: nombre.value }))); d.close(); }
       catch (e) { console.warn(e); b.disabled = false; }
     };
+    if (op.imagen && op.imagen.compas) { const c = $('.gr-fila-v'); c.checked = !!op.imagen.conCompas; c.onchange = () => { op.imagen.conCompas = c.checked; guardarImagen(); }; }
     const btnB = $('.gr-borrar');
     btnB.hidden = !(doble || id || op.nueva);
     btnB.onclick = async () => {
@@ -955,7 +960,7 @@
           try {
             const [t, im] = await Promise.all([biblioteca.cargar(m.id), imagenes.cargar(m.id)]), dl = caja.closest('dialog');
             callar();
-            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre);
+            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, im.conCompas && im.compas);
             if (dl) dl.close();   // la ventana de la lista taparía la del vídeo
           } catch (e) { error(e); }
           bv.disabled = false;

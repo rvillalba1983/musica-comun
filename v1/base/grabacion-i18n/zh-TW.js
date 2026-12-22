@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "在影片中顯示節拍器",
 "Ver y compartir el vídeo": "觀看並分享影片",
 "Vídeo": "影片",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "此裝置沒有空間儲存影片。請立即分享或下載。",

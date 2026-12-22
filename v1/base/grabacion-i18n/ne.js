@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "भिडियोमा मेट्रोनोम",
 "Ver y compartir el vídeo": "भिडियो हेर्नुहोस् र सेयर गर्नुहोस्",
 "Vídeo": "भिडियो",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "यो यन्त्रमा भिडियो सुरक्षित गर्ने ठाउँ छैन। अहिले नै सेयर वा डाउनलोड गर्नुहोस्।",

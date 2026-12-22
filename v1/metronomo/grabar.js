@@ -72,18 +72,58 @@
 
     // ---------- con la cámara ----------
     let vista = null;
+    // El metrónomo «En fila» dentro del vídeo: se apunta a qué hora suena cada paso y compas-video.js lo dibuja al montarlo
+    const AJ_FILA = 'musica-comun:fila-video';
+    const dato = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+    let fila = null, claves = null, luz = null;
+    const nombreInst = i => {
+      const s = window.FlamencoSonidos, c = (s.CATALOGO || []).find(x => x.id === i);
+      return tr(s.nombreDe ? s.nombreDe(i) : (c && c.nombre) || i);
+    };
+    function filaNueva() {
+      claves = new Map(); luz = null;
+      fila = { compas: tr('Compás'), marcajes: [], golpes: [], estilo: {
+        fondo: '#fff', celda: dato('--cal-2') || '#f2e8d5', linea: dato('--linea') || '#d9c6a6', tinta: dato('--tinta') || '#222', suave: '#f6e7c4',
+        azul: dato('--azul') || '#1d4c8f', almagra: dato('--almagra') || '#a8321f', ocre: dato('--ocre') || '#d49a2a', ocre2: dato('--ocre-2') || '#e9bc5c',
+        letra: dato('--body') || 'sans-serif', numeros: dato('--display') || 'sans-serif' } };
+    }
+    // el número del marcaje en fila.marcajes; se apunta si es nuevo (en una secuencia cambian)
+    function deMarcaje(palo) {
+      const m = Motor.marcaje(), k = palo + JSON.stringify([m.id, m.pulsosPorCompas, m.subdivision, m.pistas]);
+      if (!claves.has(k)) {
+        const M = window.FlamencoMarcajes, info = M && M.info && M.info[palo];
+        claves.set(k, fila.marcajes.push({ titulo: tr((info && info.nombre) || palo || App.nombre || ''), pulsos: m.pulsosPorCompas, sub: m.subdivision, acentos: m.acentos || [1],
+          etiquetas: m.etiquetas || null, filas: Object.keys(m.pistas).map(i => [nombreInst(i), Array.from(m.pistas[i], v => +v || 0)]) }) - 1);
+      }
+      return claves.get(k);
+    }
+    const deItem = new WeakMap();
+    Motor.on('programado', p => {
+      if (!fila) return;
+      const i = deMarcaje(p.palo);
+      deItem.set(p, i); fila.golpes.push([p.t, i, p.callado ? -1 : p.paso, p.compas, p.dura]);
+    });
+    const encender = p => { if (!vista || !vista.repintar || !fila || !deItem.has(p)) return; luz = { m: deItem.get(p), e: p.callado ? null : { paso: p.paso, compas: p.compas } }; vista.repintar(); };
+    Motor.on('paso', encender); Motor.on('callado', encender);
     Motor.on('paso', p => { if (vista && !(p.paso % ((Motor.marcaje() || {}).subdivision || 1))) vista.pulso(p.pulso + 1); });
     async function conCamara() {
       if (ocupado || rec) return;
       cam.disabled = true;
       try {
-        if (!window.Camara) await new Promise((ok, mal) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = BASE + '../base/camara.js'; s.onload = ok; s.onerror = () => mal(new Error('camara.js')); document.head.appendChild(s); });
+        const guion = f => new Promise((ok, mal) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = BASE + '../base/' + f; s.onload = ok; s.onerror = () => mal(new Error(f)); document.head.appendChild(s); });
+        await Promise.all([window.Camara || guion('camara.js'), window.CompasVideo || guion('compas-video.js').catch(() => {})]);
       } catch (e) { avisar(tr('No se ha podido encender la cámara. Cierra otras apps que la estén usando y prueba otra vez.')); return; } finally { cam.disabled = false; }
       if (ocupado || rec) return;
       let r = null, im = null, mio = false, ctxIm = 0;
       ocupado = true;   // el botón Grabar espera
+      if (window.CompasVideo) filaNueva();
+      const capa = fila && {
+        nombre: tr('En fila'), titulo: tr('El metrónomo en el vídeo'), puesta: localStorage.getItem(AJ_FILA) !== 'no',
+        alCambiar(si) { try { localStorage.setItem(AJ_FILA, si ? 'si' : 'no'); } catch (e) {} },
+        pintar(c, w, h) { CompasVideo.pintar(c, w, h, fila, luz ? luz.m : deMarcaje(Motor.estado().palo), luz && luz.e); }
+      };
       Camara.ventana({
-        maxSeg: MAX,
+        maxSeg: MAX, capa,
         async empezar(v) {
           const listo = Motor.preparar();   // dentro del toque
           G.cargarVideo().then(V => V.mediabunny()).catch(() => {});   // para tenerlo a mano al acabar
@@ -129,10 +169,16 @@
             const fin = c.dur ? Math.max(n, Math.round((c.t0 + c.dur / c.rate - toma.latencia) * toma.sr)) : toma.fuente.length;
             toma.fuente = toma.fuente.subarray(n, fin); toma.mic = toma.mic.subarray(n);
             imagen = { blob, t0: c.t0 - n / toma.sr, rate: c.rate };
+            if (fila && fila.golpes.length) {
+              // las horas, contadas desde el principio de la toma
+              const cero = toma.inicio + n / toma.sr, hasta = toma.fuente.length / toma.sr;
+              fila.golpes = fila.golpes.map(g => [g[0] - cero, ...g.slice(1)]).filter(g => g[0] > -5 && g[0] < hasta);
+              imagen.compas = fila; imagen.conCompas = capa.puesta;
+            }
           }
           setTimeout(() => resultado(toma, imagen), 0);   // con la pantalla de la cámara ya cerrada
         },
-        alCerrar() { vista = null; ocupado = false; if (mio && r && Motor.estado().sonando) Motor.stop(); }
+        alCerrar() { vista = null; fila = null; ocupado = false; if (mio && r && Motor.estado().sonando) Motor.stop(); }
       });
     }
     cam.onclick = conCamara;

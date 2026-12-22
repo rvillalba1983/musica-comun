@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "Metronome n'ime vidiyo",
 "Ver y compartir el vídeo": "Lelee ma kesaa vidiyo ahụ",
 "Vídeo": "Vidiyo",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Enweghị ohere na ngwaọrụ a iji chekwaa vidiyo ahụ. Kesaa ma ọ bụ budata ya ugbu a.",
