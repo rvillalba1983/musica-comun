@@ -128,6 +128,12 @@ Se probó en Chromium con pantalla de móvil y de ordenador: turnos, horas, arra
 - [ ] Imprimir el programa y el guion, y guardarlos en PDF desde el móvil.
 - [ ] Usarlo un profesor en una audición: si 1 minuto entre turnos es buen punto de partida y si las horas se parecen a las reales: lo eligió Claude.
 - [ ] Que en iPhone, con las apps instaladas, el cuaderno y la audición se rellenen en la misma app (cada una guarda sus datos aparte).
+## Directo: rider y plano de escenario (`v1/utilidades/plano.js` y `rider.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil (toques simulados) y de ordenador, en los 62 idiomas, y pasando el concierto por enlace de un navegador a otro.
+- [ ] En un móvil de verdad (Android y iPhone): arrastrar los dibujos con el dedo sin que se mueva la página, y escribir con el teclado abierto.
+- [ ] «Enviar el plano como imagen» por WhatsApp, y guardar el rider en PDF desde el móvil. En iPhone, que la imagen salga con sus letras.
+- [ ] Imprimirlo en una impresora real.
+- [ ] Enseñárselo a un técnico de sonido: si el orden de los canales y lo que se pone solo le sirven (caja DI para la guitarra, 48 V en palmas y aéreos, un micro en la tarima de baile). Lo eligió Claude.
 
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
