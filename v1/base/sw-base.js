@@ -15,6 +15,7 @@
  * - Audio compartido desde otra app (share_target del manifiesto, POST a ./?compartir): los archivos se
  *   guardan en la caché 'musica-compartido' (<app>/__compartido/<n>) y se salta a ./?compartido=<n>;
  *   recibir.js los pasa a «Mis grabaciones».
+ * - Aviso para practicar (avisos.js): llega vacío; el texto está en la caché 'musica-avisos' de este aparato.
  */
 const CFG = self.MUSICA_SW || {};
 const PREFIJO = CFG.cache || 'musica-';
@@ -137,4 +138,25 @@ self.addEventListener('fetch', e => {
   if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(u.hostname)) {
     e.respondWith(cacheYRefresca(req, EXTERNO));
   }
+});
+
+// ---------- aviso para practicar (avisos.js) ----------
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    let f = {};
+    try { const r = await caches.match('/musica-comun/__aviso', { cacheName: 'musica-avisos' }); if (r) f = await r.json(); } catch (_) {}
+    const a = new Date(), hoy = a.getFullYear() + '-' + String(a.getMonth() + 1).padStart(2, '0') + '-' + String(a.getDate()).padStart(2, '0');
+    // siempre se enseña algo: el navegador retira el permiso a quien recibe un aviso y no lo muestra
+    await self.registration.showNotification(f.titulo || 'Hora de practicar', {
+      body: f.hecho && f.dia === hoy ? '🎉 ' + f.listo : f.texto || 'Unos minutos ya cuentan. Toca para empezar.',
+      icon: BASE + 'img/iconos/icono-192.png', lang: f.lang || 'es', dir: 'auto', tag: 'practica'
+    });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const v = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(c => c.url.startsWith(BASE));
+    return v ? v.focus() : self.clients.openWindow(BASE);
+  })());
 });

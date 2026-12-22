@@ -102,6 +102,9 @@
     lm.append(el('span', '', tr('Objetivo al día')), sel);
     caja.append(lm);
 
+    // recordatorio (avisos.js)
+    if (window.Avisos) { const r = el('div'); caja.append(r); Avisos.seccion(r); }
+
     // «Copia de seguridad» (copia.js), con el texto del enlace del pie, que ya está traducido
     const pie = el('div', 'pk-acciones'), copia = document.querySelector('.sello-creditos a[href="#copia"]');
     if (copia) pie.append(P().boton('💾 ' + copia.textContent, '', () => { location.hash = '#copia'; }));

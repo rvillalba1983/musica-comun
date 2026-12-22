@@ -13,5 +13,7 @@ cabecera=$(sed -n '1,/^-- *· Ver docs\/CONFIGURACION.md/p' instalar-desde-cero.
   cat metricas.sql
   printf '\n\n-- ============================================================\n-- enlaces-cortos.sql\n-- ============================================================\n'
   cat enlaces-cortos.sql
+  printf '\n\n-- ============================================================\n-- avisos.sql\n-- ============================================================\n'
+  cat avisos.sql
 } > instalar-desde-cero.tmp && mv instalar-desde-cero.tmp instalar-desde-cero.sql
 echo "instalar-desde-cero.sql regenerado"
