@@ -141,6 +141,13 @@ La escala en una cuerda, la misma nota en cinco sitios, un acorde cinco formas, 
 - [ ] Contestar los retos por el micrófono con una guitarra de verdad.
 - [ ] En un móvil de verdad (Android y iPhone): que las luces del dibujo vayan con el sonido.
 
+## Aprende: más trucos de acordes (22-12-2026)
+Abrir el acorde, la ganzúa, los acordes de cuartas y las casas raras del flamenco. Se probaron en Chromium con pantalla de móvil: los botones, los cuatro retos enteros y 600 preguntas al azar por reto.
+- [ ] La postura de minera (4 3 1 1 0 0): confirmarla con un guitarrista. La de taranta sale de un artículo de la Universidad de Murcia.
+- [ ] De oído, las cuatro. Sobre todo si se distingue «cerrado» de «abierto» y «limpia» de «con roce» en los retos.
+- [ ] Con la guitarra: si se llega cómodo a los acordes abiertos en los trastes bajos.
+- [ ] En un móvil de verdad: que el mástil se deslice hasta los dedos en las posturas altas.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
