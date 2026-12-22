@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Walang sapat na espasyo sa device na ito para ma-save ang lahat.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Kung walang audio, sine-save ang mga loop at tempo ng bawat kanta.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Sa iPhone, hiwalay ang data ng bawat naka-install na app.",
-"Cerrar": "Isara"
+"Cerrar": "Isara",
+"Partituras y fotos": "Piyesa at mga larawan"
 });

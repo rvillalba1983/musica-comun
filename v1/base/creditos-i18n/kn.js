@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "ಮೂಲ ಕೋಡ್",
 "Licencia": "ಪರವಾನಗಿ",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "ಸ್ಪ್ಯಾನಿಷ್ ಗಿಟಾರ್: ನೈಲಾನ್ ತಂತಿಗಳ ಮಾದರಿಗಳು"
+"Guitarra española: muestras de cuerdas de nailon": "ಸ್ಪ್ಯಾನಿಷ್ ಗಿಟಾರ್: ನೈಲಾನ್ ತಂತಿಗಳ ಮಾದರಿಗಳು",
+"Abrir los PDF de las partituras": "ಸ್ವರಲಿಪಿ PDF ತೆರೆಯುವುದು"
 });

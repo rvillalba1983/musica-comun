@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Kò sí ààyè tó lórí ẹ̀rọ yìí láti fi gbogbo rẹ̀ pamọ́.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Láìsí ohùn, a ó fi àtúnṣe àti ìyára orin kọ̀ọ̀kan pamọ́.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Lórí iPhone, áàpù kọ̀ọ̀kan tí a fi sórí ẹ̀rọ ń tọ́jú dátà tirẹ̀ lọ́tọ̀.",
-"Cerrar": "Sunmọ"
+"Cerrar": "Sunmọ",
+"Partituras y fotos": "Ìwé orin àti fọ́tò"
 });

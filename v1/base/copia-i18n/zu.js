@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Asikho isikhala esanele kule divayisi sokulondoloza konke.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ngaphandle komsindo, kulondolozwa amaluphu nethempo yengoma ngayinye.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Ku-iPhone, uhlelo ngalunye olufakiwe lugcina idatha yalo ngokwehlukana.",
-"Cerrar": "Vala"
+"Cerrar": "Vala",
+"Partituras y fotos": "Amanothi nezithombe"
 });

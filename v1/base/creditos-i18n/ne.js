@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "स्रोत कोड",
 "Licencia": "इजाजतपत्र",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "स्पेनिस गिटार: नाइलनका तारका नमूनाहरू"
+"Guitarra española: muestras de cuerdas de nailon": "स्पेनिस गिटार: नाइलनका तारका नमूनाहरू",
+"Abrir los PDF de las partituras": "स्वरलिपिका PDF खोल्ने"
 });

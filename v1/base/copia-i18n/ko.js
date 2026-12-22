@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "이 기기에 모두 저장할 공간이 없습니다.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "오디오 없이도 각 곡의 구간 반복과 템포가 저장됩니다.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone에서는 설치한 앱마다 데이터를 따로 저장합니다.",
-"Cerrar": "닫기"
+"Cerrar": "닫기",
+"Partituras y fotos": "악보와 사진"
 });

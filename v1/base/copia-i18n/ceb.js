@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Walay igong luna niining device aron ma-save ang tanan.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Kung walay audio, ma-save ang mga loop ug tempo sa matag kanta.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Sa iPhone, ang matag na-install nga app nagtipig sa iyang kaugalingong datos.",
-"Cerrar": "Duol"
+"Cerrar": "Duol",
+"Partituras y fotos": "Piyesa ug mga litrato"
 });

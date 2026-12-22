@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Manba kodi",
 "Licencia": "Litsenziya",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon torlar namunalari"
+"Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon torlar namunalari",
+"Abrir los PDF de las partituras": "Nota PDFlarini ochish"
 });

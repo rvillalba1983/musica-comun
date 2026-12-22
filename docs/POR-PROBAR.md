@@ -135,6 +135,14 @@ Se probó en Chromium con pantalla de móvil (toques simulados) y de ordenador, 
 - [ ] Imprimirlo en una impresora real.
 - [ ] Enseñárselo a un técnico de sonido: si el orden de los canales y lo que se pone solo le sirven (caja DI para la guitarra, 48 V en palmas y aéreos, un micro en la tarima de baile). Lo eligió Claude.
 
+## Directo: partituras, fotos y PDF por canción (`v1/utilidades/partituras.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil, tableta y ordenador, con PDF hechos para la prueba (varias páginas, escaneado, con contraseña, sin sus letras dentro, roto) y una foto de 12 megapíxeles, sin conexión y en los 62 idiomas.
+- [ ] En un móvil y una tableta de verdad (Android y iPhone/iPad): «Hacer una foto», y elegir fotos y PDF de la galería, de Drive o de WhatsApp. En iPhone, las fotos HEIC.
+- [ ] PDF de verdad: exportados de MuseScore, Guitar Pro o Sibelius, y libros escaneados grandes (memoria del móvil). Un PDF chino, japonés o coreano sin sus tipografías dentro puede salir incompleto.
+- [ ] Leerla en el atril a la distancia de tocar, de noche y al sol, también con «Partitura en oscuro». Si la calidad (2200 px de lado) y el recorte de márgenes van bien: lo eligió Claude.
+- [ ] Pasar páginas con un pedal Bluetooth de verdad.
+- [ ] Una copia de seguridad con muchas partituras y recuperarla en otro aparato.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

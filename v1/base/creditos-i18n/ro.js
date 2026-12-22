@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Cod sursă",
 "Licencia": "Licență",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Chitară spaniolă: mostre de corzi de nailon"
+"Guitarra española: muestras de cuerdas de nailon": "Chitară spaniolă: mostre de corzi de nailon",
+"Abrir los PDF de las partituras": "Deschiderea PDF-urilor cu partituri"
 });

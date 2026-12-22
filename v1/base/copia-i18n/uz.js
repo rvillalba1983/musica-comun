@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Hammasini saqlash uchun bu qurilmada joy yetarli emas.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Audiosiz har bir qo‘shiqning takrorlari va tempi saqlanadi.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone’da har bir o‘rnatilgan ilova ma’lumotini alohida saqlaydi.",
-"Cerrar": "Yopish"
+"Cerrar": "Yopish",
+"Partituras y fotos": "Notalar va suratlar"
 });

@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Iturburu-kodea",
 "Licencia": "Lizentzia",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitarra espainiarra: nylonezko soken laginak"
+"Guitarra española: muestras de cuerdas de nailon": "Gitarra espainiarra: nylonezko soken laginak",
+"Abrir los PDF de las partituras": "Partituren PDFak irekitzea"
 });

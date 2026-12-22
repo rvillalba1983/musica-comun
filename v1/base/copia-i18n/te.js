@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "అన్నీ భద్రపరచడానికి ఈ పరికరంలో చోటు లేదు.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "ఆడియో లేకుండా ప్రతి పాట లూప్‌లు, టెంపో భద్రపరచబడతాయి.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhoneలో ఇన్‌స్టాల్ చేసిన ప్రతి యాప్ తన డేటాను విడిగా ఉంచుకుంటుంది.",
-"Cerrar": "మూసివేయి"
+"Cerrar": "మూసివేయి",
+"Partituras y fotos": "స్వరలిపి మరియు ఫోటోలు"
 });

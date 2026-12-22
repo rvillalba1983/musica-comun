@@ -32,11 +32,12 @@
   const CLAVES = /^(?:(?:metronomo-(?:flamenco|latino|autor|estilos)|musica-(?:afina|practica|directo|aprende))[:.].+|metronomo-voz:metronomo-[a-z-]+|musica-comun:(?:perfil|rutinas|diario|grabacion|alumnos|audiciones))$/;
   const FUERA = /:(?:instalada|midi|retraso[A-Za-z]*)$/;
   const BASES = Object.assign(
-    { 'musica-practica': ['canciones', 'tomas'], 'musica-directo': ['canciones'], 'musica-grabaciones': ['meta', 'audio'] },
+    { 'musica-practica': ['canciones', 'tomas'], 'musica-directo': ['canciones'], 'musica-partituras': ['hojas'], 'musica-grabaciones': ['meta', 'audio'] },
     ...METRO.map(b => ({ [b]: ['jaleos'] })));
-  // cómo crear cada base si en este aparato aún no existe (igual que nucleo.js, grabacion.js y grabador.js)
+  // cómo crear cada base si en este aparato aún no existe (igual que nucleo.js, partituras.js, grabacion.js y grabador.js)
   const crear = (base, d) => {
     if (METRO.includes(base)) d.createObjectStore('jaleos', { keyPath: 'id', autoIncrement: true });
+    else if (base === 'musica-partituras') d.createObjectStore('hojas', { keyPath: 'id' });
     else (base === 'musica-grabaciones' ? ['meta', 'audio'] : ['tomas', 'canciones']).forEach(n => d.createObjectStore(n, { keyPath: 'id' }));
   };
 
@@ -68,7 +69,7 @@
 
   // ---------- reunir ----------
   // op: {canciones: con el audio de las canciones de Practica, grabaciones: Mis grabaciones y tomas, sonidos: los grabados
-  //      en los metrónomos}
+  //      en los metrónomos, partituras: las hojas de las canciones}
   async function reunir(op) {
     const datos = { v: 1, fecha: Date.now(), ls: {}, db: {} }, trozos = [];
     let pos = 0;
@@ -95,6 +96,7 @@
       if (CLAVES.test(k) && !FUERA.test(k) && k !== SIN_AUDIO) datos.ls[k] = localStorage.getItem(k);
     }
     pon('musica-directo', 'canciones', await todos('musica-directo', 'canciones'));
+    if (op.partituras) pon('musica-partituras', 'hojas', await todos('musica-partituras', 'hojas'));
     if (op.sonidos) for (const b of METRO) pon(b, 'jaleos', await todos(b, 'jaleos'));
     const canciones = await todos('musica-practica', 'canciones'), sin = json(localStorage.getItem(SIN_AUDIO), {});
     if (op.canciones) pon('musica-practica', 'canciones', canciones);
@@ -272,15 +274,17 @@
     return {
       canciones: n('musica-practica', 'canciones') || Object.keys(json(d.ls[SIN_AUDIO], {})).length,
       directo: n('musica-directo', 'canciones'),
+      partituras: n('musica-partituras', 'hojas'),
       grabaciones: n('musica-practica', 'tomas') + n('musica-grabaciones', 'meta'),
       sonidos: METRO.reduce((s, b) => s + n(b, 'jaleos'), 0) + cuentaLS(d.ls),
       ajustes: Object.keys(d.ls).length
     };
   }
   async function tamanos() {
-    const c = await todos('musica-practica', 'canciones'), t = await todos('musica-practica', 'tomas'), g = await todos('musica-grabaciones', 'meta');
+    const c = await todos('musica-practica', 'canciones'), t = await todos('musica-practica', 'tomas'), g = await todos('musica-grabaciones', 'meta'), h = await todos('musica-partituras', 'hojas');
     const peso = b => (b && b.size) || 0;
     return {
+      partituras: [h.length, h.reduce((s, x) => s + (x.paginas || []).reduce((n, p) => n + peso(p.b), 0), 0)],
       canciones: [c.length, c.reduce((s, x) => s + peso(x.archivo), 0)],
       grabaciones: [t.length + g.length, t.reduce((s, x) => s + peso(x.mic) + peso(x.cancion), 0) + g.reduce((s, x) => s + (x.seg || 0) * (x.sr || 0) * 2, 0)]
     };
@@ -301,7 +305,7 @@
   const megas = b => nf({ style: 'unit', unit: 'megabyte', maximumFractionDigits: b < 1e7 ? 1 : 0 }).format(Math.max(b, 1e5) / 1e6);
   const fecha = t => { const f = new Date(t), o = { dateStyle: 'long', timeStyle: 'short' }; try { return f.toLocaleString(LANG, o); } catch (e) { return f.toLocaleString('es', o); } };
   const NOMBRES = {
-    canciones: 'Canciones de Practica', directo: 'Repertorio de Directo', grabaciones: 'Grabaciones y tomas',
+    canciones: 'Canciones de Practica', directo: 'Repertorio de Directo', partituras: 'Partituras y fotos', grabaciones: 'Grabaciones y tomas',
     sonidos: 'Sonidos, marcajes y secuencias propios', ajustes: 'Ajustes, rutinas, lecciones y diario'
   };
   const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -348,11 +352,12 @@
         hueco.append(n);
       }
       if (t.grabaciones[0]) marca('grabaciones', ...t.grabaciones);
+      if (t.partituras[0]) marca('partituras', ...t.partituras);
     });
     const guardar = P().boton('💾 ' + tr('Guardar todo en un archivo'), 'pk-fuerte', async () => {
       guardar.disabled = true; est.textContent = tr('Un momento…');
       try {
-        const b = await archivo({ canciones: !op.canciones || op.canciones.checked, grabaciones: !op.grabaciones || op.grabaciones.checked, sonidos: true });
+        const b = await archivo({ canciones: !op.canciones || op.canciones.checked, grabaciones: !op.grabaciones || op.grabaciones.checked, partituras: !op.partituras || op.partituras.checked, sonidos: true });
         const f = new Date(), nombre = 'copia-apps-' + [f.getFullYear(), f.getMonth() + 1, f.getDate()].map(x => String(x).padStart(2, '0')).join('-') + '.copia';
         if (await entregar(b, nombre)) est.textContent = '✓ ' + tr('Copia guardada. Déjala en un sitio seguro.'); else est.textContent = '';
       } catch (e) { console.warn(e); est.textContent = tr('No queda sitio en este aparato para guardarlo todo.'); }

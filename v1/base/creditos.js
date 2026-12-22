@@ -23,6 +23,7 @@
   const LIC = {
     ofl: ['SIL OFL 1.1', 'https://openfontlicense.org/'],
     mit: ['MIT', 'https://opensource.org/license/mit'],
+    apache: ['Apache 2.0', 'https://www.apache.org/licenses/LICENSE-2.0'],
     lgpl: ['LGPL-3.0', 'https://www.gnu.org/licenses/lgpl-3.0.html'],
     cc0: ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
     ccby3: ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/']
@@ -108,6 +109,8 @@
     L.push(['Librerías', 'lamejs 1.2.1 (lame.min.js)', 'Guardar las grabaciones en MP3 cuando el navegador no sabe hacerlo de otra forma', 'lgpl',
       'https://github.com/zhuker/lamejs', met.concat('afina', 'directo'),
       [[tr('Código fuente'), 'https://github.com/zhuker/lamejs'], [tr('Licencia'), BASE + 'lib/LEEME-lamejs.txt']]]);
+    L.push(['Librerías', 'PDF.js (Mozilla)', 'Abrir los PDF de las partituras', 'apache', 'https://mozilla.github.io/pdf.js/', ['directo'],
+      [[tr('Licencia'), BASE + 'lib/pdfjs/LICENSE'], ['Foxit', BASE + 'lib/pdfjs/standard_fonts/LICENSE_FOXIT'], ['Liberation', BASE + 'lib/pdfjs/standard_fonts/LICENSE_LIBERATION']]]);
     L.push(['Librerías', 'Signalsmith Stretch', 'Cambiar la velocidad sin cambiar el tono, y el tono sin cambiar la velocidad', 'mit',
       'https://signalsmith-audio.co.uk/code/stretch/', ['practica']]);
     // Ideas y métodos

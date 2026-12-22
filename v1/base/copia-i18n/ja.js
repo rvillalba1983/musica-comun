@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "この端末にはすべてを保存する空きがありません。",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "音声なしの場合、各曲のループとテンポを保存します。",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone では、インストールしたアプリごとにデータが別々に保存されます。",
-"Cerrar": "閉じる"
+"Cerrar": "閉じる",
+"Partituras y fotos": "楽譜と写真"
 });

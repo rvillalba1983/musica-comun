@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Lähdekoodi",
 "Licencia": "Lisenssi",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Espanjalainen kitara: nailonkielten näytteet"
+"Guitarra española: muestras de cuerdas de nailon": "Espanjalainen kitara: nailonkielten näytteet",
+"Abrir los PDF de las partituras": "Nuotti-PDF:ien avaaminen"
 });

@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "На цьому пристрої бракує місця, щоб зберегти все.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Без аудіо зберігаються петлі й темп кожної пісні.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "На iPhone кожен установлений застосунок зберігає дані окремо.",
-"Cerrar": "Закрити"
+"Cerrar": "Закрити",
+"Partituras y fotos": "Ноти й фото"
 });

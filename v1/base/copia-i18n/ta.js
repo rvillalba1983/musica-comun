@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "அனைத்தையும் சேமிக்க இந்தச் சாதனத்தில் இடமில்லை.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "ஒலி இல்லாமல் ஒவ்வொரு பாடலின் சுழல்களும் வேகமும் சேமிக்கப்படும்.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-இல் நிறுவப்பட்ட ஒவ்வொரு செயலியும் தன் தரவைத் தனியாக வைத்திருக்கும்.",
-"Cerrar": "மூடு"
+"Cerrar": "மூடு",
+"Partituras y fotos": "இசைக் குறிப்புகளும் படங்களும்"
 });

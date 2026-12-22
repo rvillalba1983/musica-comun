@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Kode sumber",
 "Licencia": "Lisénsi",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitar Spanyol: conto senar nilon"
+"Guitarra española: muestras de cuerdas de nailon": "Gitar Spanyol: conto senar nilon",
+"Abrir los PDF de las partituras": "Muka PDF partitur"
 });

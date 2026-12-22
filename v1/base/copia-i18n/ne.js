@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "सबै सुरक्षित गर्न यस यन्त्रमा ठाउँ छैन।",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "अडियोबिना प्रत्येक गीतका लुप र टेम्पो सुरक्षित हुन्छन्।",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone मा इन्स्टल गरिएको हरेक एपले आफ्नो डाटा छुट्टै राख्छ।",
-"Cerrar": "बन्द गर्नुहोस्"
+"Cerrar": "बन्द गर्नुहोस्",
+"Partituras y fotos": "स्वरलिपि र फोटो"
 });

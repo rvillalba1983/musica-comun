@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Hakuna nafasi ya kutosha kwenye kifaa hiki kuhifadhi vyote.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Bila sauti, marudio na tempo ya kila wimbo huhifadhiwa.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Kwenye iPhone, kila programu iliyosakinishwa huhifadhi data yake peke yake.",
-"Cerrar": "Funga"
+"Cerrar": "Funga",
+"Partituras y fotos": "Nota za muziki na picha"
 });

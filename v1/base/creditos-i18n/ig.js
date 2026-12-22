@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Koodu isi mmalite",
 "Licencia": "Ikikere",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: ihe nlereanya eriri naịlọn"
+"Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: ihe nlereanya eriri naịlọn",
+"Abrir los PDF de las partituras": "Imepe PDF nke akwụkwọ egwu"
 });

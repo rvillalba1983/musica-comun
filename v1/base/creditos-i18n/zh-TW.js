@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "原始碼",
 "Licencia": "授權",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "西班牙吉他：尼龍弦取樣"
+"Guitarra española: muestras de cuerdas de nailon": "西班牙吉他：尼龍弦取樣",
+"Abrir los PDF de las partituras": "開啟樂譜 PDF"
 });

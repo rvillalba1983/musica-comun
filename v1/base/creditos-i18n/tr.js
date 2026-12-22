@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Kaynak kodu",
 "Licencia": "Lisans",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "İspanyol gitarı: naylon tel örnekleri"
+"Guitarra española: muestras de cuerdas de nailon": "İspanyol gitarı: naylon tel örnekleri",
+"Abrir los PDF de las partituras": "Nota PDF'lerini açma"
 });

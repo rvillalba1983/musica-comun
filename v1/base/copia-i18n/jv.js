@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Ora ana papan cukup ing piranti iki kanggo nyimpen kabeh.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Tanpa audio, loop lan tempo saben lagu tetep disimpen.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Ing iPhone, saben aplikasi sing dipasang nyimpen datane dhewe-dhewe.",
-"Cerrar": "Nutup"
+"Cerrar": "Nutup",
+"Partituras y fotos": "Partitur lan foto"
 });

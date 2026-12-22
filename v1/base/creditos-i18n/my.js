@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "ရင်းမြစ်ကုဒ်",
 "Licencia": "လိုင်စင်",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "စပိန်ဂီတာ- နိုင်လွန်ကြိုးအသံနမူနာများ"
+"Guitarra española: muestras de cuerdas de nailon": "စပိန်ဂီတာ- နိုင်လွန်ကြိုးအသံနမူနာများ",
+"Abrir los PDF de las partituras": "ဂီတသင်္ကေတ PDF များ ဖွင့်ခြင်း"
 });

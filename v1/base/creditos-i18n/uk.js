@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Вихідний код",
 "Licencia": "Ліцензія",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Іспанська гітара: записи нейлонових струн"
+"Guitarra española: muestras de cuerdas de nailon": "Іспанська гітара: записи нейлонових струн",
+"Abrir los PDF de las partituras": "Відкриття нот у PDF"
 });

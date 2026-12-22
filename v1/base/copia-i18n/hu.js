@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Ezen az eszközön nincs hely mindennek a mentéséhez.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Hang nélkül az egyes dalok ismétlései és tempója mentődik.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-on minden telepített alkalmazás külön tárolja az adatait.",
-"Cerrar": "Bezárás"
+"Cerrar": "Bezárás",
+"Partituras y fotos": "Kották és fotók"
 });

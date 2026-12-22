@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Kildekode",
 "Licencia": "Lisens",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Spansk gitar: opptak av nylonstrenger"
+"Guitarra española: muestras de cuerdas de nailon": "Spansk gitar: opptak av nylonstrenger",
+"Abrir los PDF de las partituras": "Åpne PDF-er med noter"
 });
