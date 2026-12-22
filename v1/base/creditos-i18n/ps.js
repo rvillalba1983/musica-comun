@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "جواز",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "هسپانوي ګیتار: د نایلون تارونو نمونې",
-"Abrir los PDF de las partituras": "د نوټونو PDF خلاصول"
+"Abrir los PDF de las partituras": "د نوټونو PDF خلاصول",
+"Leer y montar los vídeos": "د ویډیوګانو لوستل او جوړول"
 });

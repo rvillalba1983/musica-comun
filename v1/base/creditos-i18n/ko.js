@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "라이선스",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "스패니시 기타: 나일론 현 샘플",
-"Abrir los PDF de las partituras": "악보 PDF 열기"
+"Abrir los PDF de las partituras": "악보 PDF 열기",
+"Leer y montar los vídeos": "영상 읽기와 만들기"
 });

@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lizentzia",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitarra espainiarra: nylonezko soken laginak",
-"Abrir los PDF de las partituras": "Partituren PDFak irekitzea"
+"Abrir los PDF de las partituras": "Partituren PDFak irekitzea",
+"Leer y montar los vídeos": "Bideoak irakurri eta muntatu"
 });

@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "உரிமம்",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "ஸ்பானிஷ் கிட்டார்: நைலான் கம்பிகளின் மாதிரிகள்",
-"Abrir los PDF de las partituras": "இசைக் குறிப்பு PDF-களைத் திறத்தல்"
+"Abrir los PDF de las partituras": "இசைக் குறிப்பு PDF-களைத் திறத்தல்",
+"Leer y montar los vídeos": "வீடியோக்களைப் படித்தல் மற்றும் தயாரித்தல்"
 });

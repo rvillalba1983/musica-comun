@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Leseni",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitaa ya Kihispania: sampuli za nyuzi za nailoni",
-"Abrir los PDF de las partituras": "Kufungua PDF za nota"
+"Abrir los PDF de las partituras": "Kufungua PDF za nota",
+"Leer y montar los vídeos": "Kusoma na kutengeneza video"
 });

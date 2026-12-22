@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "इजाजतपत्र",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "स्पेनिस गिटार: नाइलनका तारका नमूनाहरू",
-"Abrir los PDF de las partituras": "स्वरलिपिका PDF खोल्ने"
+"Abrir los PDF de las partituras": "स्वरलिपिका PDF खोल्ने",
+"Leer y montar los vídeos": "भिडियो पढ्ने र तयार गर्ने"
 });

@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Ilayisensi",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Isiginci saseSpain: amasampula ezintambo zenayiloni",
-"Abrir los PDF de las partituras": "Ukuvula ama-PDF amanothi"
+"Abrir los PDF de las partituras": "Ukuvula ama-PDF amanothi",
+"Leer y montar los vídeos": "Ukufunda nokwakha amavidiyo"
 });

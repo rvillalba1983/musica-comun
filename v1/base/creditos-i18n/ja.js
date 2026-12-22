@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "ライセンス",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "クラシックギター：ナイロン弦のサンプル",
-"Abrir los PDF de las partituras": "楽譜のPDFを開く"
+"Abrir los PDF de las partituras": "楽譜のPDFを開く",
+"Leer y montar los vídeos": "動画の読み込みと作成"
 });

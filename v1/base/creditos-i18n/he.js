@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "רישיון",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "גיטרה ספרדית: דגימות של מיתרי ניילון",
-"Abrir los PDF de las partituras": "פתיחת קובצי PDF של תווים"
+"Abrir los PDF de las partituras": "פתיחת קובצי PDF של תווים",
+"Leer y montar los vídeos": "קריאה והרכבה של סרטונים"
 });

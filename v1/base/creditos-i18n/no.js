@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lisens",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Spansk gitar: opptak av nylonstrenger",
-"Abrir los PDF de las partituras": "Åpne PDF-er med noter"
+"Abrir los PDF de las partituras": "Åpne PDF-er med noter",
+"Leer y montar los vídeos": "Lese og sette sammen videoer"
 });

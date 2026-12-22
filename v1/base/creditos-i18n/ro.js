@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Licență",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Chitară spaniolă: mostre de corzi de nailon",
-"Abrir los PDF de las partituras": "Deschiderea PDF-urilor cu partituri"
+"Abrir los PDF de las partituras": "Deschiderea PDF-urilor cu partituri",
+"Leer y montar los vídeos": "Citirea și montarea videoclipurilor"
 });

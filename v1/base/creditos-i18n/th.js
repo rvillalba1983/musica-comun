@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "สัญญาอนุญาต",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "กีตาร์สเปน: เสียงตัวอย่างสายไนลอน",
-"Abrir los PDF de las partituras": "เปิด PDF โน้ตเพลง"
+"Abrir los PDF de las partituras": "เปิด PDF โน้ตเพลง",
+"Leer y montar los vídeos": "อ่านและประกอบวิดีโอ"
 });

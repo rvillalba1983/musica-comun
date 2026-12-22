@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "ፈቃድ",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "የስፓኒሽ ጊታር፦ የናይለን ክሮች ናሙናዎች",
-"Abrir los PDF de las partituras": "የኖታ PDF መክፈት"
+"Abrir los PDF de las partituras": "የኖታ PDF መክፈት",
+"Leer y montar los vídeos": "ቪዲዮዎችን ማንበብና ማዘጋጀት"
 });

@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Licenza",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Chitarra classica: campioni di corde in nylon",
-"Abrir los PDF de las partituras": "Aprire i PDF degli spartiti"
+"Abrir los PDF de las partituras": "Aprire i PDF degli spartiti",
+"Leer y montar los vídeos": "Leggere e montare i video"
 });

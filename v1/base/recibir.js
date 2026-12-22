@@ -131,7 +131,7 @@
     if (!G || !G.biblioteca || !('caches' in window)) return 0;
     const c = await caches.open(CACHE);
     const claves = (await c.keys()).filter(r => r.url.startsWith(PREF));
-    let hechos = 0, cortado = false, fallo = false;
+    let hechos = 0, videos = 0, cortado = false, fallo = false;
     for (const req of claves) {
       const r = await c.match(req);
       if (!r) continue;
@@ -139,6 +139,14 @@
       let nombre = 'audio';
       try { nombre = decodeURIComponent(r.headers.get('X-Nombre') || '') || nombre; } catch (e) {}
       const file = new File([blob], nombre, { type: blob.type || r.headers.get('Content-Type') || '' });
+      // un vídeo, si la app sabe abrirlo (Practica): se le da tal cual, sin guardar su sonido en Mis grabaciones
+      if (window.Video && window.Video.es(file) && oyentes.length) {
+        const rec = { id: null, file, nombre: nombreDe(file) };
+        recibidos.push(rec); videos++;
+        oyentes.forEach(fn => { try { fn(rec); } catch (e) { console.warn('Recibir:', e); } });
+        await c.delete(req);
+        continue;
+      }
       try {
         const a = await decodificarMono(file);
         const id = await G.biblioteca.guardar({ nombre: nombreDe(file), app: tr('Recibido'), pcm: a.pcm, sr: a.sr, datos: { recibido: true } });
@@ -156,7 +164,7 @@
         if (s) setTimeout(() => s.scrollIntoView({ behavior: 'smooth' }), 300);
       }
     } else if (fallo) avisar(tr('No se pudo abrir ese audio.'), 6000);
-    return hechos;
+    return hechos + videos;
   }
 
   function pendientes() { ocupado = ocupado || revisar().finally(() => { ocupado = null; }); return ocupado; }

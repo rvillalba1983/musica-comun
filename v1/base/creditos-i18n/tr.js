@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lisans",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "İspanyol gitarı: naylon tel örnekleri",
-"Abrir los PDF de las partituras": "Nota PDF'lerini açma"
+"Abrir los PDF de las partituras": "Nota PDF'lerini açma",
+"Leer y montar los vídeos": "Videoları okuma ve hazırlama"
 });

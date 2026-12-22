@@ -165,6 +165,15 @@ Se probó en Chromium con pantalla de móvil, grabando los dos canales de salida
 - [ ] Lanzar y parar la base con un pedal Bluetooth de verdad.
 - [ ] Si convencen el clic a la izquierda, su volumen (70 %) y un compás de cuenta de salida: lo eligió Claude.
 
+## Practica: ver el vídeo que abres (`v1/base/video.js`, 22-12-2026)
+Se probó en Chromium con vídeos hechos para la prueba, con el número de fotograma pintado: la imagen va a menos de 50 ms del sonido, también frenada y en bucle (tras un salto tarda un segundo en ajustarse del todo).
+- [ ] En un móvil de verdad (Android y iPhone): un vídeo de la cámara (en vertical y en horizontal) y uno recibido por WhatsApp. Que labios y manos cuadren con el sonido, también al 50 %.
+- [ ] Con auriculares Bluetooth: que la imagen espere al sonido.
+- [ ] Vídeos largos (más de 10 minutos o de cientos de MB): si se abren y cuánto tardan.
+- [ ] Vídeos de iPhone en HEVC abiertos en un Android o un ordenador: puede oírse y no verse (avisa).
+- [ ] «Ver en grande» en iPhone, y girar el móvil.
+- [ ] Compartir un vídeo desde la galería a Practica instalada (Android; el menú tarda en actualizarse).
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

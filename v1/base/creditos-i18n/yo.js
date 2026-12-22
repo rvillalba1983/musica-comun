@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Ìwé àṣẹ",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gita Spanish: àpẹẹrẹ ohùn okùn náílọ̀nù",
-"Abrir los PDF de las partituras": "Ṣíṣí PDF ìwé orin"
+"Abrir los PDF de las partituras": "Ṣíṣí PDF ìwé orin",
+"Leer y montar los vídeos": "Kíka àti ṣíṣe fídíò"
 });

@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lesen",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitar Sepanyol: sampel tali nilon",
-"Abrir los PDF de las partituras": "Membuka PDF skor muzik"
+"Abrir los PDF de las partituras": "Membuka PDF skor muzik",
+"Leer y montar los vídeos": "Membaca dan menyusun video"
 });

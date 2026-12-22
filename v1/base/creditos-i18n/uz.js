@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Litsenziya",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Ispan gitarasi: neylon torlar namunalari",
-"Abrir los PDF de las partituras": "Nota PDFlarini ochish"
+"Abrir los PDF de las partituras": "Nota PDFlarini ochish",
+"Leer y montar los vídeos": "Videolarni oʻqish va tayyorlash"
 });

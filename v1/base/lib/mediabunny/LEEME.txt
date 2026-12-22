@@ -1,0 +1,6 @@
+mediabunny.min.js = Mediabunny 1.66.8 (leer y escribir archivos de vídeo en el navegador).
+Copia exacta, sin modificar, de dist/bundles/mediabunny.min.cjs del paquete npm "mediabunny" 1.66.8
+(solo cambia el nombre del archivo). Licencia: Mozilla Public License 2.0 (LICENSE).
+Código fuente: https://github.com/Vanilagy/mediabunny
+
+Lo carga video.js solo cuando hace falta.

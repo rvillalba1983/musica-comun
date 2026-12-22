@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lisensi",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitar Spanyol: sampel senar nilon",
-"Abrir los PDF de las partituras": "Membuka PDF partitur"
+"Abrir los PDF de las partituras": "Membuka PDF partitur",
+"Leer y montar los vídeos": "Membaca dan menyusun video"
 });
