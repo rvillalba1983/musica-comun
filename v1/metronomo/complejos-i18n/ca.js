@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritmes creuats",
+"Cada sonido toca en los huecos que deja el otro.": "Cada so toca en els buits que deixa l'altre.",
+"Relleno con golpes suaves": "Farcit de cops suaus",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Molts cops suaus al voltant dels accents, que han de continuar destacant.",
+"Remate y silencio": "Rematada i silenci",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Puja amb força, talla en sec i deixa un buit abans de tornar a començar.",
+"A tres voces": "A tres veus",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tres sons, cadascun amb el seu ritme, que junts formen el compàs.",
+"Acentos cambiados": "Accents canviats",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Els accents surten del seu lloc habitual i hi tornen en començar el compàs.",
+"Tres contra dos": "Tres contra dos",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Un so va en grups de tres i un altre en grups de dos, alhora.",
+"Golpes dobles": "Cops dobles",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Cada cop principal en porta un de suau just darrere, com un eco.",
+"Con redoble final": "Amb redoblament final",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "El compàs va normal i acaba amb un redoblament que empeny cap al següent.",
+"El primer tiempo en silencio": "El primer temps en silenci",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "El primer temps del compàs no sona: l'has de sentir tu.",
+"Casi todo a contratiempo": "Gairebé tot a contratemps",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Gairebé tots els cops cauen entre els temps. Marca el pols amb el peu.",
+"Conjunto completo": "Conjunt complet",
+"Muchos sonidos a la vez, cada uno con su parte.": "Molts sons alhora, cadascun amb la seva part."
+});

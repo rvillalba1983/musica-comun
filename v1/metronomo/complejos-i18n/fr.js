@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Rythmes croisés",
+"Cada sonido toca en los huecos que deja el otro.": "Chaque son joue dans les vides que laisse l'autre.",
+"Relleno con golpes suaves": "Rempli de frappes douces",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Beaucoup de frappes douces autour des accents, qui doivent rester bien audibles.",
+"Remate y silencio": "Final et silence",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Ça monte en force, ça s'arrête net et ça laisse un vide avant de recommencer.",
+"A tres voces": "À trois voix",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Trois sons, chacun avec son propre rythme, qui forment ensemble la mesure.",
+"Acentos cambiados": "Accents déplacés",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Les accents quittent leur place habituelle et y reviennent au début de la mesure.",
+"Tres contra dos": "Trois contre deux",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Un son va par groupes de trois et un autre par groupes de deux, en même temps.",
+"Golpes dobles": "Frappes doubles",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Chaque frappe principale est suivie d'une autre, douce, comme un écho.",
+"Con redoble final": "Avec roulement final",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "La mesure avance normalement et finit par un roulement qui pousse vers la suivante.",
+"El primer tiempo en silencio": "Premier temps muet",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Le premier temps de la mesure ne sonne pas : à toi de le sentir.",
+"Casi todo a contratiempo": "Presque tout à contretemps",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Presque toutes les frappes tombent entre les temps. Marque la pulsation avec le pied.",
+"Conjunto completo": "Ensemble complet",
+"Muchos sonidos a la vez, cada uno con su parte.": "Beaucoup de sons à la fois, chacun avec sa partie."
+});

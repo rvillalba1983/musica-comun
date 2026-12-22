@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Перекрёстные ритмы",
+"Cada sonido toca en los huecos que deja el otro.": "Каждый звук играет в паузах другого.",
+"Relleno con golpes suaves": "Заполнение мягкими ударами",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Много мягких ударов вокруг акцентов, которые всё равно должны выделяться.",
+"Remate y silencio": "Яркий финал и тишина",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Нарастает, резко обрывается и оставляет паузу перед новым началом.",
+"A tres voces": "На три голоса",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Три звука, каждый со своим ритмом, вместе образуют такт.",
+"Acentos cambiados": "Смещённые акценты",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Акценты уходят с привычного места и возвращаются в начале такта.",
+"Tres contra dos": "Три против двух",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Один звук идёт группами по три, а другой группами по два, одновременно.",
+"Golpes dobles": "Двойные удары",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "За каждым главным ударом сразу следует мягкий, как эхо.",
+"Con redoble final": "С дробью в конце",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Такт идёт как обычно и заканчивается дробью, которая толкает к следующему.",
+"El primer tiempo en silencio": "Первая доля молчит",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Первая доля такта не звучит: её нужно почувствовать самому.",
+"Casi todo a contratiempo": "Почти всё в слабую долю",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Почти все удары приходятся между долями. Отбивай пульс ногой.",
+"Conjunto completo": "Полный состав",
+"Muchos sonidos a la vez, cada uno con su parte.": "Много звуков сразу, у каждого своя партия."
+});

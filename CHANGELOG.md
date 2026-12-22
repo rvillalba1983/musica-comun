@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- Marcajes complejos (`v1/metronomo/complejos.js` + `complejos-i18n/`): once clases (ritmos cruzados, tres contra dos, remate y silencio…) con nombre, descripción y traducciones comunes; cada metrónomo pone los golpes en su `js/marcajes.js` con `MusicaComplejos.poner`.
 - Partituras y fotos (`v1/utilidades/partituras.js` + `partituras-i18n/`): guarda en el aparato las páginas de un PDF o fotos, ya reducidas y sin márgenes, y las enseña para tocar pasando páginas. Usa PDF.js (`v1/base/lib/pdfjs/`), que solo se carga al abrir un PDF. Entra en la copia de seguridad. Lo usa Directo.
 - «Audición de alumnos» (`v1/base/audicion.js` + `audicion-i18n/`, `#audicion`), para profesores: turnos con alumno, obra, autor, instrumento, duración y qué preparar; a qué hora sale cada uno; programa de mano y guion en papel, PDF o texto; y pantalla para la sala con «Ahora», «Siguiente» y «Que se prepare», que se puede llevar a un proyector en otra ventana. De serie solo se ve el nombre de pila. Se abre desde Directo y desde el cuaderno de alumnos. Solo en el aparato; entra en la copia de seguridad.
 - `PanelKit.abrir` y `Hoja.abrir` aceptan `alCerrar`, y `PanelKit.variables` está disponible para otras pantallas.

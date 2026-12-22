@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Tiết tấu đan xen",
+"Cada sonido toca en los huecos que deja el otro.": "Mỗi âm thanh chơi vào khoảng trống mà âm kia để lại.",
+"Relleno con golpes suaves": "Lấp đầy bằng tiếng gõ nhẹ",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Nhiều tiếng gõ nhẹ quanh các trọng âm, nhưng trọng âm vẫn phải nổi bật.",
+"Remate y silencio": "Kết mạnh rồi im lặng",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Tăng dần mạnh mẽ, dừng đột ngột và để một khoảng trống trước khi bắt đầu lại.",
+"A tres voces": "Ba bè",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Ba âm thanh, mỗi âm một tiết tấu riêng, cùng nhau tạo thành ô nhịp.",
+"Acentos cambiados": "Trọng âm dời chỗ",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Trọng âm rời vị trí quen thuộc và trở lại khi bắt đầu ô nhịp.",
+"Tres contra dos": "Ba chọi hai",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Một âm đi theo nhóm ba và âm khác theo nhóm hai, cùng lúc.",
+"Golpes dobles": "Gõ đôi",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Sau mỗi tiếng gõ chính có ngay một tiếng nhẹ, như tiếng vang.",
+"Con redoble final": "Kết bằng hồi trống",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ô nhịp diễn ra bình thường và kết bằng một hồi trống đẩy sang ô tiếp theo.",
+"El primer tiempo en silencio": "Phách đầu im lặng",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Phách đầu của ô nhịp không vang lên: bạn phải tự cảm nhận.",
+"Casi todo a contratiempo": "Hầu hết là phách lơi",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Hầu hết tiếng gõ rơi vào giữa các phách. Hãy giữ nhịp bằng chân.",
+"Conjunto completo": "Ban nhạc đầy đủ",
+"Muchos sonidos a la vez, cada uno con su parte.": "Nhiều âm thanh cùng lúc, mỗi âm một phần riêng."
+});

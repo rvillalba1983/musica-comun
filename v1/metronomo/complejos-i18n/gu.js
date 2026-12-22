@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ગૂંથાયેલા લય",
+"Cada sonido toca en los huecos que deja el otro.": "દરેક અવાજ બીજાએ છોડેલી ખાલી જગ્યામાં વાગે છે.",
+"Relleno con golpes suaves": "હળવા પ્રહારોથી ભરેલું",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ભારવાળા પ્રહારોની આસપાસ ઘણા હળવા પ્રહારો, પણ ભાર છતાં અલગ તરી આવવો જોઈએ.",
+"Remate y silencio": "જોરદાર અંત અને મૌન",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "જોરથી વધે છે, અચાનક અટકે છે અને ફરી શરૂ થતા પહેલાં ખાલી જગ્યા છોડે છે.",
+"A tres voces": "ત્રણ અવાજમાં",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ત્રણ અવાજ, દરેકનો પોતાનો લય, જે મળીને તાલનું એક આવર્તન બનાવે છે.",
+"Acentos cambiados": "બદલાયેલા ભાર",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ભાર પોતાની સામાન્ય જગ્યાએથી ખસે છે અને આવર્તનની શરૂઆતમાં પાછો આવે છે.",
+"Tres contra dos": "બે સામે ત્રણ",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "એક અવાજ ત્રણ-ત્રણના જૂથમાં અને બીજો બે-બેના જૂથમાં, એકસાથે ચાલે છે.",
+"Golpes dobles": "બેવડા પ્રહાર",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "દરેક મુખ્ય પ્રહારની તરત પાછળ એક હળવો પ્રહાર આવે છે, પડઘા જેવો.",
+"Con redoble final": "અંતે ઝડપી પ્રહારો સાથે",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "આવર્તન સામાન્ય રીતે ચાલે છે અને આગલા તરફ ધકેલતા ઝડપી પ્રહારોથી પૂરું થાય છે.",
+"El primer tiempo en silencio": "પહેલી માત્રા મૌન",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "આવર્તનની પહેલી માત્રા વાગતી નથી: તે તમારે જાતે અનુભવવાની છે.",
+"Casi todo a contratiempo": "લગભગ બધું માત્રાઓ વચ્ચે",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "લગભગ બધા પ્રહારો માત્રાઓ વચ્ચે પડે છે. પગથી તાલ આપતા રહો.",
+"Conjunto completo": "આખું જૂથ",
+"Muchos sonidos a la vez, cada uno con su parte.": "એકસાથે ઘણા અવાજ, દરેકનો પોતાનો ભાગ."
+});

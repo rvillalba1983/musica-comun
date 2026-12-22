@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "गुँथी हुई लयें",
+"Cada sonido toca en los huecos que deja el otro.": "हर आवाज़ दूसरी की छोड़ी खाली जगह में बजती है।",
+"Relleno con golpes suaves": "हल्की चोटों से भरा",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ज़ोर वाली चोटों के आसपास बहुत-सी हल्की चोटें, पर ज़ोर फिर भी उभरा रहे।",
+"Remate y silencio": "ज़ोरदार अंत और चुप्पी",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ज़ोर से चढ़ता है, अचानक रुकता है और फिर शुरू होने से पहले खाली जगह छोड़ता है।",
+"A tres voces": "तीन आवाज़ों में",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "तीन आवाज़ें, हर एक की अपनी लय, जो मिलकर ताल का एक चक्र बनाती हैं।",
+"Acentos cambiados": "बदले हुए ज़ोर",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ज़ोर अपनी आम जगह से हटता है और चक्र की शुरुआत में लौट आता है।",
+"Tres contra dos": "दो के सामने तीन",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "एक आवाज़ तीन-तीन के समूह में और दूसरी दो-दो के समूह में, एक साथ चलती है।",
+"Golpes dobles": "दोहरी चोटें",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "हर मुख्य चोट के ठीक पीछे एक हल्की चोट आती है, गूँज की तरह।",
+"Con redoble final": "अंत में तेज़ चोटों के साथ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "चक्र सामान्य चलता है और तेज़ चोटों पर ख़त्म होता है जो अगले की ओर धकेलती हैं।",
+"El primer tiempo en silencio": "पहली मात्रा चुप",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "चक्र की पहली मात्रा नहीं बजती: उसे आपको ख़ुद महसूस करना है।",
+"Casi todo a contratiempo": "लगभग सब मात्राओं के बीच",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "लगभग सारी चोटें मात्राओं के बीच पड़ती हैं। पैर से लय देते रहें।",
+"Conjunto completo": "पूरा समूह",
+"Muchos sonidos a la vez, cada uno con su parte.": "एक साथ कई आवाज़ें, हर एक का अपना हिस्सा।"
+});

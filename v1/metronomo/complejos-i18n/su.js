@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Wirahma patembalan",
+"Cada sonido toca en los huecos que deja el otro.": "Unggal sora disada dina sela-sela nu ditinggalkeun ku sora séjén.",
+"Relleno con golpes suaves": "Dieusian ku takolan lemes",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Loba takolan lemes di sabudeureun aksén, tapi aksénna kudu tetep atra.",
+"Remate y silencio": "Panutup kuat jeung jempé",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Beuki kuat, eureun ngadadak, tuluy ninggalkeun sela saméméh mimiti deui.",
+"A tres voces": "Tilu sora",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tilu sora, masing-masing boga wirahma sorangan, babarengan ngawangun birama.",
+"Acentos cambiados": "Aksén pindah",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksén kaluar tina tempat biasana sarta balik deui di awal birama.",
+"Tres contra dos": "Tilu lawan dua",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Hiji sora leumpang tilu-tilu, nu séjén dua-dua, babarengan.",
+"Golpes dobles": "Takolan ganda",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Unggal takolan utama langsung dituturkeun ku nu lemes, siga gema.",
+"Con redoble final": "Maké rol panutup",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Birama leumpang kawas biasa sarta réngsé ku rol nu nyurung ka nu saterusna.",
+"El primer tiempo en silencio": "Ketukan kahiji jempé",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ketukan kahiji birama henteu disada: anjeun kudu ngarasakeun sorangan.",
+"Casi todo a contratiempo": "Ampir kabéh di antara ketukan",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Ampir kabéh takolan ragrag di antara ketukan. Tandaan denyutna ku suku.",
+"Conjunto completo": "Ansambel lengkep",
+"Muchos sonidos a la vez, cada uno con su parte.": "Loba sora sakaligus, masing-masing boga bagianana."
+});

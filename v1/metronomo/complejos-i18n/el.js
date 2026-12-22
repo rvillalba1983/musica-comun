@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Διασταυρωμένοι ρυθμοί",
+"Cada sonido toca en los huecos que deja el otro.": "Κάθε ήχος παίζει στα κενά που αφήνει ο άλλος.",
+"Relleno con golpes suaves": "Γέμισμα με απαλά χτυπήματα",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Πολλά απαλά χτυπήματα γύρω από τους τονισμούς, που πρέπει να ξεχωρίζουν.",
+"Remate y silencio": "Κορύφωση και σιωπή",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Δυναμώνει, κόβει απότομα και αφήνει ένα κενό πριν ξαναρχίσει.",
+"A tres voces": "Σε τρεις φωνές",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Τρεις ήχοι, ο καθένας με τον δικό του ρυθμό, που μαζί σχηματίζουν το μέτρο.",
+"Acentos cambiados": "Μετατοπισμένοι τονισμοί",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Οι τονισμοί φεύγουν από τη συνηθισμένη τους θέση και επιστρέφουν στην αρχή του μέτρου.",
+"Tres contra dos": "Τρία προς δύο",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Ένας ήχος πηγαίνει σε ομάδες των τριών και ένας άλλος σε ομάδες των δύο, ταυτόχρονα.",
+"Golpes dobles": "Διπλά χτυπήματα",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Κάθε κύριο χτύπημα έχει αμέσως πίσω του ένα απαλό, σαν ηχώ.",
+"Con redoble final": "Με τελικό ρολάρισμα",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Το μέτρο κυλά κανονικά και τελειώνει με ένα ρολάρισμα που σπρώχνει προς το επόμενο.",
+"El primer tiempo en silencio": "Ο πρώτος χρόνος σιωπηλός",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ο πρώτος χρόνος του μέτρου δεν ακούγεται: πρέπει να τον νιώσεις εσύ.",
+"Casi todo a contratiempo": "Σχεδόν όλα στην άρση",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Σχεδόν όλα τα χτυπήματα πέφτουν ανάμεσα στους χρόνους. Κράτα τον παλμό με το πόδι.",
+"Conjunto completo": "Πλήρες σύνολο",
+"Muchos sonidos a la vez, cada uno con su parte.": "Πολλοί ήχοι μαζί, ο καθένας με το μέρος του."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Àwọn ìlù tó so mọ́ra",
+"Cada sonido toca en los huecos que deja el otro.": "Ohùn kọ̀ọ̀kan ń dún nínú àlàfo tí èkejì fi sílẹ̀.",
+"Relleno con golpes suaves": "Àwọn ìlù jẹ́jẹ́ tó kún un",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Ọ̀pọ̀ ìlù jẹ́jẹ́ yí àwọn ìtẹnumọ́ ká, ṣùgbọ́n ìtẹnumọ́ gbọ́dọ̀ ṣì hàn kedere.",
+"Remate y silencio": "Ìparí alágbára àti ìdákẹ́jẹ́",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Ó ń lágbára sí i, ó dúró lójijì, ó sì fi àlàfo sílẹ̀ kó tó tún bẹ̀rẹ̀.",
+"A tres voces": "Ohùn mẹ́ta",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Ohùn mẹ́ta, ọ̀kọ̀ọ̀kan pẹ̀lú ìlù tirẹ̀, tí wọ́n jọ ń dá ìwọ̀n kan sílẹ̀.",
+"Acentos cambiados": "Ìtẹnumọ́ tó yí ipò padà",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Ìtẹnumọ́ kúrò ní ipò rẹ̀ àtijọ́, ó sì padà ní ìbẹ̀rẹ̀ ìwọ̀n.",
+"Tres contra dos": "Mẹ́ta sí méjì",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Ohùn kan ń lọ ní mẹ́ta-mẹ́ta, èkejì ní méjì-méjì, lẹ́ẹ̀kan náà.",
+"Golpes dobles": "Ìlù oníméjì",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Ìlù pàtàkì kọ̀ọ̀kan ní èyí tó jẹ́jẹ́ lẹ́yìn rẹ̀ lójú ẹsẹ̀, bí ìró àpáta.",
+"Con redoble final": "Pẹ̀lú ìlù kíákíá ní ìparí",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ìwọ̀n ń lọ bó ṣe yẹ, ó sì parí pẹ̀lú ìlù kíákíá tó ń tì í lọ sí èyí tó kàn.",
+"El primer tiempo en silencio": "Ìlù àkọ́kọ́ dákẹ́",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ìlù àkọ́kọ́ nínú ìwọ̀n kò dún: ìwọ fúnra rẹ ni o ní láti mọ̀ ọ́n lára.",
+"Casi todo a contratiempo": "Fẹ́rẹ̀ẹ́ gbogbo rẹ̀ láàárín ìlù",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Fẹ́rẹ̀ẹ́ gbogbo ìlù ń bọ́ sáàárín àwọn ìlù pàtàkì. Fi ẹsẹ̀ rẹ mú ìlù náà.",
+"Conjunto completo": "Ẹgbẹ́ kíkún",
+"Muchos sonidos a la vez, cada uno con su parte.": "Ọ̀pọ̀ ohùn lẹ́ẹ̀kan náà, ọ̀kọ̀ọ̀kan pẹ̀lú ipa tirẹ̀."
+});

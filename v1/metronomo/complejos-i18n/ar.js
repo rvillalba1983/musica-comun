@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "إيقاعات متشابكة",
+"Cada sonido toca en los huecos que deja el otro.": "كل صوت يعزف في الفراغات التي يتركها الآخر.",
+"Relleno con golpes suaves": "حشو بضربات خفيفة",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ضربات خفيفة كثيرة حول النبرات القوية التي يجب أن تبقى بارزة.",
+"Remate y silencio": "ختام قوي وصمت",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "يتصاعد بقوة ثم يتوقف فجأة ويترك فراغًا قبل أن يبدأ من جديد.",
+"A tres voces": "بثلاثة أصوات",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ثلاثة أصوات، لكل منها إيقاعه، تكوّن معًا المازورة.",
+"Acentos cambiados": "نبرات منقولة",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "تخرج النبرات عن مكانها المعتاد وتعود في بداية المازورة.",
+"Tres contra dos": "ثلاثة مقابل اثنين",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "صوت يسير في مجموعات من ثلاث وآخر في مجموعات من اثنتين في الوقت نفسه.",
+"Golpes dobles": "ضربات مزدوجة",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "كل ضربة رئيسية تتبعها مباشرة ضربة خفيفة كالصدى.",
+"Con redoble final": "مع لفّة ختامية",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "تسير المازورة بشكل عادي وتنتهي بلفّة سريعة تدفع نحو التالية.",
+"El primer tiempo en silencio": "النبضة الأولى صامتة",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "النبضة الأولى من المازورة لا تُسمع: عليك أن تشعر بها بنفسك.",
+"Casi todo a contratiempo": "كل شيء تقريبًا بين النبضات",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "تقع كل الضربات تقريبًا بين النبضات. حدّد النبض بقدمك.",
+"Conjunto completo": "المجموعة الكاملة",
+"Muchos sonidos a la vez, cada uno con su parte.": "أصوات كثيرة معًا، لكل منها دوره."
+});

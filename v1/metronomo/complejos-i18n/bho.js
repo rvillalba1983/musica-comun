@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "गुँथल लय",
+"Cada sonido toca en los huecos que deja el otro.": "हर आवाज दोसरा के छोड़ल खाली जगह में बाजेला।",
+"Relleno con golpes suaves": "हलुक चोट से भरल",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "जोर वाला चोट के आसपास ढेर हलुक चोट, बाकिर जोर तबो साफ सुनाए के चाहीं।",
+"Remate y silencio": "जोरदार अंत आ चुप्पी",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "जोर से चढ़ेला, अचानक रुकेला आ फेर शुरू होखे से पहिले खाली जगह छोड़ेला।",
+"A tres voces": "तीन आवाज में",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "तीन गो आवाज, हर एक के आपन लय, जे मिल के ताल के एक चक्कर बनावेला।",
+"Acentos cambiados": "बदलल जोर",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "जोर आपन आम जगह से हटेला आ चक्कर के शुरुआत में लवट आवेला।",
+"Tres contra dos": "दू के सामने तीन",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "एगो आवाज तीन-तीन के झुंड में आ दोसर दू-दू के झुंड में, एके साथे चलेला।",
+"Golpes dobles": "दोहरा चोट",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "हर मुख्य चोट के ठीक पाछे एगो हलुक चोट आवेला, गूँज नियन।",
+"Con redoble final": "अंत में तेज चोट के साथ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "चक्कर आम तरह से चलेला आ तेज चोट पर खतम होला जे अगिला ओर ठेलेला।",
+"El primer tiempo en silencio": "पहिला मात्रा चुप",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "चक्कर के पहिला मात्रा ना बाजेला: ओकरा रउआ खुद महसूस करे के बा।",
+"Casi todo a contratiempo": "लगभग सब मात्रा के बीच",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "लगभग सब चोट मात्रा के बीच में पड़ेला। गोड़ से ताल देत रहीं।",
+"Conjunto completo": "पूरा समूह",
+"Muchos sonidos a la vez, cada uno con su parte.": "एके साथे ढेर आवाज, हर एक के आपन हिस्सा।"
+});
