@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Cuaderno de alumnos» en todas las apps (`v1/base/cuaderno.js` + `cuaderno-i18n/`), para profesores: obras de cada alumno con estado, tempo actual y objetivo, notas de clase y deberes. Los deberes son una rutina que se manda por enlace o QR, sin el nombre del alumno. Solo en el aparato; entra en la copia de seguridad. Está en el pie y en Rutinas. `Rutina.editar`, `pasos`, `compartir` y `qr` se pueden usar desde otras piezas.
 - Tarjeta «Hoy te propongo» (`v1/utilidades/propuesta.js` + `propuesta-i18n/`): una lección al día por sorteo con pesos (nueva, reto sin superar, repaso o sorpresa), con «Otra» y «Ocultar», sin cuenta ni servidor. La usa Aprende.
 - «Reloj MIDI» en los cuatro metrónomos (`v1/metronomo/reloj-midi.js`): una caja de ritmos, un teclado o un pedal de eco conectado sigue el tempo, y empieza y para con el metrónomo. El evento `programado` del motor dice ahora cuánto dura cada paso.
 - `v1/base/midi.js` + `midi-i18n/`: elegir un aparato MIDI y mandarle mensajes. Lo usan los metrónomos y Directo (cambio de sonido en cada canción).

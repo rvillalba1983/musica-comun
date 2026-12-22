@@ -21,7 +21,10 @@
  *
  * Rutinas preparadas (Lito, 22-dic): preparadas() da una lista ya hecha, con las de la app abierta primero.
  *
- * window.Rutina = { abrir(), cerrar(), empezar(rutina), siguiente(), anterior(), salir(), enCurso() }
+ * window.Rutina = { abrir(), cerrar(), empezar(rutina), siguiente(), anterior(), salir(), enCurso(),
+ *   para cuaderno.js (deberes; antes hay que esperar a textos()):
+ *   textos() -> Promise, pasos(rutina) -> <ol>, compartir(rutina), qr(rutina) -> Promise con lo que devuelve Enlaces,
+ *   editar(rutina, alGuardar(nueva))   el editor encima de lo que haya, sin tocar «Mis rutinas» }
  */
 (function () {
   'use strict';
@@ -277,11 +280,11 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
   async function compartir(r) {
     const E = await enlaces();
     uso('rutina:compartir');
-    E.compartirEnlace(await enlaceCompartir(r), tr('Rutina') + ': ' + r.n);
+    return E.compartirEnlace(await enlaceCompartir(r), tr('Rutina') + ': ' + r.n);
   }
   async function qr(r) {
     const E = await enlaces();
-    E.mostrarQR(await enlaceCompartir(r), tr('Rutina') + ': ' + r.n);
+    return E.mostrarQR(await enlaceCompartir(r), tr('Rutina') + ': ' + r.n);
   }
 
   // ---------- en curso ----------
@@ -438,6 +441,9 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     caja.append(el('p', 'ru-intro', tr('Una lista de pasos que te lleva de una app a otra: afinar, compás, el tema al 80 %… Compártela con un enlace.')));
     const acc = el('div', 'ru-acciones');
     acc.append(boton('＋ ' + tr('Nueva rutina'), 'ru-fuerte', () => pintarPanel(c => editor(c, null), tr('Nueva rutina'))));
+    // «Cuaderno de alumnos» (cuaderno.js), con el texto del enlace del pie, que ya está traducido
+    const cuaderno = document.querySelector('.sello-creditos a[href="#cuaderno"]');
+    if (cuaderno) acc.append(boton('📓 ' + cuaderno.textContent, '', () => { location.hash = '#cuaderno'; }));
     caja.append(acc);
     caja.append(el('h3', '', tr('Mis rutinas')));
     const l = mias();
@@ -569,7 +575,12 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     return limpiarEnlace(e.enlace);
   }
 
-  function editor(caja, original) {
+  // Sin op, guarda en «Mis rutinas» y vuelve a la lista. op = { guardar(rutina), cancelar() } para otros usos (cuaderno.js)
+  function editor(caja, original, op) {
+    op = op || {
+      guardar(n) { guardar(n); uso('rutina:guardar'); pintarPanel(lista); },
+      cancelar() { pintarPanel(lista); }
+    };
     const r = original ? JSON.parse(JSON.stringify(original)) : { id: nuevoId(), n: '', p: [] };
     const pasos = r.p.length ? r.p.map(p => Object.assign(aEditor(p), { t: p.t, m: p.m })) : [{ tipo: 'afinar', t: '', m: 3 }];
     const f = el('div', 'ru-editor');
@@ -650,11 +661,9 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
         for (const p of pasos) if (p.tipo === 'enlace' && !deEditor(p)) { error.textContent = tr('Ese enlace no es de ninguna app del kit.'); return; }
         const n = limpiar({ id: r.id, n: nombre.value.trim(), p: pasos.map(p => ({ u: deEditor(p), t: (p.t || '').trim(), m: p.m })) });
         if (!nombre.value.trim() || !n) { error.textContent = tr('Ponle un nombre y al menos un paso.'); return; }
-        guardar(n);
-        uso('rutina:guardar');
-        pintarPanel(lista);
+        op.guardar(n);
       }),
-      boton(tr('Cancelar'), '', () => pintarPanel(lista))
+      boton(tr('Cancelar'), '', op.cancelar)
     );
     f.append(error, acc);
     caja.append(f);
@@ -717,7 +726,12 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
 
   window.Rutina = {
     abrir: () => { if (location.hash !== '#rutinas') location.hash = '#rutinas'; else abrir(true); },
-    cerrar: () => cerrar(true), empezar, siguiente, anterior, salir, enCurso
+    cerrar: () => cerrar(true), empezar, siguiente, anterior, salir, enCurso,
+    textos, pasos: listaPasos, compartir, qr,
+    editar(r, alGuardar) {
+      const cancelar = () => cerrar(false);
+      abrirCon(c => editor(c, r, { cancelar, guardar(n) { cerrar(false); alGuardar(n); } }), r.n);
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alCargar, { once: true });
   else alCargar();
