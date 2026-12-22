@@ -167,6 +167,11 @@ Contar la canción con otras palabras, dónde empieza la frase, el reloj de los 
 - [ ] Con guitarra: tocar encima de las ruedas del último paso.
 - [ ] En un móvil real: estirar y encoger acordes con el dedo en «El reloj de los acordes».
 
+## Aprende: más de crear canciones (22-12-2026)
+Subir de tono, una rueda prestada, la frase que no llega a cuatro y tu canción en ocho compases. Se probaron en Chromium con pantalla de móvil: los botones y los cuatro retos enteros.
+- [ ] De oído, las cuatro. Sobre todo si las melodías que inventa la app suenan bien y si en el reto de la rueda prestada se oyen los acordes por debajo.
+- [ ] Con guitarra: montar una canción en el taller y llevarla a Directo.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
