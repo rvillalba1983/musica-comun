@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lasisi",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitar Sifaniya: samfuran igiyoyin nailan",
-"Abrir los PDF de las partituras": "Buɗe PDF na takardun kiɗa"
+"Abrir los PDF de las partituras": "Buɗe PDF na takardun kiɗa",
+"Leer y montar los vídeos": "Karantawa da haɗa bidiyo"
 });

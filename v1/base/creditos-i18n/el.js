@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Άδεια",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Ισπανική κιθάρα: δείγματα από νάιλον χορδές",
-"Abrir los PDF de las partituras": "Άνοιγμα παρτιτούρων PDF"
+"Abrir los PDF de las partituras": "Άνοιγμα παρτιτούρων PDF",
+"Leer y montar los vídeos": "Ανάγνωση και σύνθεση βίντεο"
 });

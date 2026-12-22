@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Licencja",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Gitara hiszpańska: próbki strun nylonowych",
-"Abrir los PDF de las partituras": "Otwieranie nut w PDF"
+"Abrir los PDF de las partituras": "Otwieranie nut w PDF",
+"Leer y montar los vídeos": "Odczyt i składanie wideo"
 });

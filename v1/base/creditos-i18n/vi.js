@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Giấy phép",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Đàn guitar Tây Ban Nha: mẫu âm dây nylon",
-"Abrir los PDF de las partituras": "Mở PDF bản nhạc"
+"Abrir los PDF de las partituras": "Mở PDF bản nhạc",
+"Leer y montar los vídeos": "Đọc và ghép video"
 });

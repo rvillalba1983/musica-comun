@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lizenz",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Konzertgitarre: Aufnahmen von Nylonsaiten",
-"Abrir los PDF de las partituras": "PDFs mit Noten öffnen"
+"Abrir los PDF de las partituras": "PDFs mit Noten öffnen",
+"Leer y montar los vídeos": "Videos lesen und erstellen"
 });

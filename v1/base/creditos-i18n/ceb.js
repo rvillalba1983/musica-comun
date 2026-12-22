@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Lisensya",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Spanish nga gitara: mga sample sa nylon nga kuwerdas",
-"Abrir los PDF de las partituras": "Pag-abli sa mga PDF sa piyesa"
+"Abrir los PDF de las partituras": "Pag-abli sa mga PDF sa piyesa",
+"Leer y montar los vídeos": "Pagbasa ug paghimo sa mga video"
 });

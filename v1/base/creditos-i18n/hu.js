@@ -40,5 +40,6 @@ window.I18N && I18N.add({
 "Licencia": "Licenc",
 "Cajón": "Cajón",
 "Guitarra española: muestras de cuerdas de nailon": "Spanyol gitár: nejlonhúrok hangmintái",
-"Abrir los PDF de las partituras": "Kották megnyitása PDF-ből"
+"Abrir los PDF de las partituras": "Kották megnyitása PDF-ből",
+"Leer y montar los vídeos": "Videók olvasása és összeállítása"
 });
