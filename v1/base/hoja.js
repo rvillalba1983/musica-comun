@@ -8,6 +8,7 @@
  *     formatos: [{id, nombre, html(op) -> HTML (ya escapado), encajar}]   encajar: la letra tan grande como quepa en una página
  *     opciones: [{id, nombre, valor}]    casillas; op = {id: true|false}
  *     nota: texto pequeño encima (ya traducido) · extra(caja): añade algo entre la nota y la hoja
+ *     alCerrar(): al cerrar el panel (para volver a donde se estaba)
  *     texto(op): lo que copia «Copiar el texto» · archivo: {nombre, tipo, datos()} lo que baja «Descargar»
  *   repintar()   vuelve a dibujar la hoja abierta (si han cambiado los datos)
  *   csv(filas)   -> texto CSV con BOM y punto y coma (se abre bien en Excel y en LibreOffice)
@@ -73,7 +74,7 @@
     (o.opciones || []).forEach(x => { op[x.id] = !!x.valor; });
     let f = o.formatos[0];
     P.abrir({
-      titulo: o.titulo,
+      titulo: o.titulo, alCerrar: o.alCerrar,
       pintar(caja) {
         const marco = P.el('div', 'hoja-marco'), papel = P.el('div', 'hoja-papel');
         papel.setAttribute('translate', 'no');

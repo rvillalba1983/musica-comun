@@ -1,11 +1,13 @@
 /*
  * panel.js — Panel a pantalla completa con el diseño de la app que lo abre (nivel 1). Lo usan diario-ver.js
- * («Mi práctica»), copia.js («Copia de seguridad») y cuaderno.js («Cuaderno de alumnos»), que lo cargan ellos mismos.
+ * («Mi práctica»), copia.js («Copia de seguridad»), cuaderno.js («Cuaderno de alumnos») y audicion.js («Audición de alumnos»), que lo cargan ellos mismos.
  *
  * window.PanelKit:
- *   abrir({hash, titulo, pintar(caja)})  lo abre (hash: '#mi-practica'; al cerrar se quita de la dirección)
+ *   abrir({hash, titulo, pintar(caja), alCerrar()})  lo abre (hash: '#mi-practica'; al cerrar se quita de la dirección).
+ *     alCerrar: cuando lo cierra la persona, no cuando otro panel ocupa su sitio
  *   cerrar()
  *   el(tag, clase, texto), boton(texto, clase, accion, titulo)   piezas (clases pk-…)
+ *   variables(e)   pone en e los colores y las letras de la app (--pk-fondo, --pk-tinta, --pk-acento, --pk-letra, --pk-titulo)
  *   textos(ruta)   -> Promise   carga <ruta>/<idioma>.js una sola vez (en español no hace falta)
  *   cargar(src)    -> Promise<bool>
  */
@@ -84,8 +86,10 @@ html.pk-abierto,html.pk-abierto body{overflow:hidden}`;
     return b;
   }
 
-  let capa = null, foco = null, hash = '';
-  function cerrar() {
+  let capa = null, foco = null, hash = '', alCerrar = null;
+  function cerrar() { const f = alCerrar; quitar(); if (f) f(); }
+  function quitar() {
+    alCerrar = null;
     if (!capa) return;
     capa.remove(); capa = null;
     document.documentElement.classList.remove('pk-abierto');
@@ -96,8 +100,8 @@ html.pk-abierto,html.pk-abierto body{overflow:hidden}`;
     if (!document.getElementById('panel-css')) {
       const s = el('style'); s.id = 'panel-css'; s.textContent = CSS; document.head.appendChild(s);
     }
-    cerrar();
-    foco = document.activeElement; hash = o.hash || '';
+    quitar();
+    foco = document.activeElement; hash = o.hash || ''; alCerrar = o.alCerrar || null;
     capa = el('div', 'pk');
     capa.setAttribute('role', 'dialog');
     capa.setAttribute('aria-modal', 'true');
@@ -125,5 +129,5 @@ html.pk-abierto,html.pk-abierto body{overflow:hidden}`;
   // atrás del navegador: se va el hash y se cierra
   addEventListener('hashchange', () => { if (capa && hash && location.hash !== hash) cerrar(); });
 
-  window.PanelKit = { abrir, cerrar, el, boton, textos, cargar };
+  window.PanelKit = { abrir, cerrar, el, boton, variables, textos, cargar };
 })();

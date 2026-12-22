@@ -20,6 +20,7 @@
  * 8. Copia de seguridad: el enlace «Copia de seguridad» del pie pone #copia y carga copia.js (también si llega
  *    #copia=…, el enlace de su código QR).
  * 10. Cuaderno de alumnos: el enlace «Cuaderno de alumnos» del pie pone #cuaderno y carga cuaderno.js.
+ * 11. Audición de alumnos: #audicion carga audicion.js (botón en Directo y en el cuaderno) y #audicion-pantalla, solo la pantalla para la sala.
  * 9. Atajos del icono: si llega ?atajo= (los shortcuts del manifest de cada app), carga atajos.js.
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
@@ -555,20 +556,25 @@
   if (document.readyState === 'complete') copia();
   else addEventListener('load', copia, { once: true });
 
-  // 10. Cuaderno de alumnos (#cuaderno): carga cuaderno.js, que se abre solo. Si falta el archivo, nada falla.
-  let cuadernoPedido = false;
-  function cuaderno() {
-    if (!DIR || window.Cuaderno || cuadernoPedido || location.hash !== '#cuaderno') return;
-    cuadernoPedido = true;
-    const s = document.createElement('script');
-    s.charset = 'utf-8';
-    s.src = DIR + 'cuaderno.js';
-    s.onerror = () => { cuadernoPedido = false; };
-    document.head.appendChild(s);
+  // 10. Cuaderno de alumnos (#cuaderno) y 11. Audición de alumnos (#audicion): cargan su archivo, que se abre solo.
+  //     Si falta el archivo, nada falla.
+  function alAncla(archivo, anclas) {
+    let pedido = false;
+    const mirar = () => {
+      if (!DIR || pedido || !anclas.includes(location.hash)) return;
+      pedido = true;
+      const s = document.createElement('script');
+      s.charset = 'utf-8';
+      s.src = DIR + archivo;
+      s.onerror = () => { pedido = false; };
+      document.head.appendChild(s);
+    };
+    addEventListener('hashchange', mirar);
+    if (document.readyState === 'complete') mirar();
+    else addEventListener('load', mirar, { once: true });
   }
-  addEventListener('hashchange', cuaderno);
-  if (document.readyState === 'complete') cuaderno();
-  else addEventListener('load', cuaderno, { once: true });
+  alAncla('cuaderno.js', ['#cuaderno']);
+  alAncla('audicion.js', ['#audicion', '#audicion-pantalla']);
 
   // 9. Atajos del icono de la app (?atajo=…, ver atajos.js)
   function atajo() {
