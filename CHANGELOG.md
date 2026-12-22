@@ -5,6 +5,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Añadido
+- Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
+
 ### Corregido
 - Espejo: en grande no se veía cómo volver. Ahora hay un botón «Cerrar» arriba, y también vale tocar la imagen o el botón atrás del móvil.
 - El pitido de cuadrar se quedaba dentro de la toma con más de 0,8 s de retraso (altavoces Bluetooth): ahora se busca hasta 1,5 s.

@@ -278,3 +278,5 @@ Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas
 - [ ] En Android y iPhone de verdad: que salgan los dos, arriba a la derecha, y se distingan bien en la pantalla del móvil.
 - [ ] Cuánto tarda en prepararse un vídeo de varios minutos: ahora se vuelve a codificar siempre, también sin metrónomo (en ordenador, 1 minuto de 1080p tardó unos 19 s).
 - [ ] La imagen del plano de escenario, enviada por WhatsApp.
+
+- 22-dic: botón «Volver arriba» (Aprende): tocarlo en un móvil real y ver que no estorba a ningún control.
