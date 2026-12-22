@@ -148,6 +148,12 @@ Abrir el acorde, la ganzúa, los acordes de cuartas y las casas raras del flamen
 - [ ] Con la guitarra: si se llega cómodo a los acordes abiertos en los trastes bajos.
 - [ ] En un móvil de verdad: que el mástil se deslice hasta los dedos en las posturas altas.
 
+## Aprende: trucos para solos (22-12-2026)
+Rodear la nota, la misma caja en otro sitio, un solo en tres pisos, viajar con una cuerda al aire y un pelo tarde, un pelo pronto. Se probaron en Chromium con pantalla de móvil: los botones, los cinco retos enteros y 600 preguntas al azar por reto.
+- [ ] De oído, las cinco. Sobre todo si en «Un pelo tarde, un pelo pronto» se distinguen 100 y 120 milésimas, y si el reto no es demasiado difícil.
+- [ ] Con la guitarra: si los acordes del tercer piso y los saltos con la cuerda al aire se tocan cómodos.
+- [ ] En un móvil de verdad, con auriculares Bluetooth: que las luces vayan con el sonido.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
