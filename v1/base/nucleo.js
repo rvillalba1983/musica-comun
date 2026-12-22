@@ -169,8 +169,10 @@
       caja = document.createElement('div');
       caja.className = 'aviso';
       caja.setAttribute('role', 'status');
-      document.body.appendChild(caja);
     }
+    // a pantalla completa solo se ve lo que está dentro de ese elemento
+    const sitio = document.fullscreenElement || document.body;
+    if (caja.parentNode !== sitio) sitio.appendChild(caja);
     caja.textContent = t;
     caja.classList.add('ver');
     clearTimeout(tAviso);

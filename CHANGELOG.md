@@ -15,8 +15,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ### Añadido
 - El metrónomo dentro del vídeo, «En círculo» o «En fila», arriba a la izquierda (`v1/base/compas-video.js`): al grabarse en vídeo se apunta la hora de cada golpe y la vista se dibuja al montar el vídeo, a tiempo con el sonido. Se ve también sobre la cámara y se pone o se quita antes de grabar o después, en el panel. `Video.montar` admite `encima`.
+- Los avisos cortos (`Musica.aviso`) no se veían a pantalla completa, como en el escenario de Directo.
 - Rutinas en Aprende: los botones principales salían oscuros sobre fondo oscuro y no se leían.
 - Al abrir una app se renuevan también los archivos comunes que solo se cargan al usarlos (`v1/base/sw-base.js`): la cámara y el dibujo del metrónomo en el vídeo se quedaban en la versión anterior aunque se abriera la app dos veces.
+- Cámara en un recuadro pequeño para grabarse sin dejar de usar la app (`mini` en `camara.js` y `video-solo.js`) y `Grabacion.guardarVideo`; los usa el escenario de Directo.
 - Vídeo del día en las rutinas (`v1/base/video-solo.js`): al terminar una rutina, un vídeo de hasta 3 minutos con la cámara y el micro, sin metrónomo. Queda en «Mis grabaciones», y en Rutinas hay una lista con «Comparar vídeos».
 - «Comparar vídeos» en «Mis grabaciones» (`v1/base/comparar.js`): dos vídeos uno al lado del otro, a la vez y empezando en el primer tiempo de compás, con el sonido del que se elija. De serie, el último y el más antiguo del mismo palo.
 - El metrónomo «En círculo» dentro del vídeo, arriba a la izquierda (`v1/base/compas-video.js`): al grabarse en vídeo se apunta la hora de cada golpe y la vista se dibuja al montar el vídeo, a tiempo con el sonido. Se ve también sobre la cámara y se pone o se quita antes de grabar o después, en el panel. `Video.montar` admite `encima`.

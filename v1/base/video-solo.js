@@ -1,12 +1,15 @@
 /*
  * video-solo.js — Grabarse en vídeo sin que suene nada de la app: la cámara y el micrófono (nivel 1, cualquier app).
- * Lo cargan al pulsar su botón las rutinas (rutina.js). Trae lo que falte: grabacion.js, camara.js y sus textos. Nada sale del aparato.
+ * Lo cargan al pulsar su botón las rutinas (rutina.js) y el escenario de Directo. Trae lo que falte: grabacion.js, camara.js y sus textos. Nada sale del aparato.
  *
  * window.VideoSolo:
  *   disponible()        si este navegador puede
  *   preparar() -> Promise<Grabacion>   trae los archivos (la cámara se abre con un toque; si ya están, no hay espera)
- *   grabar({nombre, datos, maxSeg, texto, alCerrar})   abre la cámara; al parar sale el panel de siempre y el vídeo queda en
+ *   grabar({nombre, datos, maxSeg, texto, alCerrar}) -> Promise<v>   abre la cámara; al parar sale el panel de siempre y el vídeo queda en
  *                       «Mis grabaciones» con esos datos. alCerrar: al acabar, se haya grabado o no
+ *     Para seguir usando la app mientras (Directo): mini y en (camara.js); ctx y fuente (AudioNode): lo que suena en la app, que se
+ *     mezcla con el micro; alGrabar(segundos): ha empezado; alGuardar(id | null, error): no sale el panel, se guarda solo
+ *     (null: era demasiado corto). nombre y datos pueden ser funciones: se miran al empezar a grabar. v.parar() lo para
  *   lista({titulo, nota, filtro(m)})   ventana con los vídeos que cumplan el filtro, y «Comparar vídeos» si hay dos o más
  */
 (function () {
@@ -35,9 +38,16 @@
 
   async function grabar(o) {
     const G = await preparar(), maxSeg = Math.min(o.maxSeg || G.MAX_SEG, G.MAX_SEG);
-    let ctx = null, r = null, im = null, ctxIm = 0, hay = false;
-    Camara.ventana({
-      maxSeg,
+    let ctx = o.ctx || null, r = null, im = null, ctxIm = 0, hay = false, nombre = '', datos = null;
+    const de = x => (typeof x === 'function' ? x() : x);
+    function entregar(toma, imagen) {
+      hay = true;
+      if (o.alGuardar) G.guardarVideo(toma, { nombre, datos, imagen }).then(id => o.alGuardar(id), e => { console.warn('VideoSolo:', e); o.alGuardar(null, e); });
+      // con la pantalla de la cámara ya cerrada
+      else setTimeout(() => G.panel(toma, { nueva: true, nombre, datos, texto: o.texto, alCerrar: o.alCerrar, imagen }), 0);
+    }
+    return Camara.ventana({
+      maxSeg, mini: o.mini, en: o.en,
       async empezar(v) {
         ctx = ctx || new AudioContext({ latencyHint: 'interactive' });   // dentro del toque
         const listo = ctx.resume();
@@ -47,13 +57,16 @@
           flujo = await G.microfono();
           await listo;
           if (!(await v.esperar())) { flujo.getTracks().forEach(t => t.stop()); return; }
-          r = await G.grabar({ ctx, flujo, maxSeg, alLimite: () => v.parar() });
+          r = await G.grabar({ ctx, fuente: o.fuente, flujo, maxSeg, alLimite: () => v.parar() });
           flujo = null;   // desde aquí lo apaga la grabación
           if (v.cerrada) { r.cancelar(); r = null; return; }
           im = await Camara.grabar(v.flujo, r.flujo);
           ctxIm = ctx.currentTime;
           if (v.cerrada) { im.parar(); r.cancelar(); r = null; return; }
-          v.grabando(() => (r ? r.segundos() : 0));
+          nombre = de(o.nombre); datos = de(o.datos);
+          const segundos = () => (r ? r.segundos() : 0);
+          v.grabando(segundos);
+          if (o.alGrabar) o.alGrabar(segundos);
         } catch (e) {
           if (flujo) flujo.getTracks().forEach(t => t.stop());
           if (r) { r.cancelar(); r = null; }
@@ -62,27 +75,30 @@
       },
       async parar() {
         const g = r; r = null;
-        const blob = await im.parar(), toma = await g.parar(0), sr = toma.sr;
-        if (!blob.size || toma.mic.length < 0.5 * sr) return;
+        const lat = o.fuente ? (ctx.outputLatency || 0) + (ctx.baseLatency || 0) : 0;
+        const blob = await im.parar(), toma = await g.parar(lat), sr = toma.sr;
+        if (!blob.size || toma.mic.length < 0.5 * sr) { if (o.alGuardar) o.alGuardar(null); return; }
         await G.cargarVideo().catch(() => {});
         const c = await Camara.cuadrar(blob, toma, ctxIm - toma.inicio);
         // el sonido empieza y acaba con la imagen
-        const n = Math.max(0, Math.min(toma.mic.length >> 1, Math.round(c.t0 * sr)));
-        const fin = c.dur ? Math.max(n, Math.round((c.t0 + c.dur / c.rate) * sr)) : toma.mic.length;
+        const suyo = o.fuente ? toma.latencia : 0;   // lo que va tarde el micro respecto a lo que suena
+        const n = Math.max(0, Math.min(toma.mic.length >> 1, Math.round((c.t0 - suyo) * sr)));
+        const fin = c.dur ? Math.max(n, Math.round((c.t0 + c.dur / c.rate - suyo) * sr)) : toma.mic.length;
+        const imagen = { blob, t0: c.t0 - n / sr, rate: c.rate };
+        if (o.fuente) {
+          toma.fuente = toma.fuente.subarray(n, fin); toma.mic = toma.mic.subarray(n);
+          return entregar(toma, imagen);
+        }
         const pcm = toma.mic.slice(n, fin);
         // en el móvil el micro entra flojo: se sube como en las demás grabaciones
         let pico = 0; for (let i = 0; i < pcm.length; i++) pico = Math.max(pico, Math.abs(pcm[i]));
         if (pico > 0.001) { const s = Math.min(8, 0.9 / pico); for (let i = 0; i < pcm.length; i++) pcm[i] *= s; }
-        hay = true;
-        // con la pantalla de la cámara ya cerrada
-        setTimeout(() => G.panel({ sr, fuente: pcm, mic: null, latencia: 0 }, {
-          nueva: true, nombre: o.nombre, datos: o.datos, texto: o.texto, alCerrar: o.alCerrar, imagen: { blob, t0: c.t0 - n / sr, rate: c.rate }
-        }), 0);
+        return entregar({ sr, fuente: pcm, mic: null, latencia: 0 }, imagen);
       },
       alCerrar() {
         if (r) { r.cancelar(); r = null; }
-        if (ctx) ctx.close().catch(() => {});
-        if (!hay && o.alCerrar) o.alCerrar();
+        if (ctx && !o.ctx) ctx.close().catch(() => {});
+        if ((!hay || o.alGuardar) && o.alCerrar) o.alCerrar();   // con el panel, avisa él al cerrarse
       }
     });
   }
