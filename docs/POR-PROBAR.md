@@ -108,6 +108,11 @@ Se probó con aparatos simulados: el tempo que se manda y que los pulsos salgan 
 - [ ] Con la pantalla del móvil bloqueada.
 - [ ] En palos de 12 y en tanguillos: que al aparato le sirva el tiempo que marca la app.
 
+## Aprende: «Hoy te propongo» (`v1/utilidades/propuesta.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil: el sorteo, el cambio de día, «Otra», «Ocultar» y los 61 idiomas.
+- [ ] En un móvil de verdad (Android y iPhone, también con la app instalada): que la tarjeta no estorbe al entrar y que «Vamos» lleve a la lección.
+- [ ] Usarla varios días: si la mezcla (la mitad lecciones nuevas) y los 10 días para repasar convencen, y si es bueno el orden de qué va antes de qué (`propuesta.antes` en `js/config.js`): lo eligió Claude.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
