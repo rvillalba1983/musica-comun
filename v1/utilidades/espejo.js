@@ -8,6 +8,7 @@
  *                        y se queda pegada arriba al bajar por ese bloque
  *   cerrar()
  * Se ve en espejo con la cámara de delante y tal cual con la de detrás; se puede dar la vuelta, y se recuerda para cada una.
+ * En grande se vuelve con el botón de arriba, tocando la imagen, con el botón atrás del móvil o con Escape.
  * Necesita nucleo.js (ajustes 'espejo' {lado, vuelta: {user, environment}}). Colores: --espejo-fondo, --espejo-tinta, --espejo-acento.
  * Textos en espejo-i18n/, que se cargan con la página.
  */
@@ -36,7 +37,10 @@
 .espejo-mandos svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .espejo.grande{position:fixed;inset:0;width:auto;max-width:none;margin:0;border-radius:0;z-index:2147480000;display:flex;flex-direction:column;background:#000;color:#fff}
 .espejo.grande video{flex:1;min-height:0;width:100%;max-height:none;object-fit:contain}
-.espejo.grande .espejo-mandos{padding-bottom:max(8px,env(safe-area-inset-bottom))}`;
+.espejo.grande .espejo-mandos{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.espejo .espejo-peque{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));z-index:1;display:flex;align-items:center;gap:8px;
+  min-height:48px;padding:0 18px 0 14px;border:2px solid #fff;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.espejo-peque svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}`;
   const ICONO = {
     espejo: '<path d="M12 3v18M9 7l-6 10h6zM15 7l6 10h-6z"/>',
     camara: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 14a3 3 0 0 1 5.4-1.8M15 13a3 3 0 0 1-5.4 1.8"/>',
@@ -50,7 +54,7 @@
   const guardado = () => Object.assign({ lado: 'user', vuelta: {} }, M.ajustes.get('espejo', {}));
   const guardar = d => M.ajustes.set('espejo', Object.assign(guardado(), d));
 
-  let caja = null, video, nota, bot = {}, duenno = null;   // la caja es una sola y va de un sitio a otro
+  let caja = null, video, nota, peque, bot = {}, duenno = null;   // la caja es una sola y va de un sitio a otro
   let flujo = null, vez = 0, lado = 'user', aparato = null, camaras = [], pantalla = null;
 
   function crear() {
@@ -59,6 +63,11 @@
     caja.className = 'espejo';
     caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', tr('Verme las manos')); caja.setAttribute('translate', 'no');
     caja.innerHTML = '<video autoplay muted playsinline hidden></video><p class="espejo-nota" role="status"></p><div class="espejo-mandos"></div>';
+    peque = document.createElement('button');
+    peque.type = 'button'; peque.className = 'espejo-peque'; peque.hidden = true;
+    peque.innerHTML = svg('cerrar') + '<span></span>'; peque.lastChild.textContent = tr('Cerrar');
+    peque.addEventListener('click', () => grande(false));
+    caja.prepend(peque);
     video = caja.querySelector('video'); nota = caja.querySelector('p');
     video.muted = true;   // el atributo no basta en iPhone
     const mandos = caja.querySelector('.espejo-mandos');
@@ -73,8 +82,9 @@
       guardar({ vuelta: v }); pintar();
     });
     poner('quieta', 'Congelar la imagen', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
-    poner('grande', 'Ver en grande', () => grande(!caja.classList.contains('grande')));
-    poner('cerrar', 'Cerrar', () => { if (caja.classList.contains('grande')) grande(false); else cerrar(true); });
+    poner('grande', 'Ver en grande', () => grande(true));
+    poner('cerrar', 'Cerrar', () => cerrar(true));
+    video.addEventListener('click', () => { if (enGrande()) grande(false); });
     video.addEventListener('pause', pintar); video.addEventListener('play', pintar);
   }
   function pintar() {
@@ -82,17 +92,27 @@
     caja.classList.toggle('vuelta', v == null ? lado === 'user' : v);
     video.hidden = !hay;
     bot.camara.hidden = !hay || camaras.length < 2;
-    bot.espejo.hidden = bot.quieta.hidden = bot.grande.hidden = !hay;
+    bot.espejo.hidden = bot.quieta.hidden = !hay;
+    bot.grande.hidden = !hay || enGrande();
+    bot.cerrar.hidden = enGrande(); peque.hidden = !enGrande();   // en grande, el de arriba
     bot.espejo.setAttribute('aria-pressed', caja.classList.contains('vuelta'));
     bot.quieta.setAttribute('aria-pressed', hay && video.paused);
-    bot.grande.setAttribute('aria-pressed', caja.classList.contains('grande'));
   }
   function decir(t) { nota.textContent = tr(t); nota.hidden = !t; }
-  function grande(si) {
+  const enGrande = () => !!caja && caja.classList.contains('grande');
+  // En grande se añade un paso al historial: así el botón atrás del móvil lo hace pequeño en vez de salir de la app
+  function grande(si, deAtras) {
+    if (si === enGrande()) return;
     caja.classList.toggle('grande', si);
     document.documentElement.style.overflow = si ? 'hidden' : '';
     pintar();
+    if (si) { history.pushState({ espejo: true }, ''); peque.focus({ preventScroll: true }); }
+    else {
+      if (!deAtras && history.state && history.state.espejo) history.back();
+      bot.grande.focus({ preventScroll: true });
+    }
   }
+  window.addEventListener('popstate', () => { if (enGrande()) grande(false, true); });
 
   function apagar() {
     vez++;   // lo que se estuviera pidiendo ya no vale
@@ -168,7 +188,7 @@
     return b;
   }
 
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && duenno && caja.classList.contains('grande')) grande(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && enGrande()) grande(false); });
   // al irse a otra app se apaga la cámara; al volver se enciende si seguía abierto
   document.addEventListener('visibilitychange', () => {
     if (!duenno) return;
