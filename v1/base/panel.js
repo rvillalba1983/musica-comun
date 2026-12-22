@@ -1,6 +1,6 @@
 /*
  * panel.js — Panel a pantalla completa con el diseño de la app que lo abre (nivel 1). Lo usan diario-ver.js
- * («Mi práctica») y copia.js («Copia de seguridad»), que lo cargan ellos mismos.
+ * («Mi práctica»), copia.js («Copia de seguridad») y cuaderno.js («Cuaderno de alumnos»), que lo cargan ellos mismos.
  *
  * window.PanelKit:
  *   abrir({hash, titulo, pintar(caja)})  lo abre (hash: '#mi-practica'; al cerrar se quita de la dirección)
@@ -107,7 +107,7 @@ html.pk-abierto,html.pk-abierto body{overflow:hidden}`;
       e.stopPropagation();          // las teclas de la app (espacio, flechas) no llegan
       if (e.key === 'Escape') cerrar();
       if (e.key !== 'Tab') return;
-      const f = [...capa.querySelectorAll('a[href],button:not([disabled]),input,select')].filter(x => x.offsetParent);
+      const f = [...capa.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,summary')].filter(x => x.offsetParent);
       const pri = f[0], ult = f[f.length - 1];
       if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
       else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); pri.focus(); }

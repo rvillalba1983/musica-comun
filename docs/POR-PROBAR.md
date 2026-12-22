@@ -113,6 +113,13 @@ Se probó en Chromium con pantalla de móvil: el sorteo, el cambio de día, «Ot
 - [ ] En un móvil de verdad (Android y iPhone, también con la app instalada): que la tarjeta no estorbe al entrar y que «Vamos» lleve a la lección.
 - [ ] Usarla varios días: si la mezcla (la mitad lecciones nuevas) y los 10 días para repasar convencen, y si es bueno el orden de qué va antes de qué (`propuesta.antes` en `js/config.js`): lo eligió Claude.
 
+## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
+- [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
+- [ ] Escanear el QR de los deberes con la cámara del móvil del alumno.
+- [ ] Usarlo un profesor con alumnos de verdad: si bastan los tres estados (en proceso, montada, pulida) y si sirve la propuesta de deberes (afinar 3 minutos y 10 por obra sin pulir, a su tempo de ahora): lo eligió Claude.
+- [ ] Guardar la copia de seguridad con el cuaderno dentro y recuperarla en otro móvil.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

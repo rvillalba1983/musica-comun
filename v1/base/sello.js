@@ -19,6 +19,7 @@
  *    ARRIBA, un botón redondo con un calendario al lado de «Rutinas».
  * 8. Copia de seguridad: el enlace «Copia de seguridad» del pie pone #copia y carga copia.js (también si llega
  *    #copia=…, el enlace de su código QR).
+ * 10. Cuaderno de alumnos: el enlace «Cuaderno de alumnos» del pie pone #cuaderno y carga cuaderno.js.
  * 9. Atajos del icono: si llega ?atajo= (los shortcuts del manifest de cada app), carga atajos.js.
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
@@ -123,6 +124,23 @@
     nl: 'Back-up', ca: 'Còpia de seguretat', eu: 'Segurtasun-kopia', gl: 'Copia de seguridade', sv: 'Säkerhetskopia',
     fi: 'Varmuuskopio', da: 'Sikkerhedskopi', no: 'Sikkerhetskopi', el: 'Αντίγραφο ασφαλείας', cs: 'Záloha',
     hu: 'Biztonsági mentés', ro: 'Copie de siguranță', he: 'גיבוי'
+  };
+  // «Cuaderno de alumnos» (cuaderno.js) en los 62 idiomas
+  const CUADERNO = {
+    es: 'Cuaderno de alumnos', en: 'Student notebook', zh: '学生记录本', 'zh-TW': '學生記錄本', hi: 'विद्यार्थी नोटबुक',
+    ar: 'دفتر الطلاب', fr: 'Carnet d’élèves', bn: 'শিক্ষার্থীদের খাতা', pt: 'Caderno de alunos', ru: 'Тетрадь учеников',
+    ur: 'طلبہ کی نوٹ بک', id: 'Buku catatan murid', de: 'Schülerheft', ja: '生徒ノート', mr: 'विद्यार्थ्यांची वही',
+    te: 'విద్యార్థుల నోట్‌బుక్', tr: 'Öğrenci defteri', ta: 'மாணவர் குறிப்பேடு', vi: 'Sổ học viên', ko: '학생 노트',
+    tl: 'Kuwaderno ng mga estudyante', fa: 'دفتر هنرجویان', ha: 'Littafin ɗalibai', sw: 'Daftari la wanafunzi',
+    jv: 'Buku cathetan murid', it: 'Quaderno degli allievi', pa: 'ਵਿਦਿਆਰਥੀ ਕਾਪੀ', gu: 'વિદ્યાર્થીઓની નોટબુક',
+    th: 'สมุดบันทึกนักเรียน', kn: 'ವಿದ್ಯಾರ್ಥಿಗಳ ಪುಸ್ತಕ', bho: 'विद्यार्थी लोग के कॉपी', am: 'የተማሪዎች ማስታወሻ',
+    yo: 'Ìwé àkọsílẹ̀ akẹ́kọ̀ọ́', ms: 'Buku catatan pelajar', ps: 'د زده کوونکو کتابچه', my: 'ကျောင်းသားမှတ်စု',
+    or: 'ଛାତ୍ରଛାତ୍ରୀଙ୍କ ଖାତା', pl: 'Zeszyt uczniów', ml: 'വിദ്യാർത്ഥികളുടെ നോട്ട്ബുക്ക്', mai: 'विद्यार्थी सभक कॉपी',
+    uz: 'O‘quvchilar daftari', sd: 'شاگردن جي ڪاپي', uk: 'Зошит учнів', su: 'Buku catetan murid',
+    ig: 'Akwụkwọ ụmụ akwụkwọ', ne: 'विद्यार्थी कापी', az: 'Şagird dəftəri', zu: 'Incwadi yabafundi',
+    ceb: 'Kuwaderno sa mga estudyante', nl: 'Leerlingenschrift', ca: 'Quadern d’alumnes', eu: 'Ikasleen koadernoa',
+    gl: 'Caderno de alumnos', sv: 'Elevbok', fi: 'Oppilasvihko', da: 'Elevbog', no: 'Elevbok', el: 'Τετράδιο μαθητών',
+    cs: 'Sešit žáků', hu: 'Tanulói füzet', ro: 'Caietul elevilor', he: 'מחברת תלמידים'
   };
   const CLAVE = 'musica-sello-visto';
   // Todas las apps de Lito: [carpeta en rvillalba1983.github.io, nombre en español, nombre en los demás idiomas].
@@ -326,11 +344,12 @@
     c.className = 'sello-creditos';
     // y la página legal común (legal.html, en español o inglés según el idioma)
     const txt = PIE[lang] || PIE.es;
-    c.innerHTML = '<a href="#mi-practica"></a> · <a href="#rutinas"></a> · <a href="#copia"></a> · <a href="#creditos"></a> · <a></a>';
+    c.innerHTML = '<a href="#mi-practica"></a> · <a href="#rutinas"></a> · <a href="#cuaderno"></a> · <a href="#copia"></a> · <a href="#creditos"></a> · <a></a>';
     c.firstChild.textContent = DIARIO[lang] || DIARIO.es;
     c.children[1].textContent = RUTINAS[lang] || RUTINAS.es;
-    c.children[2].textContent = COPIA[lang] || COPIA.es;
-    c.children[3].textContent = txt[0];
+    c.children[2].textContent = CUADERNO[lang] || CUADERNO.es;
+    c.children[3].textContent = COPIA[lang] || COPIA.es;
+    c.children[4].textContent = txt[0];
     c.lastChild.href = '/musica-comun/v1/base/legal.html?lang=' + encodeURIComponent(lang);
     c.lastChild.textContent = txt[1];
     caja.appendChild(c);
@@ -531,6 +550,21 @@
   addEventListener('hashchange', copia);
   if (document.readyState === 'complete') copia();
   else addEventListener('load', copia, { once: true });
+
+  // 10. Cuaderno de alumnos (#cuaderno): carga cuaderno.js, que se abre solo. Si falta el archivo, nada falla.
+  let cuadernoPedido = false;
+  function cuaderno() {
+    if (!DIR || window.Cuaderno || cuadernoPedido || location.hash !== '#cuaderno') return;
+    cuadernoPedido = true;
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'cuaderno.js';
+    s.onerror = () => { cuadernoPedido = false; };
+    document.head.appendChild(s);
+  }
+  addEventListener('hashchange', cuaderno);
+  if (document.readyState === 'complete') cuaderno();
+  else addEventListener('load', cuaderno, { once: true });
 
   // 9. Atajos del icono de la app (?atajo=…, ver atajos.js)
   function atajo() {
