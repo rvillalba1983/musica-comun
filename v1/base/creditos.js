@@ -101,7 +101,7 @@
     L.push(['Sonidos', 'Lito', 'Los sonidos de la app se crean en el propio navegador, sin grabaciones', '', '', ['afina']]);
     // Aprende: guitarra española con muestras de nailon (Lito, 20-dic); lo demás, sintetizado
     L.push(['Sonidos', 'Frank Wen · FluidR3_GM (gleitz/midi-js-soundfonts)', 'Guitarra española: muestras de cuerdas de nailon', 'ccby3',
-      'https://github.com/gleitz/midi-js-soundfonts', ['aprende', 'directo']]);
+      'https://github.com/gleitz/midi-js-soundfonts', ['aprende', 'directo', 'practica']]);
     L.push(['Sonidos', 'Lito', 'El resto de sonidos se crean en el propio navegador, sin grabaciones', '', '', ['aprende', 'directo']]);
     // Tipografías
     (LETRAS[APP] || []).forEach(([f, uso]) =>
@@ -121,7 +121,7 @@
       'https://signalsmith-audio.co.uk/code/stretch/', ['practica']]);
     // Ideas y métodos
     L.push(['Ideas y métodos', 'Philip McLeod, Geoff Wyvill · MPM', 'Detectar la nota que suena', '',
-      'https://www.cs.otago.ac.nz/research/publications/oucs-2008-03.pdf', ['afina']]);
+      'https://www.cs.otago.ac.nz/research/publications/oucs-2008-03.pdf', ['afina', 'practica']]);
     L.push(['Ideas y métodos', 'Kevin Karplus, Alex Strong', 'Sonido de cuerda pulsada', '',
       'https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis', ['afina', 'directo', 'aprende']]);
     L.push(['Ideas y métodos', 'Alain de Cheveigné, Hideki Kawahara · YIN', 'Reconocer la nota que tocas en los retos', '',

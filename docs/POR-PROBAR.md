@@ -220,6 +220,13 @@ Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms 
 - [ ] iPhone anterior a iOS 26 y Firefox: usan el codificador AAC aparte.
 - [ ] Vídeos de cámara en HEVC o HDR: si el resultado se ve bien de color.
 
+## Practica: «Pasar a notas» (`v1/utilidades/melodia.js` y `tablatura.js`, 22-12-2026)
+
+- [ ] Grabar un tarareo en el móvil con «ta, ta» y ver si las notas se reconocen (con dos audios reales: 13 de 14 y 21 de 25 notas).
+- [ ] Oír voz y guitarra a la vez: que vayan juntas y suenen afinadas entre sí. Mover los dos volúmenes mientras suena.
+- [ ] Una guitarra real tocada nota a nota.
+- [ ] iPhone: grabar y oír después.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
