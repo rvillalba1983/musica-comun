@@ -148,6 +148,16 @@ Se probó en Chromium con pantalla de móvil, tableta y ordenador, con PDF hecho
 - [ ] Pasar páginas con un pedal Bluetooth de verdad.
 - [ ] Una copia de seguridad con muchas partituras y recuperarla en otro aparato.
 
+## Practica y Directo: clic en un oído (`v1/utilidades/pista.js` y `pulso.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil, grabando los dos canales de salida con bases hechas para la prueba (120 pulsos por minuto): el clic sale por un lado, la música por el otro y se separan menos de 5 ms, también al 70 %, con otro tono y en bucle. Textos en los 61 idiomas.
+- [ ] En un móvil de verdad (Android y iPhone) con auriculares de cable: que cada cosa salga por su lado («Probar los oídos»). Con «Audio mono» activado en el aparato no se separa.
+- [ ] Con un cable en Y a la mesa de sonido: que la sala no oiga el clic y que el volumen de la música en mono baste.
+- [ ] Auriculares Bluetooth: el retraso es igual para música y clic, pero la sala lo oiría tarde. Algunos altavoces Bluetooth juntan los dos lados.
+- [ ] Bases de verdad (MP3 y M4A de varios estilos): si acierta el tempo y dónde cae el 1, y si el aviso de «el tempo cambia» salta cuando debe. Por encima de unos 140 puede dar la mitad: para eso está «Es el doble».
+- [ ] Un concierto entero con varias bases largas en un móvil modesto (memoria), y qué pasa si se bloquea la pantalla o entra una llamada.
+- [ ] Lanzar y parar la base con un pedal Bluetooth de verdad.
+- [ ] Si convencen el clic a la izquierda, su volumen (70 %) y un compás de cuenta de salida: lo eligió Claude.
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
