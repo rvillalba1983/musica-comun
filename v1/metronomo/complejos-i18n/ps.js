@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "سره اوبدل شوي ریتمونه",
+"Cada sonido toca en los huecos que deja el otro.": "هر غږ د بل په پرېښودو تشو ځایونو کې غږېږي.",
+"Relleno con golpes suaves": "له نرمو ګوزارونو ډک",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "د ټینګار شاوخوا ډېر نرم ګوزارونه، خو ټینګار باید لا هم څرګند وي.",
+"Remate y silencio": "زوروره پای او چوپتیا",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "په زور پورته کېږي، ناڅاپه درېږي او له بیا پیل مخکې تش ځای پرېږدي.",
+"A tres voces": "په درېیو غږونو",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "درې غږونه، هر یو له خپل ریتم سره، چې یوځای میزان جوړوي.",
+"Acentos cambiados": "بدل شوي ټینګارونه",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ټینګارونه له خپل عادي ځایه وځي او د میزان په پیل کې بېرته راځي.",
+"Tres contra dos": "درې د دوو پر وړاندې",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "یو غږ په درې‌ګونو او بل په دوه‌ګونو ډلو کې په یو وخت ځي.",
+"Golpes dobles": "دوه‌ګوني ګوزارونه",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "د هر اصلي ګوزار پسې سمدستي یو نرم راځي، لکه انګازه.",
+"Con redoble final": "په پای کې له چټکو ګوزارونو سره",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "میزان عادي ځي او په چټکو ګوزارونو پای ته رسېږي چې بل ته یې ټېل وهي.",
+"El primer tiempo en silencio": "لومړی ضرب چوپ",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "د میزان لومړی ضرب نه غږېږي: ته یې باید پخپله حس کړې.",
+"Casi todo a contratiempo": "نږدې ټول د ضربونو ترمنځ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "نږدې ټول ګوزارونه د ضربونو ترمنځ راځي. نبض په پښه وهه.",
+"Conjunto completo": "بشپړه ډله",
+"Muchos sonidos a la vez, cada uno con su parte.": "ډېر غږونه یوځای، هر یو له خپلې برخې سره."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Sammanflätade rytmer",
+"Cada sonido toca en los huecos que deja el otro.": "Varje ljud spelar i luckorna som det andra lämnar.",
+"Relleno con golpes suaves": "Fyllt med mjuka slag",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Många mjuka slag runt accenterna, som ändå ska höras tydligt.",
+"Remate y silencio": "Stark avslutning och tystnad",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Det stegras, stannar tvärt och lämnar en lucka innan det börjar om.",
+"A tres voces": "Tre stämmor",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tre ljud, vart och ett med sin egen rytm, som tillsammans bildar takten.",
+"Acentos cambiados": "Förskjutna accenter",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Accenterna lämnar sin vanliga plats och kommer tillbaka när takten börjar.",
+"Tres contra dos": "Tre mot två",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Ett ljud går i grupper om tre och ett annat i grupper om två, samtidigt.",
+"Golpes dobles": "Dubbelslag",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Varje huvudslag följs direkt av ett mjukt, som ett eko.",
+"Con redoble final": "Med avslutande virvel",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takten går som vanligt och slutar med en virvel som driver in i nästa.",
+"El primer tiempo en silencio": "Tyst första slag",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Taktens första slag hörs inte: du måste känna det själv.",
+"Casi todo a contratiempo": "Nästan allt på offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Nästan alla slag hamnar mellan taktslagen. Markera pulsen med foten.",
+"Conjunto completo": "Hela ensemblen",
+"Muchos sonidos a la vez, cada uno con su parte.": "Många ljud samtidigt, vart och ett med sin stämma."
+});

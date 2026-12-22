@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Limittyvät rytmit",
+"Cada sonido toca en los huecos que deja el otro.": "Kukin ääni soi toisen jättämissä aukoissa.",
+"Relleno con golpes suaves": "Täytetty pehmeillä iskuilla",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Paljon pehmeitä iskuja aksenttien ympärillä, mutta aksenttien pitää silti erottua.",
+"Remate y silencio": "Vahva lopetus ja hiljaisuus",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Voima kasvaa, soitto katkeaa äkisti ja jättää aukon ennen uutta alkua.",
+"A tres voces": "Kolme ääntä",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Kolme ääntä, kullakin oma rytminsä, jotka yhdessä muodostavat tahdin.",
+"Acentos cambiados": "Siirretyt aksentit",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksentit lähtevät tavalliselta paikaltaan ja palaavat tahdin alussa.",
+"Tres contra dos": "Kolme kahta vastaan",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Yksi ääni kulkee kolmen ryhmissä ja toinen kahden ryhmissä samaan aikaan.",
+"Golpes dobles": "Kaksoisiskut",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Jokaista pääiskua seuraa heti pehmeä isku kuin kaiku.",
+"Con redoble final": "Lopussa tremolo",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Tahti kulkee normaalisti ja päättyy tremoloon, joka vie seuraavaan.",
+"El primer tiempo en silencio": "Hiljainen ensimmäinen isku",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Tahdin ensimmäinen isku ei soi: sinun pitää tuntea se itse.",
+"Casi todo a contratiempo": "Lähes kaikki takapotkulla",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Lähes kaikki iskut osuvat perusiskujen väliin. Naputa sykettä jalalla.",
+"Conjunto completo": "Koko yhtye",
+"Muchos sonidos a la vez, cada uno con su parte.": "Monta ääntä yhtä aikaa, kullakin oma osansa."
+});

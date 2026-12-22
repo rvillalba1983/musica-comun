@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Magkakasalit na ritmo",
+"Cada sonido toca en los huecos que deja el otro.": "Tumutugtog ang bawat tunog sa mga puwang na iniiwan ng isa.",
+"Relleno con golpes suaves": "Pinuno ng mahihinang palo",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Maraming mahihinang palo sa paligid ng mga diin, na dapat pa ring mangibabaw.",
+"Remate y silencio": "Malakas na wakas at katahimikan",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Lumalakas, biglang humihinto, at nag-iiwan ng puwang bago magsimula ulit.",
+"A tres voces": "Tatlong tinig",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tatlong tunog, bawat isa ay may sariling ritmo, na magkakasamang bumubuo ng kumpas.",
+"Acentos cambiados": "Inilipat na mga diin",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Umaalis ang mga diin sa karaniwang puwesto at bumabalik sa simula ng kumpas.",
+"Tres contra dos": "Tatlo laban sa dalawa",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Tig-tatlo ang grupo ng isang tunog at tig-dalawa ang isa pa, nang sabay.",
+"Golpes dobles": "Dobleng palo",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Bawat pangunahing palo ay sinusundan agad ng mahina, parang alingawngaw.",
+"Con redoble final": "May redoble sa dulo",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Karaniwan ang takbo ng kumpas at nagtatapos sa redobleng nagtutulak sa susunod.",
+"El primer tiempo en silencio": "Tahimik na unang bilang",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Hindi tumutunog ang unang bilang ng kumpas: ikaw mismo ang dapat makaramdam nito.",
+"Casi todo a contratiempo": "Halos lahat ay nasa pagitan",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Halos lahat ng palo ay nasa pagitan ng mga bilang. Itapik ang pulso gamit ang paa.",
+"Conjunto completo": "Buong grupo",
+"Muchos sonidos a la vez, cada uno con su parte.": "Maraming tunog nang sabay, bawat isa ay may sariling bahagi."
+});

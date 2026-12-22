@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Kəsişən ritmlər",
+"Cada sonido toca en los huecos que deja el otro.": "Hər səs digərinin qoyduğu boşluqlarda çalır.",
+"Relleno con golpes suaves": "Yumşaq zərbələrlə doldurma",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Vurğuların ətrafında çoxlu yumşaq zərbə; vurğular yenə də seçilməlidir.",
+"Remate y silencio": "Güclü sonluq və sükut",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Güclənir, birdən kəsilir və yenidən başlamazdan əvvəl boşluq qoyur.",
+"A tres voces": "Üç səsli",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Hər birinin öz ritmi olan və birlikdə xanəni yaradan üç səs.",
+"Acentos cambiados": "Yeri dəyişmiş vurğular",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Vurğular adi yerindən çıxır və xanənin əvvəlində geri qayıdır.",
+"Tres contra dos": "İkiyə qarşı üç",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Bir səs üçlük, digəri ikilik qruplarla eyni anda gedir.",
+"Golpes dobles": "Qoşa zərbələr",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Hər əsas zərbənin dərhal arxasınca əks-səda kimi yumşaq bir zərbə gəlir.",
+"Con redoble final": "Sonda tremolo ilə",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Xanə adi qaydada gedir və növbətiyə itələyən tremolo ilə bitir.",
+"El primer tiempo en silencio": "Birinci vuruş səssiz",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Xanənin birinci vuruşu səslənmir: onu özün hiss etməlisən.",
+"Casi todo a contratiempo": "Demək olar hamısı vuruşlar arasında",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Zərbələrin demək olar hamısı vuruşların arasına düşür. Nəbzi ayağınla tut.",
+"Conjunto completo": "Tam ansambl",
+"Muchos sonidos a la vez, cada uno con su parte.": "Eyni anda çoxlu səs, hər birinin öz partiyası var."
+});

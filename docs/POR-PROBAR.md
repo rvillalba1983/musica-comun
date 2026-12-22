@@ -85,6 +85,11 @@ Dos dedos que viajan, la forma de Mi, no hay nota mala, una nota para toda la ca
 - [ ] Si 3 cents es un buen límite para dar por bien octavada una cuerda, y si el consejo de mover el puente coincide con lo que haría un luthier.
 - [ ] En iPhone: micrófono y selector de fecha.
 
+## Metrónomos: marcajes complejos (`v1/metronomo/complejos.js`, 22-12-2026)
+Se comprobó que los 312 se eligen, se ven y cuadran con el compás; el sonido se midió en uno de cada tipo de rejilla. Nadie los ha escuchado todavía.
+- [ ] Oírlos con altavoz y auriculares: que los golpes suaves se distingan de los acentos y que ninguno resulte atropellado a la velocidad máxima.
+- [ ] Que un músico de cada estilo diga si suenan propios (sobre todo soleá y seguiriya y sus familias, guaguancó, candombe, joropo, landó y chacarera).
+
 ## Metrónomos: «Silencios al azar» (`v1/metronomo/silencios.js`, 22-12-2026)
 - [ ] Practicar un rato en el móvil: si «pocos» (uno de cada cinco compases) y «muchos» (la mitad) son buenas cantidades, sobre todo en compases de 12.
 - [ ] Con la pantalla bloqueada, con Bluetooth, con secuencias y contando en voz alta.

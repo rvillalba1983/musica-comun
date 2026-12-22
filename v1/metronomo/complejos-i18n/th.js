@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "จังหวะสอดประสาน",
+"Cada sonido toca en los huecos que deja el otro.": "แต่ละเสียงเล่นในช่องว่างที่อีกเสียงเว้นไว้",
+"Relleno con golpes suaves": "เติมด้วยเสียงเบา",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "มีเสียงเบามากมายรอบจังหวะเน้น แต่จังหวะเน้นยังต้องเด่นอยู่",
+"Remate y silencio": "จบหนักแล้วเงียบ",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ค่อย ๆ แรงขึ้น หยุดกะทันหัน แล้วเว้นช่องก่อนเริ่มใหม่",
+"A tres voces": "สามแนวเสียง",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "สามเสียง แต่ละเสียงมีจังหวะของตัวเอง รวมกันเป็นหนึ่งห้อง",
+"Acentos cambiados": "ย้ายจังหวะเน้น",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "จังหวะเน้นออกจากที่เดิม แล้วกลับมาเมื่อเริ่มห้อง",
+"Tres contra dos": "สามต่อสอง",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "เสียงหนึ่งไปเป็นกลุ่มละสาม อีกเสียงเป็นกลุ่มละสอง พร้อมกัน",
+"Golpes dobles": "ตีคู่",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "หลังเสียงหลักทุกครั้งมีเสียงเบาตามมาทันที เหมือนเสียงสะท้อน",
+"Con redoble final": "จบด้วยการรัว",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ห้องดำเนินไปตามปกติและจบด้วยการรัวที่ส่งเข้าห้องถัดไป",
+"El primer tiempo en silencio": "จังหวะแรกเงียบ",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "จังหวะแรกของห้องไม่มีเสียง คุณต้องรู้สึกเอง",
+"Casi todo a contratiempo": "เกือบทั้งหมดเป็นจังหวะยก",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "เสียงเกือบทั้งหมดตกอยู่ระหว่างจังหวะ ใช้เท้าเคาะจังหวะไว้",
+"Conjunto completo": "ครบวง",
+"Muchos sonidos a la vez, cada uno con su parte.": "หลายเสียงพร้อมกัน แต่ละเสียงมีส่วนของตัวเอง"
+});

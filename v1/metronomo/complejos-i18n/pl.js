@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Przeplatane rytmy",
+"Cada sonido toca en los huecos que deja el otro.": "Każdy dźwięk gra w lukach, które zostawia drugi.",
+"Relleno con golpes suaves": "Wypełnienie lekkimi uderzeniami",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Dużo lekkich uderzeń wokół akcentów, które nadal mają się wyróżniać.",
+"Remate y silencio": "Mocny finał i cisza",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Narasta, nagle się urywa i zostawia lukę, zanim zacznie od nowa.",
+"A tres voces": "Na trzy głosy",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Trzy dźwięki, każdy z własnym rytmem, które razem tworzą takt.",
+"Acentos cambiados": "Przesunięte akcenty",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Akcenty schodzą ze swojego zwykłego miejsca i wracają na początku taktu.",
+"Tres contra dos": "Trzy na dwa",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Jeden dźwięk idzie grupami po trzy, a drugi grupami po dwa, jednocześnie.",
+"Golpes dobles": "Podwójne uderzenia",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Za każdym głównym uderzeniem zaraz idzie lekkie, jak echo.",
+"Con redoble final": "Z tremolem na końcu",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takt idzie normalnie i kończy się tremolem, które pcha do następnego.",
+"El primer tiempo en silencio": "Pierwsza miara w ciszy",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Pierwsza miara taktu nie brzmi: musisz ją poczuć.",
+"Casi todo a contratiempo": "Prawie wszystko poza miarą",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Prawie wszystkie uderzenia wypadają między miarami. Wybijaj puls stopą.",
+"Conjunto completo": "Pełny zespół",
+"Muchos sonidos a la vez, cada uno con su parte.": "Wiele dźwięków naraz, każdy ze swoją partią."
+});

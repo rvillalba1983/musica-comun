@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "かみ合うリズム",
+"Cada sonido toca en los huecos que deja el otro.": "それぞれの音が、もう一方の空けたすき間で鳴ります。",
+"Relleno con golpes suaves": "弱い音で埋める",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "アクセントのまわりに弱い音がたくさん入ります。アクセントははっきり残しましょう。",
+"Remate y silencio": "締めと沈黙",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "力強く盛り上がり、ぴたりと止まり、間をおいてまた始まります。",
+"A tres voces": "三つの声部",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "それぞれ別のリズムを持つ三つの音が、合わさって一小節になります。",
+"Acentos cambiados": "ずれたアクセント",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "アクセントがいつもの位置から外れ、小節の頭で戻ります。",
+"Tres contra dos": "3対2",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "一つの音は3つずつ、もう一つは2つずつのまとまりで同時に進みます。",
+"Golpes dobles": "二つ打ち",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "主な音のすぐ後ろに、こだまのように弱い音が続きます。",
+"Con redoble final": "最後にロール",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "小節はふつうに進み、次へ押し出すロールで終わります。",
+"El primer tiempo en silencio": "1拍目は無音",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "小節の1拍目は鳴りません。自分で感じてください。",
+"Casi todo a contratiempo": "ほぼ全部裏拍",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ほとんどの音が拍と拍の間に入ります。足で拍を取りましょう。",
+"Conjunto completo": "フル編成",
+"Muchos sonidos a la vez, cada uno con su parte.": "たくさんの音が同時に、それぞれのパートを鳴らします。"
+});

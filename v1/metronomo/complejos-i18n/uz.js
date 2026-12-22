@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Kesishgan ritmlar",
+"Cada sonido toca en los huecos que deja el otro.": "Har bir tovush boshqasi qoldirgan boʻshliqlarda chaladi.",
+"Relleno con golpes suaves": "Yumshoq zarblar bilan toʻldirish",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Urgʻular atrofida koʻp yumshoq zarblar; urgʻular baribir ajralib turishi kerak.",
+"Remate y silencio": "Kuchli yakun va sukunat",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Kuchayib boradi, birdan toʻxtaydi va qayta boshlashdan oldin boʻshliq qoldiradi.",
+"A tres voces": "Uch ovozda",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Har biri oʻz ritmiga ega, birgalikda taktni hosil qiluvchi uchta tovush.",
+"Acentos cambiados": "Siljigan urgʻular",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Urgʻular odatdagi joyidan chiqadi va takt boshida qaytadi.",
+"Tres contra dos": "Ikkiga qarshi uch",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Bir tovush uchtalik, boshqasi ikkitalik guruhlarda bir vaqtda boradi.",
+"Golpes dobles": "Qoʻsh zarblar",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Har bir asosiy zarbdan keyin darhol aks-sadodek yumshoq zarb keladi.",
+"Con redoble final": "Oxirida tremolo bilan",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takt odatdagidek boradi va keyingisiga undaydigan tremolo bilan tugaydi.",
+"El primer tiempo en silencio": "Birinchi hissa jim",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Taktning birinchi hissasi eshitilmaydi: uni oʻzing his qilishing kerak.",
+"Casi todo a contratiempo": "Deyarli hammasi hissalar orasida",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Deyarli barcha zarblar hissalar orasiga tushadi. Pulsni oyogʻing bilan ur.",
+"Conjunto completo": "Toʻliq ansambl",
+"Muchos sonidos a la vez, cada uno con su parte.": "Bir vaqtda koʻp tovush, har birining oʻz partiyasi bor."
+});
