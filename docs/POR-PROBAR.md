@@ -150,7 +150,8 @@ Abrir el acorde, la ganzúa, los acordes de cuartas y las casas raras del flamen
 
 ## Aprende: trucos para solos (22-12-2026)
 Rodear la nota, la misma caja en otro sitio, un solo en tres pisos, viajar con una cuerda al aire y un pelo tarde, un pelo pronto. Se probaron en Chromium con pantalla de móvil: los botones, los cinco retos enteros y 600 preguntas al azar por reto.
-- [ ] De oído, las cinco. Sobre todo si en «Un pelo tarde, un pelo pronto» se distinguen 100 y 120 milésimas, y si el reto no es demasiado difícil.
+- [ ] De oído, las cinco.
+- [ ] «Un pelo tarde, un pelo pronto», rehecha el 22-12-2026 porque Lito oía igual las tres versiones: comprobar que ahora se distinguen (160 milésimas en el primer paso y en el reto), también por el altavoz del móvil.
 - [ ] Con la guitarra: si los acordes del tercer piso y los saltos con la cuerda al aire se tocan cómodos.
 - [ ] En un móvil de verdad, con auriculares Bluetooth: que las luces vayan con el sonido.
 
