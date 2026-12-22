@@ -3,7 +3,9 @@
  *   self.MUSICA_SW = { cache: 'compas-', fijos: [...] };   // prefijo de sus cachés y archivos fijos
  *   importScripts('/musica-comun/v1/base/sw-base.js');
  * - El código común (/musica-comun/…) se sirve desde la caché y se refresca por detrás: un arreglo
- *   en musica-comun llega a todas las webs en la siguiente visita sin tocarlas.
+ *   en musica-comun llega a todas las webs en la siguiente visita sin tocarlas. Al abrir la app también se
+ *   refrescan los archivos comunes que solo se cargan al usarlos (cámara, vídeo…): si no, seguían siendo
+ *   los viejos junto a los demás ya nuevos.
  * - La página (index.html) va primero a la red para recoger siempre la última versión;
  *   sin conexión se sirve la guardada.
  * - Los recursos propios (js, css, img, con su ?v=N) se guardan al instalar leyendo index.html,
@@ -55,12 +57,20 @@ async function guardarVersion(html) {
   }
 }
 
+// Los archivos comunes ya guardados que no pide index.html (los de /lib/ son grandes y no cambian)
+async function refrescarSueltos(html) {
+  const c = await caches.open(ESTATICO), pagina = new Set(recursosDe(html));
+  await Promise.all((await c.keys()).filter(q => q.url.startsWith(COMUN) && !q.url.includes('/lib/') && !pagina.has(q.url))
+    .map(q => fetch(q.url, { cache: 'no-cache' }).then(r => { if (r.ok) return c.put(q, r); }).catch(() => {})));
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const r = await fetch(new Request(BASE, { cache: 'reload' }));
     const html = await r.clone().text();
     await (await caches.open(ESTATICO)).put(BASE, r);
     await guardarVersion(html);
+    await refrescarSueltos(html);
     self.skipWaiting();
   })());
 });
@@ -73,17 +83,17 @@ self.addEventListener('activate', e => {
   })());
 });
 
-async function pagina(req) {
+async function pagina(req, e) {
   try {
     const r = await fetch(req);
     if (r.ok) {
       const html = await r.clone().text();
       const c = await caches.open(ESTATICO);
       await c.put(BASE, r.clone());
-      guardarVersion(html); // en segundo plano
+      e.waitUntil(guardarVersion(html).then(() => refrescarSueltos(html))); // en segundo plano
     }
     return r;
-  } catch (e) {
+  } catch (_) {
     return (await caches.match(BASE)) || Response.error();
   }
 }
@@ -127,7 +137,7 @@ self.addEventListener('fetch', e => {
   if (req.method === 'POST' && u.href.startsWith(BASE) && u.searchParams.has('compartir')) { e.respondWith(recibirCompartido(req)); return; }
   if (req.method !== 'GET') return;
 
-  if (req.mode === 'navigate' && u.href.startsWith(BASE)) { e.respondWith(pagina(req)); return; }
+  if (req.mode === 'navigate' && u.href.startsWith(BASE)) { e.respondWith(pagina(req, e)); return; }
   if (/\/voz\/[\w-]+\.json$/.test(u.pathname)) { e.respondWith(primeroCache(req, AUDIO)); return; }
   if (u.href.startsWith(COMUN)) { e.respondWith(cacheYRefresca(req, ESTATICO)); return; }
   if (u.href.startsWith(BASE)) { e.respondWith(primeroCache(req, ESTATICO)); return; }

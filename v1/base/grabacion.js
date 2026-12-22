@@ -543,6 +543,17 @@
     return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, encima, progreso, senal }) });
   }
 
+  // dos vídeos a la vez, para ver el progreso (comparar.js)
+  async function comparar(videos) {
+    callar();
+    if (!window.PanelKit) await guion('panel.js');
+    if (!window.Comparar) await guion('comparar.js');
+    return window.Comparar.abrir({
+      videos: videos.map(m => ({ id: m.id, nombre: m.nombre, fecha: m.fecha, etiqueta: fechaCorta(m.fecha) + ' · ' + m.nombre })),
+      cargar: async id => { const [t, im] = await Promise.all([biblioteca.cargar(id), imagenes.cargar(id)]); return { pcm: t.pcm, sr: t.sr, blob: im.blob, tramos: im.tramos, compas: im.compas }; }
+    });
+  }
+
   const biblioteca = {
     async guardar(o) {
       const id = o.id || ('g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
@@ -647,6 +658,7 @@
   .gr-lista .gr-nueva{justify-self:start;background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
   .gr-lista .gr-acc .gr-encima{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
   .gr-lista .gr-vacia{margin:0;color:var(--polvo,var(--tinta-2,#666))}
+  .gr-lista .gr-comparar{justify-self:start}
   .gr-lista .gr-abrir{display:inline-flex;align-items:center;justify-self:start;gap:6px}
   .gr-lista .gr-abrir input{display:none}
   .gr-lista .gr-nota{margin:0;font-size:.85rem;color:var(--polvo,var(--tinta-2,#666))}`;
@@ -934,16 +946,24 @@
     ponerEstilo();
     caja.classList.add('gr-lista');
     caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.')} ${tr('Máximo 10 minutos por grabación')}.</p>
+      <button type="button" class="gr-comparar" hidden>🎥 ${tr('Comparar vídeos')}</button>
       <p class="gr-vacia" hidden>${tr('Aún no hay grabaciones.')}</p><ul></ul>
       <label class="gr-abrir">📂 ${tr('Abrir un audio…')}<input type="file" accept="audio/*"></label>
       <p class="gr-estado gr-nota" role="status"></p>`;
-    const ul = caja.querySelector('ul'), estado = caja.querySelector('.gr-estado');
+    const ul = caja.querySelector('ul'), btnV = caja.querySelector('.gr-comparar'), estado = caja.querySelector('.gr-estado');
     const error = e => { estado.textContent = (e && e.message) || String(e); };
     const nueva = caja.querySelector('.gr-nueva');
     if (nueva) nueva.onclick = () => { estado.textContent = ''; callar(); grabarEncima(null, op).catch(error); };
     async function pintar() {
       const l = await biblioteca.lista().catch(() => []), conVideo = await imagenes.ids();
       caja.querySelector('.gr-vacia').hidden = l.length > 0;
+      const videos = l.filter(m => conVideo.includes(m.id));
+      btnV.hidden = videos.length < 2;
+      btnV.onclick = async () => {
+        btnV.disabled = true;
+        try { await comparar(videos); const dl = caja.closest('dialog'); if (dl) dl.close(); } catch (e) { error(e); }
+        btnV.disabled = false;
+      };
       ul.innerHTML = '';
       l.forEach(m => {
         const li = document.createElement('li');

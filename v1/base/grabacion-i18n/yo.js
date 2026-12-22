@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "Fi àwọn fídíò wéra",
+"Antes": "Tẹ́lẹ̀",
+"Ahora": "Báyìí",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "Yan fídíò méjì kí o sì wò wọ́n papọ̀ láti rí bí o ti tẹ̀síwájú tó.",
 "El metrónomo en el vídeo": "Mẹtironómù nínú fídíò",
 "Ver y compartir el vídeo": "Wo fídíò náà kí o sì pín in",
 "Vídeo": "Fídíò",
