@@ -19,12 +19,25 @@ window.Melodia = (function () {
   const MAYOR = [0, 2, 4, 5, 7, 9, 11], MENOR = [0, 2, 3, 5, 7, 8, 10];
   const respiro = () => new Promise(r => setTimeout(r, 0));
 
+  // filtro de 2.º orden (Butterworth): quita ruidos graves y viento por debajo, y soplido por encima
+  function filtrar(x, s, frec, alto) {
+    const w = Math.tan(Math.PI * frec / s), d = 1 + Math.SQRT2 * w + w * w, b = (alto ? 1 : w * w) / d;
+    const a1 = 2 * (w * w - 1) / d, a2 = (1 - Math.SQRT2 * w + w * w) / d, m = alto ? -2 : 2;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const v = x[i], y = b * (v + m * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[i] = y; }
+  }
+
   async function medir(pcm, sr, progreso) {
     const k = Math.max(1, Math.round(sr / 11025)), s = sr / k, n = Math.floor(pcm.length / k), x = new Float32Array(n);
-    let pico = 0;
-    for (let i = 0; i < n; i++) { let a = 0; for (let j = 0; j < k; j++) a += pcm[i * k + j]; x[i] = a / k; pico = Math.max(pico, Math.abs(x[i])); }
-    if (pico < 0.003) return [];
-    for (let i = 0; i < n; i++) x[i] *= 0.7 / pico;
+    for (let i = 0; i < n; i++) { let a = 0; for (let j = 0; j < k; j++) a += pcm[i * k + j]; x[i] = a / k; }
+    filtrar(x, s, 70, true); filtrar(x, s, 1500, false);
+    // el volumen se ajusta a los trozos en los que se canta, no al pico: un golpe al tocar el móvil lo dejaría todo bajo
+    const v = [];
+    for (let i = 0; i + N <= n; i += N) { let e = 0; for (let j = 0; j < N; j++) e += x[i + j] * x[i + j]; v.push(Math.sqrt(e / N)); }
+    v.sort((a, b) => a - b);
+    const fuerte = v.length ? v[Math.floor((v.length - 1) * 0.9)] : 0;
+    if (fuerte < 0.0001) return [];
+    for (let i = 0; i < n; i++) x[i] = Math.max(-1, Math.min(1, x[i] * 0.2 / fuerte));
     const F = [];
     let hasta = performance.now() + 30;
     for (let c = 0; ; c++) {

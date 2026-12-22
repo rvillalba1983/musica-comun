@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
 
 ### Corregido
+- `melodia.js`: un golpe fuerte o una voz floja dejaban la melodía sin notas; ahora el volumen se ajusta a los trozos cantados y se filtran graves y soplido.
 - Espejo: en grande no se veía cómo volver. Ahora hay un botón «Cerrar» arriba, y también vale tocar la imagen o el botón atrás del móvil.
 - El pitido de cuadrar se quedaba dentro de la toma con más de 0,8 s de retraso (altavoces Bluetooth): ahora se busca hasta 1,5 s.
 - Una toma podía quedar guardada dos veces en «Mis grabaciones».
