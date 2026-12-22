@@ -29,7 +29,7 @@
   const MARCA = 'MUSICOPIA1', SIN_AUDIO = 'musica-practica:sin-audio', MAX_QR = 1200;
 
   const METRO = ['metronomo-flamenco', 'metronomo-latino', 'metronomo-autor', 'metronomo-estilos'];
-  const CLAVES = /^(?:(?:metronomo-(?:flamenco|latino|autor|estilos)|musica-(?:afina|practica|directo|aprende))[:.].+|metronomo-voz:metronomo-[a-z-]+|musica-comun:(?:perfil|rutinas|diario|grabacion|alumnos))$/;
+  const CLAVES = /^(?:(?:metronomo-(?:flamenco|latino|autor|estilos)|musica-(?:afina|practica|directo|aprende))[:.].+|metronomo-voz:metronomo-[a-z-]+|musica-comun:(?:perfil|rutinas|diario|grabacion|alumnos|audiciones))$/;
   const FUERA = /:(?:instalada|midi|retraso[A-Za-z]*)$/;
   const BASES = Object.assign(
     { 'musica-practica': ['canciones', 'tomas'], 'musica-directo': ['canciones'], 'musica-grabaciones': ['meta', 'audio'] },

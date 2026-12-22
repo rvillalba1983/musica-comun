@@ -146,12 +146,13 @@
       }));
     }
     caja.append(ul);
+    const au = el('div', 'pk-acciones cua-fin');
+    au.append(P().boton('🎭 ' + tr('Audición de alumnos'), '', () => { location.hash = '#audicion'; }));
+    caja.append(au);
     // sin servidor, la copia es la única forma de no perderlo; el texto del pie ya está traducido
     const copia = document.querySelector('.sello-creditos a[href="#copia"]');
     if (copia) {
-      const ac = el('div', 'pk-acciones cua-fin');
-      ac.append(P().boton('💾 ' + copia.textContent, '', () => { location.hash = '#copia'; }));
-      caja.append(ac);
+      au.append(P().boton('💾 ' + copia.textContent, '', () => { location.hash = '#copia'; }));
     }
   }
 
@@ -287,7 +288,7 @@
   async function abrir() {
     await Promise.all([window.PanelKit ? 0 : cargar('panel.js'), window.Rutina ? 0 : cargar('rutina.js')]);
     if (!window.PanelKit || !window.Rutina) return;
-    await Promise.all([P().textos('cuaderno-i18n'), Rutina.textos()]);
+    await Promise.all([P().textos('cuaderno-i18n'), P().textos('audicion-i18n'), Rutina.textos()]);
     if (location.hash !== '#cuaderno') return;      // se ha ido a otra cosa mientras cargaba
     if (!document.getElementById('cuaderno-css')) { const s = P().el('style', '', CSS); s.id = 'cuaderno-css'; document.head.appendChild(s); }
     uso('cuaderno:abrir');

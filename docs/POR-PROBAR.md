@@ -120,6 +120,15 @@ Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno e
 - [ ] Usarlo un profesor con alumnos de verdad: si bastan los tres estados (en proceso, montada, pulida) y si sirve la propuesta de deberes (afinar 3 minutos y 10 por obra sin pulir, a su tempo de ahora): lo eligió Claude.
 - [ ] Guardar la copia de seguridad con el cuaderno dentro y recuperarla en otro móvil.
 
+## Audición de alumnos (`v1/base/audicion.js`, 22-12-2026)
+Se probó en Chromium con pantalla de móvil y de ordenador: turnos, horas, arrastrar con ratón, programa, guion, dos ventanas a la vez y los 61 idiomas.
+- [ ] Un proyector o una tele de verdad: abrir la pantalla en otra ventana, llevarla allí, ponerla a pantalla completa y pasar turnos desde el ordenador. Que se lea desde el fondo de la sala.
+- [ ] En un móvil o tableta (Android y iPhone): arrastrar turnos con el dedo, la pantalla completa (en iPhone puede no existir) y que no se apague.
+- [ ] Un pedal Bluetooth de verdad pasando turnos. Solo valen las teclas de siempre (Av Pág, Re Pág y flechas), no las aprendidas en Directo.
+- [ ] Imprimir el programa y el guion, y guardarlos en PDF desde el móvil.
+- [ ] Usarlo un profesor en una audición: si 1 minuto entre turnos es buen punto de partida y si las horas se parecen a las reales: lo eligió Claude.
+- [ ] Que en iPhone, con las apps instaladas, el cuaderno y la audición se rellenen en la misma app (cada una guarda sus datos aparte).
+
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
 - [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.

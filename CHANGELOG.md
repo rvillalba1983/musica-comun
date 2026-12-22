@@ -11,6 +11,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- «Audición de alumnos» (`v1/base/audicion.js` + `audicion-i18n/`, `#audicion`), para profesores: turnos con alumno, obra, autor, instrumento, duración y qué preparar; a qué hora sale cada uno; programa de mano y guion en papel, PDF o texto; y pantalla para la sala con «Ahora», «Siguiente» y «Que se prepare», que se puede llevar a un proyector en otra ventana. De serie solo se ve el nombre de pila. Se abre desde Directo y desde el cuaderno de alumnos. Solo en el aparato; entra en la copia de seguridad.
+- `PanelKit.abrir` y `Hoja.abrir` aceptan `alCerrar`, y `PanelKit.variables` está disponible para otras pantallas.
 - «Cuaderno de alumnos» en todas las apps (`v1/base/cuaderno.js` + `cuaderno-i18n/`), para profesores: obras de cada alumno con estado, tempo actual y objetivo, notas de clase y deberes. Los deberes son una rutina que se manda por enlace o QR, sin el nombre del alumno. Solo en el aparato; entra en la copia de seguridad. Está en el pie y en Rutinas. `Rutina.editar`, `pasos`, `compartir` y `qr` se pueden usar desde otras piezas.
 - Tarjeta «Hoy te propongo» (`v1/utilidades/propuesta.js` + `propuesta-i18n/`): una lección al día por sorteo con pesos (nueva, reto sin superar, repaso o sorpresa), con «Otra» y «Ocultar», sin cuenta ni servidor. La usa Aprende.
 - «Reloj MIDI» en los cuatro metrónomos (`v1/metronomo/reloj-midi.js`): una caja de ritmos, un teclado o un pedal de eco conectado sigue el tempo, y empieza y para con el metrónomo. El evento `programado` del motor dice ahora cuánto dura cada paso.
