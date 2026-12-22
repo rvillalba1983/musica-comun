@@ -12,7 +12,7 @@
  *     casilla avisa cuando suena, para pintar. paso: segundos por casilla, o función (se puede cambiar en marcha).
  *     Sin vueltas, sigue hasta parar(). Solo suena una tira a la vez: empezar otra para la anterior.
  * TiraRitmo.parar()                          calla la que suene
- * TiraRitmo.seco(t, {vol, frec, dur})        golpe seco sin nota: el pulso, la palma o el chasquido
+ * TiraRitmo.seco(t, {vol, frec, dur})        golpe seco sin nota: el pulso, la palma o el chasquido -> {parar()}
  * Los nombres y etiquetas los traduce la página, como el resto de sus textos.
  */
 window.TiraRitmo = (function () {
@@ -141,6 +141,7 @@ window.TiraRitmo = (function () {
     g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
     f.connect(q); q.connect(g); g.connect(M.salida);
     f.start(t); f.stop(t + dur + 0.02);
+    return { parar() { f.stop(); } };                  // para callar uno que aún no ha sonado
   }
 
   return { crear, tocar, parar, seco };
