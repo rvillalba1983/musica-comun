@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "آهنگی را که بدتر از همه شد مرور کنید",
 "Haz la siguiente lección": "درس بعدی را انجام دهید",
 "Improvisa sobre el bordón con lo que has aprendido": "با آنچه یاد گرفته‌اید روی درون بداهه بنوازید",
+"Grabar un vídeo de hoy": "ویدیوی امروز را ضبط کن",
+"Un vídeo corto cada día y verás cuánto avanzas.": "هر روز یک ویدیوی کوتاه بگیر تا ببینی چقدر پیشرفت می‌کنی.",
+"Vídeos de mis rutinas": "ویدیوهای برنامه‌های من"
 });

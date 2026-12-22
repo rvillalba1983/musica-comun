@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Errepasatu okerren atera den abestia",
 "Haz la siguiente lección": "Egin hurrengo ikasgaia",
 "Improvisa sobre el bordón con lo que has aprendido": "Inprobisatu burdoiaren gainean ikasitakoarekin",
+"Grabar un vídeo de hoy": "Grabatu gaurko bideoa",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Egunero bideo labur bat, eta ikusiko duzu zenbat aurreratzen duzun.",
+"Vídeos de mis rutinas": "Nire errutinen bideoak"
 });

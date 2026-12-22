@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "በጣም ያልተሳካውን ዘፈን ይከልሱ",
 "Haz la siguiente lección": "ቀጣዩን ትምህርት ይሥሩ",
 "Improvisa sobre el bordón con lo que has aprendido": "በተማሩት በሚቆየው ድምፅ ላይ በፈጠራ ይጫወቱ",
+"Grabar un vídeo de hoy": "የዛሬን ቪዲዮ ቅረጽ",
+"Un vídeo corto cada día y verás cuánto avanzas.": "በየቀኑ አጭር ቪዲዮ ቅረጽ፣ ምን ያህል እንደተሻሻልክ ታያለህ።",
+"Vídeos de mis rutinas": "የመርሃ ግብሮቼ ቪዲዮዎች"
 });

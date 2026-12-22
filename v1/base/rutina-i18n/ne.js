@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "सबैभन्दा नराम्रो भएको गीत दोहोर्याउनुहोस्",
 "Haz la siguiente lección": "अर्को पाठ गर्नुहोस्",
 "Improvisa sobre el bordón con lo que has aprendido": "सिकेको कुराले ड्रोनमाथि इम्प्रोभाइज गर्नुहोस्",
+"Grabar un vídeo de hoy": "आजको भिडियो रेकर्ड गर्नुहोस्",
+"Un vídeo corto cada día y verás cuánto avanzas.": "हरेक दिन एउटा छोटो भिडियो बनाउनुहोस्, कति अघि बढ्नुभयो देखिनेछ।",
+"Vídeos de mis rutinas": "मेरा दिनचर्याका भिडियो"
 });

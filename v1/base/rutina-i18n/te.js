@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "అన్నింటికంటే బాగా రాని పాటను మళ్లీ సాధన చేయండి",
 "Haz la siguiente lección": "తర్వాతి పాఠం చేయండి",
 "Improvisa sobre el bordón con lo que has aprendido": "నేర్చుకున్నదానితో డ్రోన్‌పై ఇంప్రొవైజ్ చేయండి",
+"Grabar un vídeo de hoy": "ఈరోజు వీడియో రికార్డ్ చేయండి",
+"Un vídeo corto cada día y verás cuánto avanzas.": "రోజూ ఒక చిన్న వీడియో తీయండి, ఎంత మెరుగుపడుతున్నారో కనిపిస్తుంది.",
+"Vídeos de mis rutinas": "నా దినచర్యల వీడియోలు"
 });

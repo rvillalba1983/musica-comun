@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "جيڪو گيت سڀ کان خراب ٿيو، اهو ورجايو",
 "Haz la siguiente lección": "ايندڙ سبق ڪريو",
 "Improvisa sobre el bordón con lo que has aprendido": "جيڪو سکيو، ان سان ڊرون تي امپرووائيز ڪريو",
+"Grabar un vídeo de hoy": "اڄ جي وڊيو رڪارڊ ڪريو",
+"Un vídeo corto cada día y verás cuánto avanzas.": "هر روز هڪ ننڍي وڊيو ٺاهيو، ڏسندا ته ڪيترو اڳتي وڌيا آهيو.",
+"Vídeos de mis rutinas": "منهنجي معمولن جون وڊيوز"
 });

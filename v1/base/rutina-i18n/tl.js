@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Balikan ang kantang pinakamahina ang labas",
 "Haz la siguiente lección": "Gawin ang susunod na aralin",
 "Improvisa sobre el bordón con lo que has aprendido": "Mag-improvise sa ibabaw ng drone gamit ang natutunan mo",
+"Grabar un vídeo de hoy": "I-record ang video ngayong araw",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Isang maikling video araw-araw at makikita mo ang iyong pag-unlad.",
+"Vídeos de mis rutinas": "Mga video ng aking mga routine"
 });

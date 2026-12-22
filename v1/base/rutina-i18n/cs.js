@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Projdi si skladbu, která dopadla nejhůř",
 "Haz la siguiente lección": "Udělej další lekci",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvizuj nad bordunem s tím, co ses naučil",
+"Grabar un vídeo de hoy": "Natočit dnešní video",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Každý den krátké video a uvidíš, jak se zlepšuješ.",
+"Vídeos de mis rutinas": "Videa z mých plánů"
 });

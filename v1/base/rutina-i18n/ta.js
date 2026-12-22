@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "மிக மோசமாக அமைந்த பாடலை மீண்டும் பயிற்சி செய்யுங்கள்",
 "Haz la siguiente lección": "அடுத்த பாடத்தைச் செய்யுங்கள்",
 "Improvisa sobre el bordón con lo que has aprendido": "கற்றதைக் கொண்டு ட்ரோன் மேல் மனோதர்மமாக வாசியுங்கள்",
+"Grabar un vídeo de hoy": "இன்றைய வீடியோவைப் பதிவு செய்",
+"Un vídeo corto cada día y verás cuánto avanzas.": "தினமும் ஒரு சிறிய வீடியோ எடுங்கள், எவ்வளவு முன்னேறுகிறீர்கள் என்று தெரியும்.",
+"Vídeos de mis rutinas": "என் வழக்கங்களின் வீடியோக்கள்"
 });

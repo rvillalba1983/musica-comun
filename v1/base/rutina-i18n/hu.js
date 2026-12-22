@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Vedd át újra a legrosszabbul sikerült dalt",
 "Haz la siguiente lección": "Csináld meg a következő leckét",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvizálj a bordó fölött azzal, amit tanultál",
+"Grabar un vídeo de hoy": "Mai videó felvétele",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Minden nap egy rövid videó, és látni fogod, mennyit fejlődsz.",
+"Vídeos de mis rutinas": "A rutinjaim videói"
 });

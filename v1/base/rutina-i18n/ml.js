@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "ഏറ്റവും മോശമായ പാട്ട് വീണ്ടും പരിശീലിക്കുക",
 "Haz la siguiente lección": "അടുത്ത പാഠം ചെയ്യുക",
 "Improvisa sobre el bordón con lo que has aprendido": "പഠിച്ചതുകൊണ്ട് ഡ്രോണിനു മേൽ മനോധർമ്മം വായിക്കുക",
+"Grabar un vídeo de hoy": "ഇന്നത്തെ വീഡിയോ റെക്കോർഡ് ചെയ്യുക",
+"Un vídeo corto cada día y verás cuánto avanzas.": "എല്ലാ ദിവസവും ഒരു ചെറിയ വീഡിയോ എടുക്കൂ, എത്ര മുന്നേറുന്നു എന്ന് കാണാം.",
+"Vídeos de mis rutinas": "എന്റെ ദിനചര്യകളുടെ വീഡിയോകൾ"
 });

@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "ಅತ್ಯಂತ ಕೆಟ್ಟದಾಗಿ ಬಂದ ಹಾಡನ್ನು ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
 "Haz la siguiente lección": "ಮುಂದಿನ ಪಾಠ ಮಾಡಿ",
 "Improvisa sobre el bordón con lo que has aprendido": "ಕಲಿತದ್ದನ್ನು ಬಳಸಿ ಡ್ರೋನ್ ಮೇಲೆ ಮನೋಧರ್ಮದಿಂದ ನುಡಿಸಿ",
+"Grabar un vídeo de hoy": "ಇಂದಿನ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+"Un vídeo corto cada día y verás cuánto avanzas.": "ಪ್ರತಿದಿನ ಒಂದು ಚಿಕ್ಕ ವೀಡಿಯೊ ಮಾಡಿ, ನೀವು ಎಷ್ಟು ಮುಂದುವರಿದಿದ್ದೀರಿ ಎಂದು ಕಾಣುತ್ತದೆ.",
+"Vídeos de mis rutinas": "ನನ್ನ ದಿನಚರಿಗಳ ವೀಡಿಯೊಗಳು"
 });

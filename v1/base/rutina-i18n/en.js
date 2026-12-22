@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Go over the song that went worst",
 "Haz la siguiente lección": "Do the next lesson",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvise over the drone with what you have learned",
+"Grabar un vídeo de hoy": "Record today’s video",
+"Un vídeo corto cada día y verás cuánto avanzas.": "One short video a day and you will see how much you improve.",
+"Vídeos de mis rutinas": "Videos of my routines"
 });

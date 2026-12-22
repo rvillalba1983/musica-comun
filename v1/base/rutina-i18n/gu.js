@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "જે ગીત સૌથી ખરાબ થયું તે ફરી કરો",
 "Haz la siguiente lección": "આગળનો પાઠ કરો",
 "Improvisa sobre el bordón con lo que has aprendido": "જે શીખ્યા તેનાથી ડ્રોન પર ઇમ્પ્રોવાઇઝ કરો",
+"Grabar un vídeo de hoy": "આજનો વીડિયો રેકોર્ડ કરો",
+"Un vídeo corto cada día y verás cuánto avanzas.": "રોજ એક નાનો વીડિયો બનાવો, તમે કેટલા આગળ વધો છો તે દેખાશે.",
+"Vídeos de mis rutinas": "મારી દિનચર્યાના વીડિયો"
 });

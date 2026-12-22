@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Eng yomon chiqqan qo‘shiqni takrorlang",
 "Haz la siguiente lección": "Keyingi darsni bajaring",
 "Improvisa sobre el bordón con lo que has aprendido": "O‘rganganlaringiz bilan burdon ustida improvizatsiya qiling",
+"Grabar un vídeo de hoy": "Bugungi videoni yozib olish",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Har kuni qisqa video oling va qanchalik oldinga siljiganingizni ko‘rasiz.",
+"Vídeos de mis rutinas": "Tartiblarim videolari"
 });

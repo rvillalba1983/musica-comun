@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Gå gjennom låten som gikk dårligst",
 "Haz la siguiente lección": "Ta neste leksjon",
 "Improvisa sobre el bordón con lo que has aprendido": "Improviser over bordunen med det du har lært",
+"Grabar un vídeo de hoy": "Ta opp dagens video",
+"Un vídeo corto cada día y verás cuánto avanzas.": "En kort video hver dag, så ser du hvor mye du utvikler deg.",
+"Vídeos de mis rutinas": "Videoer av rutinene mine"
 });

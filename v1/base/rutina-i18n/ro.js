@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Recapitulează piesa care a ieșit cel mai slab",
 "Haz la siguiente lección": "Fă lecția următoare",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvizează peste bordon cu ce ai învățat",
+"Grabar un vídeo de hoy": "Filmează un videoclip de azi",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Un videoclip scurt în fiecare zi și vei vedea cât avansezi.",
+"Vídeos de mis rutinas": "Videoclipurile rutinelor mele"
 });

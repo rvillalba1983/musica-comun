@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "အဆိုးဆုံးဖြစ်ခဲ့တဲ့ သီချင်းကို ပြန်လေ့ကျင့်ပါ",
 "Haz la siguiente lección": "နောက်သင်ခန်းစာကို လုပ်ပါ",
 "Improvisa sobre el bordón con lo que has aprendido": "သင်ယူခဲ့တာနဲ့ ဆွဲထားသံပေါ်မှာ စိတ်ကူးပေါက်တီးပါ",
+"Grabar un vídeo de hoy": "ယနေ့ဗီဒီယို ရိုက်ပါ",
+"Un vídeo corto cada día y verás cuánto avanzas.": "နေ့တိုင်း ဗီဒီယိုတိုတစ်ခု ရိုက်ပါ၊ ဘယ်လောက်တိုးတက်လဲ မြင်ရပါမယ်။",
+"Vídeos de mis rutinas": "ကျွန်ုပ်၏ အစီအစဉ် ဗီဒီယိုများ"
 });

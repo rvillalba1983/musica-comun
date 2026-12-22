@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "いちばんうまくいかなかった曲を復習",
 "Haz la siguiente lección": "次のレッスンをする",
 "Improvisa sobre el bordón con lo que has aprendido": "学んだことを使ってドローンの上で即興",
+"Grabar un vídeo de hoy": "今日の動画を撮る",
+"Un vídeo corto cada día y verás cuánto avanzas.": "毎日短い動画を撮ると、上達がよくわかります。",
+"Vídeos de mis rutinas": "練習メニューの動画"
 });

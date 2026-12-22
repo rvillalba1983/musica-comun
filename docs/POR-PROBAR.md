@@ -247,3 +247,8 @@ Se probó en Chromium a 360 px: las 42 lecciones de Aprende se abren tocando, y 
 Se probó en Chromium con dos vídeos de cámara simulada.
 - [ ] En Android y iPhone de verdad: que los dos vídeos se vean a la vez sin tirones y cuadren con el sonido.
 - [ ] Con tomas largas (5 a 10 minutos), por la memoria.
+
+## Rutinas: vídeo del día (`v1/base/video-solo.js`, 22-12-2026)
+Se probó en Chromium con cámara y micrófono simulados, en Aprende y en un metrónomo.
+- [ ] En Android y iPhone de verdad: terminar una rutina, grabar el vídeo y comprobar que imagen y sonido cuadran (una palmada).
+- [ ] En iPhone con las apps instaladas: cada app guarda sus vídeos aparte, así que solo se ven los de la app en la que acabó la rutina.

@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Maimaita waƙar da ta fi rashin kyau",
 "Haz la siguiente lección": "Yi darasi na gaba",
 "Improvisa sobre el bordón con lo que has aprendido": "Yi ƙirƙira bisa ƙarar da abin da ka koya",
+"Grabar un vídeo de hoy": "Ɗauki bidiyon yau",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Gajeren bidiyo kowace rana, za ka ga yadda kake samun ci gaba.",
+"Vídeos de mis rutinas": "Bidiyon tsare-tsarena"
 });

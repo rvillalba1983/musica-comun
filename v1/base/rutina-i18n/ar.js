@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "راجع الأغنية التي كانت الأسوأ",
 "Haz la siguiente lección": "خذ الدرس التالي",
 "Improvisa sobre el bordón con lo que has aprendido": "ارتجل على النغمة الممتدة بما تعلّمته",
+"Grabar un vídeo de hoy": "سجّل فيديو اليوم",
+"Un vídeo corto cada día y verás cuánto avanzas.": "فيديو قصير كل يوم وسترى كم تتقدّم.",
+"Vídeos de mis rutinas": "فيديوهات روتيناتي"
 });

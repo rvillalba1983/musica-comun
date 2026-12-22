@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "가장 아쉬웠던 곡을 다시 연습하세요",
 "Haz la siguiente lección": "다음 레슨을 하세요",
 "Improvisa sobre el bordón con lo que has aprendido": "배운 것으로 드론 위에서 즉흥 연주하세요",
+"Grabar un vídeo de hoy": "오늘의 동영상 찍기",
+"Un vídeo corto cada día y verás cuánto avanzas.": "매일 짧은 동영상을 찍으면 얼마나 늘었는지 보여요.",
+"Vídeos de mis rutinas": "내 루틴 동영상"
 });

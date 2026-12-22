@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "ทบทวนเพลงที่เล่นได้แย่ที่สุด",
 "Haz la siguiente lección": "เรียนบทถัดไป",
 "Improvisa sobre el bordón con lo que has aprendido": "ด้นสดบนโดรนด้วยสิ่งที่ได้เรียน",
+"Grabar un vídeo de hoy": "อัดวิดีโอของวันนี้",
+"Un vídeo corto cada día y verás cuánto avanzas.": "อัดวิดีโอสั้น ๆ ทุกวัน แล้วจะเห็นว่าพัฒนาไปแค่ไหน",
+"Vídeos de mis rutinas": "วิดีโอการฝึกของฉัน"
 });

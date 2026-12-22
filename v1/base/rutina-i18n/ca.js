@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Repassa el tema que hagi sortit pitjor",
 "Haz la siguiente lección": "Fes la lliçó següent",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvisa sobre el bordó amb el que has après",
+"Grabar un vídeo de hoy": "Grava un vídeo d’avui",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Un vídeo curt cada dia i veuràs quant avances.",
+"Vídeos de mis rutinas": "Vídeos de les meves rutines"
 });

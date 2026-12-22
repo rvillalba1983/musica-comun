@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "חזרו על השיר שיצא הכי פחות טוב",
 "Haz la siguiente lección": "עשו את השיעור הבא",
 "Improvisa sobre el bordón con lo que has aprendido": "אלתרו מעל הצליל הממושך עם מה שלמדתם",
+"Grabar un vídeo de hoy": "צילום הסרטון של היום",
+"Un vídeo corto cada día y verás cuánto avanzas.": "סרטון קצר בכל יום, ותראו כמה אתם מתקדמים.",
+"Vídeos de mis rutinas": "הסרטונים של השגרות שלי"
 });

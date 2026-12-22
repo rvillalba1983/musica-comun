@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "جو گانا سب سے خراب ہوا اسے دہرائیں",
 "Haz la siguiente lección": "اگلا سبق کریں",
 "Improvisa sobre el bordón con lo que has aprendido": "جو سیکھا اس سے ڈرون پر فی البدیہہ بجائیں",
+"Grabar un vídeo de hoy": "آج کی ویڈیو ریکارڈ کریں",
+"Un vídeo corto cada día y verás cuánto avanzas.": "ہر روز ایک چھوٹی ویڈیو بنائیں، آپ دیکھیں گے کہ کتنا آگے بڑھے ہیں۔",
+"Vídeos de mis rutinas": "میرے معمولات کی ویڈیوز"
 });

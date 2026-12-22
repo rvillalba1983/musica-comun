@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Buyekeza ingoma ehambe kabi kakhulu",
 "Haz la siguiente lección": "Yenza isifundo esilandelayo",
 "Improvisa sobre el bordón con lo que has aprendido": "Zisungulele umculo phezu komsindo omude ngokufundile",
+"Grabar un vídeo de hoy": "Qopha ividiyo yanamuhla",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Ividiyo emfushane nsuku zonke, uzobona ukuthi uthuthuka kangakanani.",
+"Vídeos de mis rutinas": "Amavidiyo ezinhlelo zami"
 });

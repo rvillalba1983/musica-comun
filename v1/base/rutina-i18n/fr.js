@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Retravaille le morceau qui s’est le moins bien passé",
 "Haz la siguiente lección": "Fais la leçon suivante",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvise sur le bourdon avec ce que tu as appris",
+"Grabar un vídeo de hoy": "Filmer la vidéo du jour",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Une courte vidéo par jour et tu verras tes progrès.",
+"Vídeos de mis rutinas": "Vidéos de mes routines"
 });
