@@ -8,6 +8,8 @@
  *     o.maxSeg, o.empezar(v), o.parar(v), o.alCerrar()
  *     o.capa: {titulo, vistas: [{id, nombre}], vista, pintar(ctx, w, h), alCambiar(vista)}   algo dibujado encima de la imagen, con un botón
  *        por vista (pulsar el encendido lo quita: vista ''); al vídeo lo pone quien lo monta. v.repintar() lo vuelve a dibujar
+ *     o.en: elemento donde se pone (de serie, la página); o.mini: al empezar a grabar se queda en un recuadro pequeño y se puede seguir
+ *        usando la app (tocarlo lo esconde y lo saca; se para desde fuera con v.parar()). Con mini, el botón atrás es cosa de quien lo abre
  *     v: flujo (MediaStream de la cámara), estado(texto) mientras se prepara, grabando(segundos()) enciende el reloj, pulso(n) enseña el
  *        número del tiempo, cerrar(). Si la persona se va a otra app grabando, se para y se guarda lo que haya.
  *   grabar(flujo, micro) -> Promise<{parar() -> Promise<Blob>, empezo}>   graba la imagen, con el sonido del micro dentro solo para
@@ -49,6 +51,14 @@
 .cam-cuenta{position:absolute;inset:0;display:grid;place-items:center;font-size:min(40vw,40vh);font-weight:800;text-shadow:0 0 24px #000;pointer-events:none}
 .cam-pulso{min-width:2ch;font-size:2.6rem;line-height:1;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .cam-pulso.uno{color:#ffc93c}
+.cam.mini{inset:auto;top:var(--cam-mini-top,72px);right:8px;width:min(26vw,24vh,150px);border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #c62020,0 4px 16px rgba(0,0,0,.5);cursor:pointer}
+.cam.mini .cam-arriba,.cam.mini .cam-nota,.cam.mini .cam-abajo,.cam.mini .cam-cuenta{display:none}
+.cam.mini .cam-marco{flex:none}
+.cam.mini video{position:static;display:block;height:auto}
+.cam.mini canvas{display:none}
+.cam.mini.oculta{width:18px;height:18px;border-radius:50%;background:#c62020}
+.cam.mini.oculta .cam-marco{visibility:hidden}
+.cam.mini::after{content:'';position:absolute;inset:-14px}
 @media (orientation:landscape) and (max-height:520px){.cam-nota{padding:4px 12px;font-size:.85rem}.cam-abajo{padding-top:4px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.cam-rec{min-height:48px}}
 .gr-aviso{z-index:2147483000!important}`;
   const CAMBIAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 14a3 3 0 0 1 5.4-1.8M15 13a3 3 0 0 1-5.4 1.8"/></svg>';
@@ -142,6 +152,7 @@
     }
     function grabando(segundos) {
       fase = 'grabando'; decir(''); pintar();
+      if (o.mini) encoger();
       let queda = false;
       const ver = () => {
         const s = segundos();
@@ -149,6 +160,12 @@
         if (o.maxSeg && !queda && s >= o.maxSeg - 30) { queda = true; decir('Queda medio minuto'); }
       };
       ver(); clearInterval(reloj); reloj = setInterval(ver, 250);
+    }
+    function encoger() {
+      caja.classList.add('mini'); caja.removeAttribute('aria-modal'); caja.setAttribute('role', 'button'); caja.tabIndex = -1;
+      caja.onclick = () => caja.classList.toggle('oculta');
+      document.documentElement.style.overflow = desborde;
+      if (foco && foco.focus) try { foco.focus({ preventScroll: true }); } catch (e) {}
     }
     // cuenta atrás en pantalla; se puede cerrar mientras
     const esperar = s => new Promise(ok => {
@@ -161,7 +178,7 @@
       fase = 'preparando'; pintar(); rec.textContent = '…';
       // que al girar el móvil no cambie el tamaño a mitad del vídeo
       try {
-        if (caja.requestFullscreen && matchMedia('(pointer: coarse)').matches) {
+        if (!o.mini && caja.requestFullscreen && matchMedia('(pointer: coarse)').matches) {
           caja.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock(screen.orientation.type)).catch(() => {});
         }
       } catch (e) {}
@@ -185,8 +202,8 @@
       if (pantalla) pantalla.release().catch(() => {});
       document.removeEventListener('visibilitychange', alOcultar);
       if (document.fullscreenElement === caja) document.exitFullscreen().catch(() => {});
-      caja.remove(); document.documentElement.style.overflow = '';
-      if (history.state && history.state.camara) history.back();
+      caja.remove(); document.documentElement.style.overflow = desborde;
+      if (!o.mini && history.state && history.state.camara) history.back();
       removeEventListener('popstate', alAtras);
       if (foco && foco.focus) try { foco.focus({ preventScroll: true }); } catch (e) {}
       if (o.alCerrar) o.alCerrar();
@@ -209,6 +226,7 @@
       encender();
     };
     caja.addEventListener('keydown', e => {
+      if (caja.classList.contains('mini')) return;
       e.stopPropagation();   // las teclas de la app (espacio, flechas) no llegan
       if (e.key === 'Escape') alAtras();
       if (e.key !== 'Tab') return;
@@ -217,8 +235,9 @@
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     });
     document.addEventListener('visibilitychange', alOcultar);
-    history.pushState({ camara: true }, ''); addEventListener('popstate', alAtras);
-    document.body.appendChild(caja); document.documentElement.style.overflow = 'hidden';
+    if (!o.mini) { history.pushState({ camara: true }, ''); addEventListener('popstate', alAtras); }
+    const desborde = document.documentElement.style.overflow;
+    (o.en || document.body).appendChild(caja); document.documentElement.style.overflow = 'hidden';
     pintar(); $('.cam-cerrar').focus({ preventScroll: true });
     encender();
     return v;

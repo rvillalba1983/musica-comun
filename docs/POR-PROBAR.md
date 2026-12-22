@@ -259,3 +259,9 @@ Se probó en Chromium con dos vídeos de cámara simulada.
 Se probó en Chromium con cámara y micrófono simulados, en Aprende y en un metrónomo.
 - [ ] En Android y iPhone de verdad: terminar una rutina, grabar el vídeo y comprobar que imagen y sonido cuadran (una palmada).
 - [ ] En iPhone con las apps instaladas: cada app guarda sus vídeos aparte, así que solo se ven los de la app en la que acabó la rutina.
+
+## Directo: vídeo del ensayo (`js/videos.js` de Directo, 22-12-2026)
+Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas, con base, tumbado, cerrar a mitad y el botón atrás.
+- [ ] En un ensayo de verdad, con el móvil o la tableta en el atril: si se ve bien al grupo y si el sonido fuerte no satura.
+- [ ] En Android y iPhone: que la letra siga yendo fina mientras graba, y calor y batería con varias canciones seguidas.
+- [ ] Con una base sonando por altavoz y por auriculares: que cuadre con lo que se toca.

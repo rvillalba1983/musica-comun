@@ -30,6 +30,8 @@
  *        toma.mic null = una sola pista, sin ajustes). imagen: {blob, t0, rate} = lo grabado con la cámara (camara.js): botón
  *        «Vídeo», y se guarda con la toma (base 'musica-imagenes')
  *
+ *   guardarVideo(toma, {nombre, datos, volFuente, imagen}) -> Promise<id>   guarda una toma con su imagen sin sacar el panel
+ *
  * «Mis grabaciones», compartidas por TODAS las apps (mismo origen rvillalba1983.github.io = misma
  * IndexedDB 'musica-grabaciones'): se graba el ritmo en un metrónomo y se canta encima en Afina.
  *   biblioteca.guardar({id?, nombre, app, pcm, sr, datos}) -> id   lista() -> [{id, nombre, app, fecha, seg, datos}]
@@ -544,6 +546,17 @@
     return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, encima, progreso, senal }) });
   }
 
+  // guarda una toma con su imagen sin sacar el panel: cuadra y mezcla con los ajustes de siempre
+  async function guardarVideo(toma, o) {
+    if (toma.mic) await alinear(toma);
+    const des = ajustes.get().desfaseMs || 0, pcm = mezclar(toma, { volFuente: o.volFuente, desfaseMs: des });
+    const id = await biblioteca.guardar({ nombre: o.nombre, datos: o.datos, pcm, sr: toma.sr });
+    try { await imagenes.guardar({ id, blob: o.imagen.blob, tramos: [{ t: o.imagen.t0 - (toma.mic ? toma.latencia + des / 1000 : 0), pos: 0, rate: o.imagen.rate }] }); }
+    catch (e) { await biblioteca.borrar(id).catch(() => {}); throw new Error(tr('No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.')); }
+    avisarCambio();
+    return id;
+  }
+
   // dos vídeos a la vez, para ver el progreso (comparar.js)
   async function comparar(videos) {
     callar();
@@ -1025,5 +1038,5 @@
   }
 
   window.Grabacion = { microfono, grabar, mezclar, codificar, compartir, descargar, puedeCompartir, panel,
-                       biblioteca, ajustes, cargarVideo, retrasoPrevisto, alinear, pitido, enchufarPitido, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
+                       biblioteca, ajustes, cargarVideo, retrasoPrevisto, alinear, pitido, enchufarPitido, guardarVideo, grabarEncima, lista, ventanaGrabando, dialogo, oir, callar, mmss, aviso, consejoAuriculares, MAX_SEG };
 })();
