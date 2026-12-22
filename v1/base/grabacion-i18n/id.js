@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "Metronom di dalam video",
 "Ver y compartir el vídeo": "Lihat dan bagikan video",
 "Vídeo": "Video",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Tidak ada ruang di perangkat ini untuk menyimpan video. Bagikan atau unduh sekarang.",

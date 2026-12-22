@@ -161,7 +161,7 @@
       // ¿se puede copiar la imagen tal cual?
       const paquetes = new B.EncodedPacketSink(pista);
       let clave = null;
-      if (uno && uno.o < Math.max(0.5, margen) && /^(avc|hevc)$/.test(codec)) {
+      if (!o.encima && uno && uno.o < Math.max(0.5, margen) && /^(avc|hevc)$/.test(codec)) {
         clave = await paquetes.getKeyPacket(uno.pos + 0.05, { verifyKeyPackets: true });
         if (clave && Math.abs(clave.timestamp - uno.pos) > margen && uno.pos > 0.05) clave = null;
         if (!clave && uno.pos <= 0.05) clave = await paquetes.getFirstKeyPacket({ verifyKeyPackets: true });
@@ -211,7 +211,8 @@
             sigue();
             // el primero de todos, desde 0; y no más de 30 por segundo
             const t = ult < 0 ? 0 : x.o + Math.max(0, c.timestamp - x.pos) / x.rate;
-            if (ult >= 0 && t - ult < 1 / 31) continue;
+            if (ult >= 0 && t - ult < 1 / 45) continue;   // con holgura: las cámaras no van exactas a 1/30
+            if (o.encima) o.encima(c.canvas.getContext('2d'), width, height, t);
             const s = new B.VideoSample(c.canvas, { timestamp: t, duration: Math.max(1 / 60, c.duration / x.rate) });
             try { await fv.add(s); } finally { s.close(); }
             ult = t; avisar(t);

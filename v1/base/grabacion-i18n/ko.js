@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "동영상에 메트로놈 표시",
 "Ver y compartir el vídeo": "동영상 보기 및 공유",
 "Vídeo": "동영상",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "이 기기에 동영상을 저장할 공간이 없습니다. 지금 공유하거나 다운로드하세요.",

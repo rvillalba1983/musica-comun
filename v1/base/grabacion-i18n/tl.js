@@ -1,5 +1,6 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"El metrónomo en el vídeo": "Ang metronome sa video",
 "Ver y compartir el vídeo": "Panoorin at ibahagi ang video",
 "Vídeo": "Video",
 "No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Wala nang espasyo sa device na ito para i-save ang video. Ibahagi o i-download ito ngayon.",
