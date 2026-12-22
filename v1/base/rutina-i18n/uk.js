@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Повтори пісню, яка вийшла найгірше",
 "Haz la siguiente lección": "Пройди наступний урок",
 "Improvisa sobre el bordón con lo que has aprendido": "Імпровізуй на тлі бурдона з тим, чого навчився",
+"Grabar un vídeo de hoy": "Записати відео за сьогодні",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Коротке відео щодня — і ти побачиш свій поступ.",
+"Vídeos de mis rutinas": "Відео моїх занять"
 });

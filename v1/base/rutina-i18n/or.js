@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "ଯେଉଁ ଗୀତ ସବୁଠାରୁ ଖରାପ ହେଲା ତାକୁ ପୁଣି କରନ୍ତୁ",
 "Haz la siguiente lección": "ପରବର୍ତ୍ତୀ ପାଠ କରନ୍ତୁ",
 "Improvisa sobre el bordón con lo que has aprendido": "ଯାହା ଶିଖିଲେ ସେଥିରେ ଡ୍ରୋନ ଉପରେ ଇମ୍ପ୍ରୋଭାଇଜ କରନ୍ତୁ",
+"Grabar un vídeo de hoy": "ଆଜିର ଭିଡିଓ ରେକର୍ଡ କରନ୍ତୁ",
+"Un vídeo corto cada día y verás cuánto avanzas.": "ପ୍ରତିଦିନ ଗୋଟିଏ ଛୋଟ ଭିଡିଓ କରନ୍ତୁ, କେତେ ଆଗକୁ ବଢ଼ୁଛନ୍ତି ଦେଖିବେ।",
+"Vídeos de mis rutinas": "ମୋ ଦିନଚର୍ଯ୍ୟାର ଭିଡିଓ"
 });

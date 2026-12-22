@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Balikan lagu nu hasilna pangbututna",
 "Haz la siguiente lección": "Pigawé palajaran satuluyna",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvisasi di luhur bordun ku naon nu geus dipelajari",
+"Grabar un vídeo de hoy": "Rekam vidéo poé ieu",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Saban poé hiji vidéo pondok, anjeun bakal ningali kamajuan anjeun.",
+"Vídeos de mis rutinas": "Vidéo rutinitas kuring"
 });

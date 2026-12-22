@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Ôn lại bài chơi kém nhất",
 "Haz la siguiente lección": "Học bài tiếp theo",
 "Improvisa sobre el bordón con lo que has aprendido": "Ứng tấu trên nốt nền với những gì đã học",
+"Grabar un vídeo de hoy": "Quay video hôm nay",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Mỗi ngày một video ngắn, bạn sẽ thấy mình tiến bộ bao nhiêu.",
+"Vídeos de mis rutinas": "Video lịch tập của tôi"
 });

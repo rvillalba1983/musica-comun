@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Tún orin tí kò dára jù ṣe",
 "Haz la siguiente lección": "Ṣe ẹ̀kọ́ tó kàn",
 "Improvisa sobre el bordón con lo que has aprendido": "Fi ohun tí o kọ́ dá orin lórí ohùn gígùn náà",
+"Grabar un vídeo de hoy": "Gba fídíò òní sílẹ̀",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Fídíò kúkúrú kan lójoojúmọ́, wàá sì rí bí o ṣe ń tẹ̀síwájú.",
+"Vídeos de mis rutinas": "Àwọn fídíò ètò mi"
 });

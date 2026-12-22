@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Ξαναδές το κομμάτι που πήγε χειρότερα",
 "Haz la siguiente lección": "Κάνε το επόμενο μάθημα",
 "Improvisa sobre el bordón con lo que has aprendido": "Αυτοσχεδίασε πάνω στον ισοκράτη με όσα έμαθες",
+"Grabar un vídeo de hoy": "Γράψε ένα βίντεο για σήμερα",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Ένα σύντομο βίντεο κάθε μέρα και θα δεις πόσο προχωράς.",
+"Vídeos de mis rutinas": "Βίντεο από τις ρουτίνες μου"
 });

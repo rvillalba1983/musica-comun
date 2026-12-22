@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Kertaa huonoiten mennyt kappale",
 "Haz la siguiente lección": "Tee seuraava oppitunti",
 "Improvisa sobre el bordón con lo que has aprendido": "Improvisoi bordunan päälle oppimallasi",
+"Grabar un vídeo de hoy": "Kuvaa päivän video",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Lyhyt video joka päivä, niin näet, miten edistyt.",
+"Vídeos de mis rutinas": "Rutiinieni videot"
 });

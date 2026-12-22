@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "هغه سندره بیا تکرار کړئ چې تر ټولو خرابه شوه",
 "Haz la siguiente lección": "بل لوست وکړئ",
 "Improvisa sobre el bordón con lo que has aprendido": "په هغه څه چې زده مو کړل، پر ډرون بداهه وغږوئ",
+"Grabar un vídeo de hoy": "د نن ویډیو ثبت کړئ",
+"Un vídeo corto cada día y verás cuánto avanzas.": "هره ورځ یوه لنډه ویډیو جوړه کړئ، وبه ګورئ چې څومره پرمختګ کوئ.",
+"Vídeos de mis rutinas": "زما د تمرینونو ویډیوګانې"
 });

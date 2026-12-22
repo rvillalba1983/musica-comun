@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "जवन गाना सबसे खराब भइल ओकरा के दोहराईं",
 "Haz la siguiente lección": "अगिला पाठ करीं",
 "Improvisa sobre el bordón con lo que has aprendido": "जवन सीखनी ओकरा से ड्रोन पर इम्प्रोवाइज करीं",
+"Grabar un vídeo de hoy": "आज के वीडियो रिकॉर्ड करीं",
+"Un vídeo corto cada día y verás cuánto avanzas.": "रोज एगो छोट वीडियो बनाईं, देखब कि केतना आगे बढ़लीं।",
+"Vídeos de mis rutinas": "हमार दिनचर्या के वीडियो"
 });

@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "যে গানটি সবচেয়ে খারাপ হয়েছে সেটি আবার করুন",
 "Haz la siguiente lección": "পরের পাঠটি করুন",
 "Improvisa sobre el bordón con lo que has aprendido": "যা শিখেছেন তা দিয়ে ড্রোনের উপর ইম্প্রোভাইজ করুন",
+"Grabar un vídeo de hoy": "আজকের ভিডিও রেকর্ড করুন",
+"Un vídeo corto cada día y verás cuánto avanzas.": "প্রতিদিন একটা ছোট ভিডিও করুন, দেখবেন কতটা এগোচ্ছেন।",
+"Vídeos de mis rutinas": "আমার রুটিনের ভিডিও"
 });

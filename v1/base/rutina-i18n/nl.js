@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Oefen het nummer dat het slechtst ging",
 "Haz la siguiente lección": "Doe de volgende les",
 "Improvisa sobre el bordón con lo que has aprendido": "Improviseer over de bourdon met wat je hebt geleerd",
+"Grabar un vídeo de hoy": "Neem een video van vandaag op",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Elke dag een korte video en je ziet hoeveel je vooruitgaat.",
+"Vídeos de mis rutinas": "Video’s van mijn routines"
 });

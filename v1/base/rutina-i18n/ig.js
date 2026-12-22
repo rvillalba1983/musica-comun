@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Megharịa egwu nke na-agaghị nke ọma",
 "Haz la siguiente lección": "Mee nkuzi na-esonụ",
 "Improvisa sobre el bordón con lo que has aprendido": "Were ihe ị mụtara chepụta egwu n'elu ụda ogologo ahụ",
+"Grabar un vídeo de hoy": "See vidiyo nke taa",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Otu obere vidiyo kwa ụbọchị, ị ga-ahụ ka ị na-aga n’ihu.",
+"Vídeos de mis rutinas": "Vidiyo nke usoro m"
 });

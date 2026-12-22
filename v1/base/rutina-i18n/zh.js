@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "复习弹得最差的那首",
 "Haz la siguiente lección": "上下一课",
 "Improvisa sobre el bordón con lo que has aprendido": "用学到的内容在持续音上即兴",
+"Grabar un vídeo de hoy": "录制今天的视频",
+"Un vídeo corto cada día y verás cuánto avanzas.": "每天一段短视频，就能看到自己的进步。",
+"Vídeos de mis rutinas": "我的练习计划视频"
 });

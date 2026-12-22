@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Ulangi lagu yang hasilnya paling buruk",
 "Haz la siguiente lección": "Kerjakan pelajaran berikutnya",
 "Improvisa sobre el bordón con lo que has aprendido": "Berimprovisasi di atas bordun dengan yang sudah dipelajari",
+"Grabar un vídeo de hoy": "Rekam video hari ini",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Satu video pendek setiap hari dan kamu akan melihat kemajuanmu.",
+"Vídeos de mis rutinas": "Video rutinitas saya"
 });

@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "En kötü çıkan parçayı tekrar et",
 "Haz la siguiente lección": "Sonraki dersi yap",
 "Improvisa sobre el bordón con lo que has aprendido": "Öğrendiklerinle dem sesi üzerine doğaçla",
+"Grabar un vídeo de hoy": "Bugünün videosunu çek",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Her gün kısa bir video çek, ne kadar ilerlediğini göreceksin.",
+"Vídeos de mis rutinas": "Rutinlerimin videoları"
 });

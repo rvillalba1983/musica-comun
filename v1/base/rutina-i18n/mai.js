@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "जे गीत सभसँ खराब भेल तकरा दोहराउ",
 "Haz la siguiente lección": "अगिला पाठ करू",
 "Improvisa sobre el bordón con lo que has aprendido": "जे सिखलहुँ ताहिसँ ड्रोन पर इम्प्रोवाइज करू",
+"Grabar un vídeo de hoy": "आजुक वीडियो रिकॉर्ड करू",
+"Un vídeo corto cada día y verás cuánto avanzas.": "सभ दिन एकटा छोट वीडियो बनाउ, देखब जे कतेक आगू बढ़लहुँ।",
+"Vídeos de mis rutinas": "हमर दिनचर्याक वीडियो"
 });

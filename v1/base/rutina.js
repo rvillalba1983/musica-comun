@@ -21,6 +21,8 @@
  *
  * Rutinas preparadas (Lito, 22-dic): preparadas() da una lista ya hecha, con las de la app abierta primero.
  *
+ * Al terminar una rutina se puede grabar un vídeo del día (video-solo.js): queda en «Mis grabaciones» con datos {rutina: id}.
+ *
  * window.Rutina = { abrir(), cerrar(), empezar(rutina), siguiente(), anterior(), salir(), enCurso(),
  *   para cuaderno.js (deberes; antes hay que esperar a textos()):
  *   textos() -> Promise, pasos(rutina) -> <ol>, compartir(rutina), qr(rutina) -> Promise con lo que devuelve Enlaces,
@@ -139,7 +141,7 @@
       tinta: cuerpo.color || '#222',
       letra: cuerpo.fontFamily,
       titulo: h ? getComputedStyle(h).fontFamily : cuerpo.fontFamily,
-      acento: v('--almagra') || v('--cinta') || v('--madera') || v('--acento') || v('--amarilla') || cuerpo.color
+      acento: v('--amarilla') || v('--almagra') || v('--cinta') || v('--madera') || v('--acento') || cuerpo.color
     };
   }
   function variables(el) {
@@ -208,6 +210,10 @@ html.rutinas-abierto,html.rutinas-abierto body{overflow:hidden}
 .ru-barra.ru-cumplido .ru-reloj{background:var(--ru-acento);color:var(--ru-fondo);animation:ru-late 1s ease 3}
 @keyframes ru-late{50%{transform:scale(1.12)}}
 .ru-barra .ru-b{min-height:40px;padding:0 12px}
+.ru-barra .ru-nota{font-size:.88rem;opacity:.85}
+.ru-barra [hidden]{display:none}
+.ru-barra.ru-fin{flex-wrap:wrap}.ru-barra.ru-fin .ru-que{flex:1 1 100%;padding-inline-end:48px}.ru-barra.ru-fin .ru-b{flex:1 1 auto;white-space:normal}
+.ru-barra.ru-fin .ru-mini{position:absolute;top:6px;inset-inline-end:8px;flex:none}
 .ru-barra .ru-sig{background:var(--ru-acento);border-color:var(--ru-acento);color:var(--ru-fondo);white-space:nowrap}
 @media (max-width:560px){.ru-barra{flex-wrap:wrap;gap:6px 8px}.ru-barra .ru-que{flex:1 1 100%;order:-1}
   .ru-barra .ru-sig{flex:1}}
@@ -323,10 +329,52 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     irA({ r: c.r, i: c.i - 1, t0: Date.now() });
   }
   function terminar() {
+    const c = enCurso();
     ss.set(null); quitarBarra();
     uso('rutina:terminada');
-    aviso(tr('Rutina terminada. ¡Buen trabajo!'), 6000);
+    if (c && videoDisponible()) barraFin(c.r); else aviso(tr('Rutina terminada. ¡Buen trabajo!'), 6000);
   }
+
+  // ---------- vídeo del día (Lito, 22-dic): al terminar, un vídeo corto; se guardan en este aparato y se comparan ----------
+  const MAX_VIDEO = 180;
+  const videoDisponible = () => !!(window.MediaRecorder && window.AudioContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  let pVideo = null;
+  function videoSolo() {
+    if (!pVideo) pVideo = cargar(BASE + 'video-solo.js').then(() => {
+      if (!window.VideoSolo) { pVideo = null; throw new Error('video-solo.js'); }
+      return VideoSolo.preparar().then(() => VideoSolo);
+    });
+    return pVideo;
+  }
+  // la barra de abajo, al acabar: grabar el vídeo de hoy y ver los de otros días
+  function barraFin(r) {
+    estilo(); quitarBarra();
+    barra = el('div', 'ru-barra ru-fin');
+    barra.setAttribute('role', 'region'); barra.setAttribute('aria-label', tr('Rutina') + ': ' + r.n);
+    variables(barra);
+    const que = el('div', 'ru-que'), nota = el('div', 'ru-nota', tr('Un vídeo corto cada día y verás cuánto avanzas.'));
+    const bien = el('div', 'ru-texto', tr('Rutina terminada. ¡Buen trabajo!')); bien.setAttribute('role', 'status');
+    que.append(bien, nota);
+    const grabar = boton('🎥 ' + tr('Grabar un vídeo de hoy'), 'ru-sig', async () => {
+      grabar.disabled = true;
+      try {
+        const V = await videoSolo();
+        uso('rutina:video');
+        await V.grabar({ nombre: r.n, datos: { rutina: r.id }, maxSeg: MAX_VIDEO, texto: r.n + ' · ' + location.origin + location.pathname, alCerrar: () => mirar() });
+      } catch (e) { console.warn('Rutina: vídeo', e); aviso(tr('No se ha podido encender la cámara. Cierra otras apps que la estén usando y prueba otra vez.'), 6000); }
+      grabar.disabled = false;
+    });
+    const ver = boton('▶ ' + tr('Vídeos de mis rutinas'), '', verVideos), mia = barra;
+    ver.hidden = true;
+    const mirar = () => hayVideos().then(n => { ver.hidden = !n; if (barra === mia) medir(); });
+    barra.append(que, grabar, ver, boton('✕', 'ru-mini', quitarBarra, tr('Cerrar')));
+    document.body.appendChild(barra); document.body.classList.add('ru-con-barra');
+    medir(); mirar();
+    videoSolo().catch(() => {});   // para que la cámara se abra sin espera
+  }
+  const deRutina = m => !!(m.datos && m.datos.rutina);
+  const hayVideos = () => videoSolo().then(() => Grabacion.biblioteca.lista()).then(l => l.filter(deRutina).length, () => 0);
+  const verVideos = () => videoSolo().then(V => V.lista({ titulo: '🎥 ' + tr('Vídeos de mis rutinas'), nota: tr('Un vídeo corto cada día y verás cuánto avanzas.'), filtro: deRutina })).catch(e => console.warn('Rutina: vídeos', e));
   function salir() { ss.set(null); quitarBarra(); }
 
   // ---------- barra del paso en curso ----------
@@ -445,6 +493,7 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
     const cuaderno = document.querySelector('.sello-creditos a[href="#cuaderno"]');
     if (cuaderno) acc.append(boton('📓 ' + cuaderno.textContent, '', () => { location.hash = '#cuaderno'; }));
     caja.append(acc);
+    if (videoDisponible()) hayVideos().then(n => { if (n) acc.append(boton('🎥 ' + tr('Vídeos de mis rutinas'), '', verVideos)); });
     caja.append(el('h3', '', tr('Mis rutinas')));
     const l = mias();
     if (!l.length) {

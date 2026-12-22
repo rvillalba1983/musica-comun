@@ -75,4 +75,7 @@ window.I18N && I18N.add({
 "Repasa el tema que peor haya salido": "Rudia wimbo uliokwenda vibaya zaidi",
 "Haz la siguiente lección": "Fanya somo linalofuata",
 "Improvisa sobre el bordón con lo que has aprendido": "Buni muziki juu ya sauti ndefu kwa ulichojifunza",
+"Grabar un vídeo de hoy": "Rekodi video ya leo",
+"Un vídeo corto cada día y verás cuánto avanzas.": "Video fupi moja kila siku, na utaona unavyoendelea.",
+"Vídeos de mis rutinas": "Video za ratiba zangu"
 });

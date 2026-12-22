@@ -54,7 +54,8 @@
  *   biblioteca.on('cambio', fn)   avisa al guardar o borrar (también desde otras pestañas)
  *   grabarEncima(id, {ctx, salida, texto})  suena esa grabación, se graba el micro encima y sale el panel
  *                                      (id null: graba solo el micrófono). ctx puede ser una función
- *   lista(contenedor, {ctx, texto, conGrabar})  la lista (conGrabar: botón «Grabar» solo con el micro arriba) con Escuchar, Grabar encima, Compartir, Borrar y «Abrir un audio»
+ *   lista(contenedor, {ctx, texto, conGrabar})  la lista (conGrabar: botón «Grabar» solo con el micro arriba) con Escuchar, Grabar encima, Compartir, Borrar y «Abrir un audio».
+ *        filtro(m), nota: solo las que cumplan, con ese texto arriba (video-solo.js)
  */
 (function () {
   'use strict';
@@ -786,8 +787,8 @@
     const btnC = $('.gr-compartir'), btnG = $('.gr-guardar'), btnO = $('.gr-escuchar');
     const nota = () => tr('Guardada en Mis grabaciones: ábrela en cualquier app (metrónomos, Afina…) para grabar encima.');
     function rehacer() { pcm = mezclar(toma, aj); $('.gr-dur').textContent = mmss(pcm.length / toma.sr); }
-    // qué trozo de la imagen va con la mezcla: el micro se adelanta su retraso, y la imagen con él
-    const tramos = () => [{ t: op.imagen.t0 - toma.latencia - aj.desfaseMs / 1000, pos: 0, rate: op.imagen.rate }];
+    // qué trozo de la imagen va con la mezcla: el micro se adelanta su retraso, y la imagen con él (con una sola pista no hay nada que adelantar)
+    const tramos = () => [{ t: op.imagen.t0 - (doble ? toma.latencia + aj.desfaseMs / 1000 : 0), pos: 0, rate: op.imagen.rate }];
     let imagenGuardada = !!op.id, sinSitio = false;
     async function guardarImagen() {
       if (!op.imagen || !id || borrado) return;
@@ -945,17 +946,17 @@
     op = op || {};
     ponerEstilo();
     caja.classList.add('gr-lista');
-    caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.')} ${tr('Máximo 10 minutos por grabación')}.</p>
+    caja.innerHTML = (op.conGrabar ? `<button type="button" class="gr-nueva">⏺ ${tr('Grabar')}</button>` : '') + `<p class="gr-nota">${op.filtro ? op.nota || '' : tr('Lo que grabas en cualquiera de las apps (metrónomos, Afina…) aparece aquí, en este móvil u ordenador. Elige una y pulsa Grabar encima para cantar o tocar sobre ella.') + ' ' + tr('Máximo 10 minutos por grabación') + '.'}</p>
       <button type="button" class="gr-comparar" hidden>🎥 ${tr('Comparar vídeos')}</button>
       <p class="gr-vacia" hidden>${tr('Aún no hay grabaciones.')}</p><ul></ul>
-      <label class="gr-abrir">📂 ${tr('Abrir un audio…')}<input type="file" accept="audio/*"></label>
+      <label class="gr-abrir"${op.filtro ? ' hidden' : ''}>📂 ${tr('Abrir un audio…')}<input type="file" accept="audio/*"></label>
       <p class="gr-estado gr-nota" role="status"></p>`;
     const ul = caja.querySelector('ul'), btnV = caja.querySelector('.gr-comparar'), estado = caja.querySelector('.gr-estado');
     const error = e => { estado.textContent = (e && e.message) || String(e); };
     const nueva = caja.querySelector('.gr-nueva');
     if (nueva) nueva.onclick = () => { estado.textContent = ''; callar(); grabarEncima(null, op).catch(error); };
     async function pintar() {
-      const l = await biblioteca.lista().catch(() => []), conVideo = await imagenes.ids();
+      const l = (await biblioteca.lista().catch(() => [])).filter(op.filtro || (() => true)), conVideo = await imagenes.ids();
       caja.querySelector('.gr-vacia').hidden = l.length > 0;
       const videos = l.filter(m => conVideo.includes(m.id));
       btnV.hidden = videos.length < 2;
