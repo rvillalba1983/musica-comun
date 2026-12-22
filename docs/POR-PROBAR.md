@@ -133,6 +133,14 @@ Cambia el bajo, la línea que baja, el muelle con dos salidas, el arpa de armón
 - [ ] En un móvil de verdad (Android y iPhone): que las luces del dibujo vayan con el sonido.
 - [ ] Si los textos de ánimo (clara, triste, a medias) coinciden con lo que oye Lito.
 
+## Aprende: teoría sobre el mástil y de las canciones (22-12-2026)
+La escala en una cuerda, la misma nota en cinco sitios, un acorde cinco formas, las séptimas, casa-salón-puerta, un muelle para cada acorde, el acorde prestado y el termómetro de los modos. Se probaron en Chromium con pantalla de móvil: los botones, los ocho retos enteros, 600 preguntas al azar por reto y que cada postura de las ruedas lleva las notas de su nombre.
+- [ ] De oído, las ocho. Sobre todo si se nota el cambio de color entre cuerdas en «La misma nota en cinco sitios»: es un filtro que lo imita, no cinco grabaciones.
+- [ ] De oído, si se distinguen dos modos seguidos en el reto del termómetro y si los textos de ánimo coinciden con lo que oye Lito.
+- [ ] Con la guitarra: si son cómodas las posturas de la zona «En medio» y «Arriba» de las cinco formas.
+- [ ] Contestar los retos por el micrófono con una guitarra de verdad.
+- [ ] En un móvil de verdad (Android y iPhone): que las luces del dibujo vayan con el sonido.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
