@@ -12,6 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- `Video.montar` y `Video.panel` (`v1/base/video.js`): ponen otro sonido a un vídeo y lo dejan listo para compartir en MP4. Si es un trozo seguido copia la imagen sin tocarla; con saltos o vueltas la vuelve a codificar, a 720p como mucho. Todo en el aparato. Lo usa Practica.
 - Vídeo (`v1/base/video.js` + `video-i18n/`): `Video.visor` enseña la imagen de un vídeo siguiendo al sonido, que va por Web Audio (frenado, saltos y bucles), con pantalla grande y miniatura al bajar por la página; `Video.sonido` saca el audio de vídeos grandes sin cargarlos enteros, con Mediabunny (`v1/base/lib/mediabunny/`), que solo se carga entonces. Lo usa Practica. `recibir.js` entrega los vídeos compartidos tal cual a la app que sabe abrirlos.
 - Tira de ritmo (`v1/utilidades/tira-ritmo.js` + `tira-ritmo.css`): un compás en casillas con acentos, flechas o números, por voces, que se ilumina mientras suena; reloj propio, golpe seco y casillas pulsables. La usa Aprende.
 - Pitido para cuadrar las grabaciones (`Eco.pitido`, `Eco.buscarPitido`, `Grabacion.pitido`): un chirrido corto antes y después de cada toma mide el retraso del micro, corrige la deriva y se recorta solo. Funciona con el altavoz y también acercando un auricular al micro; se puede apagar. Lo usan los metrónomos, «Grabar encima» y Practica.
