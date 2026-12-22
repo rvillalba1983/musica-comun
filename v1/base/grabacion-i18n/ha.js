@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "Kwatanta bidiyo",
+"Antes": "Da",
+"Ahora": "Yanzu",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "Zaɓi bidiyo biyu ka kalle su tare don ganin yadda ka inganta.",
 "El metrónomo en el vídeo": "Metronome a cikin bidiyo",
 "Ver y compartir el vídeo": "Kalli kuma raba bidiyon",
 "Vídeo": "Bidiyo",

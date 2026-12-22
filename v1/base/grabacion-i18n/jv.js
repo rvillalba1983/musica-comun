@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "Bandhingake video",
+"Antes": "Biyen",
+"Ahora": "Saiki",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "Pilih rong video lan tonton bebarengan kanggo ndeleng kemajuan sampeyan.",
 "El metrónomo en el vídeo": "Metronom ing video",
 "Ver y compartir el vídeo": "Deleng lan bagi video",
 "Vídeo": "Video",

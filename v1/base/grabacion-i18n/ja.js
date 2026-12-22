@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "動画を比べる",
+"Antes": "前",
+"Ahora": "今",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "動画を2つ選んで同時に見ると、どれだけ上達したか分かります。",
 "El metrónomo en el vídeo": "動画にメトロノームを表示",
 "Ver y compartir el vídeo": "動画を見て共有する",
 "Vídeo": "動画",

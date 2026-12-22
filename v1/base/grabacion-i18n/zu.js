@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "Qhathanisa amavidiyo",
+"Antes": "Ngaphambili",
+"Ahora": "Manje",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "Khetha amavidiyo amabili uwabuke kanyekanye ukuze ubone ukuthi uthuthuke kangakanani.",
 "El metrónomo en el vídeo": "Imetronome kuvidiyo",
 "Ver y compartir el vídeo": "Buka wabelane ngevidiyo",
 "Vídeo": "Ividiyo",

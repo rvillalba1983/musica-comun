@@ -1,5 +1,9 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Comparar vídeos": "ভিডিও তুলনা করুন",
+"Antes": "আগে",
+"Ahora": "এখন",
+"Elige dos vídeos y míralos a la vez para ver cuánto has mejorado.": "দুটি ভিডিও বেছে একসঙ্গে দেখুন, কতটা উন্নতি হয়েছে বুঝতে পারবেন।",
 "El metrónomo en el vídeo": "ভিডিওতে মেট্রোনোম",
 "Ver y compartir el vídeo": "ভিডিও দেখুন ও শেয়ার করুন",
 "Vídeo": "ভিডিও",
