@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "سورس ڪوڊ",
 "Licencia": "لائسنس",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "اسپينش گٽار: نائلون جي تارن جا نمونا"
+"Guitarra española: muestras de cuerdas de nailon": "اسپينش گٽار: نائلون جي تارن جا نمونا",
+"Abrir los PDF de las partituras": "نوٽيشن جون PDF کولڻ"
 });

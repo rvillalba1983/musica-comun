@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Tiada ruang mencukupi pada peranti ini untuk menyimpan semuanya.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Tanpa audio, gelung dan tempo setiap lagu tetap disimpan.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Pada iPhone, setiap aplikasi yang dipasang menyimpan datanya sendiri.",
-"Cerrar": "tutup"
+"Cerrar": "tutup",
+"Partituras y fotos": "Skor muzik dan foto"
 });

@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "No queda espai en aquest aparell per desar-ho tot.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Sense l'àudio, es desen els bucles i el tempo de cada cançó.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "A l’iPhone, cada app instal·lada desa les seves dades a part.",
-"Cerrar": "Tancar"
+"Cerrar": "Tancar",
+"Partituras y fotos": "Partitures i fotos"
 });

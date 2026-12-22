@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Kod źródłowy",
 "Licencia": "Licencja",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitara hiszpańska: próbki strun nylonowych"
+"Guitarra española: muestras de cuerdas de nailon": "Gitara hiszpańska: próbki strun nylonowych",
+"Abrir los PDF de las partituras": "Otwieranie nut w PDF"
 });

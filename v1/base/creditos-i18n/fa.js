@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "کد منبع",
 "Licencia": "مجوز",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "گیتار اسپانیایی: نمونه‌های صدای سیم نایلونی"
+"Guitarra española: muestras de cuerdas de nailon": "گیتار اسپانیایی: نمونه‌های صدای سیم نایلونی",
+"Abrir los PDF de las partituras": "باز کردن PDF نت‌ها"
 });

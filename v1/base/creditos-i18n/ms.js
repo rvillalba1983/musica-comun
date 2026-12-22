@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Kod sumber",
 "Licencia": "Lesen",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitar Sepanyol: sampel tali nilon"
+"Guitarra española: muestras de cuerdas de nailon": "Gitar Sepanyol: sampel tali nilon",
+"Abrir los PDF de las partituras": "Membuka PDF skor muzik"
 });

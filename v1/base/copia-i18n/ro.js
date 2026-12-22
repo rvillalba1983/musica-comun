@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Nu este loc pe acest dispozitiv pentru a salva tot.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Fără audio, se salvează buclele și tempoul fiecărei melodii.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Pe iPhone, fiecare aplicație instalată își păstrează datele separat.",
-"Cerrar": "Închide"
+"Cerrar": "Închide",
+"Partituras y fotos": "Partituri și fotografii"
 });

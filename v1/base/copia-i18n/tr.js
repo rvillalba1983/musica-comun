@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Bu cihazda hepsini kaydedecek yer yok.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ses olmadan her şarkının döngüleri ve temposu kaydedilir.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone’da yüklü her uygulama verilerini ayrı tutar.",
-"Cerrar": "Kapat"
+"Cerrar": "Kapat",
+"Partituras y fotos": "Notalar ve fotoğraflar"
 });

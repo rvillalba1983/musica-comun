@@ -1,0 +1,4 @@
+PDF.js 4.10.38 (Mozilla) — https://github.com/mozilla/pdf.js — Apache-2.0 (LICENSE).
+Archivos sin cambios de pdfjs-dist@4.10.38: legacy/build/pdf.min.mjs, legacy/build/pdf.worker.min.mjs y standard_fonts/
+(Foxit y Liberation, con sus licencias dentro). Lo carga v1/utilidades/partituras.js solo al abrir un PDF.
+Sin los mapas de letras (cmaps): un PDF chino, japonés o coreano sin sus tipografías dentro puede salir incompleto.

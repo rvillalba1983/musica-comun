@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Δεν υπάρχει χώρος σε αυτή τη συσκευή για να αποθηκευτούν όλα.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Χωρίς τον ήχο αποθηκεύονται οι λούπες και το τέμπο κάθε τραγουδιού.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Στο iPhone, κάθε εγκατεστημένη εφαρμογή κρατά χωριστά τα δεδομένα της.",
-"Cerrar": "Κλείσιμο"
+"Cerrar": "Κλείσιμο",
+"Partituras y fotos": "Παρτιτούρες και φωτογραφίες"
 });

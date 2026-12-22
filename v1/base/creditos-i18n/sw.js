@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Msimbo chanzo",
 "Licencia": "Leseni",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitaa ya Kihispania: sampuli za nyuzi za nailoni"
+"Guitarra española: muestras de cuerdas de nailon": "Gitaa ya Kihispania: sampuli za nyuzi za nailoni",
+"Abrir los PDF de las partituras": "Kufungua PDF za nota"
 });

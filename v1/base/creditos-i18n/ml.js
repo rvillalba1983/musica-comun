@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "സോഴ്സ് കോഡ്",
 "Licencia": "ലൈസൻസ്",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "സ്പാനിഷ് ഗിറ്റാർ: നൈലോൺ കമ്പികളുടെ സാമ്പിളുകൾ"
+"Guitarra española: muestras de cuerdas de nailon": "സ്പാനിഷ് ഗിറ്റാർ: നൈലോൺ കമ്പികളുടെ സാമ്പിളുകൾ",
+"Abrir los PDF de las partituras": "സ്വരലിപി PDF-കൾ തുറക്കൽ"
 });

@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "എല്ലാം സൂക്ഷിക്കാൻ ഈ ഉപകരണത്തിൽ ഇടമില്ല.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "ഓഡിയോ ഇല്ലാതെ ഓരോ പാട്ടിന്റെയും ലൂപ്പുകളും ടെമ്പോയും സൂക്ഷിക്കും.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-ൽ ഇൻസ്റ്റാൾ ചെയ്ത ഓരോ ആപ്പും അതിന്റെ ഡാറ്റ വെവ്വേറെ സൂക്ഷിക്കുന്നു.",
-"Cerrar": "അടയ്ക്കുക"
+"Cerrar": "അടയ്ക്കുക",
+"Partituras y fotos": "സ്വരലിപിയും ഫോട്ടോകളും"
 });

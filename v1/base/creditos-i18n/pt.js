@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Código-fonte",
 "Licencia": "Licença",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Guitarra espanhola: amostras de cordas de nylon"
+"Guitarra española: muestras de cuerdas de nailon": "Guitarra espanhola: amostras de cordas de nylon",
+"Abrir los PDF de las partituras": "Abrir os PDFs das partituras"
 });

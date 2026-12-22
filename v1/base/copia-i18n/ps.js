@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "په دې آله کې د هر څه د خوندي کولو ځای نشته.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "له غږ پرته د هرې سندرې لوپونه او ټیمپو خوندي کېږي.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "په iPhone کې هر نصب شوی اپ خپل معلومات بېل ساتي.",
-"Cerrar": "تړل"
+"Cerrar": "تړل",
+"Partituras y fotos": "نوټونه او انځورونه"
 });

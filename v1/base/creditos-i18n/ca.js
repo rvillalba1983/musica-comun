@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Codi font",
 "Licencia": "Llicència",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Guitarra espanyola: mostres de cordes de niló"
+"Guitarra española: muestras de cuerdas de nailon": "Guitarra espanyola: mostres de cordes de niló",
+"Abrir los PDF de las partituras": "Obrir els PDF de les partitures"
 });

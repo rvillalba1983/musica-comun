@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Babu isasshen wuri a wannan na'ura don adana komai.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Ba tare da sauti ba, ana adana maimaitawa da saurin kowace waƙa.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "A iPhone, kowace manhaja da aka girka tana ajiye bayananta daban.",
-"Cerrar": "Kusa"
+"Cerrar": "Kusa",
+"Partituras y fotos": "Takardun kiɗa da hotuna"
 });

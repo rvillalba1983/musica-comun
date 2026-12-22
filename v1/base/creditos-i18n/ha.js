@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Lambar tushe",
 "Licencia": "Lasisi",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Gitar Sifaniya: samfuran igiyoyin nailan"
+"Guitarra española: muestras de cuerdas de nailon": "Gitar Sifaniya: samfuran igiyoyin nailan",
+"Abrir los PDF de las partituras": "Buɗe PDF na takardun kiɗa"
 });

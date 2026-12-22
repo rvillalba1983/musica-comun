@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Broncode",
 "Licencia": "Licentie",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Spaanse gitaar: samples van nylon snaren"
+"Guitarra española: muestras de cuerdas de nailon": "Spaanse gitaar: samples van nylon snaren",
+"Abrir los PDF de las partituras": "PDF's met bladmuziek openen"
 });

@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Ohere adịghị na ngwaọrụ a iji chekwaa ihe niile.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Na-enweghị ụda, a na-echekwa ntughari na ọsọ nke egwu ọ bụla.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Na iPhone, ngwa ọ bụla arụnyere na-edebe data ya iche.",
-"Cerrar": "Mechie"
+"Cerrar": "Mechie",
+"Partituras y fotos": "Akwụkwọ egwu na foto"
 });

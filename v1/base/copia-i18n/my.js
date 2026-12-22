@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "အားလုံးသိမ်းရန် ဤစက်တွင် နေရာမလောက်ပါ။",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "အသံမပါဘဲ သီချင်းတစ်ပုဒ်စီ၏ ထပ်ကျော့နှင့် တမ်ပိုကို သိမ်းပါသည်။",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone တွင် ထည့်သွင်းထားသော အက်ပ်တစ်ခုချင်းစီသည် ၎င်း၏ဒေတာကို သီးခြားသိမ်းပါသည်။",
-"Cerrar": "ပိတ်လိုက်"
+"Cerrar": "ပိတ်လိုက်",
+"Partituras y fotos": "ဂီတသင်္ကေတနှင့် ဓာတ်ပုံများ"
 });

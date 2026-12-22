@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "సోర్స్ కోడ్",
 "Licencia": "లైసెన్స్",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "స్పానిష్ గిటార్: నైలాన్ తీగల నమూనాలు"
+"Guitarra española: muestras de cuerdas de nailon": "స్పానిష్ గిటార్: నైలాన్ తీగల నమూనాలు",
+"Abrir los PDF de las partituras": "స్వరలిపి PDFలు తెరవడం"
 });

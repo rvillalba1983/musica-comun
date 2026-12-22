@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Det er ikke plass på denne enheten til å lagre alt.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Uten lyden lagres løkkene og tempoet til hver låt.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "På iPhone lagrer hver installerte app sine egne data.",
-"Cerrar": "Lukk"
+"Cerrar": "Lukk",
+"Partituras y fotos": "Noter og bilder"
 });

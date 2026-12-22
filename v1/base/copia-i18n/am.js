@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "ሁሉንም ለማስቀመጥ በዚህ መሣሪያ ላይ ቦታ የለም።",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "ያለ ድምፅ የእያንዳንዱ ዘፈን ድግግሞሾችና ፍጥነት ይቀመጣሉ።",
 "En iPhone, cada app instalada guarda sus datos aparte.": "በiPhone ላይ እያንዳንዱ የተጫነ መተግበሪያ መረጃውን ለብቻው ያስቀምጣል።",
-"Cerrar": "ዝጋ"
+"Cerrar": "ዝጋ",
+"Partituras y fotos": "ኖታዎች እና ፎቶዎች"
 });

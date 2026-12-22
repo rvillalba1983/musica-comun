@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Πηγαίος κώδικας",
 "Licencia": "Άδεια",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Ισπανική κιθάρα: δείγματα από νάιλον χορδές"
+"Guitarra española: muestras de cuerdas de nailon": "Ισπανική κιθάρα: δείγματα από νάιλον χορδές",
+"Abrir los PDF de las partituras": "Άνοιγμα παρτιτούρων PDF"
 });

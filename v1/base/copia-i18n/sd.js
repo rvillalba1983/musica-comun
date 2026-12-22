@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "سڀ ڪجهه محفوظ ڪرڻ لاءِ هن ڊوائيس تي جاءِ ناهي.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "آڊيو کان سواءِ هر گاني جا لوپ ۽ ٽيمپو محفوظ ٿين ٿا.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone تي هر انسٽال ٿيل ايپ پنهنجو ڊيٽا الڳ رکي ٿي.",
-"Cerrar": "بند"
+"Cerrar": "بند",
+"Partituras y fotos": "نوٽيشن ۽ تصويرون"
 });

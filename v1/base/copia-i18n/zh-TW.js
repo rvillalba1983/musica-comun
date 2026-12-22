@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "本裝置空間不足，無法全部儲存。",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "不含音訊時，會儲存每首歌的循環和速度。",
 "En iPhone, cada app instalada guarda sus datos aparte.": "在 iPhone 上，每個已安裝的應用程式各自保存資料。",
-"Cerrar": "關閉"
+"Cerrar": "關閉",
+"Partituras y fotos": "樂譜和照片"
 });

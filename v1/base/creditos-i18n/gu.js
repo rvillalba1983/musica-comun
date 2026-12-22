@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "સોર્સ કોડ",
 "Licencia": "લાઇસન્સ",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "સ્પેનિશ ગિટાર: નાયલોન તારના નમૂના"
+"Guitarra española: muestras de cuerdas de nailon": "સ્પેનિશ ગિટાર: નાયલોન તારના નમૂના",
+"Abrir los PDF de las partituras": "સ્વરલિપિની PDF ખોલવી"
 });

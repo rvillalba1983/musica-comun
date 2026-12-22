@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "เครื่องนี้มีพื้นที่ไม่พอที่จะบันทึกทั้งหมด",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "หากไม่มีเสียง จะบันทึกลูปและจังหวะของแต่ละเพลง",
 "En iPhone, cada app instalada guarda sus datos aparte.": "บน iPhone แต่ละแอปที่ติดตั้งจะเก็บข้อมูลแยกกัน",
-"Cerrar": "ปิด"
+"Cerrar": "ปิด",
+"Partituras y fotos": "โน้ตเพลงและรูปภาพ"
 });

@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "সব সংরক্ষণ করার মতো জায়গা এই ডিভাইসে নেই।",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "অডিও ছাড়া প্রতিটি গানের লুপ ও টেম্পো সংরক্ষিত হয়।",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhone-এ ইনস্টল করা প্রতিটি অ্যাপ নিজের ডেটা আলাদা রাখে।",
-"Cerrar": "বন্ধ"
+"Cerrar": "বন্ধ",
+"Partituras y fotos": "স্বরলিপি ও ছবি"
 });

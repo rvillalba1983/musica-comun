@@ -39,5 +39,6 @@ window.I18N && I18N.add({
 "Código fuente": "Forráskód",
 "Licencia": "Licenc",
 "Cajón": "Cajón",
-"Guitarra española: muestras de cuerdas de nailon": "Spanyol gitár: nejlonhúrok hangmintái"
+"Guitarra española: muestras de cuerdas de nailon": "Spanyol gitár: nejlonhúrok hangmintái",
+"Abrir los PDF de las partituras": "Kották megnyitása PDF-ből"
 });

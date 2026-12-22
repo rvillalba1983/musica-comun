@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Ez dago lekurik gailu honetan dena gordetzeko.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Audiorik gabe, abesti bakoitzaren begiztak eta tempoa gordetzen dira.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "iPhonen, instalatutako app bakoitzak bere datuak aparte gordetzen ditu.",
-"Cerrar": "Itxi"
+"Cerrar": "Itxi",
+"Partituras y fotos": "Partiturak eta argazkiak"
 });

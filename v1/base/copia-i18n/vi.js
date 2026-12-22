@@ -21,5 +21,6 @@ window.I18N && I18N.add({
 "No queda sitio en este aparato para guardarlo todo.": "Thiết bị này không đủ chỗ để lưu tất cả.",
 "Sin el audio, se guardan los bucles y el tempo de cada canción.": "Không có âm thanh thì vẫn lưu vòng lặp và nhịp độ của từng bài.",
 "En iPhone, cada app instalada guarda sus datos aparte.": "Trên iPhone, mỗi ứng dụng đã cài giữ dữ liệu riêng.",
-"Cerrar": "Đóng"
+"Cerrar": "Đóng",
+"Partituras y fotos": "Bản nhạc và ảnh"
 });
