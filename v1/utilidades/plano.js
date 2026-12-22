@@ -154,15 +154,30 @@
       + orden.map(pieza).join('') + encima.join('') + '</svg>';
   }
 
+  // El icono de la app y el sello (marca.js), en la franja blanca de arriba para no tapar el plano. Sin ellos la imagen vale igual
+  async function marca(g, ancho, franja) {
+    try {
+      if (!window.Marca) await new Promise((ok, mal) => {
+        const s = document.createElement('script'); s.charset = 'utf-8'; s.src = '/musica-comun/v1/base/marca.js';
+        s.onload = ok; s.onerror = () => mal(new Error('marca.js')); document.head.appendChild(s);
+      });
+      const m = await window.Marca.crear(), alto = Math.round(franja * 0.84);
+      m.pintar(g, ancho - franja - m.ancho * alto, franja * 0.06, alto);
+    } catch (e) { console.warn('marca', e); }
+  }
+
   async function imagen(d) {
     const s = svg(d), m = s.match(/width="([\d.]+)" height="([\d.]+)"/), k = 1800 / Number(m[1]);
     const im = new Image();
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
     await new Promise((ok, mal) => { im.onload = ok; im.onerror = mal; });
     const cv = document.createElement('canvas');
+    const franja = Math.max(MARGEN * k, 84), baja = Math.round(franja - MARGEN * k);   // en un escenario ancho, sitio de más arriba para la marca
     cv.width = 1800; cv.height = Math.round(Number(m[2]) * k);
+    const alto = cv.height; cv.height += baja;
     const g = cv.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, baja, cv.width, alto);
+    await marca(g, cv.width, franja);
     return new Promise((ok, mal) => cv.toBlob(b => (b ? ok(b) : mal(new Error('imagen'))), 'image/png'));
   }
 

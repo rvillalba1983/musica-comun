@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- El icono de la app y el sello «Creada por Lito», pequeños como el logo de una cadena de televisión, en todos los vídeos (arriba a la derecha) y en la imagen del plano de escenario (`v1/base/marca.js`). Sale la app que hizo el vídeo aunque se abra en otra. La imagen se vuelve a codificar siempre, como mucho a 720p; si el aparato no puede, el vídeo sale sin la marca.
 - El metrónomo dentro del vídeo, «En círculo» o «En fila», arriba a la izquierda (`v1/base/compas-video.js`): al grabarse en vídeo se apunta la hora de cada golpe y la vista se dibuja al montar el vídeo, a tiempo con el sonido. Se ve también sobre la cámara y se pone o se quita antes de grabar o después, en el panel. `Video.montar` admite `encima`.
 - Los avisos cortos (`Musica.aviso`) no se veían a pantalla completa, como en el escenario de Directo.
 - Rutinas en Aprende: los botones principales salían oscuros sobre fondo oscuro y no se leían.

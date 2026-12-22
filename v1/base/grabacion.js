@@ -509,10 +509,11 @@
   function avisarCambio() { oyentes.forEach(f => { try { f(); } catch (e) {} }); if (canal) canal.postMessage(1); }
   const aI16 = x => { const r = new Int16Array(x.length); for (let i = 0; i < x.length; i++) { const v = x[i]; r[i] = v > 1 ? 32767 : v < -1 ? -32768 : v * 32767; } return r; };
   const deI16 = x => { const r = new Float32Array(x.length); for (let i = 0; i < x.length; i++) r[i] = x[i] / 32768; return r; };
+  const WEB = () => location.pathname.split('/').filter(Boolean)[0] || '';
   const APPN = () => (window.MusicaApp && window.MusicaApp.nombre) || document.title;
 
   // La imagen de lo grabado con la cámara va en otra base (así las versiones de esta página que estén en la caché
-  // siguen abriendo la de siempre): {id: el de la grabación, blob, tramos (los de Video.montar)}
+  // siguen abriendo la de siempre): {id: el de la grabación, blob, tramos (los de Video.montar), web: la carpeta de la app que lo hizo}
   let dbi = null;
   const imagenes = {
     tx(modo, fn) {
@@ -526,11 +527,13 @@
         t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => mal(t.error);
       }));
     },
-    guardar: x => imagenes.tx('readwrite', s => s.put(x)),
+    guardar: x => imagenes.tx('readwrite', s => s.put(Object.assign({ web: WEB() }, x))),
     cargar: id => imagenes.tx('readonly', s => s.get(id)),
     borrar: id => imagenes.tx('readwrite', s => s.delete(id)),
     ids: () => imagenes.tx('readonly', s => s.getAllKeys()).then(l => l || [], () => [])
   };
+  // los vídeos de antes de guardar la carpeta: por el nombre de la app
+  const webDe = n => { const a = (window.AppsLito || []).find(x => x[1] === n || x[2] === n); return a ? a[0] : WEB(); };
   // video.js (con panel.js) solo se carga al hacer un vídeo
   const guion = src => new Promise((ok, mal) => {
     const s = document.createElement('script'); s.charset = 'utf-8'; s.src = new URL(src, BASE).href;
@@ -539,11 +542,11 @@
   const cargarVideo = async () => { if (!window.PanelKit) await guion('panel.js'); if (!window.Video) await guion('video.js'); return window.Video; };
   // compas: lo que dibuja compas-video.js encima de la imagen (el metrónomo «En círculo» o «En fila»), o nada; conCompas es la vista elegida ('' sin él)
   const conVista = x => (x.conCompas && x.compas ? Object.assign({}, x.compas, { vista: x.conCompas === 'fila' ? 'fila' : 'circulo' }) : null);
-  async function hacerVideo(blob, tramos, pcm, sr, nombre, compas, alCerrar) {
+  async function hacerVideo(blob, tramos, pcm, sr, nombre, compas, alCerrar, web) {
     const V = await cargarVideo();
     if (compas && !window.CompasVideo) await guion('compas-video.js');
     const encima = compas ? window.CompasVideo.crear(compas) : null;
-    return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, encima, progreso, senal }) });
+    return V.panel({ nombre: aArchivo(nombre), alCerrar, preparar: (progreso, senal) => V.montar({ archivo: blob, tramos, canales: [pcm], sr, margen: 1, encima, web, progreso, senal }) });
   }
 
   // guarda una toma con su imagen sin sacar el panel: cuadra y mezcla con los ajustes de siempre
@@ -1003,7 +1006,7 @@
           try {
             const [t, im] = await Promise.all([biblioteca.cargar(m.id), imagenes.cargar(m.id)]), dl = caja.closest('dialog');
             callar();
-            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, conVista(im));
+            await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, conVista(im), null, im.web || webDe(m.app));
             if (dl) dl.close();   // la ventana de la lista taparía la del vídeo
           } catch (e) { error(e); }
           bv.disabled = false;
