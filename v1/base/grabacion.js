@@ -221,7 +221,7 @@
   const salidaNav = ctx => (ctx && (ctx.outputLatency || 0) + (ctx.baseLatency || 0)) || 0;
   function retrasoPrevisto(ctx, latSalida, entrada) {
     const r = ajustes.get().retraso;
-    if (r && r.ms > 0) return Math.max(0, Math.min(0.8, r.ms / 1000 + salidaNav(ctx) - (r.salidaMs || 0) / 1000));
+    if (r && r.ms > 0) return Math.max(0, Math.min(P_MAX, r.ms / 1000 + salidaNav(ctx) - (r.salidaMs || 0) / 1000));
     return Math.max(0, (latSalida == null ? salidaNav(ctx) : latSalida) + (entrada == null ? 0.02 : entrada));
   }
   function recordarRetraso(seg, salida) {
@@ -246,6 +246,7 @@
   // Un chirrido corto que no se parece a nada musical, antes y después de lo que se graba. El primero dice
   // el retraso del micro sin dudas (con un clic que se repite, la base sola puede confundir un golpe con el
   // siguiente); el segundo, si el micro y el altavoz se han ido separando. Eco.pitido / Eco.buscarPitido.
+  const P_MAX = 1.5;   // mayor retraso que se busca: un altavoz Bluetooth pasa de 0,8 s y el pitido se quedaba en la toma
   const P_CORTE = 0.6, P_BASE = 0.75, P_ESPERA = 0.3;   // s desde el pitido: hasta dónde se recorta y cuándo empieza la base;
   // espera: el micro recién abierto tarda un momento en asentarse (el retraso puede saltar unos ms)
   const pitido = {
@@ -265,7 +266,7 @@
       s.start(t);
       const hasta = h => new Promise(ok => setTimeout(ok, Math.max(0, (h - ctx.currentTime) * 1000)));
       return { t, desde: t + P_BASE, listo: hasta(t + P_BASE - 0.05),
-               oido: previsto => hasta(t + x.length / sr + Math.min(0.8, (previsto || 0) + 0.25)) };
+               oido: previsto => hasta(t + x.length / sr + Math.min(P_MAX, (previsto || 0) + 0.25)) };
     },
     cuadrar(mic, pista, sr, i0, i1, previsto, salida) {
       const E = window.Eco, n = mic.length;
@@ -278,8 +279,8 @@
       const desde = Math.min(n, Math.max(0, i0 + Math.round(P_CORTE * sr)));
       const r = { seg: null, mic, desde, hasta: i1 == null ? n : Math.max(desde, Math.min(n, i1)), derivaMs: 0 };
       try {
-        const a = E.buscarPitido(mic, sr, i0, 0, 0.8);
-        const b = i1 == null ? null : a ? E.buscarPitido(mic, sr, i1, Math.max(0, a.seg - 0.12), a.seg + 0.12) : E.buscarPitido(mic, sr, i1, 0, 0.8);
+        const a = E.buscarPitido(mic, sr, i0, 0, P_MAX);
+        const b = i1 == null ? null : a ? E.buscarPitido(mic, sr, i1, Math.max(0, a.seg - 0.12), a.seg + 0.12) : E.buscarPitido(mic, sr, i1, 0, P_MAX);
         if (a || b) { r.seg = (a || b).seg; recordarRetraso(r.seg, salida); }
         // deriva: se han separado poco a poco (como mucho 0,4 ms por segundo). Un salto mayor es un corte
         // suelto y no se sabe dónde fue: no se toca.

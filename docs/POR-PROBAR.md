@@ -184,6 +184,8 @@ Se probó en Chromium con vídeos hechos para la prueba, con el número de fotog
 
 ## Practica: «Vídeo con tu toma» (`Video.montar`, 22-12-2026)
 Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms desde el principio, desde la mitad, al 70 %, en bucle y con saltos, pausas y cambios de velocidad en la misma toma. Un vídeo de 3 minutos (278 MB) se copia en 3 segundos en un ordenador.
+- [ ] «Oírme mientras grabo» con el altavoz: el pitido del acople debe cortarse solo en uno o dos segundos; con auriculares y una nota larga no debe apagarse.
+- [ ] Grabar con un altavoz Bluetooth: que no quede el pitido dentro de la toma.
 - [ ] Grabar con un micro de verdad encima de un vídeo, en Android y iPhone, y ver si todo cuadra.
 - [ ] Mandar el resultado por WhatsApp e Instagram, y guardarlo en Fotos (iPhone).
 - [ ] Cuánto tarda, y si se calienta, una toma larga en bucle en un móvil modesto (ahí hay que volver a codificar la imagen).
