@@ -289,6 +289,10 @@
     ['pointerdown', 'keydown'].forEach(t => addEventListener(t, quitar, true));
   }
 
+  // Nombre de una app por su carpeta; en España, el nombre en español. Lo usan el pie y avisos.js
+  const nombreDe = a => (/^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2]);
+  window.NombreApp = id => { const a = APPS.find(q => q[0] === id); return a ? nombreDe(a) : ''; };
+
   // 2. Sello pequeño al pie de la página
   function pie() {
     if (document.querySelector('.sello-firma')) return;
@@ -316,7 +320,7 @@
       icono.loading = 'lazy';
       icono.decoding = 'async';
       const nombre = document.createElement('span');
-      nombre.textContent = /^(es|ca|gl|eu)$/.test(lang) ? a[1] : a[2];
+      nombre.textContent = nombreDe(a);
       e.append(icono, nombre);
       nav.appendChild(e);
     });

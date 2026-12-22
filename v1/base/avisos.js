@@ -38,12 +38,13 @@
 
   let dic = null;
   function textos() {
-    return dic = dic || (LANG === 'es' ? Promise.resolve() : new Promise(ok => {
+    // 'diario-i18n' por «Objetivo al día»
+    return dic = dic || (LANG === 'es' ? Promise.resolve() : Promise.all(['avisos-i18n/', 'diario-i18n/'].map(d => new Promise(ok => {
       const s = document.createElement('script');
-      s.charset = 'utf-8'; s.src = DIR + 'avisos-i18n/' + LANG + '.js';
+      s.charset = 'utf-8'; s.src = DIR + d + LANG + '.js';
       s.onload = s.onerror = () => ok();
       document.head.appendChild(s);
-    }));
+    }))));
   }
 
   async function rpc(nombre, args) {
@@ -65,9 +66,14 @@
     const x = Diario.datos(), hoy = Diario.dia(new Date());
     const s = Object.values(x.d[hoy] || {}).reduce((t, a) => t + (a.s || 0), 0);
     await textos();
+    // el aviso dice de qué app es y cuánto te has propuesto (Lito, 22-dic: llegaba sin texto descriptivo)
+    const app = window.NombreApp ? NombreApp(leer().app) : '', meta = tr('Objetivo al día');
+    let minutos = x.meta + ' min';
+    try { minutos = new Intl.NumberFormat(LANG, { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(x.meta); } catch (e) {}
     const c = await caches.open(CACHE);
     await c.put(FICHA, new Response(JSON.stringify({ dia: hoy, hecho: s >= x.meta * 60, lang: LANG,
-      titulo: tr('Hora de practicar'), texto: tr('Unos minutos ya cuentan. Toca para empezar.'), listo: tr('¡Objetivo de hoy cumplido!') }),
+      titulo: tr('Hora de practicar') + (app ? ' · ' + app : ''),
+      texto: tr('Unos minutos ya cuentan. Toca para empezar.') + (LANG === 'es' || meta !== 'Objetivo al día' ? '\n🎯 ' + meta + ': ' + minutos : ''), listo: tr('¡Objetivo de hoy cumplido!') }),
       { headers: { 'Content-Type': 'application/json' } }));
   }
 
@@ -77,9 +83,20 @@
   const octetos = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const mia = async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; };
 
+  // Un service worker anterior a los avisos los recibiría sin enseñar el texto: antes de suscribirse, el último (8 s como mucho)
+  async function alDia(reg) {
+    const espera = ms => new Promise(ok => setTimeout(ok, ms));
+    await Promise.race([espera(8000), (async () => {
+      try { await reg.update(); } catch (e) { return; }
+      const w = reg.installing || reg.waiting;
+      if (w) await new Promise(ok => { const ver = () => { if (/activated|redundant/.test(w.state)) ok(); }; w.addEventListener('statechange', ver); ver(); });
+    })()]);
+  }
+
   async function activar(clave) {
     if (await Notification.requestPermission() !== 'granted') return false;
     const reg = await navigator.serviceWorker.ready;
+    await alDia(reg);
     let s = await reg.pushManager.getSubscription();
     // una suscripción hecha con otra clave no recibiría nada
     const k = s && s.options && s.options.applicationServerKey;
