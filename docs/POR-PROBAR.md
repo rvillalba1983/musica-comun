@@ -203,3 +203,9 @@ Se probó con simulaciones y en Chromium con un micrófono simulado (altavoz con
 - [ ] Con auriculares Bluetooth: lo mismo, y ver si el retraso cambia de una vez a otra (entonces habría que acercarlo cada vez).
 - [ ] Si el volumen del pitido molesta, por altavoz y por auriculares.
 - [ ] Una toma de 5 a 10 minutos: que el final siga cuadrado (corrección de la deriva).
+
+## Aprende: «Verme las manos» (`v1/utilidades/espejo.js`, 22-12-2026)
+Se probó en Chromium con cámaras simuladas: abrir, cambiar de cámara, dar la vuelta, congelar, ver en grande, pasar de una lección a otra, apagarse al salir y los avisos sin permiso, sin cámara o con la cámara ocupada.
+- [ ] En Android y iPhone de verdad: que se vea bien la mano, el cambio entre la cámara de delante y la de detrás, y que no se caliente ni gaste mucho en 10 minutos.
+- [ ] En iPhone, con el reto escuchando por el micrófono a la vez: que la cámara no corte el micro ni el sonido.
+- [ ] Con el móvil tumbado y con una tableta en el atril: si el tamaño deja ver la lección.
