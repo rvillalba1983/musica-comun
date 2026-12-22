@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Videó megnézése és megosztása",
+"Vídeo": "Videó",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Nincs hely ezen a készüléken a videó mentéséhez. Oszd meg vagy töltsd le most.",
 "Abriendo…": "Megnyitás…",
 "Abrir un audio…": "Hangfájl megnyitása…",
 "Ajustar a tiempo": "Szinkronizálás a ritmussal",

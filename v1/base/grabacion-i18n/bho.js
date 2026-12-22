@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "वीडियो देखीं आ साझा करीं",
+"Vídeo": "वीडियो",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "एह डिवाइस पर वीडियो सहेजे के जगह नइखे। अबहिए साझा भा डाउनलोड करीं।",
 "Abriendo…": "खुल रहल बा...",
 "Abrir un audio…": "एगो ऑडियो फाइल खोलीं...",
 "Ajustar a tiempo": "बीट के साथे सिंक हो जाला",

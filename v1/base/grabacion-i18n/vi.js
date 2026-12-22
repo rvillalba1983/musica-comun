@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Xem và chia sẻ video",
+"Vídeo": "Video",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Thiết bị này không còn chỗ để lưu video. Hãy chia sẻ hoặc tải xuống ngay.",
 "Abriendo…": "Khai mạc…",
 "Abrir un audio…": "Mở một tập tin âm thanh…",
 "Ajustar a tiempo": "Đồng bộ theo nhịp",

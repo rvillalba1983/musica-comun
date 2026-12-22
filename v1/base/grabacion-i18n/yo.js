@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Wo fídíò náà kí o sì pín in",
+"Vídeo": "Fídíò",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Kò sí àyè lórí ẹ̀rọ yìí láti tọ́jú fídíò náà. Pín in tàbí gbà á sílẹ̀ sórí ẹ̀rọ báyìí.",
 "Abriendo…": "Ṣii…",
 "Abrir un audio…": "Ṣii faili ohun kan…",
 "Ajustar a tiempo": "Muṣiṣẹpọ pẹlu lilu",

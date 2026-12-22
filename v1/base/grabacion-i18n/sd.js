@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "وڊيو ڏسو ۽ شيئر ڪريو",
+"Vídeo": "وڊيو",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "هن ڊوائيس تي وڊيو محفوظ ڪرڻ جي جاءِ ناهي. ان کي هاڻي شيئر يا ڊائون لوڊ ڪريو.",
 "Abriendo…": "کوليو پيو وڃي…",
 "Abrir un audio…": "هڪ آڊيو فائل کوليو…",
 "Ajustar a tiempo": "بيٽ سان هم وقت سازي ڪريو",

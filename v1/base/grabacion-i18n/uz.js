@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "Videoni ko‘rish va ulashish",
+"Vídeo": "Video",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "Bu qurilmada videoni saqlashga joy qolmadi. Uni hozir ulashing yoki yuklab oling.",
 "Abriendo…": "Ochilyapti…",
 "Abrir un audio…": "Audio faylni ochish…",
 "Ajustar a tiempo": "Beat bilan sinxronlash",

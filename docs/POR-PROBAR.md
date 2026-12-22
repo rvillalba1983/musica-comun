@@ -209,3 +209,10 @@ Se probó en Chromium con cámaras simuladas: abrir, cambiar de cámara, dar la 
 - [ ] En Android y iPhone de verdad: que se vea bien la mano, el cambio entre la cámara de delante y la de detrás, y que no se caliente ni gaste mucho en 10 minutos.
 - [ ] En iPhone, con el reto escuchando por el micrófono a la vez: que la cámara no corte el micro ni el sonido.
 - [ ] Con el móvil tumbado y con una tableta en el atril: si el tamaño deja ver la lección.
+
+## Metrónomos: «Grabar en vídeo» (`v1/base/camara.js`, 22-12-2026)
+Se probó en Chromium con cámara y micrófono simulados, en los cuatro metrónomos: imagen y sonido casi siempre a menos de 20 ms, también en una toma de 46 segundos.
+- [ ] En Android y iPhone de verdad: que la imagen y el sonido cuadren (dar una palmada mirando a la cámara), con altavoz, con auriculares y por Bluetooth.
+- [ ] Tomas de 5 a 10 minutos: calor, batería, espacio y que se pueda hacer el vídeo al acabar.
+- [ ] Compartir el MP4 por WhatsApp e Instagram.
+- [ ] Con el móvil tumbado, y girándolo a mitad de la toma.

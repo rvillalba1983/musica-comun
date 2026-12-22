@@ -1,5 +1,8 @@
 // Textos de grabacion.js en este idioma (inglés a mano; el resto, traducción automática desde el inglés)
 window.I18N && I18N.add({
+"Ver y compartir el vídeo": "ဗီဒီယိုကို ကြည့်ပြီး မျှဝေရန်",
+"Vídeo": "ဗီဒီယို",
+"No queda sitio en este aparato para guardar el vídeo. Compártelo o descárgalo ahora.": "ဤစက်တွင် ဗီဒီယို သိမ်းရန် နေရာမရှိပါ။ ယခု မျှဝေပါ သို့မဟုတ် ဒေါင်းလုဒ်လုပ်ပါ။",
 "Abriendo…": "ဖွင့်နေသည်…",
 "Abrir un audio…": "အသံဖိုင်ကိုဖွင့်ပါ...",
 "Ajustar a tiempo": "စည်းချက်နှင့် ချိန်ကိုက်ပါ။",
