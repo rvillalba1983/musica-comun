@@ -1,0 +1,21 @@
+/* tira-ritmo.css — Tira de ritmo (tira-ritmo.js). Cada web pone sus colores con --tira-…; aquí van los de repuesto. */
+.tira-r {
+  --_fondo: var(--tira-fondo, rgba(128, 128, 128, .18)); --_texto: var(--tira-texto, currentColor);
+  --_sobre: var(--tira-sobre, #16201C); --_acento: var(--tira-acento, #F2C94C); --_grave: var(--tira-grave, #84BEE0);
+  --_aviso: var(--tira-aviso, #EF8A73); --_luz: var(--tira-luz, currentColor);
+  display: grid; gap: 10px; margin: 14px 0; max-width: 620px; direction: ltr;
+}
+.tira-r-linea { display: grid; gap: 4px; }
+.tira-r-nombre { font-size: .9rem; opacity: .8; }
+.tira-r-fila { display: grid; grid-template-columns: repeat(var(--casillas), minmax(0, 1fr)); gap: 4px; }
+.tira-r-juntas .tira-r-fila { gap: 2px; }
+.tira-r-c {
+  display: grid; place-items: center; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 8px;
+  background: var(--_fondo); color: var(--_texto); font: inherit; font-size: .95rem; font-style: normal; font-weight: 700; line-height: 1;
+}
+button.tira-r-c { cursor: pointer; touch-action: manipulation; }
+.tira-r-c.tira-r-acento { background: var(--_acento); color: var(--_sobre); }
+.tira-r-c.tira-r-grave { background: var(--_grave); color: var(--_sobre); }
+.tira-r-c.tira-r-aviso { background: var(--_aviso); color: var(--_sobre); }
+.tira-r-c.ahora { outline: 3px solid var(--_luz); outline-offset: 1px; }
+@media (max-width: 480px) { .tira-r-fila { gap: 3px; } .tira-r-c { font-size: .85rem; } }

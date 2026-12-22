@@ -12,6 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
 ### Añadido
+- Tira de ritmo (`v1/utilidades/tira-ritmo.js` + `tira-ritmo.css`): un compás en casillas con acentos, flechas o números, por voces, que se ilumina mientras suena; reloj propio, golpe seco y casillas pulsables. La usa Aprende.
 - Pitido para cuadrar las grabaciones (`Eco.pitido`, `Eco.buscarPitido`, `Grabacion.pitido`): un chirrido corto antes y después de cada toma mide el retraso del micro, corrige la deriva y se recorta solo. Funciona con el altavoz y también acercando un auricular al micro; se puede apagar. Lo usan los metrónomos, «Grabar encima» y Practica.
 - Clic en un oído (`v1/utilidades/pista.js` + `pista-i18n/`, `v1/utilidades/pulso.js`): la música en mono por un lado y el clic por el otro, con compases de cuenta, encima de una grabación de tempo fijo. `Pulso.analizar` saca el tempo y dónde cae el pulso, y avisa si el tempo cambia. Descarga en WAV y prueba de los dos oídos. El clic se guarda con la canción de Practica. Lo usan Practica y Directo.
 - Marcajes complejos (`v1/metronomo/complejos.js` + `complejos-i18n/`): once clases (ritmos cruzados, tres contra dos, remate y silencio…) con nombre, descripción y traducciones comunes; cada metrónomo pone los golpes en su `js/marcajes.js` con `MusicaComplejos.poner`.
