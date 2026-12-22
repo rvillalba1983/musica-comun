@@ -17,7 +17,8 @@
   }
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker:', e));
+    // sin la caché de 10 min de GitHub Pages: el service worker nuevo (sw-base.js incluido) entra en la primera visita
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Service worker:', e));
   });
 
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },

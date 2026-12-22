@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Corregido
+- Aviso para practicar: el texto dice ahora de qué app es y el objetivo del día, y las apps ya instaladas se ponen al día antes de activarlo (`updateViaCache: 'none'`), para que no llegue sin texto.
 - Copia de seguridad: al recuperar, cuenta también cuándo se cambió lo que en Directo es solo de cada músico.
 - El código QR de una rutina salía detrás del panel de Rutinas y no se veía: `Enlaces.mostrarQR` va ahora por encima de todo.
 
