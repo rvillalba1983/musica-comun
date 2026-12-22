@@ -118,6 +118,13 @@ Se probó en Chromium con pantalla de móvil: el sorteo, el cambio de día, «Ot
 - [ ] En un móvil de verdad (Android y iPhone, también con la app instalada): que la tarjeta no estorbe al entrar y que «Vamos» lleve a la lección.
 - [ ] Usarla varios días: si la mezcla (la mitad lecciones nuevas) y los 10 días para repasar convencen, y si es bueno el orden de qué va antes de qué (`propuesta.antes` en `js/config.js`): lo eligió Claude.
 
+## Aprende: lecciones de mano derecha (`v1/utilidades/tira-ritmo.js`, 22-12-2026)
+Se probaron en Chromium con pantalla de móvil: los botones, los retos enteros, las ruedas y que los golpes se programan a distancias iguales.
+- [ ] De oído, las siete: que los acentos destaquen, que el chasquido y el golpe seco se entiendan y que el redoble de cinco suene a redoble.
+- [ ] Con la guitarra en la mano, a la velocidad de cada rueda y con «Despacio».
+- [ ] En un móvil de verdad (Android y iPhone): que la luz vaya con el sonido. Con auriculares Bluetooth puede ir desfasada.
+- [ ] Que un guitarrista dé por buenos los ritmos: son versiones sencillas. Sobre todo la chacarera, la seguiriya y los dedos del rasgueo de tres.
+
 ## Cuaderno de alumnos (`v1/base/cuaderno.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil, haciendo de profesor y de alumno en dos navegadores separados, en las 8 apps y los 61 idiomas.
 - [ ] Mandar unos deberes por WhatsApp de un móvil a otro y hacerlos enteros (Android y iPhone). Al compartir desde el móvil se marca «Enviados» cuando se elige una app, aunque luego no se llegue a mandar el mensaje.
