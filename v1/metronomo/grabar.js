@@ -20,7 +20,7 @@
   const BASE = ((document.currentScript && document.currentScript.src) || (location.origin + '/musica-comun/v1/metronomo/grabar.js')).replace(/[^/]*$/, '');
 
   if (window.I18N && I18N.lang !== 'es' && document.readyState === 'loading') {
-    document.write('<script charset="utf-8" src="' + BASE + '../base/camara-i18n/' + I18N.lang + '.js"><\/script>');
+    document.write('<script charset="utf-8" src="' + new URL('../base/camara-i18n/' + encodeURIComponent(I18N.lang) + '.js', BASE).href + '"><\/script>');
   }
 
   const css = document.createElement('style');
