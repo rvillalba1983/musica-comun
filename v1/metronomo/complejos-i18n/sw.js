@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Midundo inayopishana",
+"Cada sonido toca en los huecos que deja el otro.": "Kila sauti hupiga katika nafasi zinazoachwa na nyingine.",
+"Relleno con golpes suaves": "Imejazwa mapigo laini",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Mapigo mengi laini kuzunguka mikazo, ambayo bado inapaswa kusikika wazi.",
+"Remate y silencio": "Mwisho wenye nguvu na kimya",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Hupanda kwa nguvu, hukatika ghafla na kuacha nafasi kabla ya kuanza tena.",
+"A tres voces": "Sauti tatu",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Sauti tatu, kila moja na mdundo wake, ambazo pamoja huunda kipimo.",
+"Acentos cambiados": "Mikazo iliyohamishwa",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Mikazo hutoka mahali pake pa kawaida na kurudi mwanzoni mwa kipimo.",
+"Tres contra dos": "Tatu dhidi ya mbili",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Sauti moja huenda kwa makundi ya tatu na nyingine kwa makundi ya mbili, kwa wakati mmoja.",
+"Golpes dobles": "Mapigo mawili mawili",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Kila pigo kuu hufuatwa mara moja na pigo laini, kama mwangwi.",
+"Con redoble final": "Na mapigo ya haraka mwishoni",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Kipimo huenda kawaida na kuisha kwa mapigo ya haraka yanayosukuma kuelekea kinachofuata.",
+"El primer tiempo en silencio": "Pigo la kwanza kimya",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Pigo la kwanza la kipimo halisikiki: ni lazima ulihisi mwenyewe.",
+"Casi todo a contratiempo": "Karibu yote kati ya mapigo",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Karibu mapigo yote huangukia kati ya mapigo makuu. Fuata mdundo kwa mguu.",
+"Conjunto completo": "Kundi kamili",
+"Muchos sonidos a la vez, cada uno con su parte.": "Sauti nyingi kwa pamoja, kila moja na sehemu yake."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Kari masu saƙa juna",
+"Cada sonido toca en los huecos que deja el otro.": "Kowane sauti yana bugawa a guraben da ɗayan ya bari.",
+"Relleno con golpes suaves": "Cike da bugu masu laushi",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Bugu masu laushi da yawa kewaye da masu ƙarfi, waɗanda dole su ci gaba da fitowa fili.",
+"Remate y silencio": "Ƙarshe mai ƙarfi da shiru",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Yana ƙaruwa da ƙarfi, ya tsaya farat ɗaya, ya bar gurbi kafin ya sake farawa.",
+"A tres voces": "Muryoyi uku",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Sautuka uku, kowane da nasa kari, waɗanda tare suke samar da ma'auni.",
+"Acentos cambiados": "Ƙarfafawa da aka sauya wuri",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Ƙarfafawa tana barin wurinta na yau da kullum ta dawo a farkon ma'auni.",
+"Tres contra dos": "Uku da biyu",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Wani sauti yana tafiya uku-uku, wani kuma biyu-biyu, a lokaci guda.",
+"Golpes dobles": "Bugu biyu-biyu",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Kowane babban bugu yana da mai laushi nan da nan a bayansa, kamar amsa-kuwwa.",
+"Con redoble final": "Da bugu masu sauri a ƙarshe",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ma'auni yana tafiya yadda aka saba kuma ya ƙare da bugu masu sauri da ke turawa zuwa na gaba.",
+"El primer tiempo en silencio": "Bugun farko shiru",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Bugun farko na ma'auni ba ya fitowa: kai ne za ka ji shi a jikinka.",
+"Casi todo a contratiempo": "Kusan duka tsakanin bugu",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Kusan duk bugun suna faɗawa tsakanin manyan bugu. Riƙe kari da ƙafarka.",
+"Conjunto completo": "Cikakkiyar ƙungiya",
+"Muchos sonidos a la vez, cada uno con su parte.": "Sautuka da yawa a lokaci guda, kowane da nasa ɓangare."
+});

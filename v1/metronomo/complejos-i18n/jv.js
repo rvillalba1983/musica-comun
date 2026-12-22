@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Wirama silih saur",
+"Cada sonido toca en los huecos que deja el otro.": "Saben swara muni ing sela-sela sing ditinggal swara liyane.",
+"Relleno con golpes suaves": "Diisi thuthukan alus",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Akeh thuthukan alus ing sakupenge aksen, nanging aksene kudu tetep cetha.",
+"Remate y silencio": "Pungkasan kuat lan meneng",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Saya kuat, mandheg dadakan, lan ninggal sela sadurunge miwiti maneh.",
+"A tres voces": "Telung swara",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Telung swara, saben swara duwe wiramane dhewe, bebarengan mbentuk birama.",
+"Acentos cambiados": "Aksen geser",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksen metu saka panggonan biasane lan bali ing wiwitan birama.",
+"Tres contra dos": "Telu lawan loro",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Siji swara mlaku telu-telu lan liyane loro-loro, bebarengan.",
+"Golpes dobles": "Thuthukan dobel",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Saben thuthukan utama langsung disusul sing alus, kaya gema.",
+"Con redoble final": "Nganggo rol pungkasan",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Birama mlaku kaya biasa lan rampung nganggo rol sing nyurung menyang sabanjure.",
+"El primer tiempo en silencio": "Ketukan kapisan meneng",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ketukan kapisan birama ora muni: kowe kudu ngrasakake dhewe.",
+"Casi todo a contratiempo": "Meh kabeh ing antarane ketukan",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Meh kabeh thuthukan tiba ing antarane ketukan. Tandhani denyut nganggo sikil.",
+"Conjunto completo": "Ansambel jangkep",
+"Muchos sonidos a la vez, cada uno con su parte.": "Akeh swara bebarengan, saben swara duwe perangane dhewe."
+});

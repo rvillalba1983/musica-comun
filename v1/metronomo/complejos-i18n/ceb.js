@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Nagkasalisi nga ritmo",
+"Cada sonido toca en los huecos que deja el otro.": "Ang matag tingog motukar sa mga luna nga gibiyaan sa usa.",
+"Relleno con golpes suaves": "Gipuno sa hinay nga mga bunal",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Daghang hinay nga bunal sa palibot sa mga diin, nga kinahanglang molutaw gihapon.",
+"Remate y silencio": "Kusog nga katapusan ug kahilom",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Mokusog, mohunong og kalit, ug magbilin og luna sa dili pa mosugod pag-usab.",
+"A tres voces": "Tulo ka tingog",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tulo ka tingog, matag usa may kaugalingong ritmo, nga magkauban nga maporma ang kumpas.",
+"Acentos cambiados": "Gibalhin nga mga diin",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Ang mga diin mobiya sa ilang naandang dapit ug mobalik sa sinugdanan sa kumpas.",
+"Tres contra dos": "Tulo batok sa duha",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Ang usa ka tingog moadto og tinulo ug ang lain og tinagduha, dungan.",
+"Golpes dobles": "Doble nga bunal",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Ang matag dakong bunal sundan dayon og hinay, sama sa lanog.",
+"Con redoble final": "May redoble sa katapusan",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Normal ang dagan sa kumpas ug mahuman sa redoble nga moduso ngadto sa sunod.",
+"El primer tiempo en silencio": "Hilom ang unang ihap",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ang unang ihap sa kumpas dili motingog: ikaw mismo ang mobati niini.",
+"Casi todo a contratiempo": "Hapit tanan sa tunga sa ihap",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Hapit tanang bunal mahulog sa tunga sa mga ihap. Ipitik ang pulso sa tiil.",
+"Conjunto completo": "Tibuok grupo",
+"Muchos sonidos a la vez, cada uno con su parte.": "Daghang tingog nga dungan, matag usa may kaugalingong bahin."
+});

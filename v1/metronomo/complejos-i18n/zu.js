@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Izigqi ezihlangene",
+"Cada sonido toca en los huecos que deja el otro.": "Umsindo ngamunye udlala ezikhaleni ezishiywa ngomunye.",
+"Relleno con golpes suaves": "Kugcwaliswe ngokushaya okuthambile",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Ukushaya okuningi okuthambile nxazonke kokugcizelelwe, okumele kulokhu kugqama.",
+"Remate y silencio": "Isiphetho esinamandla nokuthula",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Kuyakhula ngamandla, kume ngokuzumayo, kushiye isikhala ngaphambi kokuqala futhi.",
+"A tres voces": "Ngamazwi amathathu",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Imisindo emithathu, ngamunye unesigqi sawo, ndawonye yakha ibha.",
+"Acentos cambiados": "Ukugcizelela okushintshiwe",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Ukugcizelela kuyaphuma endaweni yakho evamile kubuye ekuqaleni kwebha.",
+"Tres contra dos": "Okuthathu ngokumelene nokubili",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Omunye umsindo uhamba ngamaqembu amathathu, omunye ngamabili, ngesikhathi esisodwa.",
+"Golpes dobles": "Ukushaya okuphindwe kabili",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Ukushaya okukhulu ngakunye kulandelwa masinyane okuthambile, njengenanela.",
+"Con redoble final": "Ngokushaya okusheshayo ekugcineni",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ibha ihamba njengokujwayelekile iphethe ngokushaya okusheshayo okududulela kwelandelayo.",
+"El primer tiempo en silencio": "Isigqi sokuqala sithule",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Isigqi sokuqala sebha asizwakali: kumele usizwe ngokwakho.",
+"Casi todo a contratiempo": "Cishe konke phakathi kwezigqi",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Cishe konke ukushaya kuwela phakathi kwezigqi. Gcina isigqi ngonyawo.",
+"Conjunto completo": "Iqembu eliphelele",
+"Muchos sonidos a la vez, cada uno con su parte.": "Imisindo eminingi kanyekanye, ngamunye unengxenye yawo."
+});

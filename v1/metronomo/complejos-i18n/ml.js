@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ഇഴചേർന്ന താളങ്ങൾ",
+"Cada sonido toca en los huecos que deja el otro.": "ഓരോ ശബ്ദവും മറ്റേത് വിടുന്ന ഇടങ്ങളിൽ മുഴങ്ങുന്നു.",
+"Relleno con golpes suaves": "മൃദുവായ അടികൾ നിറച്ചത്",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ഊന്നലുകൾക്കു ചുറ്റും ധാരാളം മൃദുവായ അടികൾ; എങ്കിലും ഊന്നലുകൾ വേറിട്ടു നിൽക്കണം.",
+"Remate y silencio": "ശക്തമായ അവസാനവും നിശ്ശബ്ദതയും",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ശക്തിയോടെ ഉയർന്ന്, പെട്ടെന്ന് നിന്ന്, വീണ്ടും തുടങ്ങുംമുമ്പ് ഒരു ഇടം വിടുന്നു.",
+"A tres voces": "മൂന്നു സ്വരത്തിൽ",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "സ്വന്തം താളമുള്ള മൂന്നു ശബ്ദങ്ങൾ ചേർന്ന് ഒരു താളവട്ടം ഉണ്ടാക്കുന്നു.",
+"Acentos cambiados": "മാറിയ ഊന്നലുകൾ",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ഊന്നലുകൾ പതിവു സ്ഥാനം വിട്ട്, താളവട്ടത്തിന്റെ തുടക്കത്തിൽ മടങ്ങിവരുന്നു.",
+"Tres contra dos": "രണ്ടിനെതിരെ മൂന്ന്",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ഒരു ശബ്ദം മുമ്മൂന്നായും മറ്റേത് ഈരണ്ടായും ഒരേസമയം നീങ്ങുന്നു.",
+"Golpes dobles": "ഇരട്ട അടികൾ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ഓരോ പ്രധാന അടിക്കും തൊട്ടുപിന്നിൽ പ്രതിധ്വനി പോലെ മൃദുവായ ഒരടി വരുന്നു.",
+"Con redoble final": "ഒടുവിൽ വേഗത്തിലുള്ള അടികൾ",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "താളവട്ടം പതിവുപോലെ നീങ്ങി, അടുത്തതിലേക്കു തള്ളുന്ന വേഗത്തിലുള്ള അടികളോടെ അവസാനിക്കുന്നു.",
+"El primer tiempo en silencio": "ആദ്യ മാത്ര നിശ്ശബ്ദം",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "താളവട്ടത്തിലെ ആദ്യ മാത്ര മുഴങ്ങില്ല: അത് നിങ്ങൾ തന്നെ അനുഭവിക്കണം.",
+"Casi todo a contratiempo": "മിക്കതും മാത്രകൾക്കിടയിൽ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "മിക്കവാറും എല്ലാ അടികളും മാത്രകൾക്കിടയിൽ വീഴുന്നു. കാലുകൊണ്ട് താളമിടുക.",
+"Conjunto completo": "മുഴുവൻ സംഘം",
+"Muchos sonidos a la vez, cada uno con su parte.": "ഒരേസമയം പല ശബ്ദങ്ങൾ, ഓരോന്നിനും സ്വന്തം ഭാഗം."
+});

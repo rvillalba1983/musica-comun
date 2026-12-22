@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritmi incrociati",
+"Cada sonido toca en los huecos que deja el otro.": "Ogni suono suona negli spazi lasciati dall'altro.",
+"Relleno con golpes suaves": "Riempito di colpi leggeri",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Tanti colpi leggeri intorno agli accenti, che devono continuare a risaltare.",
+"Remate y silencio": "Chiusura e silenzio",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Cresce con forza, si ferma di colpo e lascia un vuoto prima di ricominciare.",
+"A tres voces": "A tre voci",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tre suoni, ognuno con il suo ritmo, che insieme formano la battuta.",
+"Acentos cambiados": "Accenti spostati",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Gli accenti lasciano il loro posto abituale e tornano all'inizio della battuta.",
+"Tres contra dos": "Tre contro due",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Un suono va a gruppi di tre e un altro a gruppi di due, insieme.",
+"Golpes dobles": "Colpi doppi",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Ogni colpo principale ne ha subito dietro uno leggero, come un'eco.",
+"Con redoble final": "Con rullata finale",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "La battuta procede normale e finisce con una rullata che spinge verso la successiva.",
+"El primer tiempo en silencio": "Primo tempo in silenzio",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Il primo tempo della battuta non suona: devi sentirlo tu.",
+"Casi todo a contratiempo": "Quasi tutto in controtempo",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Quasi tutti i colpi cadono tra un tempo e l'altro. Segna la pulsazione con il piede.",
+"Conjunto completo": "Gruppo completo",
+"Muchos sonidos a la vez, cada uno con su parte.": "Tanti suoni insieme, ognuno con la sua parte."
+});

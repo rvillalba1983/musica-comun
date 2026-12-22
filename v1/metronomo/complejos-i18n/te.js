@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "అల్లుకున్న లయలు",
+"Cada sonido toca en los huecos que deja el otro.": "ప్రతి శబ్దం మరొకటి వదిలిన ఖాళీలలో మోగుతుంది.",
+"Relleno con golpes suaves": "మృదువైన దెబ్బలతో నింపడం",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "నొక్కిన దెబ్బల చుట్టూ చాలా మృదువైన దెబ్బలు; అయినా నొక్కులు స్పష్టంగా ఉండాలి.",
+"Remate y silencio": "బలమైన ముగింపు, నిశ్శబ్దం",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "బలంగా పెరిగి, ఒక్కసారిగా ఆగి, మళ్లీ మొదలయ్యే ముందు ఖాళీ వదులుతుంది.",
+"A tres voces": "మూడు స్వరాల్లో",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ఒక్కొక్కటి తన సొంత లయతో ఉన్న మూడు శబ్దాలు కలిసి ఒక తాళావర్తనం అవుతాయి.",
+"Acentos cambiados": "మారిన నొక్కులు",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "నొక్కులు మామూలు చోటు వదిలి, ఆవర్తనం మొదట్లో తిరిగి వస్తాయి.",
+"Tres contra dos": "రెండుకు ఎదురుగా మూడు",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ఒక శబ్దం మూడేసి, మరొకటి రెండేసి గుంపులుగా ఒకేసారి సాగుతాయి.",
+"Golpes dobles": "జంట దెబ్బలు",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ప్రతి ముఖ్యమైన దెబ్బ వెంటనే ప్రతిధ్వనిలా ఒక మృదువైన దెబ్బ వస్తుంది.",
+"Con redoble final": "చివర వేగపు దెబ్బలతో",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ఆవర్తనం మామూలుగా సాగి, తర్వాతి దాని వైపు నెట్టే వేగపు దెబ్బలతో ముగుస్తుంది.",
+"El primer tiempo en silencio": "మొదటి మాత్ర నిశ్శబ్దం",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ఆవర్తనంలో మొదటి మాత్ర మోగదు: దాన్ని మీరే అనుభవించాలి.",
+"Casi todo a contratiempo": "దాదాపు అన్నీ మాత్రల మధ్య",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "దాదాపు అన్ని దెబ్బలు మాత్రల మధ్య పడతాయి. కాలితో తాళం వేయండి.",
+"Conjunto completo": "పూర్తి బృందం",
+"Muchos sonidos a la vez, cada uno con su parte.": "ఒకేసారి చాలా శబ్దాలు, ఒక్కోదానికి తన భాగం."
+});

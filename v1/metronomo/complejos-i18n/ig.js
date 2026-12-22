@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Egwú kpakọrọ akpakọ",
+"Cada sonido toca en los huecos que deja el otro.": "Ụda ọ bụla na-ada n'oghere nke ọzọ hapụrụ.",
+"Relleno con golpes suaves": "Jupụtara na iti nro",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Ọtụtụ iti nro gburugburu iti siri ike, nke kwesịrị ka na-apụta ìhè.",
+"Remate y silencio": "Ọgwụgwụ siri ike na ịgbachi nkịtị",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Ọ na-arị elu n'ike, kwụsị na mberede, hapụ oghere tupu ọ malite ọzọ.",
+"A tres voces": "Olu atọ",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Ụda atọ, nke ọ bụla nwere usoro nke ya, na-emekọ otu ogwe egwu.",
+"Acentos cambiados": "Nrụgide gbanwere ebe",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Nrụgide na-apụ n'ebe ọ na-anọkarị ma laghachi na mmalite ogwe.",
+"Tres contra dos": "Atọ megide abụọ",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Otu ụda na-aga n'atọ n'atọ, nke ọzọ n'abụọ n'abụọ, n'otu oge.",
+"Golpes dobles": "Iti okpukpu abụọ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Iti ọ bụla dị mkpa na-enwe nke dị nro ozugbo n'azụ ya, dị ka ụda nkwughachi.",
+"Con redoble final": "Ya na iti ngwa ngwa na ngwụcha",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ogwe na-aga dị ka ọ na-adị ma jiri iti ngwa ngwa na-akwaga n'nke na-esote gwụ.",
+"El primer tiempo en silencio": "Iti mbụ gbachiri nkịtị",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Iti mbụ nke ogwe anaghị ada: ọ bụ gị ga-enwe mmetụta ya.",
+"Casi todo a contratiempo": "Ihe fọrọ nke nta ka ha niile dị n'etiti",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Ihe fọrọ nke nta ka iti niile dabara n'etiti iti ndị isi. Jiri ụkwụ gị soro egwu.",
+"Conjunto completo": "Otu zuru ezu",
+"Muchos sonidos a la vez, cada uno con su parte.": "Ọtụtụ ụda n'otu oge, nke ọ bụla nwere òkè ya."
+});

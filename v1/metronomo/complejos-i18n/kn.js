@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ಹೆಣೆದ ಲಯಗಳು",
+"Cada sonido toca en los huecos que deja el otro.": "ಪ್ರತಿ ಶಬ್ದವೂ ಇನ್ನೊಂದು ಬಿಟ್ಟ ಖಾಲಿ ಜಾಗದಲ್ಲಿ ನುಡಿಯುತ್ತದೆ.",
+"Relleno con golpes suaves": "ಮೃದು ಹೊಡೆತಗಳಿಂದ ತುಂಬಿದೆ",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "ಒತ್ತುಗಳ ಸುತ್ತ ಅನೇಕ ಮೃದು ಹೊಡೆತಗಳು; ಆದರೂ ಒತ್ತುಗಳು ಎದ್ದು ಕಾಣಬೇಕು.",
+"Remate y silencio": "ಬಲವಾದ ಅಂತ್ಯ ಮತ್ತು ಮೌನ",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "ಬಲವಾಗಿ ಏರಿ, ಥಟ್ಟನೆ ನಿಂತು, ಮತ್ತೆ ಶುರುವಾಗುವ ಮೊದಲು ಖಾಲಿ ಜಾಗ ಬಿಡುತ್ತದೆ.",
+"A tres voces": "ಮೂರು ಧ್ವನಿಗಳಲ್ಲಿ",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ತನ್ನದೇ ಲಯವಿರುವ ಮೂರು ಶಬ್ದಗಳು ಸೇರಿ ಒಂದು ತಾಳದ ಆವರ್ತನವಾಗುತ್ತವೆ.",
+"Acentos cambiados": "ಬದಲಾದ ಒತ್ತುಗಳು",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ಒತ್ತುಗಳು ಸಾಮಾನ್ಯ ಜಾಗ ಬಿಟ್ಟು, ಆವರ್ತನದ ಆರಂಭದಲ್ಲಿ ಮರಳುತ್ತವೆ.",
+"Tres contra dos": "ಎರಡರ ಎದುರು ಮೂರು",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ಒಂದು ಶಬ್ದ ಮೂರು ಮೂರರ, ಇನ್ನೊಂದು ಎರಡು ಎರಡರ ಗುಂಪಿನಲ್ಲಿ ಒಟ್ಟಿಗೆ ಸಾಗುತ್ತವೆ.",
+"Golpes dobles": "ಜೋಡಿ ಹೊಡೆತಗಳು",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ಪ್ರತಿ ಮುಖ್ಯ ಹೊಡೆತದ ಹಿಂದೆಯೇ ಪ್ರತಿಧ್ವನಿಯಂತೆ ಮೃದು ಹೊಡೆತ ಬರುತ್ತದೆ.",
+"Con redoble final": "ಕೊನೆಯಲ್ಲಿ ವೇಗದ ಹೊಡೆತಗಳು",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ಆವರ್ತನ ಎಂದಿನಂತೆ ಸಾಗಿ, ಮುಂದಿನದರ ಕಡೆ ತಳ್ಳುವ ವೇಗದ ಹೊಡೆತಗಳಿಂದ ಮುಗಿಯುತ್ತದೆ.",
+"El primer tiempo en silencio": "ಮೊದಲ ಮಾತ್ರೆ ಮೌನ",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ಆವರ್ತನದ ಮೊದಲ ಮಾತ್ರೆ ನುಡಿಯುವುದಿಲ್ಲ: ಅದನ್ನು ನೀವೇ ಅನುಭವಿಸಬೇಕು.",
+"Casi todo a contratiempo": "ಬಹುತೇಕ ಎಲ್ಲ ಮಾತ್ರೆಗಳ ನಡುವೆ",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ಬಹುತೇಕ ಎಲ್ಲ ಹೊಡೆತಗಳು ಮಾತ್ರೆಗಳ ನಡುವೆ ಬೀಳುತ್ತವೆ. ಕಾಲಿನಿಂದ ತಾಳ ಹಾಕಿ.",
+"Conjunto completo": "ಪೂರ್ಣ ತಂಡ",
+"Muchos sonidos a la vez, cada uno con su parte.": "ಒಟ್ಟಿಗೆ ಅನೇಕ ಶಬ್ದಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ತನ್ನದೇ ಭಾಗ."
+});

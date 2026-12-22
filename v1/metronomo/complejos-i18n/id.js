@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritme bersahutan",
+"Cada sonido toca en los huecos que deja el otro.": "Setiap bunyi bermain di celah yang ditinggalkan bunyi lain.",
+"Relleno con golpes suaves": "Isian pukulan lembut",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Banyak pukulan lembut di sekitar aksen, tetapi aksen harus tetap menonjol.",
+"Remate y silencio": "Penutup kuat dan hening",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Makin kuat, berhenti mendadak, lalu memberi jeda sebelum mulai lagi.",
+"A tres voces": "Tiga suara",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tiga bunyi, masing-masing dengan ritmenya sendiri, yang bersama-sama membentuk birama.",
+"Acentos cambiados": "Aksen bergeser",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksen keluar dari tempat biasanya dan kembali di awal birama.",
+"Tres contra dos": "Tiga lawan dua",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Satu bunyi berjalan dalam kelompok tiga dan yang lain dalam kelompok dua, bersamaan.",
+"Golpes dobles": "Pukulan ganda",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Setiap pukulan utama langsung diikuti pukulan lembut, seperti gema.",
+"Con redoble final": "Dengan rol penutup",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Birama berjalan biasa dan berakhir dengan rol yang mendorong ke birama berikutnya.",
+"El primer tiempo en silencio": "Ketukan pertama hening",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ketukan pertama birama tidak berbunyi: kamu harus merasakannya sendiri.",
+"Casi todo a contratiempo": "Hampir semua di sela ketukan",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Hampir semua pukulan jatuh di antara ketukan. Jaga denyut dengan kaki.",
+"Conjunto completo": "Ansambel lengkap",
+"Muchos sonidos a la vez, cada uno con su parte.": "Banyak bunyi sekaligus, masing-masing dengan bagiannya."
+});

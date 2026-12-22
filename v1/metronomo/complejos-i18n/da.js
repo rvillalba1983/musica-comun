@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Sammenflettede rytmer",
+"Cada sonido toca en los huecos que deja el otro.": "Hver lyd spiller i de huller, den anden efterlader.",
+"Relleno con golpes suaves": "Fyldt med bløde slag",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Mange bløde slag omkring accenterne, som stadig skal træde tydeligt frem.",
+"Remate y silencio": "Kraftig slutning og stilhed",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Det stiger i styrke, stopper brat og efterlader et hul, før det begynder igen.",
+"A tres voces": "Tre stemmer",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tre lyde, hver med sin egen rytme, som tilsammen danner takten.",
+"Acentos cambiados": "Forskudte accenter",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Accenterne forlader deres sædvanlige plads og vender tilbage, når takten begynder.",
+"Tres contra dos": "Tre mod to",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Én lyd går i grupper på tre og en anden i grupper på to, samtidig.",
+"Golpes dobles": "Dobbeltslag",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Hvert hovedslag følges straks af et blødt, som et ekko.",
+"Con redoble final": "Med afsluttende hvirvel",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takten går som normalt og slutter med en hvirvel, der driver over i den næste.",
+"El primer tiempo en silencio": "Tavst første slag",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Taktens første slag lyder ikke: du skal selv mærke det.",
+"Casi todo a contratiempo": "Næsten alt på offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Næsten alle slag falder mellem taktslagene. Marker pulsen med foden.",
+"Conjunto completo": "Fuldt ensemble",
+"Muchos sonidos a la vez, cada uno con su parte.": "Mange lyde på én gang, hver med sin stemme."
+});

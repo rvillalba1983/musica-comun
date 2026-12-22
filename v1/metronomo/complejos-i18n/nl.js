@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "In elkaar grijpende ritmes",
+"Cada sonido toca en los huecos que deja el otro.": "Elke klank speelt in de gaten die de andere laat.",
+"Relleno con golpes suaves": "Gevuld met zachte slagen",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Veel zachte slagen rond de accenten, die er wel uit moeten blijven springen.",
+"Remate y silencio": "Slotaccent en stilte",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Het zwelt aan, stopt abrupt en laat een gat voordat het opnieuw begint.",
+"A tres voces": "Driestemmig",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Drie klanken, elk met een eigen ritme, die samen de maat vormen.",
+"Acentos cambiados": "Verschoven accenten",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "De accenten verlaten hun gewone plek en komen terug aan het begin van de maat.",
+"Tres contra dos": "Drie tegen twee",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "De ene klank gaat in groepjes van drie en de andere in groepjes van twee, tegelijk.",
+"Golpes dobles": "Dubbele slagen",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Op elke hoofdslag volgt meteen een zachte, als een echo.",
+"Con redoble final": "Met roffel aan het eind",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "De maat loopt gewoon door en eindigt met een roffel die naar de volgende duwt.",
+"El primer tiempo en silencio": "Eerste tel stil",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "De eerste tel van de maat klinkt niet: je moet hem zelf voelen.",
+"Casi todo a contratiempo": "Bijna alles op de offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Bijna alle slagen vallen tussen de tellen. Tik de puls met je voet.",
+"Conjunto completo": "Volledig ensemble",
+"Muchos sonidos a la vez, cada uno con su parte.": "Veel klanken tegelijk, elk met een eigen partij."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "பின்னிய தாளங்கள்",
+"Cada sonido toca en los huecos que deja el otro.": "ஒவ்வொரு ஒலியும் மற்றது விட்ட இடைவெளியில் ஒலிக்கிறது.",
+"Relleno con golpes suaves": "மென்மையான அடிகளால் நிரப்பல்",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "அழுத்தங்களைச் சுற்றி பல மென்மையான அடிகள்; அழுத்தங்கள் இன்னும் தனித்துத் தெரிய வேண்டும்.",
+"Remate y silencio": "வலுவான முடிவும் அமைதியும்",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "வலுவாக உயர்ந்து, சட்டென நின்று, மீண்டும் தொடங்கும் முன் இடைவெளி விடுகிறது.",
+"A tres voces": "மூன்று குரல்களில்",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "தனித்தனி தாளம் கொண்ட மூன்று ஒலிகள் சேர்ந்து ஒரு தாளச் சுற்றை உருவாக்குகின்றன.",
+"Acentos cambiados": "இடம் மாறிய அழுத்தங்கள்",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "அழுத்தங்கள் வழக்கமான இடத்தை விட்டு விலகி, சுற்றின் தொடக்கத்தில் திரும்புகின்றன.",
+"Tres contra dos": "இரண்டுக்கு எதிராக மூன்று",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "ஒரு ஒலி மும்மூன்றாகவும் மற்றொன்று இரண்டிரண்டாகவும் ஒரே நேரத்தில் செல்கின்றன.",
+"Golpes dobles": "இரட்டை அடிகள்",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "ஒவ்வொரு முக்கிய அடிக்கும் உடனே பின்னால் எதிரொலி போல மென்மையான அடி வருகிறது.",
+"Con redoble final": "இறுதியில் வேக அடிகளுடன்",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "சுற்று வழக்கம்போல் சென்று, அடுத்ததை நோக்கித் தள்ளும் வேக அடிகளுடன் முடிகிறது.",
+"El primer tiempo en silencio": "முதல் அடி அமைதி",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "சுற்றின் முதல் அடி ஒலிக்காது: அதை நீங்களே உணர வேண்டும்.",
+"Casi todo a contratiempo": "கிட்டத்தட்ட எல்லாம் அடிகளுக்கு இடையே",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "கிட்டத்தட்ட எல்லா ஒலிகளும் அடிகளுக்கு இடையே விழுகின்றன. காலால் தாளம் போடுங்கள்.",
+"Conjunto completo": "முழுக் குழு",
+"Muchos sonidos a la vez, cada uno con su parte.": "ஒரே நேரத்தில் பல ஒலிகள், ஒவ்வொன்றுக்கும் தனிப் பகுதி."
+});

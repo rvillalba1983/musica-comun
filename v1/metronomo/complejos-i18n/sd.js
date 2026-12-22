@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "پاڻ ۾ ڳنڍيل تالون",
+"Cada sonido toca en los huecos que deja el otro.": "هر آواز ٻئي جي ڇڏيل خالي جاين ۾ وڄي ٿو.",
+"Relleno con golpes suaves": "نرم ڌڪن سان ڀريل",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "زور وارن ڌڪن جي چوڌاري گھڻا نرم ڌڪ، پر زور پوءِ به نمايان رهي.",
+"Remate y silencio": "زوردار پڄاڻي ۽ خاموشي",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "زور سان وڌي ٿو، اوچتو بيهي ٿو ۽ ٻيهر شروع ٿيڻ کان اڳ خال ڇڏي ٿو.",
+"A tres voces": "ٽن آوازن ۾",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ٽي آواز، هر هڪ جي پنهنجي تال، جيڪي گڏجي ماپ ٺاهين ٿا.",
+"Acentos cambiados": "بدليل زور",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "زور پنهنجي عام جاءِ تان هٽي ٿو ۽ ماپ جي شروعات ۾ موٽي اچي ٿو.",
+"Tres contra dos": "ٻن جي مقابلي ۾ ٽي",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "هڪ آواز ٽن ٽن جي ٽولن ۾ ۽ ٻيو ٻن ٻن جي ٽولن ۾ گڏوگڏ هلي ٿو.",
+"Golpes dobles": "ٻيڻا ڌڪ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "هر مکيه ڌڪ جي بلڪل پويان هڪ نرم ڌڪ اچي ٿو، پڙاڏي وانگر.",
+"Con redoble final": "آخر ۾ تيز ڌڪن سان",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ماپ عام طرح هلي ٿي ۽ تيز ڌڪن تي ختم ٿئي ٿي جيڪي ايندڙ ڏانهن ڌڪين ٿا.",
+"El primer tiempo en silencio": "پهرين ماترا خاموش",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ماپ جي پهرين ماترا نٿي وڄي: توهان کي پاڻ محسوس ڪرڻي آهي.",
+"Casi todo a contratiempo": "لڳ ڀڳ سڀ ماترائن جي وچ ۾",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "لڳ ڀڳ سڀ ڌڪ ماترائن جي وچ ۾ اچن ٿا. پير سان نبض ڏيندا رهو.",
+"Conjunto completo": "پورو ٽولو",
+"Muchos sonidos a la vez, cada uno con su parte.": "گڏوگڏ گھڻا آواز، هر هڪ جو پنهنجو حصو."
+});

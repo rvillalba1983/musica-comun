@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "ယှက်နွယ်သော စည်းချက်များ",
+"Cada sonido toca en los huecos que deja el otro.": "အသံတစ်ခုစီသည် အခြားအသံ ချန်ထားသည့် ကွက်လပ်များတွင် တီးသည်။",
+"Relleno con golpes suaves": "ညင်သာသောရိုက်ချက်များဖြင့် ဖြည့်ထားသည်",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "အလေးသံများပတ်လည်တွင် ညင်သာသောရိုက်ချက်များစွာ ရှိသော်လည်း အလေးသံများ ထင်ရှားနေရမည်။",
+"Remate y silencio": "အားပါသောအဆုံးနှင့် တိတ်ဆိတ်မှု",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "အားတက်လာပြီး ရုတ်တရက်ရပ်ကာ ပြန်မစမီ ကွက်လပ်တစ်ခု ချန်သည်။",
+"A tres voces": "အသံသုံးမျိုးဖြင့်",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "ကိုယ်ပိုင်စည်းချက်ရှိသော အသံသုံးခုပေါင်းပြီး ဘားတစ်ခု ဖြစ်လာသည်။",
+"Acentos cambiados": "နေရာရွှေ့ထားသော အလေးသံများ",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "အလေးသံများသည် ပုံမှန်နေရာမှ ထွက်ပြီး ဘားအစတွင် ပြန်လာသည်။",
+"Tres contra dos": "နှစ်ကို သုံးဖြင့်",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "အသံတစ်ခုက သုံးခုစီ၊ နောက်တစ်ခုက နှစ်ခုစီ တစ်ပြိုင်နက် သွားသည်။",
+"Golpes dobles": "နှစ်ထပ်ရိုက်ချက်များ",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "အဓိကရိုက်ချက်တိုင်း၏ နောက်တွင် ပဲ့တင်သံကဲ့သို့ ညင်သာသောရိုက်ချက်တစ်ခု ကပ်လိုက်သည်။",
+"Con redoble final": "အဆုံးတွင် အမြန်ရိုက်ချက်များဖြင့်",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "ဘားသည် ပုံမှန်သွားပြီး နောက်ဘားသို့ တွန်းပို့သော အမြန်ရိုက်ချက်များဖြင့် ဆုံးသည်။",
+"El primer tiempo en silencio": "ပထမစည်း တိတ်ဆိတ်",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "ဘား၏ ပထမစည်း အသံမထွက်ပါ။ သင်ကိုယ်တိုင် ခံစားရမည်။",
+"Casi todo a contratiempo": "စည်းများကြားတွင် အားလုံးနီးပါး",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "ရိုက်ချက်အားလုံးနီးပါး စည်းများကြားတွင် ကျသည်။ ခြေထောက်ဖြင့် စည်းလိုက်ပါ။",
+"Conjunto completo": "အဖွဲ့အပြည့်",
+"Muchos sonidos a la vez, cada uno con su parte.": "အသံများစွာ တစ်ပြိုင်နက်၊ တစ်ခုစီတွင် ကိုယ်ပိုင်အပိုင်း ရှိသည်။"
+});

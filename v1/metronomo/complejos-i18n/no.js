@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Sammenflettede rytmer",
+"Cada sonido toca en los huecos que deja el otro.": "Hver lyd spiller i hullene den andre etterlater.",
+"Relleno con golpes suaves": "Fylt med myke slag",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Mange myke slag rundt aksentene, som fortsatt skal tre tydelig fram.",
+"Remate y silencio": "Kraftig avslutning og stillhet",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Det stiger i styrke, stopper brått og etterlater et hull før det begynner igjen.",
+"A tres voces": "Tre stemmer",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tre lyder, hver med sin egen rytme, som sammen danner takten.",
+"Acentos cambiados": "Forskjøvne aksenter",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Aksentene forlater sin vanlige plass og kommer tilbake når takten begynner.",
+"Tres contra dos": "Tre mot to",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Én lyd går i grupper på tre og en annen i grupper på to, samtidig.",
+"Golpes dobles": "Doble slag",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Hvert hovedslag følges straks av et mykt, som et ekko.",
+"Con redoble final": "Med avsluttende virvel",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Takten går som normalt og slutter med en virvel som driver inn i den neste.",
+"El primer tiempo en silencio": "Stille første slag",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Det første slaget i takten høres ikke: du må kjenne det selv.",
+"Casi todo a contratiempo": "Nesten alt på offbeat",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Nesten alle slagene faller mellom taktslagene. Marker pulsen med foten.",
+"Conjunto completo": "Fullt ensemble",
+"Muchos sonidos a la vez, cada uno con su parte.": "Mange lyder samtidig, hver med sin stemme."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Kenetlenen ritimler",
+"Cada sonido toca en los huecos que deja el otro.": "Her ses, diğerinin bıraktığı boşluklarda çalar.",
+"Relleno con golpes suaves": "Yumuşak vuruşlarla dolgu",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Vurguların çevresinde bol yumuşak vuruş; vurgular yine de öne çıkmalı.",
+"Remate y silencio": "Güçlü bitiriş ve sessizlik",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Güçlenerek yükselir, birden kesilir ve yeniden başlamadan önce bir boşluk bırakır.",
+"A tres voces": "Üç sesli",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Her biri kendi ritmini çalan ve birlikte ölçüyü oluşturan üç ses.",
+"Acentos cambiados": "Kaydırılmış vurgular",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Vurgular alışılmış yerinden çıkar ve ölçü başında geri döner.",
+"Tres contra dos": "İkiye karşı üç",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Bir ses üçlü gruplarla, diğeri ikili gruplarla aynı anda ilerler.",
+"Golpes dobles": "Çift vuruşlar",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Her ana vuruşun hemen ardından yankı gibi yumuşak bir vuruş gelir.",
+"Con redoble final": "Sonu tremololu",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "Ölçü normal gider ve bir sonrakine iten bir tremoloyla biter.",
+"El primer tiempo en silencio": "İlk vuruş sessiz",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "Ölçünün ilk vuruşu duyulmaz: onu sen hissetmelisin.",
+"Casi todo a contratiempo": "Neredeyse hepsi vuruş arasında",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Neredeyse bütün vuruşlar ana vuruşların arasına düşer. Nabzı ayağınla tut.",
+"Conjunto completo": "Tam topluluk",
+"Muchos sonidos a la vez, cada uno con su parte.": "Aynı anda birçok ses, her birinin kendi partisi var."
+});

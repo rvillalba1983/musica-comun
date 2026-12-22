@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "গাঁথা ছন্দ",
+"Cada sonido toca en los huecos que deja el otro.": "প্রতিটি শব্দ অন্যটির ফেলে রাখা ফাঁকে বাজে।",
+"Relleno con golpes suaves": "হালকা আঘাতে ভরা",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "জোরালো আঘাতের চারপাশে অনেক হালকা আঘাত, তবু জোরটা যেন স্পষ্ট থাকে।",
+"Remate y silencio": "জোরালো শেষ ও নীরবতা",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "জোরে বাড়ে, হঠাৎ থামে এবং আবার শুরুর আগে ফাঁক রাখে।",
+"A tres voces": "তিন কণ্ঠে",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "তিনটি শব্দ, প্রতিটির নিজস্ব ছন্দ, যারা মিলে একটি মাপ গড়ে।",
+"Acentos cambiados": "সরানো ঝোঁক",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ঝোঁক তার চেনা জায়গা ছেড়ে যায় এবং মাপের শুরুতে ফিরে আসে।",
+"Tres contra dos": "দুইয়ের বিপরীতে তিন",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "একটি শব্দ তিনটি করে আর অন্যটি দুটি করে দলে, একসঙ্গে চলে।",
+"Golpes dobles": "জোড়া আঘাত",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "প্রতিটি মূল আঘাতের ঠিক পেছনে একটি হালকা আঘাত আসে, প্রতিধ্বনির মতো।",
+"Con redoble final": "শেষে দ্রুত আঘাত",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "মাপ স্বাভাবিকভাবে চলে এবং দ্রুত আঘাতে শেষ হয়ে পরেরটির দিকে ঠেলে দেয়।",
+"El primer tiempo en silencio": "প্রথম মাত্রা নীরব",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "মাপের প্রথম মাত্রা বাজে না: সেটা আপনাকেই অনুভব করতে হবে।",
+"Casi todo a contratiempo": "প্রায় সব মাত্রার মাঝে",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "প্রায় সব আঘাত মাত্রার মাঝখানে পড়ে। পা দিয়ে তাল রাখুন।",
+"Conjunto completo": "পুরো দল",
+"Muchos sonidos a la vez, cada uno con su parte.": "একসঙ্গে অনেক শব্দ, প্রতিটির নিজস্ব অংশ।"
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "מקצבים משתלבים",
+"Cada sonido toca en los huecos que deja el otro.": "כל צליל מנגן ברווחים שהאחר משאיר.",
+"Relleno con golpes suaves": "מילוי במכות רכות",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "הרבה מכות רכות סביב ההדגשים, שעדיין צריכים לבלוט.",
+"Remate y silencio": "סיום חזק ושתיקה",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "מתגבר, נעצר בבת אחת ומשאיר רווח לפני שמתחילים שוב.",
+"A tres voces": "בשלושה קולות",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "שלושה צלילים, לכל אחד מקצב משלו, שיחד יוצרים את התיבה.",
+"Acentos cambiados": "הדגשים מוזזים",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "ההדגשים יוצאים ממקומם הרגיל וחוזרים בתחילת התיבה.",
+"Tres contra dos": "שלוש נגד שתיים",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "צליל אחד הולך בקבוצות של שלוש ואחר בקבוצות של שתיים, בו זמנית.",
+"Golpes dobles": "מכות כפולות",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "מיד אחרי כל מכה עיקרית באה מכה רכה, כמו הד.",
+"Con redoble final": "עם טרמולו בסוף",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "התיבה מתקדמת כרגיל ומסתיימת בטרמולו שדוחף אל הבאה.",
+"El primer tiempo en silencio": "הפעמה הראשונה בשקט",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "הפעמה הראשונה בתיבה לא נשמעת: צריך להרגיש אותה לבד.",
+"Casi todo a contratiempo": "כמעט הכול בין הפעמות",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "כמעט כל המכות נופלות בין הפעמות. סמנו את הדופק ברגל.",
+"Conjunto completo": "הרכב מלא",
+"Muchos sonidos a la vez, cada uno con su parte.": "הרבה צלילים יחד, לכל אחד התפקיד שלו."
+});

@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "Ritmos cruzados",
+"Cada sonido toca en los huecos que deja el otro.": "Cada son toca nos ocos que deixa o outro.",
+"Relleno con golpes suaves": "Recheo con golpes suaves",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "Moitos golpes suaves arredor dos acentos, que deben seguir destacando.",
+"Remate y silencio": "Remate e silencio",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "Sobe con forza, corta en seco e deixa un oco antes de volver empezar.",
+"A tres voces": "A tres voces",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "Tres sons, cada un co seu propio ritmo, que xuntos forman o compás.",
+"Acentos cambiados": "Acentos cambiados",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "Os acentos saen do seu sitio habitual e volven ao empezar o compás.",
+"Tres contra dos": "Tres contra dous",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "Un son vai en grupos de tres e outro en grupos de dous, á vez.",
+"Golpes dobles": "Golpes dobres",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "Cada golpe principal leva outro suave pegado detrás, coma un eco.",
+"Con redoble final": "Con redobre final",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "O compás vai normal e acaba cun redobre que empurra cara ao seguinte.",
+"El primer tiempo en silencio": "O primeiro tempo en silencio",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "O primeiro tempo do compás non soa: tes que sentilo ti.",
+"Casi todo a contratiempo": "Case todo a contratempo",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "Case todos os golpes caen entre os tempos. Marca o pulso co pé.",
+"Conjunto completo": "Conxunto completo",
+"Muchos sonidos a la vez, cada uno con su parte.": "Moitos sons á vez, cada un coa súa parte."
+});

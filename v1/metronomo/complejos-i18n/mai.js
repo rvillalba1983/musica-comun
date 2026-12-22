@@ -1,0 +1,25 @@
+// Textos de complejos.js en este idioma (escritos a mano)
+window.I18N && I18N.add({
+"Ritmos cruzados": "गूँथल लय",
+"Cada sonido toca en los huecos que deja el otro.": "प्रत्येक आवाज दोसरक छोड़ल खाली जगहमे बजैत अछि।",
+"Relleno con golpes suaves": "हल्लुक चोटसँ भरल",
+"Muchos golpes suaves alrededor de los acentos, que deben seguir destacando.": "जोरगर चोटक आसपास बहुत रास हल्लुक चोट, मुदा जोर तैयो स्पष्ट रहबाक चाही।",
+"Remate y silencio": "जोरगर अंत आ चुप्पी",
+"Sube con fuerza, corta en seco y deja un hueco antes de volver a empezar.": "जोरसँ बढ़ैत अछि, अचानक रुकैत अछि आ फेर शुरू होमयसँ पहिने खाली जगह छोड़ैत अछि।",
+"A tres voces": "तीन आवाजमे",
+"Tres sonidos, cada uno con su propio ritmo, que juntos forman el compás.": "तीन आवाज, प्रत्येकक अपन लय, जे मिलिकऽ तालक एक चक्र बनबैत अछि।",
+"Acentos cambiados": "बदलल जोर",
+"Los acentos se salen de su sitio habitual y vuelven al empezar el compás.": "जोर अपन सामान्य जगहसँ हटैत अछि आ चक्रक शुरुआतमे घुरि अबैत अछि।",
+"Tres contra dos": "दूक सामने तीन",
+"Un sonido va en grupos de tres y otro en grupos de dos, a la vez.": "एक आवाज तीन-तीनक समूहमे आ दोसर दू-दूक समूहमे, एक संग चलैत अछि।",
+"Golpes dobles": "दोहर चोट",
+"Cada golpe principal lleva otro suave pegado detrás, como un eco.": "प्रत्येक मुख्य चोटक ठीक पाछाँ एक हल्लुक चोट अबैत अछि, गूँज जकाँ।",
+"Con redoble final": "अंतमे तेज चोटक संग",
+"El compás va normal y acaba con un redoble que empuja hacia el siguiente.": "चक्र सामान्य चलैत अछि आ तेज चोटपर समाप्त होइत अछि जे अगिला दिस ठेलैत अछि।",
+"El primer tiempo en silencio": "पहिल मात्रा चुप",
+"El primer tiempo del compás no suena: lo tienes que sentir tú.": "चक्रक पहिल मात्रा नहि बजैत अछि: ओकरा अहाँकेँ स्वयं अनुभव करबाक अछि।",
+"Casi todo a contratiempo": "लगभग सभ मात्राक बीच",
+"Casi todos los golpes caen entre los tiempos. Marca el pulso con el pie.": "लगभग सभ चोट मात्राक बीचमे पड़ैत अछि। पएरसँ ताल दैत रहू।",
+"Conjunto completo": "पूरा समूह",
+"Muchos sonidos a la vez, cada uno con su parte.": "एक संग बहुत आवाज, प्रत्येकक अपन भाग।"
+});
