@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- Metrónomos (`v1/metronomo/mandos.js`, común a los cuatro): en el móvil, barra fija abajo con empezar, −, velocidad, + y Tap (− y + pulsados van de 5 en 5); las opciones del compás en cuatro grupos (Practicar, Grabar, Compartir, Ajustes); el marcaje elegido junto al compás con «Cambiar», y cabecera y palos más bajos.
 - `utilidades/cuadrar.js`: lleva a compás una melodía grabada con metrónomo. `Tablatura` conoce ocho afinaciones y escribe barras de compás, `Posturas` busca acordes en cualquier afinación y `Armonizar` prefiere cambiar de acorde al empezar el compás.
 - `utilidades/midi-archivo.js` (hace archivos .mid), `Tablatura.texto` (la tablatura escrita con letras) y `Grabacion.biblioteca.anotar` (apunta datos junto a una grabación sin tocar el audio).
 - `acordes.js` reconoce los renglones de tablatura (`e|--3--0--|`) dentro de un cifrado.
@@ -13,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
 
 ### Corregido
+- Metrónomos con el móvil tumbado: el compás vuelve a ir a la izquierda y los mandos a la derecha, y el círculo cabe en la pantalla.
 - iPhone: el micrófono no se abría si antes había sonado la app («AudioSession category is not compatible with audio capture»), en «Revisa tu compás», grabar, afinar y los retos (`v1/base/micro.js`). Si el micro falla por otra causa, el aviso sale claro y en el idioma de la app.
 - Metrónomos en el móvil (`v1/metronomo/movil.css`, nuevo y común a los cuatro): ya no se salen de la pantalla en alemán o tamil, etiquetas y velocidad elegida con más contraste, botones más grandes para el dedo y «Entrar» se queda en la cabecera en vez de flotar sobre los mandos.
 - Cabecera: si «Rutinas» y «Entrar» no caben juntos, «Rutinas» se queda en su icono.
