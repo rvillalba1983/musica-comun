@@ -424,6 +424,7 @@
     const txt = RUTINAS[lang] || RUTINAS.es;
     b.lastChild.textContent = txt;
     b.title = txt;
+    b.setAttribute('aria-label', txt);
     b.addEventListener('click', ev => {
       // ya en #rutinas (panel cerrado a mano): volver a abrirlo
       if (location.hash === '#rutinas') { ev.preventDefault(); if (window.Rutina) window.Rutina.abrir(); else rutina(); }
@@ -491,6 +492,10 @@
       if (izq + idioma.offsetWidth / 2 < ancho / 2) {
         b.style.left = (der + 8) + 'px'; b.style.right = 'auto';
         b.style.maxWidth = Math.max(90, ancho - der - 20 - hueco) + 'px';
+        // «Entrar» (sesion.js) está en la otra punta: si no caben los dos, «Rutinas» se queda en su icono
+        const caja = document.querySelector('.sesion'), nom = b.lastChild;
+        nom.style.display = '';
+        if (caja && caja.offsetWidth && der + 8 + b.offsetWidth + hueco + 8 > caja.getBoundingClientRect().left) nom.style.display = 'none';
         m.style.left = (der + 8 + b.offsetWidth + 8) + 'px'; m.style.right = 'auto';
       } else {
         b.style.right = (ancho - izq + 8) + 'px'; b.style.left = 'auto';
@@ -510,6 +515,7 @@
     }
     colocar();
     addEventListener('resize', colocar);
+    addEventListener('cabecera:cambia', colocar);
     if (window.ResizeObserver) new ResizeObserver(colocar).observe(idioma);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(colocar);
     addEventListener('load', colocar, { once: true });

@@ -1,0 +1,57 @@
+/*
+ * movil.css — Nivel 2 «metrónomo». Arreglos de tamaño, contraste y desborde comunes a las webs de metrónomo.
+ * Se carga después de css/estilo.css y usa sus colores (--teja, --tinta, --ocre…): cada web conserva los suyos.
+ * Lo que valga para los cuatro metrónomos va aquí, no copiado en cada estilo.css.
+ */
+
+/* ---------- Nada se sale de la pantalla, por largo que sea el idioma ---------- */
+.tablao,.hero-texto{grid-template-columns:minmax(0,1fr)}
+.hero-texto > *{overflow-wrap:break-word}
+.vista-sel{max-width:100%}
+.vista-sel button{min-width:0}
+@media (max-width:400px){   /* tres en una fila: sin dibujo y, si el idioma es largo, en dos renglones */
+  .vista-sel{border-radius:22px}
+  .vista-sel button{padding:4px 10px;justify-content:center;line-height:1.15;border-radius:19px}
+  .vista-sel i{display:none}
+}
+#secuencia .sec-botones button{white-space:normal;overflow-wrap:anywhere}
+.opciones-visual .conmutar{white-space:normal}
+@media (max-width:560px){
+  .opciones-visual{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bpm{grid-template-columns:auto minmax(0,1fr)}
+  .bpm > span{min-width:0;overflow-wrap:anywhere}
+}
+.sellos{min-width:0}
+.sello-palo{flex:0 1 auto}
+
+/* ---------- Letra que se lee ----------
+   --teja sola se queda en 2,9-3,7 de contraste sobre fondos claros: se oscurece con la tinta de cada web */
+.palos .palos-mas:not([aria-expanded="true"]),.pista-deslizar,.bpm span.pista-deslizar,.pie .firma,.grupo-titulo{color:color-mix(in srgb,var(--teja) 55%,var(--tinta))}
+.palos .palos-mas[aria-expanded="true"]{background:color-mix(in srgb,var(--teja) 70%,var(--tinta))}
+.etq{font-size:.8rem;text-transform:none;letter-spacing:0;color:color-mix(in srgb,var(--teja) 45%,var(--tinta))}
+.etq.estudio{color:color-mix(in srgb,var(--azul) 70%,var(--tinta))}
+.etq.cante{color:color-mix(in srgb,var(--verde) 60%,var(--tinta))}
+.etq.baile,.etq.propio{color:color-mix(in srgb,var(--almagra) 75%,var(--tinta))}
+.marca-bpm.activa > span,.marca-bpm.activa > span b{color:var(--tinta)}
+
+/* ---------- Tamaño para el dedo ---------- */
+@media (max-width:560px),(pointer:coarse){
+  .palos button{min-height:40px;padding:6px 12px}
+  .vista-sel button{min-height:40px}
+  .filtro-uso button,.cuenta-entrada .segmentado button,.calibrar,.editor-marcajes summary,.editar-marcaje{min-height:42px}
+  .marca-bpm > span{padding:12px 11px;line-height:1.2}
+  .opciones-visual .conmutar{min-height:44px}
+  .anillos .inst{min-height:40px}
+  .idioma-ico{min-height:40px;box-sizing:border-box}   /* sello.js da esta altura a Rutinas y Mi práctica */
+  .jaleos-propios button,.tomas button{min-height:40px;min-width:40px}
+  #secuencia .f-botones button{min-width:40px;min-height:40px}
+}
+
+/* ---------- «Entrar» ----------
+   En el móvil va en la cabecera y se queda arriba: flotando tapaba los sellos y los mandos al bajar */
+@media (max-width:760px){
+  .sesion{position:absolute}
+  .sesion .sesion-btn{min-height:40px}
+  .sesion-quien{max-width:7.5em}
+}
+@media (max-width:400px){.sesion-quien{max-width:4.8em}}
