@@ -310,3 +310,8 @@ Se probaron en Chromium a tamaño de móvil, con los retos jugados enteros.
 - [ ] De oído y con guitarra: que el trémolo rápido suene a trémolo y que se note cuándo cojea.
 - [ ] Afinar de verdad en Sol abierto, Re abierto, DADGAD y 6ª en Re, y tocar encima de cada rueda.
 - [ ] «La melodía ya está en la letra» (solo en español): escribir versos propios y ver si acierta con las sílabas fuertes y si la melodía se puede cantar.
+
+## Practica: traducciones de «Pasar a notas» (23-12-2026)
+
+Los 77 textos están en los 60 idiomas y se comprobó en Chromium a 360 px que no quedan en inglés ni se sale la pantalla.
+- [ ] Ningún hablante nativo los ha revisado; los idiomas con pocos recursos (amárico, birmano, oriya, pastún, sindhi, hausa, yoruba, igbo, zulú, bhojpuri, maithili) son los de más riesgo.
