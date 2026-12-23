@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- Secuencia de los metrónomos: al sonar, la vista Compás muestra la secuencia con el mismo dibujo que en Secuencia: colores, números, minutos y aguja.
 - Secuencia de los metrónomos: botón «Cancelar», que cierra la secuencia abierta sin guardarla. Un enlace de secuencia compartido abre directamente la pantalla Secuencia.
 - Secuencia de los metrónomos, rediseñada (`v1/metronomo/secuencia.js` y `.css`): portada con las plantillas dibujadas, por uso, y las guardadas en «Mías»; la secuencia abierta se ve como una línea de tiempo (ancho = duración, alto = velocidad) y se ajusta un tramo cada vez con − y +. Al sonar, una aguja marca por dónde va. Textos nuevos en `secuencia-i18n/`. Lo guardado y los enlaces compartidos siguen valiendo.
 - `utilidades/acordes-audio.js`: saca los acordes (mayor, menor, séptima y menor séptima) de una guitarra grabada sola, con el momento de cada cambio. Lo usa «Pasar a notas» de Practica.

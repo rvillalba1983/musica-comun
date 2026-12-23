@@ -334,6 +334,7 @@
         <p class="sec-desc" hidden></p>
       </div>
       <div class="sec-estado" hidden>
+        <div class="st-graf" dir="ltr" title="Secuencia completa"><div class="st-bloques"></div><div class="st-eje" aria-hidden="true" translate="no"></div></div>
         <div class="sec-cab"><span class="sec-etiqueta">Secuencia</span><span class="sec-ahora"></span>
           <span class="sec-mini"><button type="button" class="sec-p-ant sec-ant" title="Tramo anterior">⏮</button><button type="button" class="sec-p-parar" title="Pausar la secuencia">⏸ Pausa</button><button type="button" class="sec-p-sig sec-sig" title="Tramo siguiente">⏭</button><button type="button" class="sec-p-reiniciar" title="Empezar la secuencia desde el principio">↺</button><button type="button" class="sec-p-cerrar" title="Cerrar la secuencia">✕</button></span></div>
         <div class="sec-cifras">
@@ -342,7 +343,6 @@
           <div><small>Queda</small><b class="sec-queda">0:00</b></div>
         </div>
         <div class="sec-prog sec-prog-tramo" title="Tramo actual"><div></div></div>
-        <div class="sec-prog sec-prog-total" title="Secuencia completa"><div></div><span class="sec-marcas"></span></div>
         <div class="sec-luego"></div>
       </div>
       </div>`;
@@ -351,7 +351,7 @@
     const panel = document.getElementById('compas'), rejillaEl = document.getElementById('rejilla');
     if (panel && rejillaEl) { estadoEl.classList.add('en-panel'); rejillaEl.after(estadoEl); }
     const $ = c => raiz.querySelector(c) || (estadoEl.matches(c) ? estadoEl : estadoEl.querySelector(c));
-    const ficha = $('.st-ficha'), bloques = $('.st-bloques');
+    const ficha = $('.st-ficha'), bloques = $('.st-bloques'), bloquesVisor = estadoEl.querySelector('.st-bloques');
     let sel = 0;             // tramo que se está ajustando
     let titulo = tr('Secuencia');
 
@@ -387,15 +387,24 @@
     const caja = (f, dentro) => `class="st-b st-c${f.k % 4}" style="left:${f.izq.toFixed(2)}%;width:${f.ancho.toFixed(2)}%"${dentro || ''}`;
     const mini = ts => `<span class="st-mini" dir="ltr" aria-hidden="true">${formas(ts).map(f => `<i ${caja(f)}><i style="clip-path:${f.forma}"></i></i>`).join('')}</span>`;
 
-    function pintarGraf() {
-      const fs = formas(tramos), total = totalDe(tramos);
-      bloques.innerHTML = fs.map(f => `<button type="button" data-k="${f.k}" translate="no" aria-pressed="${f.k === sel}" aria-label="${f.k + 1}. ${esc(tr(f.t.nombre || ''))} ${f.t.bpm}${f.t.bpmFinal ? ' → ' + f.t.bpmFinal : ''} bpm" ${caja(f)}><i style="clip-path:${f.forma}"></i>${f.ancho > 7 ? `<b>${f.k + 1}</b>` : ''}</button>`).join('') + '<span class="st-aguja" hidden></span>';
+    // El mismo dibujo en Secuencia (se toca para elegir tramo) y en la vista Compás
+    function dibujar(donde, fs, total, etiqueta) {
+      donde.innerHTML = fs.map(f => {
+        const [et, atr] = etiqueta(f);
+        return `<${et} ${atr} translate="no" ${caja(f)}><i style="clip-path:${f.forma}"></i>${f.ancho > 7 ? `<b>${f.k + 1}</b>` : ''}</${et}>`;
+      }).join('') + '<span class="st-aguja" hidden></span>';
       let ult = 0;
-      $('.st-eje').innerHTML = '<span style="left:0">0:00</span>' + fs.slice(1).map(f => {
+      donde.nextElementSibling.innerHTML = '<span style="left:0">0:00</span>' + fs.slice(1).map(f => {
         if (f.izq - ult < 14 || f.izq > 84) return '';
         ult = f.izq;
         return `<span class="st-medio" style="left:${f.izq.toFixed(2)}%">${S.formatoTiempo(f.ini)}</span>`;
       }).join('') + `<span style="right:0">${S.formatoTiempo(total)}</span>`;
+    }
+    function pintarGraf() {
+      const fs = formas(tramos), total = totalDe(tramos);
+      dibujar(bloques, fs, total, f => ['button', `type="button" data-k="${f.k}" aria-pressed="${f.k === sel}" aria-label="${f.k + 1}. ${esc(tr(f.t.nombre || ''))} ${f.t.bpm}${f.t.bpmFinal ? ' → ' + f.t.bpmFinal : ''} bpm"`]);
+      dibujar(bloquesVisor, fs, total, () => ['span', '']);
+      marcarActivo(seq.estado().indice);
       // Con tramos muy estrechos no hay quien atine: flechas para ir de uno a otro
       $('.st-nav').hidden = !fs.some(f => f.ancho < 9);
       $('.st-nav b').textContent = `${sel + 1} / ${tramos.length}`;
@@ -409,9 +418,11 @@
       if (e.activo || e.pausada) pintarAguja(e);
     }
     function pintarAguja(e) {
-      const a = bloques.querySelector('.st-aguja'); if (!a) return;
-      a.hidden = !(e.activo || e.pausada);
-      a.style.left = Math.min(100, 100 * e.transcurrido / (e.total || 1)).toFixed(2) + '%';
+      [bloques, bloquesVisor].forEach(d => {
+        const a = d.querySelector('.st-aguja'); if (!a) return;
+        a.hidden = !(e.activo || e.pausada);
+        a.style.left = Math.min(100, 100 * e.transcurrido / (e.total || 1)).toFixed(2) + '%';
+      });
     }
 
     /* ---- El tramo elegido ---- */
@@ -628,13 +639,13 @@
       const e = seq.estado();
       if (e.activo) seq.pausar();
       else if (e.pausada) seq.reanudar();
-      else { seq.iniciar(tramos); pintarMarcas(); if (window.MandosMenu) MandosMenu.abrir(panel); if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else { seq.iniciar(tramos); if (window.MandosMenu) MandosMenu.abrir(panel); if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       pintarModo();
     }
     function cerrarSecuencia() { seq.detener(); pintarModo(); }
     $('.sec-play').onclick = alternarSecuencia;
     $('.sec-p-parar').onclick = alternarSecuencia;
-    $('.sec-p-reiniciar').onclick = () => { seq.detener(); seq.iniciar(tramos); pintarMarcas(); pintarModo(); };
+    $('.sec-p-reiniciar').onclick = () => { seq.detener(); seq.iniciar(tramos); pintarModo(); };
     $('.sec-p-cerrar').onclick = cerrarSecuencia;
     $('.sec-p-ant').onclick = () => seq.saltar(-1);
     $('.sec-p-sig').onclick = () => seq.saltar(1);
@@ -647,16 +658,13 @@
     const play = document.getElementById('play');
     if (play) play.addEventListener('click', seguirSiPausada, true);
     document.addEventListener('keydown', seguirSiPausada, true);
-    // Rayitas en la barra total donde empieza cada tramo
-    function pintarMarcas() {
-      const dur = tramos.map(t => S.segundosDe(t, cfg.tiemposPorCompas(t.palo)));
-      const total = dur.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0;
-      $('.sec-marcas').innerHTML = dur.slice(0, -1).map(d => { acc += d; return `<i style="left:${(100 * acc / total).toFixed(2)}%"></i>`; }).join('');
-    }
-
     function marcarActivo(i) {
-      bloques.querySelectorAll('[data-k]').forEach((b, k) => b.classList.toggle('activo', k === i));
+      [bloques, bloquesVisor].forEach(d => {
+        d.classList.toggle('en-marcha', i >= 0);      // entonces el color vivo es el del que suena
+        d.querySelectorAll('.st-b').forEach((b, k) => b.classList.toggle('activo', k === i));
+      });
+      estadoEl.classList.remove('st-c0', 'st-c1', 'st-c2', 'st-c3');
+      if (i >= 0) estadoEl.classList.add('st-c' + i % 4);
     }
     function pintarPlay() {
       const e = seq.estado(), [a, b] = $('.sec-play').children;
@@ -692,7 +700,6 @@
       $('.sec-queda').textContent = S.formatoTiempo(e.total - e.transcurrido);
       const durT = S.segundosDe(e.tramo, cfg.tiemposPorCompas(e.tramo.palo)) || 1;
       $('.sec-prog-tramo div').style.width = Math.min(100, 100 * (1 - e.quedaTramo / durT)).toFixed(1) + '%';
-      $('.sec-prog-total div').style.width = (100 * e.transcurrido / e.total).toFixed(1) + '%';
       $('.sec-luego').innerHTML = e.siguiente ? `Después: ${nombreTramo(e.siguiente)} a ${e.siguiente.bpm} bpm` : 'Último tramo';
     }
 

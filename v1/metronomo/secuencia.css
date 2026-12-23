@@ -11,10 +11,10 @@
 #secuencia.sec .st button{min-height:40px}
 #secuencia.sec .st .st-ico{width:42px;min-width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:1.2rem;line-height:1;font-weight:700}
 #secuencia.sec .st .st-roj{color:var(--almagra)}
-#secuencia.sec .st .st-c0{--st:var(--verde)}
-#secuencia.sec .st .st-c1{--st:var(--ocre)}
-#secuencia.sec .st .st-c2{--st:var(--azul)}
-#secuencia.sec .st .st-c3{--st:var(--almagra)}
+:is(#secuencia.sec .st, .sec-estado) .st-c0,.sec-estado.st-c0{--st:var(--verde)}
+:is(#secuencia.sec .st, .sec-estado) .st-c1,.sec-estado.st-c1{--st:var(--ocre)}
+:is(#secuencia.sec .st, .sec-estado) .st-c2,.sec-estado.st-c2{--st:var(--azul)}
+:is(#secuencia.sec .st, .sec-estado) .st-c3,.sec-estado.st-c3{--st:var(--almagra)}
 
 /* Portada */
 #secuencia.sec .st .st-usos{display:flex;flex-wrap:wrap;gap:6px}
@@ -29,8 +29,8 @@
 #secuencia.sec .st .st-tar b,#secuencia.sec .st .st-seguir b{font-size:.96rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 #secuencia.sec .st .st-tar small,#secuencia.sec .st .st-seguir small{font-size:.84rem;font-weight:500;color:var(--polvo)}
 #secuencia.sec .st .st-mini{position:relative;display:block;height:42px;margin-bottom:5px;border-radius:5px;overflow:hidden}
-#secuencia.sec .st .st-b{position:absolute;top:0;bottom:0;display:block}
-#secuencia.sec .st .st-b > i{position:absolute;inset:0;background:var(--st)}
+:is(#secuencia.sec .st, .sec-estado) .st-b{position:absolute;top:0;bottom:0;display:block}
+:is(#secuencia.sec .st, .sec-estado) .st-b > i{position:absolute;inset:0;background:var(--st)}
 #secuencia.sec .st .st-mini .st-b + .st-b > i{left:min(1.5px,20%)}
 #secuencia.sec .st .st-seguir{display:grid;grid-template-columns:84px minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--almagra);text-align:start;color:var(--tinta);box-shadow:none}
 #secuencia.sec .st .st-seguir .st-mini{height:30px;margin:0}
@@ -52,17 +52,19 @@
 #secuencia.sec .st .st-mas .sec-donde{flex:1 1 100%}
 
 /* El dibujo */
-#secuencia.sec .st .st-graf{padding:12px 12px 6px;border-radius:16px;background:#fff;border:1px solid var(--linea)}
-#secuencia.sec .st .st-bloques{position:relative;height:104px}
-#secuencia.sec .st .st-bloques .st-b{min-height:0;min-width:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none}
-#secuencia.sec .st .st-bloques .st-b > i{opacity:.34;inset:0 min(1.5px,10%);transition:opacity .15s}
-#secuencia.sec .st .st-bloques .st-b[aria-pressed="true"] > i{opacity:1}
-#secuencia.sec .st .st-bloques .st-b.activo > i{opacity:.75}
-#secuencia.sec .st .st-bloques .st-b > b{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);min-width:22px;height:22px;padding:0 4px;display:grid;place-items:center;border-radius:11px;background:#fff;color:var(--tinta);font-size:.8rem;line-height:1}
-#secuencia.sec .st .st-aguja{position:absolute;top:-4px;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--tinta);box-shadow:0 0 0 1.5px #fff;pointer-events:none}
-#secuencia.sec .st .st-eje{position:relative;height:20px;font-size:.76rem;line-height:20px;color:var(--polvo);font-variant-numeric:tabular-nums}
-#secuencia.sec .st .st-eje span{position:absolute}
-#secuencia.sec .st .st-eje .st-medio{transform:translateX(-50%)}
+:is(#secuencia.sec .st, .sec-estado) .st-graf{padding:12px 12px 6px;border-radius:16px;background:#fff;border:1px solid var(--linea)}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques{position:relative;height:104px}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques .st-b{min-height:0;min-width:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques .st-b > i{opacity:.34;inset:0 min(1.5px,10%);transition:opacity .15s}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques .st-b[aria-pressed="true"] > i{opacity:1}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques.en-marcha .st-b > i{opacity:.34}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques.en-marcha .st-b.activo > i{opacity:1}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques.en-marcha .st-b[aria-pressed="true"]:not(.activo) > b{background:var(--tinta);color:#fff}
+:is(#secuencia.sec .st, .sec-estado) .st-bloques .st-b > b{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);min-width:22px;height:22px;padding:0 4px;display:grid;place-items:center;border-radius:11px;background:#fff;color:var(--tinta);font-size:.8rem;line-height:1}
+:is(#secuencia.sec .st, .sec-estado) .st-aguja{position:absolute;top:-4px;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--tinta);box-shadow:0 0 0 1.5px #fff;pointer-events:none}
+:is(#secuencia.sec .st, .sec-estado) .st-eje{position:relative;height:20px;font-size:.76rem;line-height:20px;color:var(--polvo);font-variant-numeric:tabular-nums}
+:is(#secuencia.sec .st, .sec-estado) .st-eje span{position:absolute}
+:is(#secuencia.sec .st, .sec-estado) .st-eje .st-medio{transform:translateX(-50%)}
 #secuencia.sec .st .st-nav{display:grid;grid-template-columns:42px auto 42px;justify-content:center;align-items:center;gap:18px;text-align:center;font-variant-numeric:tabular-nums}
 
 /* El tramo elegido */
@@ -108,9 +110,7 @@
 .sec-cifras b { font: 400 clamp(1.3rem, 4vw, 1.9rem)/1.1 var(--display, Georgia, serif); font-variant-numeric: tabular-nums; }
 .sec-cifras div:first-child b { color: var(--almagra, #c0392b); }
 .sec-prog { position: relative; }
-.sec-prog-tramo div { background: var(--ocre, #d49a2a) !important; }
-.sec-prog-total { height: 8px; }
-.sec-marcas i { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+.sec-prog-tramo div { background: var(--st, #d49a2a) !important; }   /* del color del tramo que suena */
 @media (max-width: 560px) { .sec-mini { margin-left: 0; } .sec-cifras b { font-size: 1.2rem; } }
 
 /* Secuencia en pausa o terminada: se queda en el visor, más apagada */
@@ -123,3 +123,8 @@
 .sec-ahora { display: flex; flex-direction: column; gap: 2px; }
 .sec-seccion { font-family: var(--display, Georgia, serif); font-size: 1.6rem; line-height: 1.1; color: var(--almagra, #A8321F); }
 .sec-detalle { font-size: .9rem; }
+
+/* En el visor, el dibujo va lo primero (se ve sin bajar) y sin caja propia: ya está dentro de una */
+#compas .sec-estado.en-panel .st-graf { padding: 4px 0 0; border: 0; border-radius: 0; background: none; min-width: 0; }
+.sec-cifras b { white-space: nowrap; }
+@media (max-width: 560px) { .sec-cifras { grid-template-columns: 1fr 1.5fr 1fr; } .sec-cifras b { font-size: 1.1rem; } }
