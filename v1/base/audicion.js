@@ -289,7 +289,7 @@
 
   // ---------- papel ----------
   const CSS_HOJA = `<style>
-.aud-pr{font-size:13pt}.aud-pr h1{text-align:center;font-size:26pt}.aud-pr .cab{text-align:center;margin-bottom:9mm}
+.aud-pr{font-size:13pt}.aud-pr h1{text-align:center;font-size:26pt}.aud-pr .aud-cab{text-align:center;margin-bottom:9mm}
 .aud-pr .f{display:flex;gap:5mm;padding:2.4mm 0;border-bottom:.2mm solid #aaa;break-inside:avoid}
 .aud-pr .h{flex:none;width:17mm;font-variant-numeric:tabular-nums}.aud-pr .q{flex:1;min-width:0;overflow-wrap:anywhere}
 .aud-pr .q b,.aud-pr .q div{display:block}.aud-pr .i{flex:none;max-width:45mm;text-align:end}
@@ -310,7 +310,7 @@
   }
   function programa(a, op) {
     const h = g => (op.hora && g.h != null ? hora(g.h) : '');
-    return CSS_HOJA + `<div class="aud-pr"><h1>${esc(nombreDe(a))}</h1><div class="cab">${esc(cabecera(a))}</div>` + grupos(a).map(g => (g.d
+    return CSS_HOJA + `<div class="aud-pr"><h1>${esc(nombreDe(a))}</h1><div class="aud-cab">${esc(cabecera(a))}</div>` + grupos(a).map(g => (g.d
       ? `<div class="d">${esc([g.d, h(g)].filter(Boolean).join(' · '))}</div>`
       : `<div class="f">${op.hora ? `<span class="h">${esc(h(g))}</span>` : ''}<span class="q"><b dir="auto">${esc(g.a)}</b>${g.o.map(o => `<div dir="auto">${esc(o)}</div>`).join('')}</span><span class="i" dir="auto">${esc(g.i)}</span></div>`)).join('') + '</div>';
   }
