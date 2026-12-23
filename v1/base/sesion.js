@@ -135,6 +135,9 @@
     btn.onclick = async () => { btn.disabled = true; try { await N.salir(); } finally { pintar(); } };
   }
 
+  // La cabecera (sello.js) deja sitio a esta caja: se le avisa cuando cambia de ancho
+  if (window.ResizeObserver) new ResizeObserver(() => dispatchEvent(new Event('cabecera:cambia'))).observe(caja);
+
   N.alCambiarSesion(pintar);
   pintar();
 })();
