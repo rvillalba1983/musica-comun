@@ -315,3 +315,10 @@ Se probaron en Chromium a tamaño de móvil, con los retos jugados enteros.
 
 Los 77 textos están en los 60 idiomas y se comprobó en Chromium a 360 px que no quedan en inglés ni se sale la pantalla.
 - [ ] Ningún hablante nativo los ha revisado; los idiomas con pocos recursos (amárico, birmano, oriya, pastún, sindhi, hausa, yoruba, igbo, zulú, bhojpuri, maithili) son los de más riesgo.
+
+## Practica: acordes de una guitarra en «Pasar a notas» (`v1/utilidades/acordes-audio.js`, 23-12-2026)
+
+Medido con 130 grabaciones reales de guitarra acústica con los acordes anotados (GuitarSet, CC BY 4.0, solo para medir; no va en la app). Tiempo con tónica y mayor/menor bien, en los tres guitarristas con los que no se ajustó: 94 % en canción de autor, 89 % en rock, 44-46 % en funk y jazz (muchos acordes sin la tónica). En los tres con los que se ajustó: 87 % en total.
+- [ ] Grabar una guitarra española con el micrófono del móvil, rasgueada y arpegiada, y contar los acordes bien.
+- [ ] Ver si con rasgueo flamenco (rasgueados rápidos, golpes en la tapa) aguanta: no se ha medido.
+- [ ] Oír la grabación y los acordes a la vez en un móvil: que entren juntos.
