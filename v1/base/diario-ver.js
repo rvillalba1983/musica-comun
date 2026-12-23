@@ -11,7 +11,7 @@
   const APPS = {
     'metronomo-flamenco': ['🪘', 'Metrónomo flamenco'], 'metronomo-latino': ['🪇', 'Metrónomo latino'],
     'metronomo-cancion-autor': ['🎸', 'Metrónomo de canción de autor'], 'metronomo-estilos': ['🥁', 'Metrónomo de estilos'],
-    afina: ['🎚️', 'Afina'], practica: ['🎧', 'Practica'], directo: ['🎤', 'Directo'], aprende: ['📖', 'Aprende']
+    afina: ['🎚', 'Afina'], practica: ['🎧', 'Practica'], directo: ['🎤', 'Directo'], aprende: ['📖', 'Aprende']
   };
   const nombreApp = a => { const x = APPS[a]; return x ? (/^metronomo/.test(a) ? tr(x[1]) : x[1]) : a; };
 

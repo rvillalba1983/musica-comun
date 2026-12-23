@@ -46,7 +46,7 @@
     ['metronomo-latino', 'Metrónomo latino', '🪇'],
     ['metronomo-cancion-autor', 'Metrónomo de canción de autor', '🎸'],
     ['metronomo-estilos', 'Metrónomo de estilos', '🥁'],
-    ['afina', 'Afina', '🎚️'],
+    ['afina', 'Afina', '🎚'],
     ['practica', 'Practica', '🎧'],
     ['directo', 'Directo', '🎤'],
     ['aprende', 'Aprende', '📖']
@@ -595,8 +595,8 @@ body.ru-con-barra .enlaces-aviso{bottom:calc(max(10px,env(safe-area-inset-bottom
   // Tipos de paso del desplegable «Dónde»
   function tipos() {
     const t = [
-      ['afinar', '🎚️ Afina · ' + tr('Afinar')],
-      ['bordon', '🎚️ Afina · ' + tr('Bordón en una nota')]
+      ['afinar', '🎚 Afina · ' + tr('Afinar')],
+      ['bordon', '🎚 Afina · ' + tr('Bordón en una nota')]
     ];
     APPS.filter(a => /^metronomo/.test(a[0])).forEach(a => t.push(['m:' + a[0], a[2] + ' ' + tr(a[1])]));
     t.push(['a:practica', '🎧 Practica'], ['a:directo', '🎤 Directo'], ['a:aprende', '📖 Aprende'],

@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- `v1/base/iconos.js` y `v1/fuentes/iconos/` (la carga `sello.js`): los emojis de los botones salen a trazo y del color del texto en todas las apps, sin tocar los textos. Se hacen con `herramientas/iconos-trazo.py`.
+- Metrónomos (`movil.css`): marcajes compactos, con la descripción solo en el elegido.
 - `v1/base/cabecera.js` (la carga `sello.js`): el mismo menú arriba en las 8 apps. «Rutinas» y «Mi práctica» a la vista; en ☰, entrar, idioma, cuaderno de alumnos, copia de seguridad, instalar, las otras apps, créditos y privacidad. El pie no cambia.
 - Metrónomos (`v1/metronomo/mandos.js`): en el móvil, menú debajo del play con Compás, Marcajes, Secuencia y Sonidos, una pantalla cada vez, con el aspecto de Afina, Practica y Directo. Empezar, velocidad y Tap siguen a mano en todas y nada se para al cambiar.
 - Vista escenario de los metrónomos: cada instrumento lo toca un palito (los personajes de los reels), que da el golpe a compás. `v1/base/palitos.js` es común y sirve para cualquier app.
