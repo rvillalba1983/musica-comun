@@ -240,6 +240,9 @@ Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms 
 - [ ] Corregir notas con el dedo (elegir, subir, bajar, partir, unir, borrar, deshacer) en un móvil de verdad.
 - [ ] Las dos propuestas de acordes: que suenen bien con la melodía y que el volumen no la tape.
 - [ ] Cambiar un acorde y tocar otro tono en el círculo de quintas.
+- [ ] Corregir algo, cerrar Practica y volver a abrir la grabación: que salga corregida.
+- [ ] Descargar el MIDI y abrirlo en MuseScore, TuxGuitar o GarageBand (la estructura se comprobó con un lector propio).
+- [ ] «Enviar a Directo» desde el móvil, y ver la tablatura en el escenario. Transportar la canción en Directo mueve los acordes, no la tablatura.
 
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.

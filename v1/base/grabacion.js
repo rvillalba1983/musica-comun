@@ -595,6 +595,11 @@
       if (!m0) return;
       m0.nombre = nombre; await txDB('readwrite', m => m.put(m0)); avisarCambio();
     },
+    // apunta algo junto a la grabación sin tocar el audio (las notas de «Pasar a notas»)
+    async anotar(id, datos) {
+      await txDB('readwrite', m => { const r = m.get(id); r.onsuccess = () => { const x = r.result; if (x) { x.datos = Object.assign({}, x.datos, datos); m.put(x); } }; });
+      avisarCambio();
+    },
     async importar(file) {
       const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
       try {
