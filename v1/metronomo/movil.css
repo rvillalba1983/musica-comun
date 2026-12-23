@@ -92,9 +92,19 @@
 
 /* ---------- Barra fija ---------- */
 .dock{display:none}
-.con-dock .dock{position:fixed;z-index:44;inset:auto 0 0 0;display:flex;align-items:center;gap:8px;box-sizing:border-box;
-  padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
-  background:#fff;color:var(--tinta);border-top:1px solid var(--linea);box-shadow:0 -6px 22px rgba(0,0,0,.16);direction:ltr}
+.con-dock .dock{position:fixed;z-index:44;inset:auto 0 0 0;display:block;
+  background:#fff;color:var(--tinta);border-top:1px solid var(--linea);box-shadow:0 -6px 22px rgba(0,0,0,.16)}
+.dock-mandos{display:flex;align-items:center;gap:8px;box-sizing:border-box;max-width:640px;margin-inline:auto;direction:ltr;
+  padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px))}
+/* el menú, debajo del play: mismo aspecto que en Practica y Directo (menu-abajo.css) */
+.dock-menu{--mab-fondo:var(--tinta);--mab-aqui-tinta:#fff;--mab-punto:var(--ocre-2,#FFD166);background:var(--tinta);color:var(--cal-3);max-width:none}
+.dock-menu .mab-b.aqui{background:var(--almagra)}
+/* la pantalla que no se ve: invisible y sin alto, pero viva y con su ancho */
+.con-dock .tablao.fuera,.con-dock .bloque.fuera{height:0;min-height:0;margin:0;padding-block:0;border-block-width:0;overflow:hidden;visibility:hidden;pointer-events:none;box-shadow:none}
+.con-dock .bloque{margin-top:0}
+.con-dock:not([data-pantalla="compas"]) .paisaje{display:none}
+.con-dock[data-pantalla="panelSecuencia"] .palos-zona,.con-dock[data-pantalla="panelSonidos"] .palos-zona{display:none}
+.con-dock:not([data-pantalla="compas"]) .hero-texto{padding-bottom:12px}
 .dock .play{width:56px;height:56px;flex:none;margin-inline:4px}
 .dock .play svg{width:30px;height:30px}
 .dock-pm{flex:none;width:46px;height:50px;padding:0;border:1.5px solid var(--linea);border-radius:14px;background:var(--cal);color:var(--tinta);
@@ -109,8 +119,8 @@
 .dock .tap small{max-width:100%;font-size:.68rem;font-weight:600;line-height:1.05;text-align:center;overflow-wrap:anywhere}
 .dock .tap.golpe{background:var(--azul);border-style:solid;color:#fff}
 body.con-dock{padding-bottom:calc(var(--dock-alto,80px) + 8px)}
-/* lo que ya flotaba abajo se pone encima de la barra */
-.con-dock .ir-compas{bottom:calc(var(--dock-alto,80px) + 12px)}
+/* lo que ya flotaba abajo se pone encima de la barra; «Compás» flotante sobra: está en el menú */
+.con-dock .ir-compas{display:none}
 body.con-dock .ru-barra{bottom:calc(var(--dock-alto,80px) + 8px)}
 body.con-dock.ru-con-barra{padding-bottom:calc(var(--dock-alto,80px) + var(--ru-alto,100px) + 24px)!important}
 body.con-dock .enlaces-aviso,body.con-dock .gr-aviso,body.con-dock .instalar-panel{bottom:calc(var(--dock-alto,80px) + 12px)}

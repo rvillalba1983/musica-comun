@@ -509,7 +509,7 @@
       const e = seq.estado();
       if (e.activo) seq.pausar();
       else if (e.pausada) seq.reanudar();
-      else { seq.iniciar(tramos); pintarMarcas(); if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else { seq.iniciar(tramos); pintarMarcas(); if (window.MandosMenu) MandosMenu.abrir(panel); if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       pintarModo();
     }
     function cerrarSecuencia() { seq.detener(); pintarModo(); }

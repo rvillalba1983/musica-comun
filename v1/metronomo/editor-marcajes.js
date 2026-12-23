@@ -284,6 +284,7 @@
       }
       pintarTodo(); estado(aviso);
       raiz.open = true;
+      if (window.MandosMenu) MandosMenu.abrir(raiz);
       raiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
   };

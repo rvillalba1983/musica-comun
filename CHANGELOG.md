@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- Metrónomos (`v1/metronomo/mandos.js`): en el móvil, menú debajo del play con Compás, Marcajes, Secuencia y Sonidos, una pantalla cada vez, con el aspecto de Afina, Practica y Directo. Empezar, velocidad y Tap siguen a mano en todas y nada se para al cambiar.
 - Vista escenario de los metrónomos: cada instrumento lo toca un palito (los personajes de los reels), que da el golpe a compás. `v1/base/palitos.js` es común y sirve para cualquier app.
 - `utilidades/menu-abajo.js` y `.css`: una utilidad por pantalla en las webs de `montar.js` (`MusicaApp.menuAbajo`), con menú fijo abajo en el móvil y el índice como pestañas en el ordenador. Todas siguen vivas al cambiar: lo que suena o se graba no se corta. Lo usan Afina, Practica y Directo. `Musica.enviar`, los atajos, los audios recibidos y el vídeo en pequeño abren la utilidad que toca.
 - `utilidades/una-a-una.js` y `.css`: una sección cada vez en las webs de `montar.js` (`MusicaApp.unaAUna`), con volver a la lista, anterior / siguiente y «Seguir donde lo dejaste»; cada sección se crea al abrirla. Lo usa Aprende. `montar.js` emite `montado`, y el atajo «Seguir con la lección» abre la lección.

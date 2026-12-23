@@ -123,7 +123,7 @@
 
   const quiereAutor = /[?&]autor\b/.test(location.search);
   if (quiereAutor) {   // el autor va directo a la sección de Sonidos
-    setTimeout(() => { const t = document.getElementById('panelSonidos'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 300);
+    setTimeout(() => { const t = document.getElementById('panelSonidos'); if (window.MandosMenu) MandosMenu.abrir(t); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 300);
   }
 
   // Duración de los golpes grabados: la misma que el sonido de serie de cada instrumento,
@@ -415,7 +415,7 @@
     // Lleva a «Tus sonidos» con ese instrumento elegido, para grabar o subir
     grabar(inst) {
       if (!grabando && datosDe(inst)) { actual = inst; aviso(''); refrescar(); }
-      const t = document.getElementById('panelSonidos'); if (t) t.scrollIntoView({ behavior: 'smooth' });
+      const t = document.getElementById('panelSonidos'); if (window.MandosMenu) MandosMenu.abrir(t); if (t) t.scrollIntoView({ behavior: 'smooth' });
     },
   };
   const avisarCambio = () => document.dispatchEvent(new CustomEvent('flamenco:sonidos'));
