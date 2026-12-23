@@ -85,10 +85,12 @@
 #secuencia.sec .st .st-dur{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:end}
 #secuencia.sec .st .st-dur .f-unidad{min-width:0;width:100%;min-height:44px;margin-bottom:6px;font-size:1rem;font-weight:600;background:var(--cal);border:1px solid var(--linea);border-radius:10px;padding:4px 6px}
 #secuencia.sec .st .st-mover{display:flex;gap:4px;margin-bottom:7px}
-#secuencia.sec .st .st-acc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+#secuencia.sec .st .st-acc{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,auto);gap:8px}
 .con-dock #secuencia.sec .st .st-acc{position:sticky;bottom:var(--dock-alto,140px);z-index:3;margin:-4px;padding:8px 4px;background:var(--cal)}
 #secuencia.sec .st .sec-anadir{width:52px;min-width:52px;height:52px;border-style:solid;font-size:1.6rem}
-#secuencia.sec .st .sec-play{min-height:52px;border-radius:999px;background:var(--almagra);border-color:var(--almagra);color:#fff;font-size:1.06rem;font-weight:700}
+#secuencia.sec .st .st-cancelar{min-height:52px;max-width:112px;padding:6px 12px;border-radius:999px;background:#fff;font-size:.94rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+#secuencia.sec .st .sec-play{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 5px;padding:6px 8px;line-height:1.2;min-height:52px;border-radius:999px;background:var(--almagra);border-color:var(--almagra);color:#fff;font-size:1.06rem;font-weight:700}
+#secuencia.sec .st .sec-play span + span{white-space:nowrap}
 #secuencia.sec .st .sec-desc{margin:0;padding:0;border:0;font-size:.92rem;color:var(--polvo);opacity:1}
 #secuencia.sec .st button:disabled{opacity:.4}
 #secuencia.sec .st .st-usos button:focus-visible,#secuencia.sec .st .st-b:focus-visible{outline:2px solid var(--azul-2);outline-offset:2px}

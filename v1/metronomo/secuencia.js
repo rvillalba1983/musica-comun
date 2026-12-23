@@ -329,6 +329,7 @@
         <div class="st-acc">
           <button type="button" class="sec-anadir st-ico" title="${sinMas('+ Añadir tramo')}" aria-label="${sinMas('+ Añadir tramo')}">+</button>
           <button type="button" class="sec-play"><span></span> <span translate="no"></span></button>
+          <button type="button" class="st-cancelar">Cancelar</button>
         </div>
         <p class="sec-desc" hidden></p>
       </div>
@@ -604,6 +605,12 @@
       cerrarSecuencia();
       tramos = []; seq.setTramos(tramos); uso = 'mias'; mostrarEditor(false);
     };
+    // Cancelar: se cierra sin guardar y no queda nada abierto (lo que ya estuviera guardado no se toca)
+    $('.st-cancelar').onclick = () => {
+      cerrarSecuencia();
+      tramos = []; abierta = null; seq.setTramos(tramos); pintarMias(); mostrarEditor(false);
+      if (/^#sec=/.test(location.hash)) history.replaceState(null, '', '#panelSecuencia');   // que no vuelva al recargar
+    };
     if (nube) nube.alCambiarSesion(refrescarNube);
     $('.sec-compartir').onclick = async () => {
       const url = location.href.split('#')[0] + S.aEnlace(tramos);
@@ -712,6 +719,7 @@
 
     pintarMias(); refrescarNube(); seq.setTramos(tramos);
     mostrarEditor(tramos.length > 0);
+    if (tramos.length && global.MandosMenu) global.MandosMenu.abrir(raiz);   // enlace compartido: se abre en su pantalla
     return seq;
   }
 
