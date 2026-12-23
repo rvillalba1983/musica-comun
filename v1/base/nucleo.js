@@ -156,7 +156,8 @@
     const sec = document.getElementById('h-' + destino);
     if (sec) {
       if (sec.tagName === 'DETAILS') sec.open = true;
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (M.abrirSeccion) M.abrirSeccion(destino);      // una utilidad por pantalla (menu-abajo.js, una-a-una.js)
+      else sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       sec.classList.remove('recibe'); void sec.offsetWidth; sec.classList.add('recibe');
     }
     if (texto || h) M.aviso(texto || ('Enviado a ' + h.titulo));

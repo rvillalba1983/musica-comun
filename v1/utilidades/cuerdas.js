@@ -155,6 +155,7 @@
       ya.disabled = false;
     });
     M.on('oculta', () => { if (dejar) { detener(); dice.textContent = ''; } });
+    M.on('seccion', d => { if (d.antes === 'cuerdas' && dejar) { detener(); dice.textContent = ''; } });
 
     // ---------- cambio de cuerdas ----------
     const f = $('.cu-fecha'), meses = $('.cu-meses');

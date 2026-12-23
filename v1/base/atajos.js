@@ -35,7 +35,7 @@
     const l = Directo.conciertos.filter(k => k && k.fecha).sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
     const k = l.find(x => x.fecha >= hoy) || l[l.length - 1], sel = document.querySelector('#h-conciertos .elegir');
     if (k && sel) { sel.value = k.id; sel.dispatchEvent(new Event('change')); }
-    ir(document.getElementById('h-conciertos'));
+    if (M && M.abrirSeccion) M.abrirSeccion('conciertos'); else ir(document.getElementById('h-conciertos'));
   } else if (tipo === 'leccion' && M && M.ajustes) {
     const hechas = M.ajustes.get('progreso-lecciones', {});
     const l = [...document.querySelectorAll('#utilidades > [id^="h-"]')];

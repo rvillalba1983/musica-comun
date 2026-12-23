@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- `utilidades/menu-abajo.js` y `.css`: una utilidad por pantalla en las webs de `montar.js` (`MusicaApp.menuAbajo`), con menú fijo abajo en el móvil y el índice como pestañas en el ordenador. Todas siguen vivas al cambiar: lo que suena o se graba no se corta. Lo usan Afina, Practica y Directo. `Musica.enviar`, los atajos, los audios recibidos y el vídeo en pequeño abren la utilidad que toca.
 - `utilidades/una-a-una.js` y `.css`: una sección cada vez en las webs de `montar.js` (`MusicaApp.unaAUna`), con volver a la lista, anterior / siguiente y «Seguir donde lo dejaste»; cada sección se crea al abrirla. Lo usa Aprende. `montar.js` emite `montado`, y el atajo «Seguir con la lección» abre la lección.
 - Metrónomos (`v1/metronomo/mandos.js`, común a los cuatro): en el móvil, barra fija abajo con empezar, −, velocidad, + y Tap (− y + pulsados van de 5 en 5); las opciones del compás en cuatro grupos (Practicar, Grabar, Compartir, Ajustes); el marcaje elegido junto al compás con «Cambiar», y cabecera y palos más bajos.
 - `utilidades/cuadrar.js`: lleva a compás una melodía grabada con metrónomo. `Tablatura` conoce ocho afinaciones y escribe barras de compás, `Posturas` busca acordes en cualquier afinación y `Armonizar` prefiere cambiar de acorde al empezar el compás.
