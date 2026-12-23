@@ -14,9 +14,9 @@
  * 3. Créditos: el enlace pone #creditos y carga creditos.js (no hace falta cargarlo en las webs).
  * 5. Rutinas: el enlace «Rutinas» pone #rutinas y carga rutina.js; también se carga si llega ?rutina= o hay
  *    una rutina en curso en esta pestaña (pasos de práctica entre apps; ver ese archivo).
- *    Además (20-dic) un botón «Rutinas» con icono ARRIBA, junto al selector de idioma, en todas las apps.
+ *    Además (20-dic) un botón «Rutinas» con icono ARRIBA en todas las apps (cabecera.js).
  * 7. Diario de práctica: carga diario.js al terminar de cargar la app; «Mi práctica» (#mi-practica) está en el pie y
- *    ARRIBA, un botón redondo con un calendario al lado de «Rutinas».
+ *    ARRIBA, un botón con un calendario al lado de «Rutinas» (cabecera.js).
  * 8. Copia de seguridad: el enlace «Copia de seguridad» del pie pone #copia y carga copia.js (también si llega
  *    #copia=…, el enlace de su código QR).
  * 10. Cuaderno de alumnos: el enlace «Cuaderno de alumnos» del pie pone #cuaderno y carga cuaderno.js.
@@ -416,120 +416,15 @@
   }
   addEventListener('hashchange', () => { if (location.hash === '#rutinas') rutina(); });
 
-  // 5b. Botón «Rutinas» ARRIBA (20-dic, Lito: en el pie nadie llega): pastilla con icono de lista con checks
-  //     pegada al selector de idioma (.idioma de i18n.js), con el mismo aspecto que ese selector en cada app
-  //     (en los metrónomos la pastilla es .idioma; en las utilidades, .idioma-ico). Va al lado del idioma que
-  //     mira hacia dentro de la pantalla y se recoloca al cambiar el tamaño. Sin .idioma: arriba a la derecha.
-  const ICONO_RUTINAS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="18" rx="2.5"/><path d="M9 2.5h6v3H9z"/><path d="M7.5 11l1.6 1.6 2.6-2.8M14 11.2h3M7.5 16.5l1.6 1.6 2.6-2.8M14 16.7h3"/></svg>';
-  const ICONO_DIARIO = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-4.5"/></svg>';
-  function botonArriba() {
-    if (document.querySelector('.rutinas-arriba')) return;
-    const b = document.createElement('a');
-    b.className = 'rutinas-arriba';
-    b.href = '#rutinas';
-    b.setAttribute('translate', 'no');
-    b.innerHTML = ICONO_RUTINAS + '<span></span>';
-    const txt = RUTINAS[lang] || RUTINAS.es;
-    b.lastChild.textContent = txt;
-    b.title = txt;
-    b.setAttribute('aria-label', txt);
-    b.addEventListener('click', ev => {
-      // ya en #rutinas (panel cerrado a mano): volver a abrirlo
-      if (location.hash === '#rutinas') { ev.preventDefault(); if (window.Rutina) window.Rutina.abrir(); else rutina(); }
-    });
-    // «Mi práctica»: solo el icono, para que quepan los dos en un móvil estrecho
-    const m = document.createElement('a');
-    m.className = 'rutinas-arriba practica-arriba';
-    m.href = '#mi-practica';
-    m.innerHTML = ICONO_DIARIO;
-    m.title = DIARIO[lang] || DIARIO.es;
-    m.setAttribute('aria-label', m.title);
-    m.addEventListener('click', ev => {
-      if (location.hash === '#mi-practica') { ev.preventDefault(); if (window.Diario) window.Diario.abrir(); else diario(); }
-    });
-    const est = document.createElement('style');
-    est.textContent = '.rutinas-arriba{position:absolute;z-index:50;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;' +
-      'text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1;max-width:calc(100vw - 24px)}' +
-      '.rutinas-arriba span{overflow:hidden;text-overflow:ellipsis}' +
-      '.rutinas-arriba svg{flex:none}' +
-      '.practica-arriba{justify-content:center}' +
-      '.rutinas-arriba:hover{filter:brightness(1.15)}' +
-      '.rutinas-arriba:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
-      '@media print{.rutinas-arriba{display:none}}';
-    document.head.appendChild(est);
-    const idioma = document.querySelector('.idioma');
-    if (!idioma || !idioma.parentNode) {
-      Object.assign(b.style, { position: 'fixed', top: '10px', right: '12px', padding: '6px 12px', borderRadius: '999px',
-        border: '1px solid currentColor', background: 'rgba(0,0,0,.35)', color: '#fff', font: '600 .8rem system-ui,sans-serif' });
-      document.body.appendChild(b);
-      m.style.cssText = b.style.cssText;
-      m.style.padding = '6px 9px'; m.style.right = (b.offsetWidth + 20) + 'px';
-      document.body.appendChild(m);
-      return;
-    }
-    idioma.parentNode.insertBefore(b, idioma.nextSibling);
-    b.parentNode.insertBefore(m, b.nextSibling);
-    // aspecto: copia la pastilla del idioma
-    const ico = idioma.querySelector('.idioma-ico');
-    const ci = getComputedStyle(idioma);
-    const pastilla = (parseFloat(ci.borderTopWidth) > 0 || !ico) ? idioma : ico;
-    const cp = getComputedStyle(pastilla);
-    ['borderTopWidth', 'borderTopStyle', 'borderTopColor', 'borderRadius', 'backgroundColor', 'backdropFilter',
-      'webkitBackdropFilter', 'fontFamily', 'fontWeight', 'fontSize', 'letterSpacing'].forEach(k => { if (cp[k]) b.style[k] = cp[k]; });
-    b.style.borderStyle = cp.borderTopStyle; b.style.borderWidth = cp.borderTopWidth; b.style.borderColor = cp.borderTopColor;
-    b.style.color = ci.color;
-    const pad = getComputedStyle(ico || idioma);
-    b.style.padding = pad.paddingTop + ' 12px ' + pad.paddingBottom + ' 10px';
-    // el icono, del color de acento de la app (el de la línea pequeña sobre el título) para que se vea
-    const kicker = document.querySelector('.hero-texto .kicker');
-    if (kicker) b.firstChild.style.color = getComputedStyle(kicker).color;
-    m.style.cssText = b.style.cssText;
-    m.style.padding = '0';
-    m.firstChild.style.color = b.firstChild.style.color;
-    const texto = document.querySelector('.hero-texto');
-    function colocar() {
-      const st = getComputedStyle(idioma);
-      b.style.position = st.position === 'fixed' ? 'fixed' : 'absolute';
-      b.style.height = idioma.offsetHeight + 'px';
-      b.style.top = idioma.offsetTop + 'px';
-      const ancho = document.documentElement.clientWidth;
-      const izq = idioma.offsetLeft, der = izq + idioma.offsetWidth;
-      const lado = Math.max(36, idioma.offsetHeight), hueco = lado + 8;   // el botón redondo de «Mi práctica»
-      m.style.position = b.style.position; m.style.top = b.style.top; m.style.height = b.style.height; m.style.width = lado + 'px';
-      // el idioma pegado a la izquierda → botón a su derecha; pegado a la derecha → a su izquierda
-      if (izq + idioma.offsetWidth / 2 < ancho / 2) {
-        b.style.left = (der + 8) + 'px'; b.style.right = 'auto';
-        b.style.maxWidth = Math.max(90, ancho - der - 20 - hueco) + 'px';
-        // «Entrar» (sesion.js) está en la otra punta: si no caben los dos, «Rutinas» se queda en su icono
-        const caja = document.querySelector('.sesion'), nom = b.lastChild;
-        nom.style.display = '';
-        if (caja && caja.offsetWidth && der + 8 + b.offsetWidth + hueco + 8 > caja.getBoundingClientRect().left) nom.style.display = 'none';
-        m.style.left = (der + 8 + b.offsetWidth + 8) + 'px'; m.style.right = 'auto';
-      } else {
-        b.style.right = (ancho - izq + 8) + 'px'; b.style.left = 'auto';
-        b.style.maxWidth = Math.max(90, izq - 20 - hueco) + 'px';
-        m.style.right = (ancho - izq + 8 + b.offsetWidth + 8) + 'px'; m.style.left = 'auto';
-      }
-      // si la pastilla pisa el principio de la cabecera (metrónomos en ordenador), baja un poco el texto
-      if (texto && texto.firstElementChild) {
-        texto.style.paddingTop = '';
-        const r1 = b.getBoundingClientRect(), r2 = m.getBoundingClientRect();
-        const br = { left: Math.min(r1.left, r2.left), right: Math.max(r1.right, r2.right), top: r1.top, bottom: r1.bottom };
-        const kr = texto.firstElementChild.getBoundingClientRect();
-        if (br.right > kr.left && br.left < kr.right && br.bottom + 8 > kr.top && br.top < kr.bottom) {
-          texto.style.paddingTop = (parseFloat(getComputedStyle(texto).paddingTop) + br.bottom + 8 - kr.top) + 'px';
-        }
-      }
-    }
-    colocar();
-    addEventListener('resize', colocar);
-    addEventListener('cabecera:cambia', colocar);
-    if (window.ResizeObserver) new ResizeObserver(colocar).observe(idioma);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(colocar);
-    addEventListener('load', colocar, { once: true });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', botonArriba, { once: true });
-  else botonArriba();
+  // 5b. Cabecera (cabecera.js): «Rutinas» y «Mi práctica» arriba (20-dic, Lito: en el pie nadie llega) y el resto en ☰.
+  //     Lleva los textos y los nombres de las apps de aquí. Si falta el archivo, quedan los enlaces del pie.
+  window.SelloMenu = {
+    rutinas: RUTINAS[lang] || RUTINAS.es, practica: DIARIO[lang] || DIARIO.es, cuaderno: CUADERNO[lang] || CUADERNO.es,
+    copia: COPIA[lang] || COPIA.es, creditos: (PIE[lang] || PIE.es)[0], legal: (PIE[lang] || PIE.es)[1],
+    apps: APPS.map(a => ({ id: a[0], nombre: nombreDe(a) }))
+  };
+  if (DIR && document.readyState === 'loading') document.write('<script charset="utf-8" src="/musica-comun/v1/base/cabecera.js"><\/script>');
+  else if (DIR) { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = DIR + 'cabecera.js'; document.head.appendChild(s); }
 
   // 6. Enlace corto (/app/?e=código, ver enlaces.js): las apps que no cargan enlaces.js (Afina) lo cargan aquí.
   //    Se espera a «load» para no adelantarse al enlaces.js propio de las demás apps.

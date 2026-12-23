@@ -41,7 +41,7 @@
   boton.hidden = true;
   boton.innerHTML = '<img src="img/iconos/icono-192.png" alt="" width="22" height="22"> <span>Instalar app</span>';
   boton.title = App.instalarTitulo || 'Instala el metrónomo en tu ordenador o móvil; funciona sin conexión';
-  const poner = () => { if (!boton.isConnected) (document.querySelector('.hero-texto') || document.body).appendChild(boton); };
+  const poner = () => { if (!boton.isConnected) (document.querySelector('.cab-instalar') || document.querySelector('.hero-texto') || document.body).appendChild(boton); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner); else poner();
 
   const estilo = document.createElement('style');
