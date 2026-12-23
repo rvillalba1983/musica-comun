@@ -423,10 +423,8 @@
     copia: COPIA[lang] || COPIA.es, creditos: (PIE[lang] || PIE.es)[0], legal: (PIE[lang] || PIE.es)[1],
     apps: APPS.map(a => ({ id: a[0], nombre: nombreDe(a) }))
   };
-  if (DIR) {
-    if (document.readyState === 'loading') document.write('<script charset="utf-8" src="' + DIR + 'cabecera.js"><\/script>');
-    else { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = DIR + 'cabecera.js'; document.head.appendChild(s); }
-  }
+  if (DIR && document.readyState === 'loading') document.write('<script charset="utf-8" src="/musica-comun/v1/base/cabecera.js"><\/script>');
+  else if (DIR) { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = DIR + 'cabecera.js'; document.head.appendChild(s); }
 
   // 6. Enlace corto (/app/?e=código, ver enlaces.js): las apps que no cargan enlaces.js (Afina) lo cargan aquí.
   //    Se espera a «load» para no adelantarse al enlaces.js propio de las demás apps.
