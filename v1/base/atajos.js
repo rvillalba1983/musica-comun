@@ -39,6 +39,7 @@
   } else if (tipo === 'leccion' && M && M.ajustes) {
     const hechas = M.ajustes.get('progreso-lecciones', {});
     const l = [...document.querySelectorAll('#utilidades > [id^="h-"]')];
-    ir(l.find(s => !hechas[s.id.slice(2)]) || l[0]);
+    const s = l.find(x => !hechas[x.id.slice(2)]) || l[0];
+    if (s && M.abrirSeccion) M.abrirSeccion(s.id.slice(2)); else ir(s);      // una-a-una.js: solo se ve la elegida
   }
 })();

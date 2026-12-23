@@ -5,7 +5,8 @@
  * resumen, crear(contenedor)}). Con MusicaApp.grupos [{nombre, desde: id}] la lista se parte en grupos con título
  * (en la página y en el índice). Si los grupos llevan además {color, icono: '<svg…>'}, el índice sale en grupos
  * plegables de su color (estilos en indice-grupos.css) y cada sección recibe --g con el color de su grupo;
- * el contador .ind-g-n lo puede cambiar la app. Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
+ * el contador .ind-g-n lo puede cambiar la app. Con MusicaApp.unaAUna y una-a-una.js se ve una sección cada vez, y cada una
+ * se crea al abrirla. Emite 'montado' al terminar. Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
  */
 (function () {
   'use strict';
@@ -15,19 +16,30 @@
     const indice = document.getElementById('indice');
     const zona = document.getElementById('utilidades');
     const ids = (P.herramientas || Object.keys(M.herramientas)).filter(id => M.herramientas[id]);
-    let grupo = null, lista = indice;       // grupo con color en curso y dónde van sus enlaces
+    const una = P.unaAUna && M.unaAUna;      // una-a-una.js
+    const grupos = {}, creadas = {};
+    function crear(id) {
+      if (creadas[id]) return;
+      creadas[id] = true;
+      const caja = document.querySelector('#h-' + id + ' > .cuerpo');
+      try { M.herramientas[id].crear(caja); }
+      catch (e) { console.error(e); caja.innerHTML = '<p class="nota">No se pudo cargar esta utilidad en este navegador.</p>'; }
+    }
+    let grupo = null, enCurso = null, lista = indice;       // grupo con color en curso y dónde van sus enlaces
     ids.forEach(id => {
       const h = M.herramientas[id];
       const gr = (P.grupos || []).find(g => g.desde === id);
+      if (gr) enCurso = gr;
+      grupos[id] = enCurso;
       if (gr && gr.icono) {
         grupo = gr;
-        zona.insertAdjacentHTML('beforeend', `<h2 class="grupo grupo-color" style="--g:${gr.color}"><span class="ind-g-ico" aria-hidden="true">${gr.icono}</span><span>${gr.nombre}</span></h2>`);
+        if (!una) zona.insertAdjacentHTML('beforeend', `<h2 class="grupo grupo-color" style="--g:${gr.color}"><span class="ind-g-ico" aria-hidden="true">${gr.icono}</span><span>${gr.nombre}</span></h2>`);
         indice.classList.add('con-grupos');
         indice.insertAdjacentHTML('beforeend', `<details class="ind-g" style="--g:${gr.color}"><summary><span class="ind-g-ico" aria-hidden="true">${gr.icono}</span><span class="ind-g-t">${gr.nombre}</span><span class="ind-g-n" translate="no"></span></summary><div class="ind-g-lista"></div></details>`);
         lista = indice.lastElementChild.querySelector('.ind-g-lista');
       } else if (gr) {
         grupo = null; lista = indice;
-        zona.insertAdjacentHTML('beforeend', `<h2 class="grupo">${gr.nombre}</h2>`);
+        if (!una) zona.insertAdjacentHTML('beforeend', `<h2 class="grupo">${gr.nombre}</h2>`);
         indice.insertAdjacentHTML('beforeend', `<span class="ind-grupo">${gr.nombre}</span>`);
       }
       const sec = document.createElement('section');
@@ -38,8 +50,7 @@
       sec.innerHTML = `<header class="bloque-cab"><span class="ico" aria-hidden="true">${h.icono || ''}</span>
         <div><h2 id="t-${id}">${h.titulo}</h2><p>${h.resumen || ''}</p></div></header><div class="cuerpo"></div>`;
       zona.appendChild(sec);
-      try { h.crear(sec.querySelector('.cuerpo')); }
-      catch (e) { console.error(e); sec.querySelector('.cuerpo').innerHTML = '<p class="nota">No se pudo cargar esta utilidad en este navegador.</p>'; }
+      if (una) sec.hidden = true; else crear(id);
 
       const a = document.createElement('a');
       a.href = '#h-' + id;
@@ -50,7 +61,7 @@
     indice.querySelectorAll('.ind-g').forEach(g => { g.querySelector('.ind-g-n').textContent = g.querySelectorAll('.ind').length; });
 
     // índice: marcar la sección a la vista
-    if ('IntersectionObserver' in window) {
+    if (!una && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         es.forEach(e => {
           if (!e.isIntersecting) return;
@@ -65,7 +76,9 @@
     const pie = document.getElementById('hermanas');
     if (pie && P.hermanas) P.hermanas.forEach(m => pie.insertAdjacentHTML('beforeend', `<a href="${m.url}" rel="noopener">${m.nombre}</a>`));
 
-    if (/^#[\w-]+$/.test(location.hash)) { const s = document.getElementById(location.hash.slice(1)); if (s) setTimeout(() => s.scrollIntoView(), 50); }   // #d=… (enlaces) no es una sección
+    M.emitir('montado', { ids });
+    if (una) una.montar({ ids, indice, zona, crear, grupoDe: id => grupos[id] || null });
+    else if (/^#[\w-]+$/.test(location.hash)) { const s = document.getElementById(location.hash.slice(1)); if (s) setTimeout(() => s.scrollIntoView(), 50); }   // #d=… (enlaces) no es una sección
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();
