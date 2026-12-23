@@ -751,6 +751,7 @@
   // ---------- panel con el resultado ----------
   function panel(toma, op) {
     op = op || {};
+    callar();   // lo que sonara en la lista: aquí el botón empieza en «Escuchar»
     const doble = !!toma.mic;
     const clave = (op.clave || (window.MusicaApp && window.MusicaApp.prefijo) || 'musica') + ':grabacion';
     let guardado = {}, comun = {};
@@ -975,7 +976,23 @@
     const ul = caja.querySelector('ul'), btnV = caja.querySelector('.gr-comparar'), estado = caja.querySelector('.gr-estado');
     const error = e => { estado.textContent = (e && e.message) || String(e); };
     const nueva = caja.querySelector('.gr-nueva');
-    if (nueva) nueva.onclick = () => { estado.textContent = ''; callar(); grabarEncima(null, op).catch(error); };
+    if (nueva) nueva.onclick = () => { estado.textContent = ''; quitar(); grabarEncima(null, op).catch(error); };
+    // la que suena (o se está cargando): su botón dice «Parar», también si la lista se vuelve a pintar
+    let puesta = null;
+    const rotular = b => { b.textContent = puesta && b.dataset.id === puesta.id ? '■ ' + tr('Parar') : '▶ ' + tr('Escuchar'); };
+    const rotulos = () => ul.querySelectorAll('.gr-oir').forEach(rotular);
+    const quitar = () => { puesta = null; callar(); rotulos(); };
+    async function poner(id) {
+      quitar();
+      const yo = puesta = { id }; rotulos();
+      const acabada = () => { if (puesta === yo) { puesta = null; rotulos(); } };
+      try {
+        const t = await biblioteca.cargar(id);
+        if (puesta !== yo) return;                             // se paró o se eligió otra mientras cargaba
+        if (!t || !caja.isConnected) { acabada(); return; }
+        oir(t.pcm, t.sr, acabada);
+      } catch (e) { acabada(); error(e); }
+    }
     async function pintar() {
       const l = (await biblioteca.lista().catch(() => [])).filter(op.filtro || (() => true)), conVideo = await imagenes.ids();
       caja.querySelector('.gr-vacia').hidden = l.length > 0;
@@ -998,36 +1015,33 @@
         li.querySelector('b').textContent = m.nombre;
         li.querySelector('small').textContent = [m.app, fechaCorta(m.fecha), mmss(m.seg)].filter(Boolean).join(' · ');
         const bo = li.querySelector('.gr-oir');
-        bo.onclick = async () => {
-          if (bo.dataset.on) { callar(); return; }
-          const t = await biblioteca.cargar(m.id); if (!t) return;
-          caja.querySelectorAll('.gr-oir').forEach(x => { delete x.dataset.on; x.textContent = '▶ ' + tr('Escuchar'); });
-          oir(t.pcm, t.sr, () => { delete bo.dataset.on; bo.textContent = '▶ ' + tr('Escuchar'); });
-          bo.dataset.on = 1; bo.textContent = '■ ' + tr('Parar');
-        };
+        bo.dataset.id = m.id; rotular(bo);
+        bo.onclick = () => { if (puesta && puesta.id === m.id) quitar(); else poner(m.id); };
         const bv = li.querySelector('.gr-ver');
         if (bv) bv.onclick = async () => {
           bv.disabled = true;
           try {
             const [t, im] = await Promise.all([biblioteca.cargar(m.id), imagenes.cargar(m.id)]), dl = caja.closest('dialog');
-            callar();
+            quitar();
             await hacerVideo(im.blob, im.tramos, t.pcm, t.sr, m.nombre, conVista(im), null, im.web || webDe(m.app));
             if (dl) dl.close();   // la ventana de la lista taparía la del vídeo
           } catch (e) { error(e); }
           bv.disabled = false;
         };
         li.querySelector('.gr-encima').onclick = () => {
-          estado.textContent = '';
+          estado.textContent = ''; quitar();
           if (op.antesDeGrabar) op.antesDeGrabar();
           grabarEncima(m.id, op).catch(error);
         };
         li.querySelector('.gr-comp').onclick = async () => {
+          quitar();
           const t = await biblioteca.cargar(m.id); if (!t) return;
           panel({ sr: t.sr, fuente: t.pcm, mic: null }, { id: m.id, nombre: m.nombre, titulo: m.nombre, texto: op.texto });
         };
         const bd = li.querySelector('.gr-del');
         bd.onclick = () => {
           if (!bd.dataset.seguro) { bd.dataset.seguro = 1; bd.textContent = '🗑 ' + tr('¿Seguro? Pulsa otra vez'); setTimeout(() => { delete bd.dataset.seguro; bd.textContent = '🗑'; }, 3000); return; }
+          if (puesta && puesta.id === m.id) quitar();
           biblioteca.borrar(m.id);
         };
         ul.appendChild(li);

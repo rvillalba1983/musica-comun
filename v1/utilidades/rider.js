@@ -19,8 +19,8 @@
   const normal = d => Object.assign(Plano.normal(d), { grupo: corto(d && d.grupo, 80), notas: corto(d && d.notas, 4000) });
   const CSS = `<style>
 .ri svg{display:block;width:100%;height:auto;max-height:150mm;direction:ltr}
-.ri .cab{display:flex;justify-content:space-between;gap:6mm;align-items:baseline;border-bottom:.8mm solid #000;margin-bottom:4mm}
-.ri .cab p{text-align:end}
+.ri .ri-cab{display:flex;justify-content:space-between;gap:6mm;align-items:baseline;border-bottom:.8mm solid #000;margin-bottom:4mm}
+.ri .ri-cab p{text-align:end}
 .ri .ma{columns:3;column-gap:6mm}.ri .ma div{break-inside:avoid;border-bottom:.2mm solid #888;padding:1mm 0;display:flex;justify-content:space-between;gap:2mm}
 .ri .no{white-space:pre-wrap;overflow-wrap:anywhere}.ri h2{break-after:avoid}
 .ri .n{width:10mm;font-weight:700}
@@ -31,7 +31,7 @@
   function hoja(d, contacto, pie, entero) {
     const l = Plano.canales(d), mo = Plano.monitores(d), ma = Plano.material(d);
     const tabla = (cols, filas) => `<table><thead><tr>${cols.map(x => `<th>${esc(tr(x))}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((x, i) => `<td${i ? '' : ' class="n"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    return CSS + `<div class="ri"><div class="cab"><h1>${esc(titulo(d))}</h1><p>${pie.map(esc).join('<br>')}</p></div>${Plano.svg(d)}` + (!entero ? '' :
+    return CSS + `<div class="ri"><div class="ri-cab"><h1>${esc(titulo(d))}</h1><p>${pie.map(esc).join('<br>')}</p></div>${Plano.svg(d)}` + (!entero ? '' :
       (l.length ? `<h2>${esc(tr('Canales'))}</h2>` + tabla(['', 'Canal', 'Conexión', 'Nombre'], l.map(x => [x.n, x.nombre, con(x), x.quien])) : '')
       + (mo.length ? `<h2>${esc(tr('Monitores'))}</h2>` + tabla(['', 'Monitor', 'Para quién', 'Qué quiere oír'], mo.map(x => ['M' + x.n, tr(Plano.TIPOS[x.t].n), x.nom, x.oir])) : '')
       + (ma.length ? `<h2>${esc(tr('Material'))}</h2><div class="ma">${ma.map(x => `<div><span>${esc(x[0])}</span><b>${x[1]}</b></div>`).join('')}</div>` : '')

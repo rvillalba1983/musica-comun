@@ -25,6 +25,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
 
 ### Corregido
+- Rider técnico y programa de audición: el título y la cabecera ya no se montan sobre el plano o la primera actuación (chocaban con la clase `cab` de `cabecera.js`).
+- «Mis grabaciones»: el botón dice «Parar» mientras suena, también si la lista se actualiza o la grabación tarda en cargar; «Compartir» y «Grabar encima» paran lo que esté sonando.
 - Metrónomos con el móvil tumbado: el compás vuelve a ir a la izquierda y los mandos a la derecha, y el círculo cabe en la pantalla.
 - iPhone: el micrófono no se abría si antes había sonado la app («AudioSession category is not compatible with audio capture»), en «Revisa tu compás», grabar, afinar y los retos (`v1/base/micro.js`). Si el micro falla por otra causa, el aviso sale claro y en el idioma de la app.
 - Metrónomos en el móvil (`v1/metronomo/movil.css`, nuevo y común a los cuatro): ya no se salen de la pantalla en alemán o tamil, etiquetas y velocidad elegida con más contraste, botones más grandes para el dedo y «Entrar» se queda en la cabecera en vez de flotar sobre los mandos.
