@@ -237,6 +237,9 @@ Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms 
 - [ ] Oír voz y guitarra a la vez: que vayan juntas y suenen afinadas entre sí. Mover los dos volúmenes mientras suena.
 - [ ] Una guitarra real tocada nota a nota.
 - [ ] iPhone: grabar y oír después.
+- [ ] Corregir notas con el dedo (elegir, subir, bajar, partir, unir, borrar, deshacer) en un móvil de verdad.
+- [ ] Las dos propuestas de acordes: que suenen bien con la melodía y que el volumen no la tape.
+- [ ] Cambiar un acorde y tocar otro tono en el círculo de quintas.
 
 ## Traducciones
 - [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
