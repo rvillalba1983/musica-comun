@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Harjoittele", "Bailar": "Tanssi", "Mías": "Omat", "Al empezar": "Alussa", "Al acabar": "Lopussa", "Volver": "Takaisin", "Más opciones": "Lisää asetuksia", "Mover antes": "Siirrä aiemmaksi", "Mover después": "Siirrä myöhemmäksi"});

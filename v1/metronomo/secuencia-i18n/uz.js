@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Mashq", "Bailar": "Raqs", "Mías": "Meniki", "Al empezar": "Boshida", "Al acabar": "Oxirida", "Volver": "Orqaga", "Más opciones": "Boshqa imkoniyatlar", "Mover antes": "Oldinroqqa surish", "Mover después": "Keyinroqqa surish"});

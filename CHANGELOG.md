@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- Secuencia de los metrónomos, rediseñada (`v1/metronomo/secuencia.js` y `.css`): portada con las plantillas dibujadas, por uso, y las guardadas en «Mías»; la secuencia abierta se ve como una línea de tiempo (ancho = duración, alto = velocidad) y se ajusta un tramo cada vez con − y +. Al sonar, una aguja marca por dónde va. Textos nuevos en `secuencia-i18n/`. Lo guardado y los enlaces compartidos siguen valiendo.
 - `v1/base/iconos.js` y `v1/fuentes/iconos/` (la carga `sello.js`): los emojis de los botones salen a trazo y del color del texto en todas las apps, sin tocar los textos. Se hacen con `herramientas/iconos-trazo.py`.
 - Metrónomos (`movil.css`): marcajes compactos, con la descripción solo en el elegido.
 - `v1/base/cabecera.js` (la carga `sello.js`): el mismo menú arriba en las 8 apps. «Rutinas» y «Mi práctica» a la vista; en ☰, entrar, idioma, cuaderno de alumnos, copia de seguridad, instalar, las otras apps, créditos y privacidad. El pie no cambia.

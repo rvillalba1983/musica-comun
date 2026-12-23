@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Cvičit", "Bailar": "Tančit", "Mías": "Moje", "Al empezar": "Na začátku", "Al acabar": "Na konci", "Volver": "Zpět", "Más opciones": "Další možnosti", "Mover antes": "Posunout dříve", "Mover después": "Posunout později"});

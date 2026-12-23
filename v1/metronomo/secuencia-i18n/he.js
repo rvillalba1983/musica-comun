@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "תרגול", "Bailar": "ריקוד", "Mías": "שלי", "Al empezar": "בהתחלה", "Al acabar": "בסוף", "Volver": "חזרה", "Más opciones": "אפשרויות נוספות", "Mover antes": "הזזה לפני", "Mover después": "הזזה אחרי"});

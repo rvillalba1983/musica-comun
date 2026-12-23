@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Latihan", "Bailar": "Menari", "Mías": "Milik saya", "Al empezar": "Di awal", "Al acabar": "Di akhir", "Volver": "Kembali", "Más opciones": "Opsi lainnya", "Mover antes": "Pindahkan ke sebelumnya", "Mover después": "Pindahkan ke sesudahnya"});

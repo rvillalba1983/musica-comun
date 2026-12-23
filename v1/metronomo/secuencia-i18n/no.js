@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Øve", "Bailar": "Danse", "Mías": "Mine", "Al empezar": "I starten", "Al acabar": "Til slutt", "Volver": "Tilbake", "Más opciones": "Flere valg", "Mover antes": "Flytt tidligere", "Mover después": "Flytt senere"});

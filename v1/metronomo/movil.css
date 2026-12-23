@@ -14,7 +14,6 @@
   .vista-sel button{padding:4px 10px;justify-content:center;line-height:1.15;border-radius:19px}
   .vista-sel i{display:none}
 }
-#secuencia .sec-botones button{white-space:normal;overflow-wrap:anywhere}
 .opciones-visual .conmutar{white-space:normal}
 @media (max-width:560px){
   .opciones-visual{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -44,7 +43,6 @@
   .anillos .inst{min-height:40px}
   .idioma-ico{min-height:40px;box-sizing:border-box}   /* sello.js da esta altura a Rutinas y Mi práctica */
   .jaleos-propios button,.tomas button{min-height:40px;min-width:40px}
-  #secuencia .f-botones button{min-width:40px;min-height:40px}
 }
 
 /* ---------- «Entrar» ----------

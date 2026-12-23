@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Məşq et", "Bailar": "Rəqs et", "Mías": "Mənimkilər", "Al empezar": "Əvvəldə", "Al acabar": "Sonda", "Volver": "Geri", "Más opciones": "Digər seçimlər", "Mover antes": "Əvvələ çək", "Mover después": "Sonraya çək"});

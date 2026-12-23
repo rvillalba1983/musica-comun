@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "လေ့ကျင့်", "Bailar": "ကခုန်", "Mías": "ကျွန်ုပ်၏", "Al empezar": "အစတွင်", "Al acabar": "အဆုံးတွင်", "Volver": "နောက်သို့", "Más opciones": "နောက်ထပ် ရွေးချယ်စရာ", "Mover antes": "ရှေ့သို့ ရွှေ့", "Mover después": "နောက်သို့ ရွှေ့"});

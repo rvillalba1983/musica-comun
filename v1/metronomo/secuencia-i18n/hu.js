@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Gyakorlás", "Bailar": "Tánc", "Mías": "Sajátjaim", "Al empezar": "Az elején", "Al acabar": "A végén", "Volver": "Vissza", "Más opciones": "További lehetőségek", "Mover antes": "Mozgatás előbbre", "Mover después": "Mozgatás későbbre"});

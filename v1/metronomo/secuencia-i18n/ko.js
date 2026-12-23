@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "연습", "Bailar": "춤추기", "Mías": "내 것", "Al empezar": "시작할 때", "Al acabar": "끝날 때", "Volver": "뒤로", "Más opciones": "옵션 더보기", "Mover antes": "앞으로 이동", "Mover después": "뒤로 이동"});

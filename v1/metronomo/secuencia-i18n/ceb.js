@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Magbansay", "Bailar": "Mosayaw", "Mías": "Akoa", "Al empezar": "Sa sinugdanan", "Al acabar": "Sa katapusan", "Volver": "Balik", "Más opciones": "Dugang nga kapilian", "Mover antes": "Ibalhin sa una", "Mover después": "Ibalhin sa ulahi"});

@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Займатися", "Bailar": "Танцювати", "Mías": "Мої", "Al empezar": "На початку", "Al acabar": "Наприкінці", "Volver": "Назад", "Más opciones": "Більше параметрів", "Mover antes": "Перемістити раніше", "Mover después": "Перемістити пізніше"});

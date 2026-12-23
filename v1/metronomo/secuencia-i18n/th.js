@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "ฝึก", "Bailar": "เต้น", "Mías": "ของฉัน", "Al empezar": "ตอนเริ่ม", "Al acabar": "ตอนจบ", "Volver": "กลับ", "Más opciones": "ตัวเลือกเพิ่มเติม", "Mover antes": "ย้ายไปก่อนหน้า", "Mover después": "ย้ายไปถัดไป"});

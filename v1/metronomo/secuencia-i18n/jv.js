@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Latihan", "Bailar": "Njoged", "Mías": "Duwèkku", "Al empezar": "Ing wiwitan", "Al acabar": "Ing pungkasan", "Volver": "Bali", "Más opciones": "Pilihan liyané", "Mover antes": "Pindhah sadurungé", "Mover después": "Pindhah sawisé"});

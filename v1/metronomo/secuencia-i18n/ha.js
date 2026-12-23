@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Atisaye", "Bailar": "Rawa", "Mías": "Nawa", "Al empezar": "A farko", "Al acabar": "A ƙarshe", "Volver": "Koma", "Más opciones": "Ƙarin zaɓuɓɓuka", "Mover antes": "Matsar gaba", "Mover después": "Matsar baya"});

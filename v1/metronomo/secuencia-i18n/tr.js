@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Çalış", "Bailar": "Dans et", "Mías": "Benimkiler", "Al empezar": "Başta", "Al acabar": "Sonda", "Volver": "Geri", "Más opciones": "Diğer seçenekler", "Mover antes": "Öne al", "Mover después": "Sonraya al"});

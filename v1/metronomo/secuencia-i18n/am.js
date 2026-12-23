@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "ልምምድ", "Bailar": "ዳንስ", "Mías": "የእኔ", "Al empezar": "መጀመሪያ ላይ", "Al acabar": "መጨረሻ ላይ", "Volver": "ተመለስ", "Más opciones": "ተጨማሪ አማራጮች", "Mover antes": "ወደ ፊት አስቀድም", "Mover después": "ወደ ኋላ አዘግይ"});
