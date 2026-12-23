@@ -6,6 +6,7 @@
  * El selector de idioma, la caja de «Entrar» y el botón de instalar son los de siempre, mudados dentro del menú:
  *   .cab-sesion, .cab-idioma y .cab-instalar son sus sitios (sesion.js y pwa.js los buscan si llegan después).
  * Los textos y la lista de apps vienen de sello.js (window.SelloMenu).
+ * Los dos botones llevan siempre su nombre (23-dic, Lito); si no caben, letra más pequeña (.apretada).
  * Si la barra pisa el principio de .hero-texto, baja el texto lo justo.
  */
 (function () {
@@ -53,12 +54,13 @@
 .cab-b svg{flex:none}
 .cab-b:hover,.cab-b[aria-expanded="true"]{background:rgba(12,12,16,.78);border-color:rgba(255,255,255,.6)}
 .cab-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cab .rutinas-arriba{min-width:0}
-.cab .practica-arriba{flex:none}
-.cab .practica-arriba,.cab .cab-abrir{padding:0 11px}
-.cab .practica-arriba span,.cab .cab-abrir span{display:none}
+.cab .rutinas-arriba,.cab .practica-arriba{flex:0 1 auto;min-width:min-content}
+.cab .cab-abrir{padding:0 11px}
+.cab .cab-abrir span{display:none}
+@media (max-width:599px){.cab .rutinas-arriba,.cab .practica-arriba{padding:0 10px;gap:6px;font-size:.88rem;line-height:1.1;white-space:normal;text-align:start}.cab .cab-b span{overflow:visible}
+.cab.apretada{gap:6px}.cab.apretada .rutinas-arriba,.cab.apretada .practica-arriba{padding:0 7px;gap:5px;font-size:.78rem}.cab.apretada .rutinas-arriba svg,.cab.apretada .practica-arriba svg{width:18px;height:18px}}
 .cab-abrir{flex:none;margin-inline-start:auto}
-@media (min-width:600px){.cab .practica-arriba,.cab .cab-abrir{padding:0 13px}.cab .practica-arriba span,.cab .cab-abrir span{display:inline}}
+@media (min-width:600px){.cab .cab-abrir{padding:0 13px}.cab .cab-abrir span{display:inline}}
 .cab-panel{position:absolute;top:52px;inset-inline-end:0;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;
   box-sizing:border-box;padding:10px;border:1px solid rgba(0,0,0,.15);border-radius:16px;background:#FFFDF8;color:#2A211C;color-scheme:light;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:start;font-size:1rem;line-height:1.25}
 .cab-panel[hidden]{display:none}
@@ -157,6 +159,9 @@
 
     const texto = document.querySelector('.hero-texto');
     function hueco() {
+      // en pantallas estrechas y en los idiomas de palabras largas, letra más pequeña para que quepan los dos nombres
+      cab.classList.remove('apretada');
+      cab.classList.toggle('apretada', cab.scrollWidth > cab.clientWidth + 1 || [rutinas, practica].some(b => b.lastChild.offsetHeight > 40));
       if (!texto) return;
       texto.style.paddingTop = '';
       const primero = [...texto.children].find(e => e.offsetHeight);
