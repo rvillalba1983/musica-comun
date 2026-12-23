@@ -55,3 +55,101 @@
   .sesion-quien{max-width:7.5em}
 }
 @media (max-width:400px){.sesion-quien{max-width:4.8em}}
+
+/* ==========================================================================
+   Mandos en orden (mandos.js): grupos, marcaje junto al compás y barra fija
+   ========================================================================== */
+
+/* ---------- Cuatro grupos ---------- */
+.opciones-visual.con-grupos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.mg-fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mg-cab{display:flex;align-items:center;gap:9px;min-width:0;min-height:52px;padding:6px 12px;border:1.5px solid var(--linea);border-radius:14px;
+  background:#fff;color:var(--tinta);font:700 .95rem/1.15 var(--body);text-align:start;cursor:pointer}
+.mg-cab svg{flex:none;color:var(--almagra)}
+.mg-cab span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mg-cab i{flex:none;min-width:22px;height:22px;box-sizing:border-box;padding:0 6px;border-radius:999px;background:var(--almagra);color:#fff;font:700 .8rem/22px var(--body);text-align:center}
+.mg-cab i:empty{display:none}
+.mg-cab:hover{border-color:var(--teja)}
+.mg-cab[aria-expanded="true"]{border-color:var(--almagra);background:var(--cal);box-shadow:inset 0 0 0 1px var(--almagra)}
+.mg-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px;border-radius:14px;background:var(--cal)}
+.mg-panel[hidden]{display:none}
+.mg-panel .opciones-extra{flex:1 1 100%;margin:0}
+.mg-panel .visual-ayuda{flex-basis:100%}
+@media (max-width:760px){
+  .mg-fila{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mg-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mg-panel > .visual-ayuda,.mg-panel > .opciones-extra{grid-column:1/-1}
+}
+
+/* ---------- Marcaje elegido ---------- */
+.mc-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 14px;border:0;border-radius:14px;background:var(--cal-2);
+  color:var(--tinta);font:inherit;text-align:start;cursor:pointer}
+.mc-fila[hidden]{display:none}
+.mc-que{flex:1;min-width:0;line-height:1.25}
+.mc-que small{display:block;font-size:.8rem;color:color-mix(in srgb,var(--polvo) 70%,var(--tinta))}
+.mc-que b{font-weight:700;overflow-wrap:anywhere}
+.mc-cambiar{flex:none;max-width:45%;font-weight:700;color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Barra fija ---------- */
+.dock{display:none}
+.con-dock .dock{position:fixed;z-index:44;inset:auto 0 0 0;display:flex;align-items:center;gap:8px;box-sizing:border-box;
+  padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  background:#fff;color:var(--tinta);border-top:1px solid var(--linea);box-shadow:0 -6px 22px rgba(0,0,0,.16);direction:ltr}
+.dock .play{width:56px;height:56px;flex:none;margin-inline:4px}
+.dock .play svg{width:30px;height:30px}
+.dock-pm{flex:none;width:46px;height:50px;padding:0;border:1.5px solid var(--linea);border-radius:14px;background:var(--cal);color:var(--tinta);
+  font:600 1.6rem/1 var(--body);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dock-pm:active{background:var(--cal-3)}
+.dock .bpm,.dock .bpm.deslizable{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1px;margin:0;padding:3px 0;border:0;background:none}
+.dock .bpm output{grid-row:auto;font-size:2.3rem;line-height:1}
+.dock .bpm > span:not(.pista-deslizar){align-self:auto;max-width:100%;overflow:hidden;overflow-wrap:anywhere;text-align:center;font-size:.76rem;line-height:1.2;color:color-mix(in srgb,var(--polvo) 70%,var(--tinta))}
+.dock .pista-deslizar{display:none}
+.dock .tap{flex:none;width:76px;min-height:54px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;
+  border:2px dashed var(--azul);border-radius:14px;background:#fff;color:var(--azul);font:700 1.05rem/1.05 var(--body);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dock .tap small{max-width:100%;font-size:.68rem;font-weight:600;line-height:1.05;text-align:center;overflow-wrap:anywhere}
+.dock .tap.golpe{background:var(--azul);border-style:solid;color:#fff}
+body.con-dock{padding-bottom:calc(var(--dock-alto,80px) + 8px)}
+/* lo que ya flotaba abajo se pone encima de la barra */
+.con-dock .ir-compas{bottom:calc(var(--dock-alto,80px) + 12px)}
+body.con-dock .ru-barra{bottom:calc(var(--dock-alto,80px) + 8px)}
+body.con-dock.ru-con-barra{padding-bottom:calc(var(--dock-alto,80px) + var(--ru-alto,100px) + 24px)!important}
+body.con-dock .enlaces-aviso,body.con-dock .gr-aviso,body.con-dock .instalar-panel{bottom:calc(var(--dock-alto,80px) + 12px)}
+body.con-dock.ru-con-barra .enlaces-aviso{bottom:calc(var(--dock-alto,80px) + var(--ru-alto,100px) + 18px)}
+
+/* ---------- Con la barra: el compás arriba y sin repetir mandos ---------- */
+.con-dock .mando{display:block}
+.con-dock .mando .tempo{display:grid;gap:12px;min-width:0}
+.con-dock .mando .ajustes,.con-dock .tap-ayuda{display:none}
+.con-dock .hero .lema,.con-dock .hero .kicker{display:none}
+.con-dock .hero-texto{padding-top:66px}
+.con-dock .hero h1{font-size:clamp(1.7rem,8.6vw,2.4rem);line-height:1.02}
+.con-dock .paisaje{height:78px;margin-top:0;object-fit:cover;object-position:50% 100%}
+.con-dock .palos button[hidden]{display:none}
+/* la vista (fila, círculo, escenario), en dibujos entre los sellos */
+.con-dock .sellos .vista-sel{flex:none;margin:0 auto;padding:2px;border-radius:999px}
+.con-dock .vista-sel button{width:44px;height:44px;padding:0;justify-content:center}
+.con-dock .vista-sel button i{display:inline-block}
+.con-dock .vista-sel button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.con-dock .luna{display:none}
+.con-dock .sellos{gap:6px}
+.con-dock .sello-palo{min-width:0}
+.con-dock .sello-palo #selloPaloCompas{white-space:nowrap;letter-spacing:.02em}
+@media (max-width:400px){
+  .con-dock .vista-sel button{width:40px}
+  .con-dock .sellos{gap:3px;margin-inline:-8px}
+  .con-dock .sellos .vista-sel{border-radius:999px}
+  .dock-pm{width:42px}
+}
+
+/* ---------- Móvil tumbado: el compás a la izquierda y los mandos a la derecha ---------- */
+@media (orientation:landscape) and (max-height:520px){
+  .tablao{grid-template-columns:minmax(0,1fr) minmax(200px,36%)}
+  .vista-sel button{width:44px;padding:0;justify-content:center}
+  .vista-sel button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sesion{position:absolute}
+  #circulo{max-width:min(100%,calc(100vh - 96px));margin-inline:auto;width:100%}
+  .mg-fila{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mg-cab{min-height:44px;padding:4px 8px;font-size:.85rem;gap:6px}
+  .mg-panel{padding:8px;display:grid;grid-template-columns:minmax(0,1fr)}
+  .tablao .opciones-visual .conmutar{white-space:normal;min-height:40px}
+}
