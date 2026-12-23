@@ -321,6 +321,76 @@
   };
 
 
+  /* ---------- Los palitos: cada instrumento con su monigote (23-dic, Lito) ---------- */
+  // Quién toca cada cosa. Si en un marcaje coinciden dos con el mismo, el segundo lo coge otro que esté libre.
+  const QUIEN = {
+    cajon: 'paco', palmaClara: 'dani', palmaSorda: 'rita', nudillo: 'profe', jaleo: 'afi', chasquido: 'dani', guitarra: 'nico',
+    bajo: 'afi', bateria: 'rocky', cajaRitmos: 'afi', congas: 'lola', bongos: 'dani', timbales: 'rita', shaker: 'lola', maracas: 'lola',
+    pandero: 'rita', cencerro: 'profe', triangulo: 'afi', guiro: 'nico', guira: 'nico', clave: 'paco', tambora: 'paco', tamborim: 'rita',
+    surdo: 'rocky', bomboLeguero: 'nico', tambor: 'dani',
+  };
+  const BAQUETA = (s, bola) => ({ alza: [-s * 6, -17], punta: [s * 13, 9], bola });
+  // Cómo se coloca con cada instrumento. golpes: pista → { mano: dónde acaba al sonar }; con baqueta, dónde da la punta.
+  // lleva: instrumento en la mano (sin soporte), centrado en ese punto del dibujo; gira: instrumento cruzado delante del cuerpo.
+  const TOCA = {
+    cajon: { sentado: 70, tam: [82, 152], golpes: { cajonBajo: { d: [5, -40] }, cajonAgudo: { i: [-13, -61] } }, reposo: { d: [20, -74], i: [-22, -76] } },
+    nudillo: { alto: 14, tam: [74, 116], golpes: { nudillo: { d: [4, -45] } }, reposo: { d: [14, -60], i: [-20, -44] } },
+    guitarra: { gira: { c: [0, -44], a: [5, -38], g: -62, s: 0.62 }, tam: [96, 104],
+      golpes: { rasgueoAbajo: { d: [9, -25] }, rasgueoArriba: { d: [3, -52] }, rasgueoApagado: { d: [10, -36] }, bordon: { d: [2, -44] }, bordonAlto: { d: [4, -40] }, nudillo: { d: [20, -26] } },
+      reposo: { d: [15, -39], i: [-34, -58] } },
+    bajo: { gira: { c: [0, -44], a: [6, -36], g: -58, s: 0.64 }, tam: [104, 104], golpes: { bajo: { d: [8, -30] } }, reposo: { d: [10, -40], i: [-38, -64] } },
+    bateria: { alto: 24, varas: true, bola: 0, golpes: { caja: { i: [-44, -52] }, aro: { i: [-58, -52] }, escobilla: { i: [-40, -52] }, charles: { d: [-68, -79] }, charlesAbierto: { d: [-68, -82] },
+      charlesPie: {}, ride: { d: [66, -88] }, crash: { i: [-32, -104] }, tomAgudo: { d: [-10, -76] }, tomGrave: { d: [48, -46] }, bombo: {} }, alza: 15 },
+    cajaRitmos: { alto: 6, tam: [80, 106], golpes: { bombo808: { i: [-17, -47] }, clap: { d: [17, -47] } } },
+    congas: { alto: 36, golpes: 'congas', alza: 13 },
+    bongos: { alto: 30, tam: [60, 128], golpes: { bongoMacho: { i: [-13, -65] }, bongoHembra: { d: [15, -67] } } },
+    timbales: { alto: 24, varas: true, tam: [84, 122], golpes: { timbal: { d: [18, -58], i: [-17, -60] }, cascara: { d: [31, -50] } } },
+    tambora: { alto: 22, varas: true, tam: [80, 120], golpes: { tambora: { d: [26, -48], i: [-26, -48] } } },
+    surdo: { alto: 24, varas: true, bola: 5, tam: [66, 122], golpes: { surdo: { d: [4, -53] } }, reposo: { i: [-20, -56] } },
+    bomboLeguero: { alto: 34, varas: true, bola: 4, tam: [64, 132], golpes: { bomboLeguero: { d: [3, -63] } }, reposo: { i: [-20, -60] } },
+    tambor: { alto: 16, varas: true, tam: [64, 114], golpes: { '*': { d: [3, -45] } }, reposo: { i: [-18, -48] } },
+    shaker: { lleva: { m: 'd', c: [0, -58] }, tam: [58, 100], golpes: { shaker: { d: [22, -58] } }, reposo: { d: [22, -72], i: [-18, -36] } },
+    maracas: { golpes: { maracas: { d: [23, -54], i: [-23, -54] } }, tam: [66, 100], reposo: { d: [22, -72], i: [-22, -72] } },
+    pandero: { lleva: { m: 'i', c: [0, -66] }, tam: [66, 104], golpes: { pandero: { d: [-8, -58] } }, reposo: { d: [20, -62], i: [-19, -56] } },
+    cencerro: { lleva: { m: 'i', c: [0, -64] }, varas: 'd', tam: [62, 104], golpes: { cencerro: { d: [-8, -54] }, campana: { d: [-8, -54] } }, reposo: { i: [-18, -56], d: [16, -58] } },
+    triangulo: { lleva: { m: 'i', c: [14, -88] }, varas: 'd', tam: [64, 104], golpes: { triangulo: { d: [-13, -58] } }, reposo: { i: [-22, -74], d: [16, -54] } },
+    guiro: { lleva: { m: 'i', c: [-4, -58] }, varas: 'd', tam: [66, 104], golpes: { guiro: { d: [0, -53] } }, reposo: { i: [-16, -46], d: [20, -58] } },
+    guira: { lleva: { m: 'i', c: [-4, -58] }, varas: 'd', tam: [66, 104], golpes: { guira: { d: [0, -51] } }, reposo: { i: [-16, -46], d: [20, -58] } },
+    tamborim: { lleva: { m: 'i', c: [0, -64] }, varas: 'd', tam: [62, 104], golpes: { tamborim: { d: [-15, -55] } }, reposo: { i: [-19, -56], d: [16, -56] } },
+    clave: { golpes: { clave: { d: [6, -50], i: [-6, -46] } }, tam: [58, 100], reposo: { d: [18, -58], i: [-15, -44] } },
+    chasquido: { golpes: { chasquido: { d: [27, -84], i: [-27, -84] } }, tam: [70, 104], reposo: { d: [25, -76], i: [-25, -76] } },
+    jaleo: { x: -12, tam: [62, 104], canta: true, golpes: { jaleo: { i: [-36, -84] } }, reposo: { i: [-32, -60], d: [12, -54] } },
+    palma: { golpes: { palmaClara: { d: [4, -56], i: [-4, -54] }, palmaSorda: { d: [4, -46], i: [-4, -44] } }, tam: [50, 100] },
+  };
+  // Lo que se dibuja distinto cuando lo sujeta un palito
+  const CON_PALITO = {
+    nudillo(d, usa, luz) {
+      d('rect', { x: -26, y: -34, width: 5, height: 34 }, 'e-mo'); d('rect', { x: 21, y: -34, width: 5, height: 34 }, 'e-mo');
+      d('rect', { x: -32, y: -41, width: 64, height: 8, rx: 2 }, 'e-ma');
+      luz('nudillo', 'ellipse', { cx: 4, cy: -41, rx: 17, ry: 4.5 });
+      estallido(luz, 'nudillo', 4, -46, 11);
+    },
+    maracas(d, usa, luz, ps, grupoMano) {
+      ['i', 'd'].forEach((m, k) => grupoMano(m, () => {
+        d('line', { x1: 0, y1: 0, x2: 0, y2: -9 }, 'e-baq');
+        d('ellipse', { cx: 0, cy: -15, rx: 7.5, ry: 9 }, k ? 'e-am' : 'e-ro');
+        luz('maracas', 'ellipse', { cx: 0, cy: -15, rx: 9, ry: 10.5 });
+      }));
+    },
+    clave(d, usa, luz, ps, grupoMano) {
+      grupoMano('i', () => d('path', { d: 'M-7,2 L15,-6' }, 'e-baqueta'));
+      grupoMano('d', () => d('path', { d: 'M4,7 L-7,-12' }, 'e-baqueta'));
+      luz('clave', 'circle', { cx: 0, cy: -54, r: 7 }); estallido(luz, 'clave', 0, -57, 9);
+    },
+    chasquido(d, usa, luz) { [-27, 27].forEach(x => { luz('chasquido', 'circle', { cx: x, cy: -86, r: 7 }); estallido(luz, 'chasquido', x, -89, 8); }); },
+    palma(d, usa, luz, ps) { const y = ps[0] === 'palmaSorda' ? -46 : -56; luz(ps[0], 'circle', { cx: 0, cy: y, r: 11 }); estallido(luz, ps[0], 0, y - 3, 12); },
+    jaleo(d, usa, luz) {
+      d('path', { d: 'M12,-64 L12,-4 M2,0 L12,-6 L22,0' }, 'e-palo');
+      d('rect', { x: 8, y: -78, width: 8, height: 14, rx: 4, transform: 'rotate(-28 12 -70)' }, 'e-ne');
+      luz('jaleo', 'path', { d: 'M20,-84 Q26,-76 22,-67 M27,-89 Q35,-76 29,-62', class: 'e-rayos' });
+    },
+  };
+
   /* ---------- Fondos: uno por web ---------- */
   const tablas = (c, o) => { const t = []; for (let i = 1; i < 7; i++) { const y = SUELO_A + (BORDE - SUELO_A) * (i * i) / 49; t.push(`M0,${r1(y)} H${W}`); } return `<path d="${t.join(' ')}" stroke="${c}" stroke-opacity="${o}" stroke-width="1" fill="none"/>`; };
   const suelo = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
@@ -417,6 +487,8 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
 .escenario .e-grupo{cursor:pointer}
 .escenario .e-grupo.mudo .e-dib{opacity:.35}
 .escenario .e-parte.mudo{opacity:.3}
+.escenario .e-dib .e-baq{stroke:#8a5427;stroke-width:3.4}
+.escenario .e-grupo.mudo .palito{opacity:.35}
 .escenario .e-foco{opacity:0;pointer-events:none}
 .escenario .e-tit{font:600 9px var(--body,sans-serif);letter-spacing:1.5px;fill:#f6e9d2;opacity:.75}
 .escenario .e-n{font-size:17px;fill:#f6e9d2;font-variant-numeric:tabular-nums}
@@ -446,7 +518,8 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
     const etiqueta = i => (m.etiquetas ? m.etiquetas[i] : i + 1);
     const pistas = Object.keys(m.pistas || {});
     const propio = (window.MusicaApp && window.MusicaApp.escenario) || {};
-    const grupoDe = p => propio[p] || GRUPO[p] || (DIBUJOS[p] ? p : 'tambor');
+    const PAL = window.Palitos; // sin palitos.js se dibuja como antes, solo los instrumentos
+    const grupoDe = p => propio[p] || (PAL && (p === 'palmaClara' || p === 'palmaSorda') ? p : GRUPO[p]) || (DIBUJOS[p] ? p : 'tambor');
     const uid = 'esc' + Math.random().toString(36).slice(2, 7);
 
     const svg = document.createElementNS(NS, 'svg');
@@ -478,22 +551,110 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
     const gruposEl = {};   // instrumento → <g>
     const partes = {};     // pista → elementos que se apagan al silenciarla
     const capa = mk('g', {});
+    // Reparto: cada instrumento con su palito y ninguno repetido mientras queden libres
+    const reparto = {}, golpea = {}, musicos = [];
+    if (PAL) {
+      const libres = Object.keys(PAL.LISTA), quitar = q => { const i = libres.indexOf(q); if (i >= 0) libres.splice(i, 1); return i >= 0; };
+      grupos.forEach(g => { if (quitar(QUIEN[g])) reparto[g] = QUIEN[g]; });
+      grupos.forEach(g => { if (!reparto[g]) reparto[g] = libres.shift() || QUIEN[g] || 'dani'; });
+    }
+    // Un músico: lleva las manos al golpe de una vez y las devuelve a su sitio poco a poco
+    function musico(gid, ps, pose, detras, delante, enMano, res) {
+      const golpes = {}, x = pose.x || 0, vara = {};
+      ps.forEach(p => {
+        let g = pose.golpes === 'congas' ? { congaAbierta: { d: [-1, -75] }, congaSlap: { i: [-1, -75] }, tumbadora: { d: [1, -69] } }[p] : pose.golpes[p] || pose.golpes['*'] || {};
+        if (pose.golpes === 'congas') { // la conga queda a la izquierda si también suena la tumbadora
+          const dos = ps.includes('tumbadora') && ps.length > 1, cx = p === 'tumbadora' ? (dos ? 15 : 0) : (dos ? -18 : 0);
+          g = Object.fromEntries(Object.entries(g).map(([m, q]) => [m, [cx + (m === 'd' ? 4 : -4), q[1]]]));
+        }
+        golpes[p] = g;
+      });
+      ['d', 'i'].forEach(m => { if (pose.varas === true || pose.varas === m) vara[m] = pose.varas === 'd' ? { alza: [-4, -17], punta: [-14, -3] } : BAQUETA(m === 'd' ? 1 : -1, pose.bola); });
+      // Con baqueta la mano se queda donde la punta llega al parche; hacia dentro si el golpe está lejos
+      ps.forEach(p => ['d', 'i'].forEach(m => {
+        const q = golpes[p][m]; if (!q || !vara[m] || pose.varas !== true) return;
+        const s = q[0] < x - 20 ? -1 : q[0] > x + 20 ? 1 : (m === 'd' ? -1 : 1);
+        golpes[p] = Object.assign({}, golpes[p], { [m]: [q[0] - s * 13, q[1] - 9], ['s' + m]: s });
+      }));
+      const reposo = {};
+      ['d', 'i'].forEach((m, k) => {
+        const r = pose.reposo && pose.reposo[m]; if (r) { reposo[m] = r; return; }
+        const qs = ps.map(p => golpes[p][m]).filter(Boolean), alza = pose.alza || 12;
+        const primero = ps.map(p => golpes[p]).find(g => g[m]);
+        if (gid.startsWith('palma')) reposo[m] = [k ? -15 : 15, golpes[ps[0]][m][1] - 3];
+        else if (qs.length) reposo[m] = [qs.reduce((s, q) => s + q[0], 0) / qs.length, qs.reduce((s, q) => s + q[1], 0) / qs.length - alza];
+        else reposo[m] = [x + (k ? -20 : 20), -52 - (pose.alto || 0)];
+        if (vara[m] && pose.varas === true && primero && primero['s' + m]) vara[m] = BAQUETA(primero['s' + m], pose.bola);
+      });
+      const pal = PAL.crear(reparto[gid], detras, delante, { x, alto: pose.alto, sentado: pose.sentado, varas: vara });
+      const est = { d: reposo.d, i: reposo.i, kd: 0, ki: 0, baile: 0, canta: 0, signo: 1 };
+      const pintar = () => {
+        const p = {};
+        ['d', 'i'].forEach(m => {
+          const k = est['k' + m], a = reposo[m], b = est[m];
+          p[m] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+          const q = enMano[m]; if (q) q[0].setAttribute('transform', `translate(${r1(p[m][0] - q[1])} ${r1(p[m][1] - q[2])})`);
+        });
+        pal.poner({ d: p.d, i: p.i, kd: est.kd, ki: est.ki, bote: est.baile * 4, ladeo: est.signo * est.baile * 7, boca: pose.canta ? est.canta : 0 });
+      };
+      pintar();
+      return {
+        golpe(p, v) {
+          const g = golpes[p] || {};
+          ['d', 'i'].forEach(m => { if (g[m]) { est[m] = g[m]; est['k' + m] = 1; } });
+          est.canta = 1; est.baile = Math.max(est.baile, 0.4 + v * 0.6);
+        },
+        pulso(i) { est.signo = i % 2 ? -1 : 1; est.baile = Math.max(est.baile, 0.55); },
+        // dt en ms; devuelve si aún se mueve
+        paso(dt) {
+          est.kd *= Math.exp(-dt / 75); est.ki *= Math.exp(-dt / 75); est.canta *= Math.exp(-dt / 200); est.baile *= Math.exp(-dt / 130);
+          const vivo = Math.max(est.kd, est.ki, est.baile, est.canta) > 0.02;
+          if (!vivo) est.kd = est.ki = est.baile = est.canta = 0;
+          pintar(); return vivo;
+        },
+        quieto() { est.kd = est.ki = est.baile = est.canta = 0; pintar(); },
+        ps,
+      };
+    }
     const dibujados = grupos.map(gid => {
       const ps = porGrupo[gid], g = mk('g', { class: 'e-grupo', 'data-grupo': gid }, capa);
       const tit = mk('title', {}, g); tit.textContent = ps.map(p => t((o.nombres && o.nombres[p]) || p)).join(' · ');
       const foco = mk('ellipse', { class: 'e-foco', fill: `url(#${uid}c)` }, g);
       const cono = mk('path', { class: 'e-foco', fill: `url(#${uid}f)` }, g);
-      const dib = mk('g', { class: 'e-dib' }, g);
-      const d = (tag, a, cl) => { const e = mk(tag, a, dib); if (cl) e.setAttribute('class', cl); return e; };
+      const cuerpo = mk('g', {}, g);
+      const detras = PAL && mk('g', {}, cuerpo), dib = mk('g', { class: 'e-dib' }, cuerpo), delante = PAL && mk('g', {}, cuerpo);
+      const pose = PAL && (TOCA[gid] || (gid.startsWith('palma') ? TOCA.palma : TOCA.tambor));
+      const sinPie = !!(pose && (pose.lleva || pose.gira));
+      let donde = dib;
+      const d = (tag, a, cl) => {
+        const e = mk(tag, a, donde); if (cl) e.setAttribute('class', cl);
+        // en la mano no hacen falta ni el soporte ni la bandeja
+        if (sinPie && (cl === 'e-palo' || (pose.lleva && cl === 'e-mo'))) e.remove();
+        return e;
+      };
       const luz = (p, tag, a) => {
-        if (!ps.includes(p)) return;
-        const e = mk(tag, a, dib); e.setAttribute('class', 'e-luz' + (a.class ? ' ' + a.class : ''));
+        if (!ps.includes(p) || (pose && pose.gira && a.class === 'e-flecha')) return;
+        const e = mk(tag, a, donde); e.setAttribute('class', 'e-luz' + (a.class ? ' ' + a.class : ''));
         (luces[p] = luces[p] || []).push(e);
       };
-      const res = (DIBUJOS[gid] || DIBUJOS.tambor)(d, p => ps.includes(p), luz, ps);
+      const enMano = {}, grupoMano = (m, fn) => { const antes = donde; donde = mk('g', {}, dib); enMano[m] = [donde, 0, 0]; fn(); donde = antes; };
+      const usa = p => ps.includes(p);
+      let res;
+      const propioP = pose && CON_PALITO[gid.startsWith('palma') ? 'palma' : gid];
+      if (propioP) res = propioP(d, usa, luz, ps, grupoMano) || pose.tam;
+      else {
+        const dibujar = () => { res = (DIBUJOS[gid] || DIBUJOS.tambor)(d, usa, luz, ps); };
+        if (pose && pose.lleva) { grupoMano(pose.lleva.m, dibujar); enMano[pose.lleva.m][1] = pose.lleva.c[0]; enMano[pose.lleva.m][2] = pose.lleva.c[1]; }
+        else if (pose && pose.gira) { const q = pose.gira; donde = mk('g', { transform: `translate(${q.a}) rotate(${q.g}) scale(${q.s}) translate(${-q.c[0]} ${-q.c[1]})` }, dib); dibujar(); donde = dib; }
+        else dibujar();
+      }
+      if (pose) {
+        res = pose.tam ? [pose.tam[0], pose.tam[1], 0] : [Math.max(res[0], 60), Math.max(res[1], 104 + (pose.alto || 0)), res[2] || 0];
+        musicos.push(musico(gid, ps, pose, detras, delante, enMano, res));
+      }
       ps.forEach(p => { focos[p] = [foco, cono]; });
       gruposEl[gid] = g;
-      return { gid, g, dib, foco, cono, w: res[0], h: res[1], cx: res[2] || 0, fondo: FONDO[gid] || 0, ps };
+      return { gid, g, dib: cuerpo, foco, cono, w: res[0], h: res[1], cx: res[2] || 0, fondo: FONDO[gid] || 0, ps };
     });
 
     // Colocación: una fila si caben; si no, los grandes al fondo (más pequeños) y el resto delante
@@ -530,7 +691,17 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
         return [cx - (it.w * esc) / 2, cx + (it.w * esc) / 2];
       });
     };
-    if (filas.length === 1) colocar(filas[0], BORDE - 14, 1.6, BORDE - 14 - 26);
+    if (PAL && filas.length > 1) {
+      // Con palitos: dos filas al tresbolillo, como en la foto de una banda, con los grandes detrás (el primero de la izquierda, delante: arriba va el número de compás)
+      const orden = dibujados.slice().sort((a, b) => b.fondo - a.fondo || b.h - a.h), n = orden.length;
+      filas = [orden.slice(0, Math.floor(n / 2)), orden.slice(Math.floor(n / 2))];
+      const hueco = (W - 30) / n;
+      filas.forEach((fila, f) => fila.forEach((it, i) => {
+        const esc = Math.min(f ? 1.05 : 1, (f ? 118 : 136) / it.h, (hueco * 2 - 6) / it.w), mitad = it.w * esc / 2;
+        const cx = 15 + hueco * (2 * i + (f ? 0 : 1) + 0.5);
+        situar(it, Math.min(W - 8 - mitad, Math.max(8 + mitad, cx)), f ? BORDE - 8 : SUELO_A + 42, esc);
+      }));
+    } else if (filas.length === 1) colocar(filas[0], BORDE - 14, 1.6, BORDE - 14 - 26);
     else {
       // Los de delante, en los huecos que dejan los del fondo (así no se tapan), y si no caben, repartidos
       const sitios = colocar(filas[0], SUELO_A + 50, 1.15, SUELO_A + 50 - 22);
@@ -600,16 +771,27 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
     };
     const destellos = {};
     let ultPulso = null;
+    // Los músicos solo se repintan mientras alguno se mueve
+    const deQuien = {}; musicos.forEach(q => q.ps.forEach(p => { deQuien[p] = q; }));
+    const quietos = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let cuadro = 0, antes = 0;
+    const animar = ahora => {
+      const dt = Math.min(60, Math.max(0, ahora - antes)); antes = ahora;
+      cuadro = musicos.map(q => q.paso(dt)).some(Boolean) ? requestAnimationFrame(animar) : 0;
+    };
+    const mover = () => { if (!cuadro && musicos.length && !quietos) { antes = performance.now(); cuadro = requestAnimationFrame(animar); } };
     return {
       el: caja,
       marcar(pasoN, pulso) {
         if (pasoN != null && pasoN >= 0 && pasoN < total && caja.offsetParent !== null) {
+          if (!quietos && pulso !== ultPulso) { musicos.forEach(q => { if (!q.ps.every(p => mudo[p])) q.pulso(pulso); }); mover(); }
           const vistos = new Set();
           pistas.forEach(p => {
             const v = m.pistas[p][pasoN];
             if (!(v > 0) || mudo[p]) return;
             const pico = Math.min(1, 0.35 + v * 0.65);
             (luces[p] || []).forEach(e => fundido(e, pico, 160 + v * 200));
+            if (deQuien[p] && !quietos) { deQuien[p].golpe(p, v); mover(); }
             const f = focos[p];
             if (f && !vistos.has(f)) { vistos.add(f); fundido(f[0], pico, 320); fundido(f[1], pico * 0.8, 320); }
             const b = botones[p];
@@ -621,6 +803,7 @@ ${piso(u + 'piso')}<rect x="60" y="150" width="${W - 120}" height="96" fill="#3c
       compas(n) { nc.textContent = n; },
       apagar() {
         anims.forEach(a => a.cancel()); anims.clear();
+        cancelAnimationFrame(cuadro); cuadro = 0; musicos.forEach(q => q.quieto());
         nums.forEach(g => g.classList.remove('on')); ultPulso = null;
         Object.values(botones).forEach(b => b.classList.remove('suena'));
       },
