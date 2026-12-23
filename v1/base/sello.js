@@ -371,10 +371,12 @@
   // 3. Créditos (#creditos): carga creditos.js la primera vez. Si este sello.js llega sin creditos.js, el
   //    enlace solo pone #creditos en la dirección; nada falla.
   const DIR = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
-  // 12. Micrófono: tiene que estar antes que lo demás (sin document.write, justo después)
+  // 12. Micrófono: basta con que esté antes del primer toque
   if (DIR && !window.SesionAudio) {
-    if (document.readyState === 'loading') document.write('<script charset="utf-8" src="' + DIR + 'micro.js"><\/script>');
-    else { const s = document.createElement('script'); s.src = DIR + 'micro.js'; document.head.appendChild(s); }
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'micro.js';
+    document.head.appendChild(s);
   }
   let cargando = false;
   function creditos(historia) {
