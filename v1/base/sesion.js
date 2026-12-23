@@ -39,7 +39,7 @@
   const caja = document.createElement('div');
   caja.className = 'sesion';
   caja.innerHTML = '<button type="button" class="sesion-quien" aria-live="polite"></button><button type="button" class="sesion-btn"></button>';
-  document.body.appendChild(caja);
+  (document.querySelector('.cab-sesion') || document.body).appendChild(caja);      // en ☰ (cabecera.js)
   const quien = caja.querySelector('.sesion-quien'), btn = caja.querySelector('.sesion-btn');
   let panel = null;
 
