@@ -23,6 +23,7 @@
  * 11. Audición de alumnos: #audicion carga audicion.js (botón en Directo y en el cuaderno) y #audicion-pantalla, solo la pantalla para la sala.
  * 9. Atajos del icono: si llega ?atajo= (los shortcuts del manifest de cada app), carga atajos.js.
  * 4. Métricas: carga metricas.js al terminar de cargar la app (uso anónimo; ver ese archivo).
+ * 12. Micrófono: carga micro.js con la página (en iPhone, poder abrir el micro después de haber sonado).
  * 6. Enlace corto (?e=código): si la app no carga enlaces.js, lo carga para que salte a la dirección entera.
  * El anillo del sello dice «CREADA POR LITO» (es la marca); la frase de debajo va en el idioma de la app.
  */
@@ -370,6 +371,13 @@
   // 3. Créditos (#creditos): carga creditos.js la primera vez. Si este sello.js llega sin creditos.js, el
   //    enlace solo pone #creditos en la dirección; nada falla.
   const DIR = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+  // 12. Micrófono: basta con que esté antes del primer toque
+  if (DIR && !window.SesionAudio) {
+    const s = document.createElement('script');
+    s.charset = 'utf-8';
+    s.src = DIR + 'micro.js';
+    document.head.appendChild(s);
+  }
   let cargando = false;
   function creditos(historia) {
     if (window.Creditos) return window.Creditos.abrir(historia);

@@ -37,7 +37,7 @@
     sonando(si, titulo) {
       activo = !!si;
       if (si) {
-        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        if (window.SesionAudio) SesionAudio.reproducir();   // iPhone: suena aunque esté en silencio (ver micro.js)
         silencio = silencio || crear();
         if (!ANDROID || document.hidden) ponerSilencio();
         else if (!desbloqueado) {   // se desbloquea dentro del toque y se para: sonará al apagar la pantalla
