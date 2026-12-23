@@ -6,7 +6,7 @@
  * Acordes.escribir(a, n)          -> el acorde subido n semitonos, en la notación elegida (Musica.notas)
  * Acordes.notas(a)                 -> notas MIDI para hacerlo sonar (bajo + voces)
  * Acordes.tocar(texto, {t})        -> rasgueo: guitarra española si nylon.js está cargado; si no, la cuerda de Sintes
- * Acordes.lineas(cifrado)          -> [{tipo:'acordes'|'letra'|'seccion'|'vacia'|'nota', ...}]
+ * Acordes.lineas(cifrado)          -> [{tipo:'acordes'|'letra'|'tab'|'seccion'|'vacia'|'nota', ...}]
  * Acordes.html(cifrado, n)         -> HTML del cifrado transportado n semitonos, con los acordes pulsables
  * Acordes.transportarTexto(t, n)   -> el texto con todos los acordes subidos n semitonos (mismas columnas)
  * Acordes.tono(pc, menor)          -> HTML «<b>La</b> <span>menor</span>»
@@ -134,6 +134,7 @@ window.Acordes = (function () {
     return n > 0;
   }
 
+  const TAB = /^\s*[A-Ga-g]?[#b♯♭]?\s*\|[-\d|hpbrx~()\/\\. ]*-{2}[-\d|hpbrx~()\/\\. ]*$/i;   // un renglón de tablatura: e|--3--0--|
   function lineas(txt) {
     const out = [];
     String(txt || '').replace(/\r/g, '').split('\n').forEach(l => {
@@ -148,6 +149,7 @@ window.Acordes = (function () {
       }
       if (!l.trim()) { out.push({ tipo: 'vacia' }); return; }
       if (SECCION.test(l) && l.trim().split(/\s+/).length <= 4) { out.push({ tipo: 'seccion', texto: l.trim().replace(/^\[|\]?\s*:?\s*$|\]$/g, '') }); return; }
+      if (TAB.test(l)) { out.push({ tipo: 'tab', texto: l.replace(/\s+$/, '') }); return; }
       if (esLineaDeAcordes(l)) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, '') }); return; }
       if (/\[[^\]]+\]/.test(l)) {
         const seg = [];
@@ -194,17 +196,18 @@ window.Acordes = (function () {
     n = n || 0; o = o || {};
     const bm = bemolTexto(txt, n, o.tonica, o.menor);
     const ac = (t) => { const a = leer(t); return a ? `<b class="ac" data-ac="${esc(escribir(a, n, bm))}">${esc(escribir(a, n, bm))}</b>` : `<b class="ac otro">${esc(t)}</b>`; };
-    return lineas(txt).map(l => {
+    return lineas(txt).map((l, i, todas) => {
       if (l.tipo === 'vacia') return '<div class="l vacia"></div>';
       if (l.tipo === 'seccion') return `<div class="l seccion">${esc(l.texto)}</div>`;
       if (l.tipo === 'nota') return `<div class="l nota-l">${esc(l.texto)}</div>`;
+      if (l.tipo === 'tab') return `<div class="l tab" dir="ltr">${esc(l.texto)}</div>`;
       if (l.tipo === 'acordes') {
         const t = esc(lineaTranspuesta(l.texto, n, false, bm)).replace(/\u0000([^\u0001]*)\u0001/g, (_, a) => {
           const p = a.match(/^(\(?)(.*?)(\)?)$/);
           const x = leer(a) ? a : p[2];
           return leer(x) ? (a === x ? `<b class="ac" data-ac="${x}">${x}</b>` : `${p[1]}<b class="ac" data-ac="${x}">${x}</b>${p[3]}`) : `<span class="relleno">${a}</span>`;
         });
-        return `<div class="l acordes">${t}</div>`;
+        return `<div class="l acordes${todas[i + 1] && todas[i + 1].tipo === 'tab' ? ' sobre-tab' : ''}">${t}</div>`;
       }
       const conAcordes = l.segmentos.some(s => s.acorde);
       if (!conAcordes) return `<div class="l letra">${esc(l.segmentos[0].texto)}</div>`;

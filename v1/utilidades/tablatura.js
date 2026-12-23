@@ -6,6 +6,8 @@
  *   afinacion: MIDI de las cuerdas al aire, de la 1.ª a la última (de serie, guitarra estándar)
  *   zona: 'abajo' (primeros trastes y cuerdas al aire) | 'medio' (hacia el traste 5) | 'pocas' (cambiar poco de cuerda)
  * Tablatura.octava(midis, {afinacion, cejilla, trastes}) -> octavas que hay que subir o bajar para que quepa (null: no cabe)
+ * Tablatura.texto(notas, digitos, {acordes, ancho, nombres}) -> la tablatura escrita con letras, para copiar o guardar
+ *   notas [{t, d}] en segundos (el hueco entre trastes sigue el tiempo); acordes [{t, nombre}]; ancho: columnas por renglón
  * Se elige el recorrido entero con menos saltos, no nota a nota.
  */
 window.Tablatura = (function () {
@@ -55,5 +57,28 @@ window.Tablatura = (function () {
     for (const n of [0, 1, -1, 2, -2, 3, -3]) if (midis.every(m => sitios(m + 12 * n, o).length)) return n;
     return null;
   }
-  return { digitar, octava, GUITARRA };
+
+  function texto(notas, dig, o) {
+    o = o || {};
+    const ancho = o.ancho || 60, nombres = o.nombres || ['e', 'B', 'G', 'D', 'A', 'E'], margen = Math.max(...nombres.map(n => n.length)) + 1;
+    const acordes = (o.acordes || []).slice(), out = [];
+    let cab = '', filas = null, tope = 0;                // tope: primera columna libre en la línea de acordes
+    const abrir = () => { cab = ' '.repeat(margen); tope = 0; filas = nombres.map(n => n.padEnd(margen - 1) + '|-'); };
+    const cerrar = () => { if (cab.trim()) out.push(cab.trimEnd()); filas.forEach(f => out.push(f + '|')); out.push(''); };
+    abrir();
+    notas.forEach((n, i) => {
+      const f = String(dig[i].f), sig = notas[i + 1];
+      const suyos = []; while (acordes.length && (acordes[0].t <= n.t + 1e-3 || !sig)) suyos.push(acordes.shift().nombre);
+      const ac = suyos.length ? suyos[suyos.length - 1] : '';
+      const hueco = Math.max(f.length + 1, Math.min(8, Math.round((sig ? sig.t - n.t : n.d) * 6)));
+      const falta = ac ? Math.max(0, tope - filas[0].length) : 0;
+      if (filas[0].length > margen + 1 && filas[0].length + falta + Math.max(hueco, ac.length) > margen + ancho) { cerrar(); abrir(); }
+      else if (falta) filas = filas.map(x => x + '-'.repeat(falta));
+      if (ac) { cab = cab.padEnd(filas[0].length) + ac; tope = cab.length + 1; }
+      filas = filas.map((x, c) => x + (c === dig[i].c ? f : '').padEnd(hueco, '-'));
+    });
+    if (notas.length) cerrar();
+    return out.join('\n').trimEnd();
+  }
+  return { digitar, octava, texto, GUITARRA };
 })();

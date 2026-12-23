@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Añadido
+- `utilidades/midi-archivo.js` (hace archivos .mid), `Tablatura.texto` (la tablatura escrita con letras) y `Grabacion.biblioteca.anotar` (apunta datos junto a una grabación sin tocar el audio).
+- `acordes.js` reconoce los renglones de tablatura (`e|--3--0--|`) dentro de un cifrado.
 - `utilidades/armonizar.js` (tonos en los que cabe una melodía y acordes que le van), `utilidades/posturas.js` (posturas de guitarra y su dibujo) y `utilidades/quintas.js` (círculo de quintas para marcar tonos); los usa «Pasar a notas» de Practica.
 - Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
 
