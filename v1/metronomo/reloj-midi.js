@@ -63,7 +63,7 @@
     b.title = tr('Tu caja de ritmos, teclado o pedal de eco sigue el tempo del metrónomo por MIDI. Ponlo en reloj externo.');
     const pintar = () => {
       const e = S.elegida();
-      b.textContent = '🎛️ ' + tr('Reloj MIDI') + (encendido && e ? ': ' + e.nombre : '');
+      b.textContent = '🎛 ' + tr('Reloj MIDI') + (encendido && e ? ': ' + e.nombre : '');
       b.setAttribute('aria-pressed', encendido);
     };
     const avisar = t => { if (window.Enlaces) Enlaces.aviso(t, 6000); };

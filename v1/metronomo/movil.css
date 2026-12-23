@@ -163,3 +163,16 @@ body.con-dock.ru-con-barra .enlaces-aviso{bottom:calc(var(--dock-alto,80px) + va
   .mg-panel{padding:8px;display:grid;grid-template-columns:minmax(0,1fr)}
   .tablao .opciones-visual .conmutar{white-space:normal;min-height:40px}
 }
+
+/* ------------------------------------------------------------------
+   Marcajes compactos: una fila por marcaje con su nombre y sus etiquetas; la descripción, solo en el elegido
+   ------------------------------------------------------------------ */
+#marcajes{gap:8px;align-items:start}
+#marcajes .marcaje{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 10px;min-height:56px;padding:9px 14px;border-radius:14px}
+#marcajes .marcaje::before{display:none}
+#marcajes .marcaje h3{order:-1;flex:1 1 45%;min-width:0;font-size:1.12rem;line-height:1.15;overflow-wrap:anywhere}
+#marcajes .marcaje .etiquetas{flex:none;flex-wrap:wrap;max-width:100%}
+#marcajes .marcaje p{display:none}
+#marcajes .marcaje[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--almagra),inset 5px 0 0 0 var(--almagra)}
+[dir=rtl] #marcajes .marcaje[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--almagra),inset -5px 0 0 0 var(--almagra)}
+#marcajes .marcaje[aria-pressed="true"] p{display:block;flex:1 0 100%;font-size:.92rem;-webkit-line-clamp:none;overflow:visible}

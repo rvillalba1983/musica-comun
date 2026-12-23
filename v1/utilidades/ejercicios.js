@@ -112,7 +112,7 @@
       desc: 'Te digo una nota (o te la hago oír) y la tocas o la cantas afinada hasta llenar el círculo. Diez rondas.' },
     { id: 'oido', mic: false, titulo: 'Oído fino', icono: '👂',
       desc: 'Dos notas casi iguales: ¿la segunda está más alta o más baja? Cada acierto lo pone más difícil.' },
-    { id: 'oreja', mic: false, titulo: 'Afina de oído', icono: '🎚️',
+    { id: 'oreja', mic: false, titulo: 'Afina de oído', icono: '🎚',
       desc: 'Suenan dos notas a la vez: mueve el deslizador hasta que dejen de batir. Sin mirar ninguna aguja.' }
   ];
 
