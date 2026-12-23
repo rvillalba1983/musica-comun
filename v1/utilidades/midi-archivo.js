@@ -2,7 +2,7 @@
  * midi-archivo.js — Nivel 2 «utilidades»: hace un archivo MIDI (.mid) que abren MuseScore, TuxGuitar, GarageBand…
  * (base/midi.js es otra cosa: manda y recibe MIDI en directo).
  *
- * MidiArchivo.crear({nombre, bpm, pistas: [{nombre, programa, notas: [{t, d, m, v}]}]}) -> Blob
+ * MidiArchivo.crear({nombre, bpm, compas: [4, 4], pistas: [{nombre, programa, notas: [{t, d, m, v}]}]}) -> Blob
  *   t y d en segundos, m nota MIDI entera, v volumen 1-127 (90 de serie); programa 0-127 (24 = guitarra de nailon)
  *   bpm (120 de serie) solo cambia cómo se reparte en compases: el tiempo real de las notas es el mismo.
  */
@@ -17,7 +17,8 @@ window.MidiArchivo = (function () {
   function crear(o) {
     const bpm = o.bpm || 120, us = Math.round(6e7 / bpm), tic = s => Math.max(0, Math.round(s * bpm / 60 * PPQ));
     const out = [77, 84, 104, 100, 0, 0, 0, 6, 0, 1, 0, o.pistas.length + 1, PPQ >> 8, PPQ & 255,
-      ...pista([...texto(3, o.nombre), 0, 255, 81, 3, us >> 16 & 255, us >> 8 & 255, us & 255])];
+      ...pista([...texto(3, o.nombre), 0, 255, 81, 3, us >> 16 & 255, us >> 8 & 255, us & 255,
+        ...(o.compas ? [0, 255, 88, 4, o.compas[0], Math.log2(o.compas[1]), o.compas[1] === 8 ? 36 : 24, 8] : [])])];
     o.pistas.forEach((p, i) => {
       const canal = i < 9 ? i : i + 1, ev = [];          // el 10 es el de la batería
       p.notas.forEach(n => {

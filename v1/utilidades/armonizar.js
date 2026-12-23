@@ -5,8 +5,9 @@
  * Armonizar.tonos(notas) -> [{pc, menor, cabe, faltan, p}…]  los 24 tonos, del más probable al menos
  *   cabe    todas las notas de la melodía están en su escala (menor: natural o con la séptima subida)
  *   faltan  cuántas notas distintas quedan fuera
- * Armonizar.acordes(notas, tono, estilo) -> [{t, pc, q}…]  un acorde desde cada segundo t
+ * Armonizar.acordes(notas, tono, estilo, compas) -> [{t, pc, q}…]  un acorde desde cada segundo t
  *   estilo  'sencillo' (los tres principales) | 'color' (menores, relativos y dominantes de paso)
+ *   compas  opcional, {uno, compas, pulso} en segundos: los acordes prefieren cambiar al empezar un compás
  * Armonizar.opciones(tono) -> [{pc, q}…]  acordes entre los que elegir en ese tono
  *
  * Los acordes se eligen todos a la vez (programación dinámica): cuenta que contengan las notas largas, que no cambien
@@ -64,7 +65,14 @@ window.Armonizar = (function () {
     return v;
   }
 
-  function recorrer(notas, tono, estilo, evitar) {
+  // lo que cuesta cambiar de acorde en ese momento del compás
+  function enCompas(t, c) {
+    if (!c) return 0;
+    const cerca = largo => { const x = (t - c.uno) / largo; return Math.abs(x - Math.round(x)) * largo < 0.02; };
+    return cerca(c.compas) ? -0.45 : cerca(c.pulso) ? 0.5 : 1.8;
+  }
+
+  function recorrer(notas, tono, estilo, evitar, compas) {
     const A = lista(tono, estilo), filas = [];
     notas.forEach((n, i) => {
       const ant = notas[i - 1], hueco = ant ? n.t - (ant.t + ant.d) : 9, frase = hueco > 0.35;
@@ -81,7 +89,7 @@ window.Armonizar = (function () {
           let w = b.v;
           if (j !== k) {
             const dura = n.t - b.desde;
-            w -= 0.6 + (dura < 0.7 ? 1.6 : 0) + (n.d < 0.22 ? 0.6 : 0) - (frase ? 0.35 : 0);
+            w -= 0.6 + (dura < 0.7 ? 1.6 : 0) + (n.d < 0.22 ? 0.6 : 0) - (frase && !compas ? 0.35 : 0) + enCompas(n.t, compas);
             if (A[j].va === a.pc) w += 0.45; else if (A[j].gusto < 0) w -= 1.5;      // la dominante de paso tiene que resolver
           }
           if (!mejor || w > mejor.v) mejor = { v: w, de: j, desde: j === k ? b.desde : n.t };
@@ -98,9 +106,9 @@ window.Armonizar = (function () {
     return r;
   }
 
-  function acordes(notas, tono, estilo) {
+  function acordes(notas, tono, estilo, compas) {
     if (!notas.length) return [];
-    const base = recorrer(notas, tono, 'sencillo'), r = estilo === 'color' ? recorrer(notas, tono, 'color', base) : base, s = [];
+    const base = recorrer(notas, tono, 'sencillo', null, compas), r = estilo === 'color' ? recorrer(notas, tono, 'color', base, compas) : base, s = [];
     r.forEach((a, i) => { const u = s[s.length - 1]; if (!u || u.pc !== a.pc || u.q !== a.q) s.push({ t: notas[i].t, pc: a.pc, q: a.q }); });
     return s;
   }
