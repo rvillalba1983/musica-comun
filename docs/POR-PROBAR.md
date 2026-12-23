@@ -304,3 +304,9 @@ Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas
 Se probó en Chromium simulando la sesión de audio de Safari (sin iPhone).
 - [ ] iPhone: darle a tocar en un metrónomo, parar y hacer «Revisa tu compás» entero; que se oiga el metrónomo mientras el micro está abierto.
 - [ ] iPhone: «Grabar» con el metrónomo sonando, y después que siga sonando con el interruptor de silencio puesto.
+
+## Aprende: trémolo y picado, afinaciones abiertas y melodía desde la letra (23-12-2026)
+Se probaron en Chromium a tamaño de móvil, con los retos jugados enteros.
+- [ ] De oído y con guitarra: que el trémolo rápido suene a trémolo y que se note cuándo cojea.
+- [ ] Afinar de verdad en Sol abierto, Re abierto, DADGAD y 6ª en Re, y tocar encima de cada rueda.
+- [ ] «La melodía ya está en la letra» (solo en español): escribir versos propios y ver si acierta con las sílabas fuertes y si la melodía se puede cantar.
