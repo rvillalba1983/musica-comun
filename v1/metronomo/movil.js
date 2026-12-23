@@ -106,7 +106,8 @@
   }
   function alEmpezar() {
     // iPhone (Safari 17+): sesión de reproducción, suena aunque el interruptor de silencio esté puesto
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    // (micro.js: con el micro abierto espera, porque Safari lo cortaría)
+    if (window.SesionAudio) SesionAudio.reproducir();
     silencio = silencio || crearSilencio();
     if (!ANDROID || document.hidden) ponerSilencio();
     else if (!desbloqueado) {

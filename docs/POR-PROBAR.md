@@ -299,3 +299,8 @@ Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas
 - [ ] La imagen del plano de escenario, enviada por WhatsApp.
 
 - 22-dic: botón «Volver arriba» (Aprende): tocarlo en un móvil real y ver que no estorba a ningún control.
+
+## Micrófono en iPhone después de sonar (`v1/base/micro.js`, 23-12-2026)
+Se probó en Chromium simulando la sesión de audio de Safari (sin iPhone).
+- [ ] iPhone: darle a tocar en un metrónomo, parar y hacer «Revisa tu compás» entero; que se oiga el metrónomo mientras el micro está abierto.
+- [ ] iPhone: «Grabar» con el metrónomo sonando, y después que siga sonando con el interruptor de silencio puesto.
