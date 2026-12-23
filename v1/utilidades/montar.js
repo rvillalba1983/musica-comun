@@ -6,7 +6,7 @@
  * (en la página y en el índice). Si los grupos llevan además {color, icono: '<svg…>'}, el índice sale en grupos
  * plegables de su color (estilos en indice-grupos.css) y cada sección recibe --g con el color de su grupo;
  * el contador .ind-g-n lo puede cambiar la app. Con MusicaApp.unaAUna y una-a-una.js se ve una sección cada vez, y cada una
- * se crea al abrirla. Emite 'montado' al terminar. Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
+ * se crea al abrirla. Con MusicaApp.menuAbajo y menu-abajo.js, también una cada vez, pero todas creadas y vivas. Emite 'montado' al terminar. Al pie, #hermanas recibe los enlaces de MusicaApp.hermanas [{nombre, url}].
  */
 (function () {
   'use strict';
@@ -17,6 +17,7 @@
     const zona = document.getElementById('utilidades');
     const ids = (P.herramientas || Object.keys(M.herramientas)).filter(id => M.herramientas[id]);
     const una = P.unaAUna && M.unaAUna;      // una-a-una.js
+    const menu = P.menuAbajo && M.menuAbajo;      // menu-abajo.js
     const grupos = {}, creadas = {};
     function crear(id) {
       if (creadas[id]) return;
@@ -61,7 +62,7 @@
     indice.querySelectorAll('.ind-g').forEach(g => { g.querySelector('.ind-g-n').textContent = g.querySelectorAll('.ind').length; });
 
     // índice: marcar la sección a la vista
-    if (!una && 'IntersectionObserver' in window) {
+    if (!una && !menu && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         es.forEach(e => {
           if (!e.isIntersecting) return;
@@ -78,6 +79,7 @@
 
     M.emitir('montado', { ids });
     if (una) una.montar({ ids, indice, zona, crear, grupoDe: id => grupos[id] || null });
+    else if (menu) menu.montar({ ids, indice });
     else if (/^#[\w-]+$/.test(location.hash)) { const s = document.getElementById(location.hash.slice(1)); if (s) setTimeout(() => s.scrollIntoView(), 50); }   // #d=… (enlaces) no es una sección
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();

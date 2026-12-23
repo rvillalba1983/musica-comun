@@ -161,7 +161,8 @@
       avisar(tr('Audio recibido. Está en Mis grabaciones.') + (cortado ? ' ' + tr('Duraba más de 10 minutos: se han guardado los 10 primeros.') : ''), 6000);
       if (!oyentes.length) {
         const s = document.getElementById('h-grabaciones');
-        if (s) setTimeout(() => s.scrollIntoView({ behavior: 'smooth' }), 300);
+        const M = window.Musica;
+        if (s) setTimeout(() => { if (M && M.abrirSeccion) M.abrirSeccion('grabaciones'); else s.scrollIntoView({ behavior: 'smooth' }); }, 300);
       }
     } else if (fallo) avisar(tr('No se pudo abrir ese audio.'), 6000);
     return hechos + videos;

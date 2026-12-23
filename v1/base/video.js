@@ -426,7 +426,9 @@ html.vid-abierto,html.vid-abierto body{overflow:hidden}`;
     document.addEventListener('keydown', e => { if (grande && e.key === 'Escape') ampliar(false); });
 
     $('.vid-toque').addEventListener('click', () => {
-      if (marco.classList.contains('vid-mini')) raiz.scrollIntoView({ behavior: 'smooth', block: 'center' }); else o.alternar();
+      const sec = raiz.closest('.herramienta.fuera'), M = window.Musica;
+      if (sec && M && M.abrirSeccion) M.abrirSeccion(sec.id.slice(2));      // se está en otra utilidad (menu-abajo.js)
+      else if (marco.classList.contains('vid-mini')) raiz.scrollIntoView({ behavior: 'smooth', block: 'center' }); else o.alternar();
     });
     $('.vid-tocar').addEventListener('click', () => o.alternar());
     raiz.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => o.saltar(+b.dataset.s)));

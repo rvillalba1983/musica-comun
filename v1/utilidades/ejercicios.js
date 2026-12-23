@@ -232,6 +232,7 @@
       pintarMarcador();
     }
     M.on('oculta', () => { if (actual && actual.pausar) actual.pausar(); });
+    M.on('seccion', d => { if (d.antes === 'ejercicios' && actual && actual.pausar) actual.pausar(); });
   }
 
   // ---------- ayudas ----------
