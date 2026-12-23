@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "練習", "Bailar": "踊る", "Mías": "自分の", "Al empezar": "開始時", "Al acabar": "終了時", "Volver": "戻る", "Más opciones": "その他のオプション", "Mover antes": "前へ移動", "Mover después": "後ろへ移動"});

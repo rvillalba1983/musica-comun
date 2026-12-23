@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Luyện tập", "Bailar": "Nhảy", "Mías": "Của tôi", "Al empezar": "Lúc đầu", "Al acabar": "Lúc cuối", "Volver": "Quay lại", "Más opciones": "Tùy chọn khác", "Mover antes": "Chuyển lên trước", "Mover después": "Chuyển ra sau"});

@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "பயிற்சி", "Bailar": "நடனம்", "Mías": "என்னுடையவை", "Al empezar": "தொடக்கத்தில்", "Al acabar": "முடிவில்", "Volver": "திரும்பு", "Más opciones": "மேலும் விருப்பங்கள்", "Mover antes": "முன்னே நகர்த்து", "Mover después": "பின்னே நகர்த்து"});

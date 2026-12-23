@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "مشق", "Bailar": "ناچ", "Mías": "منهنجا", "Al empezar": "شروع ۾", "Al acabar": "آخر ۾", "Volver": "واپس", "Más opciones": "وڌيڪ اختيار", "Mover antes": "اڳ ۾ آڻيو", "Mover después": "بعد ۾ آڻيو"});

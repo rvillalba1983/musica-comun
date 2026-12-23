@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Exersează", "Bailar": "Dansează", "Mías": "Ale mele", "Al empezar": "La început", "Al acabar": "La final", "Volver": "Înapoi", "Más opciones": "Mai multe opțiuni", "Mover antes": "Mută mai devreme", "Mover después": "Mută mai târziu"});

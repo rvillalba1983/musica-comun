@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Εξάσκηση", "Bailar": "Χορός", "Mías": "Δικά μου", "Al empezar": "Στην αρχή", "Al acabar": "Στο τέλος", "Volver": "Πίσω", "Más opciones": "Περισσότερες επιλογές", "Mover antes": "Μετακίνηση πιο πριν", "Mover después": "Μετακίνηση πιο μετά"});

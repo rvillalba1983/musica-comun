@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "ಅಭ್ಯಾಸ", "Bailar": "ನೃತ್ಯ", "Mías": "ನನ್ನವು", "Al empezar": "ಆರಂಭದಲ್ಲಿ", "Al acabar": "ಕೊನೆಯಲ್ಲಿ", "Volver": "ಹಿಂದೆ", "Más opciones": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು", "Mover antes": "ಮೊದಲಿಗೆ ಸರಿಸಿ", "Mover después": "ನಂತರಕ್ಕೆ ಸರಿಸಿ"});

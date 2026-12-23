@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "अभ्यास", "Bailar": "नृत्य", "Mías": "मेरा", "Al empezar": "सुरुमा", "Al acabar": "अन्त्यमा", "Volver": "फिर्ता", "Más opciones": "थप विकल्प", "Mover antes": "अघि सार्नुहोस्", "Mover después": "पछि सार्नुहोस्"});

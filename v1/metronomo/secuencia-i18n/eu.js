@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Ikasi", "Bailar": "Dantzatu", "Mías": "Nireak", "Al empezar": "Hasieran", "Al acabar": "Amaieran", "Volver": "Itzuli", "Más opciones": "Aukera gehiago", "Mover antes": "Aurrerago eraman", "Mover después": "Atzerago eraman"});

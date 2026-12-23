@@ -1,0 +1,1 @@
+window.I18N && I18N.add({"Estudiar": "Zilolonge", "Bailar": "Dansa", "Mías": "Okwami", "Al empezar": "Ekuqaleni", "Al acabar": "Ekugcineni", "Volver": "Emuva", "Más opciones": "Okunye ongakukhetha", "Mover antes": "Hambisa ngaphambili", "Mover después": "Hambisa ngemuva"});

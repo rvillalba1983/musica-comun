@@ -28,7 +28,7 @@
     r.dispatchEvent(new Event('input', { bubbles: true }));
   }
   // Botones de la secuencia (si hay una en marcha)
-  const botonSec = cls => { const b = document.querySelector('#secuencia .' + cls); return b && !b.disabled ? b : null; };
+  const botonSec = cls => { const b = document.querySelector('.sec-estado .' + cls); return b && !b.disabled ? b : null; };
 
   /* ---------- Lector de pantalla ---------- */
   const voz = document.createElement('div');
