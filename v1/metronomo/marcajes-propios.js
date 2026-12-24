@@ -19,11 +19,12 @@
 
   // Deja solo los campos conocidos y comprueba que las pistas miden lo que deben
   function limpio(d) {
-    if (!d || !d.id || !d.palo || !M[d.palo]) return null;
+    if (!d || !d.id || !Object.prototype.hasOwnProperty.call(M, d.palo) || !Array.isArray(M[d.palo])) return null;
     const n = +d.pulsosPorCompas, s = +d.subdivision, largo = n * s;
     if (!(n > 0 && s > 0)) return null;
     const pistas = {};
     Object.keys(d.pistas || {}).forEach(k => {
+      if (!/^[\w-]{1,40}$/.test(k)) return;      // el nombre acaba en el HTML del visor y esto puede venir de un enlace o de otra persona
       const p = d.pistas[k];
       if (Array.isArray(p) && p.length === largo && p.some(v => v > 0)) pistas[k] = p.map(v => Math.max(0, Math.min(1, +v || 0)));
     });
