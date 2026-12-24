@@ -371,8 +371,9 @@
     const seg = j.sintetico ? j.largo : j.pcm.length / j.sr, dur = seg.toFixed(seg < 1 ? 2 : 1);
     const palos = j.instrumento === 'jaleo' ? PALOS_DE(j.texto) : '';
     const donde = j.serie ? 'viene con la web' : deQuien(j);
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');     // el nombre lo pone quien lo subió
     li.innerHTML = `<button class="oir" title="Escuchar">▶</button>
-      <span><b></b> <small>${dur} s · ${donde}${palos ? ' · ' + palos : ''}</small></span>
+      <span><b></b> <small>${dur} s · ${esc(donde)}${palos ? ' · ' + palos : ''}</small></span>
       ${j.serie ? '<span class="bloqueado" title="Los sonidos de serie no se pueden borrar">🔒</span>'
         : quitar ? '<button class="quitar" title="Borrar">✕</button>' : '<span></span>'}`;
     li.querySelector('b').textContent = j.texto;

@@ -201,6 +201,11 @@
     if (/:v1$/.test(k) && objeto(suyo)) {          // y el de la luz también
       const s = Object.assign({}, suyo), m = objeto(mio) ? mio : {};
       s.retrasoLuz = +m.retrasoLuz || 0; s.retrasoLuzA0 = true;
+      // volúmenes: van dentro del HTML del visor, y la copia puede venir de un enlace ajeno
+      [s].concat(objeto(s.porPalo) ? Object.values(s.porPalo) : []).filter(objeto).forEach(p => {
+        if ('humano' in p) p.humano = +p.humano || 0;
+        if (objeto(p.sonidos)) for (const i in p.sonidos) { const v = p.sonidos[i]; if (Array.isArray(v)) p.sonidos[i] = [!!v[0], +v[1] || 0]; else delete p.sonidos[i]; }
+      });
       return JSON.stringify(s);
     }
     if (mio == null) return suyoT;
@@ -237,7 +242,7 @@
             continue;
           }
           for (const x of l) {
-            if (!x || x.id == null) continue;
+            if (!x || x.id == null || /[<>"'&]/.test(String(x.id))) continue;      // ningún id nuestro lleva esos signos
             const mio = await tx(db, alm, 'readonly', s => s.get(x.id));
             if (mio && (alm === 'audio' || !gana(mio, x))) continue;
             await tx(db, alm, 'readwrite', (n => s => s.put(n))(await desempacar(x, c)));

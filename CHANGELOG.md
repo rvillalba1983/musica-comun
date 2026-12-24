@@ -5,6 +5,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Seguridad
+- Metrónomos: un enlace de compás o de secuencia, o un marcaje o un sonido subido a la web, podía llevar código que se ejecutaba en el aparato de quien lo abría o lo veía. `marcajes-propios.js`, `secuencia.js` y `grabador.js` limpian o escapan lo que llega de fuera, y `copia.js` revisa ids y volúmenes al recuperar una copia.
+
 ### Añadido
 - Secuencia de los metrónomos: al sonar, la vista Compás muestra la secuencia con el mismo dibujo que en Secuencia: colores, números, minutos y aguja.
 - Secuencia de los metrónomos: botón «Cancelar», que cierra la secuencia abierta sin guardarla. Un enlace de secuencia compartido abre directamente la pantalla Secuencia.

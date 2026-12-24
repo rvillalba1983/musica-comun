@@ -21,7 +21,7 @@
 
   /** Tramo con valores por defecto. */
   function tramo(datos) {
-    return Object.assign({
+    const t = Object.assign({
       nombre: '',
       palo: INICIO.palo || 'tangos',
       marcaje: INICIO.marcaje || 'tangos-tradicional',
@@ -30,6 +30,12 @@
       duracion: 2,
       unidad: 'min',           // 'min' | 'seg' | 'compases'
     }, datos);
+    // Puede venir de un enlace o de otra persona, y acaba en el HTML: los números, números; los textos, textos
+    const num = (v, def) => { v = Number(v); return v > 0 && isFinite(v) ? v : def; };
+    t.bpm = num(t.bpm, 90); t.bpmFinal = num(t.bpmFinal, null); t.duracion = num(t.duracion, 2);
+    if (t.unidad !== 'seg' && t.unidad !== 'compases') t.unidad = 'min';
+    ['nombre', 'palo', 'marcaje'].forEach(f => { t[f] = t[f] == null ? '' : String(t[f]); });
+    return t;
   }
 
   /** Duración del tramo en segundos (aprox. si va en compases). */
