@@ -7,7 +7,8 @@
  * Acordes.notas(a)                 -> notas MIDI para hacerlo sonar (bajo + voces)
  * Acordes.tocar(texto, {t})        -> rasgueo: guitarra española si nylon.js está cargado; si no, la cuerda de Sintes
  * Acordes.lineas(cifrado)          -> [{tipo:'acordes'|'letra'|'tab'|'seccion'|'vacia'|'nota', ...}]
- * Acordes.html(cifrado, n)         -> HTML del cifrado transportado n semitonos, con los acordes pulsables
+ * Acordes.html(cifrado, n, {tonica, menor, ver}) -> HTML del cifrado transportado n semitonos, con los acordes pulsables.
+ *                                     ver: 'letra' (sin acordes) o 'acordes' (partes y acordes, sin letra)
  * Acordes.transportarTexto(t, n)   -> el texto con todos los acordes subidos n semitonos (mismas columnas)
  * Acordes.tono(pc, menor)          -> HTML «<b>La</b> <span>menor</span>»
  * Formatos: acordes encima de la letra (líneas solo de acordes, o con texto delante: «Intro: Am G») y ChordPro ([Am]letra, {title: …}, {soc}…).
@@ -209,12 +210,33 @@ window.Acordes = (function () {
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  // o: {tonica, menor} de la canción, para escribir con bemoles o sostenidos
+  // solo la letra (para quien canta) o solo las partes y los acordes (bajo, viento…)
+  function soloVer(ls, ver) {
+    const out = [];
+    ls.forEach(l => {
+      if (ver === 'letra') {
+        if (l.tipo === 'acordes' || l.tipo === 'tab') return;
+        if (l.tipo === 'letra') l = { tipo: 'letra', segmentos: [{ acorde: null, texto: l.segmentos.map(s => s.texto).join('') }] };
+        if (l.tipo === 'letra' && !l.segmentos[0].texto.trim()) return;
+      } else if (l.tipo === 'letra') {
+        const a = l.segmentos.map(s => s.acorde).filter(Boolean);
+        if (!a.length) return;
+        l = { tipo: 'acordes', texto: a.join('  ') };
+      }
+      if (ver === 'acordes' && l.tipo === 'acordes' && !l.desde) l = { tipo: 'acordes', texto: l.texto.trim().replace(/\s{2,}/g, '  ') };
+      if (l.tipo === 'vacia' && (!out.length || out[out.length - 1].tipo === 'vacia')) return;
+      out.push(l);
+    });
+    return out;
+  }
+
+  // o: {tonica, menor} de la canción, para escribir con bemoles o sostenidos; ver: 'letra' | 'acordes'
   function html(txt, n, o) {
     n = n || 0; o = o || {};
     const bm = bemolTexto(txt, n, o.tonica, o.menor);
     const ac = (t) => { const a = leer(t); return a ? `<b class="ac" data-ac="${esc(escribir(a, n, bm))}">${esc(escribir(a, n, bm))}</b>` : `<b class="ac otro">${esc(t)}</b>`; };
-    return lineas(txt).map((l, i, todas) => {
+    const ls = lineas(txt);
+    return (o.ver === 'letra' || o.ver === 'acordes' ? soloVer(ls, o.ver) : ls).map((l, i, todas) => {
       if (l.tipo === 'vacia') return '<div class="l vacia"></div>';
       if (l.tipo === 'seccion') return `<div class="l seccion">${esc(l.texto)}</div>`;
       if (l.tipo === 'nota') return `<div class="l nota-l">${esc(l.texto)}</div>`;
