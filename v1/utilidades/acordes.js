@@ -9,6 +9,8 @@
  * Acordes.lineas(cifrado)          -> [{tipo:'acordes'|'letra'|'tab'|'seccion'|'vacia'|'nota', ...}]
  * Acordes.html(cifrado, n, {tonica, menor, ver}) -> HTML del cifrado transportado n semitonos, con los acordes pulsables.
  *                                     ver: 'letra' (sin acordes) o 'acordes' (partes y acordes, sin letra)
+ *                                     yo: tu nombre, si la letra dice quién canta: tus frases salen con la clase «mia» y las demás «ajena»
+ * Acordes.voces(cifrado)           -> los nombres de quienes cantan («@Ana» en una línea aparte, o «@Ana: letra»)
  * Acordes.transportarTexto(t, n)   -> el texto con todos los acordes subidos n semitonos (mismas columnas)
  * Acordes.tono(pc, menor)          -> HTML «<b>La</b> <span>menor</span>»
  * Formatos: acordes encima de la letra (líneas solo de acordes, o con texto delante: «Intro: Am G») y ChordPro ([Am]letra, {title: …}, {soc}…).
@@ -149,42 +151,73 @@ window.Acordes = (function () {
   }
 
   const TAB = /^\s*[A-Ga-g]?[#b♯♭]?\s*\|[-\d|hpbrx~()\/\\. ]*-{2}[-\d|hpbrx~()\/\\. ]*$/i;   // un renglón de tablatura: e|--3--0--|
+  // Quién canta: «@Ana» en su propia línea vale hasta la siguiente «@» o la siguiente parte; «@Ana: letra», solo esa línea.
+  // Varios a la vez: «@Ana + Luis». «@» a solas: ya no canta nadie en concreto. Cada línea sale con voz: 'Ana + Luis'.
+  const VOZ = /^\s*@\s*([^:@]{0,60}?)\s*(?::\s*(.*))?$/;
+  const TODOS = /^(todos|todas|coro|coros|all|everyone|tutti|choir|chorus)$/;
+  const claveVoz = v => String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const quienes = v => String(v || '').split(/\s*[+,&\/]\s*|\s+y\s+/).map(x => x.trim()).filter(Boolean);
+  const esMia = (v, yo) => quienes(v).some(x => claveVoz(x) === claveVoz(yo) || TODOS.test(claveVoz(x)));
   function lineas(txt) {
     const out = [];
+    let voz = '';
+    const poner = l => {
+      const antes = out.length;
+      unaLinea(l, out);
+      for (let i = antes; i < out.length; i++) {
+        if (out[i].tipo === 'seccion') voz = '';
+        else if (voz && (out[i].tipo === 'letra' || out[i].tipo === 'acordes')) out[i].voz = voz;
+      }
+    };
     String(txt || '').replace(/\r/g, '').split('\n').forEach(l => {
-      const dir = l.match(/^\s*\{\s*([a-z_]+)\s*(?::\s*(.*?))?\s*\}\s*$/i);
-      if (dir) {
-        const k = dir[1].toLowerCase(), v = dir[2] || '';
-        if (k === 'soc' || k === 'start_of_chorus') out.push({ tipo: 'seccion', texto: v || 'Estribillo' });
-        else if (k === 'sov' || k === 'start_of_verse') out.push({ tipo: 'seccion', texto: v || 'Estrofa' });
-        else if (k === 'sob' || k === 'start_of_bridge') out.push({ tipo: 'seccion', texto: v || 'Puente' });
-        else if (k === 'c' || k === 'comment' || k === 'ci' || k === 'comment_italic' || k === 'cb') out.push({ tipo: 'nota', texto: v });
-        return;            // {title}, {key}, {eoc}… no se pintan
-      }
-      if (!l.trim()) { out.push({ tipo: 'vacia' }); return; }
-      const desde = !TAB.test(l) && !esLineaDeAcordes(l) ? trasTexto(l) : 0;
-      if (desde) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, ''), desde }); return; }
-      if (SECCION.test(l) && l.trim().split(/\s+/).length <= 4) { out.push({ tipo: 'seccion', texto: l.trim().replace(/^\[|\]?\s*:?\s*$|\]$/g, '') }); return; }
-      if (TAB.test(l)) { out.push({ tipo: 'tab', texto: l.replace(/\s+$/, '') }); return; }
-      if (esLineaDeAcordes(l)) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, '') }); return; }
-      if (/\[[^\]]+\]/.test(l)) {
-        const seg = [];
-        const re = /\[([^\]]+)\]/g;
-        let m, ult = 0, acorde = null;
-        while ((m = re.exec(l))) {
-          if (m.index > ult || acorde !== null) seg.push({ acorde, texto: l.slice(ult, m.index) });
-          acorde = m[1]; ult = re.lastIndex;
-        }
-        seg.push({ acorde, texto: l.slice(ult) });
-        out.push({ tipo: 'letra', segmentos: seg.filter(s => s.acorde !== null || s.texto) });
-        return;
-      }
-      out.push({ tipo: 'letra', segmentos: [{ acorde: null, texto: l }] });
+      const v = l.match(VOZ);
+      if (!v) { poner(l); return; }
+      const de = quienes(v[1]).join(' + ');
+      // los acordes de justo encima son de la frase que empieza aquí
+      const ult = out[out.length - 1];
+      if (ult && ult.tipo === 'acordes' && !ult.desde) { if (de) ult.voz = de; else delete ult.voz; }
+      if (v[2]) { const antes = voz; voz = de; poner(v[2]); voz = antes; } else voz = de;
     });
     // quitar vacías del principio y del final
     while (out.length && out[0].tipo === 'vacia') out.shift();
     while (out.length && out[out.length - 1].tipo === 'vacia') out.pop();
     return out;
+  }
+  // los nombres que salen en una letra, sin repetir y por orden (sin «todos»)
+  function voces(txt) {
+    const m = new Map();
+    lineas(txt).forEach(l => quienes(l.voz).forEach(x => { const k = claveVoz(x); if (!TODOS.test(k) && !m.has(k)) m.set(k, x); }));
+    return [...m.values()];
+  }
+  function unaLinea(l, out) {
+    const dir = l.match(/^\s*\{\s*([a-z_]+)\s*(?::\s*(.*?))?\s*\}\s*$/i);
+    if (dir) {
+      const k = dir[1].toLowerCase(), v = dir[2] || '';
+      if (k === 'soc' || k === 'start_of_chorus') out.push({ tipo: 'seccion', texto: v || 'Estribillo' });
+      else if (k === 'sov' || k === 'start_of_verse') out.push({ tipo: 'seccion', texto: v || 'Estrofa' });
+      else if (k === 'sob' || k === 'start_of_bridge') out.push({ tipo: 'seccion', texto: v || 'Puente' });
+      else if (k === 'c' || k === 'comment' || k === 'ci' || k === 'comment_italic' || k === 'cb') out.push({ tipo: 'nota', texto: v });
+      return;            // {title}, {key}, {eoc}… no se pintan
+    }
+    if (!l.trim()) { out.push({ tipo: 'vacia' }); return; }
+    const desde = !TAB.test(l) && !esLineaDeAcordes(l) ? trasTexto(l) : 0;
+    if (desde) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, ''), desde }); return; }
+    if (SECCION.test(l) && l.trim().split(/\s+/).length <= 4) { out.push({ tipo: 'seccion', texto: l.trim().replace(/^\[|\]?\s*:?\s*$|\]$/g, '') }); return; }
+    if (TAB.test(l)) { out.push({ tipo: 'tab', texto: l.replace(/\s+$/, '') }); return; }
+    if (esLineaDeAcordes(l)) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, '') }); return; }
+    if (/\[[^\]]+\]/.test(l)) {
+      const seg = [];
+      const re = /\[([^\]]+)\]/g;
+      let m, ult = 0, acorde = null;
+      while ((m = re.exec(l))) {
+        if (m.index > ult || acorde !== null) seg.push({ acorde, texto: l.slice(ult, m.index) });
+        acorde = m[1]; ult = re.lastIndex;
+      }
+      seg.push({ acorde, texto: l.slice(ult) });
+      out.push({ tipo: 'letra', segmentos: seg.filter(s => s.acorde !== null || s.texto) });
+      return;
+    }
+    out.push({ tipo: 'letra', segmentos: [{ acorde: null, texto: l }] });
   }
 
   // Sube los acordes de una línea de acordes manteniendo las columnas (si uno crece, empuja al siguiente)
@@ -216,7 +249,7 @@ window.Acordes = (function () {
     ls.forEach(l => {
       if (ver === 'letra') {
         if (l.tipo === 'acordes' || l.tipo === 'tab') return;
-        if (l.tipo === 'letra') l = { tipo: 'letra', segmentos: [{ acorde: null, texto: l.segmentos.map(s => s.texto).join('') }] };
+        if (l.tipo === 'letra') l = { tipo: 'letra', voz: l.voz, segmentos: [{ acorde: null, texto: l.segmentos.map(s => s.texto).join('') }] };
         if (l.tipo === 'letra' && !l.segmentos[0].texto.trim()) return;
       } else if (l.tipo === 'letra') {
         const a = l.segmentos.map(s => s.acorde).filter(Boolean);
@@ -230,13 +263,25 @@ window.Acordes = (function () {
     return out;
   }
 
-  // o: {tonica, menor} de la canción, para escribir con bemoles o sostenidos; ver: 'letra' | 'acordes'
+  // o: {tonica, menor} de la canción, para escribir con bemoles o sostenidos; ver: 'letra' | 'acordes';
+  // yo: tu nombre en las marcas de quién canta (tus frases llevan la clase «mia» y las demás «ajena»)
+  // Con marcas: <div class="l quien voz-N"> con el nombre al cambiar, y voz-N (0-5) en sus líneas.
   function html(txt, n, o) {
     n = n || 0; o = o || {};
     const bm = bemolTexto(txt, n, o.tonica, o.menor);
     const ac = (t) => { const a = leer(t); return a ? `<b class="ac" data-ac="${esc(escribir(a, n, bm))}">${esc(escribir(a, n, bm))}</b>` : `<b class="ac otro">${esc(t)}</b>`; };
-    const ls = lineas(txt);
+    const ls = lineas(txt), color = new Map(), mias = !!o.yo && ls.some(l => l.voz && quienes(l.voz).some(x => claveVoz(x) === claveVoz(o.yo)));
+    ls.forEach(l => { const k = claveVoz(l.voz); if (k && !color.has(k)) color.set(k, color.size % 6); });
+    let antes = '';
     return (o.ver === 'letra' || o.ver === 'acordes' ? soloVer(ls, o.ver) : ls).map((l, i, todas) => {
+      const h = unDiv(l, i, todas);
+      if (o.ver === 'acordes' || l.tipo === 'vacia' || l.tipo === 'nota' || l.tipo === 'tab') return h;
+      const k = claveVoz(l.voz), cl = k ? ` con-voz voz-${color.get(k)}${mias ? (esMia(l.voz, o.yo) ? ' mia' : ' ajena') : ''}` : '';
+      const quien = k && k !== antes ? `<div class="l quien${cl}">${esc(l.voz)}</div>` : '';
+      antes = k;
+      return quien + (k ? h.replace('<div class="l', '<div class="l' + cl) : h);
+    }).join('');
+    function unDiv(l, i, todas) {
       if (l.tipo === 'vacia') return '<div class="l vacia"></div>';
       if (l.tipo === 'seccion') return `<div class="l seccion">${esc(l.texto)}</div>`;
       if (l.tipo === 'nota') return `<div class="l nota-l">${esc(l.texto)}</div>`;
@@ -253,17 +298,19 @@ window.Acordes = (function () {
       if (!conAcordes) return `<div class="l letra">${esc(l.segmentos[0].texto)}</div>`;
       return '<div class="l letra con">' + l.segmentos.map(s =>
         `<span class="seg">${s.acorde ? ac(s.acorde) : '<b class="ac vacio"></b>'}<span class="txt">${esc(s.texto) || '&nbsp;'}</span></span>`).join('') + '</div>';
-    }).join('');
+    }
   }
 
   function transportarTexto(txt, n, o) {
     o = o || {};
-    const bm = bemolTexto(txt, n, o.tonica, o.menor);
+    const bm = o.bm != null ? o.bm : bemolTexto(txt, n, o.tonica, o.menor);
     return String(txt || '').replace(/\r/g, '').split('\n').map(l => {
       if (/^\s*\{.*\}\s*$/.test(l)) {
         return l.replace(/^(\s*\{\s*key\s*:\s*)(.*?)(\s*\}\s*)$/i, (m, a, k, b) => { const x = leer(k); return x ? a + escribir(x, n, bm) + b : m; });
       }
       if (TAB.test(l)) return l;
+      const v = l.match(VOZ);
+      if (v) return v[2] ? l.slice(0, l.length - v[2].length) + transportarTexto(v[2], n, { bm }) : l;
       if (esLineaDeAcordes(l)) return lineaTranspuesta(l, n, true, bm);
       const desde = trasTexto(l);
       if (desde) return lineaTranspuesta(l, n, true, bm, desde);
@@ -288,5 +335,5 @@ window.Acordes = (function () {
   }
   function nombreNota(pc, bemol) { pc = ((pc % 12) + 12) % 12; return M.notas.clase(pc, bemol == null ? bemolDe(pc, false) : bemol); }
 
-  return { leer, escribir, bemolDe, esMenor, notas, tocar, lineas, html, transportarTexto, acordesDe, tono, nombreNota, intervalos, esLineaDeAcordes };
+  return { leer, escribir, bemolDe, esMenor, notas, tocar, lineas, voces, html, transportarTexto, acordesDe, tono, nombreNota, intervalos, esLineaDeAcordes };
 })();
