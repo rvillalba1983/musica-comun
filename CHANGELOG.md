@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Metrónomos: un enlace de compás o de secuencia, o un marcaje o un sonido subido a la web, podía llevar código que se ejecutaba en el aparato de quien lo abría o lo veía. `marcajes-propios.js`, `secuencia.js` y `grabador.js` limpian o escapan lo que llega de fuera, y `copia.js` revisa ids y volúmenes al recuperar una copia.
 
 ### Añadido
+- Todas las apps se ponen al día solas al entrar si llevan más de 10 días sin actualizarse y hay internet (`v1/base/sw-base.js`): se trae lo nuevo antes de enseñar la página, con 8 segundos de espera como mucho. Una app abierta más de 10 días sin recargarse se recarga al volver a ella tras 8 horas fuera, si no hay nada a medias (`v1/base/pwa.js`).
 - Secuencia de los metrónomos: al sonar, la vista Compás muestra la secuencia con el mismo dibujo que en Secuencia: colores, números, minutos y aguja.
 - Secuencia de los metrónomos: botón «Cancelar», que cierra la secuencia abierta sin guardarla. Un enlace de secuencia compartido abre directamente la pantalla Secuencia.
 - Secuencia de los metrónomos, rediseñada (`v1/metronomo/secuencia.js` y `.css`): portada con las plantillas dibujadas, por uso, y las guardadas en «Mías»; la secuencia abierta se ve como una línea de tiempo (ancho = duración, alto = velocidad) y se ajusta un tramo cada vez con − y +. Al sonar, una aguja marca por dónde va. Textos nuevos en `secuencia-i18n/`. Lo guardado y los enlaces compartidos siguen valiendo.

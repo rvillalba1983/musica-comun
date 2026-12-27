@@ -6,6 +6,9 @@
  *   en musica-comun llega a todas las webs en la siguiente visita sin tocarlas. Al abrir la app también se
  *   refrescan los archivos comunes que solo se cargan al usarlos (cámara, vídeo…): si no, seguían siendo
  *   los viejos junto a los demás ya nuevos.
+ * - Si han pasado más de 10 días desde la última puesta al día y hay internet, al entrar se trae todo lo nuevo
+ *   ANTES de enseñar la página (8 s como mucho; si tarda más, sigue por detrás y vale para la siguiente visita).
+ *   Una app que se queda abierta esos días sin recargarse la recarga pwa.js al volver a ella.
  * - La página (index.html) va primero a la red para recoger siempre la última versión;
  *   sin conexión se sirve la guardada.
  * - Los recursos propios (js, css, img, con su ?v=N) se guardan al instalar leyendo index.html,
@@ -29,6 +32,19 @@ const COMUN = new URL('/musica-comun/', self.location).href;
 const FIJOS = ['./', 'manifest.webmanifest', 'img/iconos/icono-192.png', 'img/iconos/icono-512.png',
   'img/iconos/icono-maskable-512.png', 'img/iconos/apple-touch-icon.png'].concat(CFG.fijos || []);
 
+// Puesta al día: la fecha de la última completa se guarda en la propia caché
+const DIAS = 10, ESPERA = 8000;
+const FECHA = BASE + '__actualizada';
+async function apuntarFecha() {
+  await (await caches.open(ESTATICO)).put(FECHA, new Response(String(Date.now())));
+}
+async function caducada() {
+  try {
+    const r = await (await caches.open(ESTATICO)).match(FECHA);
+    return !!r && Date.now() - Number(await r.text()) > DIAS * 864e5;   // sin fecha no se hace esperar: ya la pondrá esta visita
+  } catch (_) { return false; }
+}
+
 // Rutas locales (con su ?v=) que pide index.html
 function recursosDe(html) {
   const out = new Set();
@@ -51,7 +67,7 @@ async function guardarVersion(html) {
   // (la de js/config.js, o la de js/i18n.js en las webs sin config)
   const vi = (urls.find(u => /\/js\/(config|i18n)\.js\?/.test(u)) || '').split('?')[1];
   for (const req of await c.keys()) {
-    if (vivos.has(req.url) || req.url.startsWith(COMUN)) continue;   // lo común se refresca solo
+    if (vivos.has(req.url) || req.url === FECHA || req.url.startsWith(COMUN)) continue;   // lo común se refresca solo
     if (vi && /\/i18n\/[\w-]+\.js\?/.test(req.url) && req.url.split('?')[1] === vi) continue;
     await c.delete(req);
   }
@@ -60,8 +76,27 @@ async function guardarVersion(html) {
 // Los archivos comunes ya guardados que no pide index.html (los de /lib/ son grandes y no cambian)
 async function refrescarSueltos(html) {
   const c = await caches.open(ESTATICO), pagina = new Set(recursosDe(html));
-  await Promise.all((await c.keys()).filter(q => q.url.startsWith(COMUN) && !q.url.includes('/lib/') && !pagina.has(q.url))
-    .map(q => fetch(q.url, { cache: 'no-cache' }).then(r => { if (r.ok) return c.put(q, r); }).catch(() => {})));
+  const bien = await Promise.all((await c.keys()).filter(q => q.url.startsWith(COMUN) && !q.url.includes('/lib/') && !pagina.has(q.url))
+    .map(q => fetch(q.url, { cache: 'no-cache' }).then(async r => { if (r.ok) await c.put(q, r); return r.status < 500; }).catch(() => false)));
+  return bien.every(Boolean);
+}
+
+// Todo lo guardado que puede haberse quedado viejo: lo común (también lo que pide la página) y lo propio sin ?v=
+// (manifiesto, iconos). Se cambia todo junto al final, para no mezclar archivos nuevos y viejos si se corta.
+async function refrescarTodo(html) {
+  const c = await caches.open(ESTATICO);
+  const urls = new Set(recursosDe(html).filter(u => u.startsWith(COMUN)));
+  for (const q of await c.keys()) {
+    if (q.url.startsWith(COMUN) ? !q.url.includes('/lib/') : q.url !== BASE && q.url !== FECHA && !q.url.includes('?')) urls.add(q.url);
+  }
+  const nuevos = await Promise.all([...urls].map(async u => {
+    const r = await fetch(u, { cache: 'no-cache' });
+    if (r.ok) return [u, r];
+    if (r.status === 404 || r.status === 410) return null;   // ya no existe: no impide dar el resto por actualizado
+    throw new Error(r.status + ' ' + u);
+  }));
+  await Promise.all(nuevos.filter(Boolean).map(([u, r]) => c.put(u, r)));
+  await apuntarFecha();
 }
 
 self.addEventListener('install', e => {
@@ -70,7 +105,7 @@ self.addEventListener('install', e => {
     const html = await r.clone().text();
     await (await caches.open(ESTATICO)).put(BASE, r);
     await guardarVersion(html);
-    await refrescarSueltos(html);
+    await refrescarTodo(html).catch(() => refrescarSueltos(html));   // si falla algo, lo que se pueda; la app se instala igual
     self.skipWaiting();
   })());
 });
@@ -90,7 +125,13 @@ async function pagina(req, e) {
       const html = await r.clone().text();
       const c = await caches.open(ESTATICO);
       await c.put(BASE, r.clone());
-      e.waitUntil(guardarVersion(html).then(() => refrescarSueltos(html))); // en segundo plano
+      if (await caducada()) {
+        const alDia = guardarVersion(html).then(() => refrescarTodo(html)).catch(() => {});
+        e.waitUntil(alDia);
+        await Promise.race([alDia, new Promise(ok => setTimeout(ok, ESPERA))]);
+      } else {
+        e.waitUntil(guardarVersion(html).then(() => refrescarSueltos(html)).then(bien => bien && apuntarFecha())); // en segundo plano
+      }
     }
     return r;
   } catch (_) {

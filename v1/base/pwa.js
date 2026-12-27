@@ -7,6 +7,7 @@
  *  - iPhone / iPad: no hay instalación automática; el botón explica cómo hacerlo desde Compartir.
  *  - Android sin aviso del navegador (Firefox…): explica cómo hacerlo desde el menú.
  *  - Ya instalada (abierta como app, o recién instalada): no sale.
+ * Si la app lleva más de 10 días abierta sin recargarse, la pone al día al volver a ella.
  * Textos en otros idiomas: instalar-i18n/<idioma>.js.
  */
 (function () {
@@ -19,6 +20,28 @@
   window.addEventListener('load', () => {
     // sin la caché de 10 min de GitHub Pages: el service worker nuevo (sw-base.js incluido) entra en la primera visita
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Service worker:', e));
+  });
+
+  // Una app que lleva abierta más de 10 días sin recargarse (instalada en el ordenador, pestaña olvidada) se recarga
+  // al volver a ella tras 8 horas o más fuera, si hay internet y no se pierde nada: ni sonando, ni con un diálogo,
+  // un texto o un editor a medias. Al recargar, el service worker trae lo nuevo (sw-base.js).
+  const ABIERTA = Date.now(), DIAS = 10 * 864e5, FUERA = 8 * 36e5;
+  let oculta = document.hidden ? Date.now() : 0;
+  function aMedias() {
+    const M = window.FlamencoMotor;
+    try { if (M && M.estado && M.estado().sonando) return true; } catch (e) { return true; }
+    for (const m of document.querySelectorAll('audio,video')) if (!m.paused && !m.ended) return true;
+    for (const n of document.querySelectorAll('dialog[open],[role="dialog"],#editorMarcajes[open],.sec-editor:not([hidden]),textarea')) {
+      if (n.getClientRects().length && (n.tagName !== 'TEXTAREA' || n.value !== n.defaultValue)) return true;
+    }
+    const f = document.activeElement;
+    return !!f && (f.isContentEditable || (f.tagName === 'INPUT' && !/^(button|checkbox|radio|range)$/.test(f.type)));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { oculta = Date.now(); return; }
+    const fuera = oculta ? Date.now() - oculta : 0;
+    oculta = 0;
+    if (fuera >= FUERA && Date.now() - ABIERTA > DIAS && navigator.onLine && navigator.serviceWorker.controller && !aMedias()) location.reload();
   });
 
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
