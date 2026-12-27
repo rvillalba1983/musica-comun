@@ -327,3 +327,15 @@ Medido con 130 grabaciones reales de guitarra acústica con los acordes anotados
 
 Se probó en las 8 apps en Chromium, adelantando la fecha guardada: con internet, sin internet, con la red lenta y con un archivo que falla.
 - [ ] iPhone y Android con la app instalada: que tras más de 10 días sin entrar abra bien y con lo último.
+
+## Directo: las propuestas de la banda (27-12-2026)
+
+Se probó cada una en Chromium a tamaño de móvil, con micrófono simulado y música sintetizada. Falta en aparatos y con una banda de verdad:
+- [ ] Mapa de la canción: tocar entera una canción con cambio de tempo y de compás; que el clic, la letra y el aviso de la parte siguiente vayan a tiempo.
+- [ ] El compás de los metrónomos en el escenario: oír una bulería y una soleá en móvil y con Bluetooth, sin conexión tras «¿Todo listo?».
+- [ ] «¿Corremos?»: grabar un ensayo real, con batería y sin ella, y ver si encuentra el pulso y si la curva cuadra con lo que se oye.
+- [ ] Dos personas cambian el mismo concierto y se lo devuelven por WhatsApp: ver los cambios y aceptar solo algunos.
+- [ ] Mandar una canción con partitura y base de varios minutos entre un Android y un iPhone.
+- [ ] Letra que llena la pantalla en móvil, tableta y tumbado, leída a dos metros.
+- [ ] Vista de instrumento: saxo o trompeta leyendo sus acordes ya transportados.
+- [ ] Apuntar cosas del cuaderno de ensayo mientras se graba, y volver a ese minuto.
