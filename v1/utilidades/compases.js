@@ -71,6 +71,19 @@
   const correr = (codigo, ventana) => { new Function('window', codigo)(ventana); return ventana; };
   const una = f => { const m = {}; return k => m[k] || (m[k] = f(k).catch(e => { delete m[k]; throw e; })); };
 
+  // Como en i18n.js: en los diccionarios los números van como {0}, lo que va entre comillas como {q0} y los estilos como {p0}
+  function traductor(dic, estilos) {
+    const re = new RegExp('(?<![\\p{L}{])(' + estilos.sort((x, y) => y.length - x.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}}])', 'gu');
+    return s => {
+      if (!s || dic[s]) return dic[s] || s || '';
+      const n = [], q = [], p = [];
+      let k = s.replace(/«([^»]*)»|"([^"<>=]*)"|“([^”]*)”/g, (m, a, b, c) => m[0] + '{q' + (q.push(a != null ? a : b != null ? b : c) - 1) + '}' + m[m.length - 1])
+        .replace(/(^|[^\w{-])(\d+(?:[.,]\d+)?)(?![\w}])/g, (m, a, x) => a + '{' + (n.push(x) - 1) + '}');
+      if (!dic[k]) k = k.replace(re, x => '{p' + (p.push(x) - 1) + '}');
+      return !dic[k] ? s : dic[k].replace(/\{([qp]?)(\d+)\}/g, (m, c, i) => { const v = (c === 'q' ? q : c === 'p' ? p : n)[i]; return v == null ? m : c === 'p' ? dic[v] || v : v; });
+    };
+  }
+
   const catalogo = una(async web => {
     const [comp, marc] = await Promise.all([traer('/musica-comun/v1/metronomo/complejos.js'), traer(RUTA(web) + 'js/marcajes.js')]);
     const v = {};
@@ -81,12 +94,7 @@
       await Promise.all([RUTA(web) + 'i18n/' + LANG + '.js', '/musica-comun/v1/metronomo/complejos-i18n/' + LANG + '.js']
         .map(r => traer(r).then(x => new Function('window', 'I18N', x)(con, con.I18N)).catch(() => {})));
     }
-    // en los diccionarios, los números van como {0}, {1}… (i18n.js)
-    const t = s => {
-      if (!s || dic[s]) return dic[s] || s || '';
-      const ns = [], k = s.replace(/(^|[^\w{-])(\d+(?:[.,]\d+)?)(?![\w}])/g, (m, a, n) => a + '{' + (ns.push(n) - 1) + '}');
-      return dic[k] ? dic[k].replace(/\{(\d+)\}/g, (m, i) => (ns[i] != null ? ns[i] : m)) : s;
-    };
+    const t = traductor(dic, Object.keys(F).map(k => (F.info[k] || {}).nombre).filter(n => n && n.length > 2));
     return Object.keys(F).map(id => {
       const inf = F.info[id] || {}, nombre = inf.nombre || id;
       return { id, nombre: t(nombre), bpm: (inf.bpm && inf.bpm.defecto) || 100, marcajes: F[id].map(m => ({
