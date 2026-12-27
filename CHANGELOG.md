@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Metrónomos: un enlace de compás o de secuencia, o un marcaje o un sonido subido a la web, podía llevar código que se ejecutaba en el aparato de quien lo abría o lo veía. `marcajes-propios.js`, `secuencia.js` y `grabador.js` limpian o escapan lo que llega de fuera, y `copia.js` revisa ids y volúmenes al recuperar una copia.
 
 ### Añadido
+- «Mis grabaciones»: apuntes con su minuto en cada grabación, y escuchar desde ahí.
 - `utilidades/acordes.js`: quién canta cada frase («@Ana» o «@Ana: letra»), `voces()` y la opción `yo` de `html()`.
 - `utilidades/acordes.js`: `html(…, {ver})` enseña solo la letra o solo las partes y los acordes.
 - Página de métricas: personas que entran con su cuenta (cuántas, nuevas, y lista con los días que han entrado) y usuarios asiduos de cada app (`supabase/metricas-personas.sql`). La política de privacidad lo explica.
