@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Tingog para sa pagpahaom",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Motingog kadiyot sa sinugdanan ug sa katapusan aron ipahaom ang imong bahin sa basehan. Dili kini mahabilin sa rekording.",
 "Cuadrado con el pitido": "Napahaom gamit ang tingog",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Wala makadungog ang mikropono sa tingog. Kung naka-headphone, iduol ang usa sa mikropono sa pagsugod: igo na ang kausa."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Wala makadungog ang mikropono sa tingog. Kung naka-headphone, iduol ang usa sa mikropono sa pagsugod: igo na ang kausa.",
+"Apuntes": "Mga nota",
+"Apuntar aquí": "Isulat dinhi",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Paminaw ug pindota ang «Isulat dinhi» kon naay ayohon.",
+"Guardar": "I-save"
 });

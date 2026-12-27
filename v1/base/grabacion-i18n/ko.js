@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "맞춤용 신호음",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "시작과 끝에 잠깐 울려서 내 연주를 반주와 맞춥니다. 녹음에는 남지 않습니다.",
 "Cuadrado con el pitido": "신호음으로 맞춤",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "마이크가 신호음을 듣지 못했습니다. 헤드폰을 쓴다면 시작할 때 한쪽을 마이크에 가까이 대세요. 한 번만 하면 됩니다."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "마이크가 신호음을 듣지 못했습니다. 헤드폰을 쓴다면 시작할 때 한쪽을 마이크에 가까이 대세요. 한 번만 하면 됩니다.",
+"Apuntes": "메모",
+"Apuntar aquí": "여기 적기",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "들으면서 고칠 것이 들리면 ‘여기 적기’를 누르세요.",
+"Guardar": "저장"
 });

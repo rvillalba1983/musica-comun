@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "సరిపోల్చే బీప్",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "మీ భాగాన్ని ఆధార సంగీతంతో సరిపోల్చడానికి ఇది మొదట్లో, చివర్లో క్షణం పాటు మోగుతుంది. ఇది రికార్డింగ్‌లో ఉండదు.",
 "Cuadrado con el pitido": "బీప్‌తో సరిపోల్చబడింది",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "మైక్‌కు బీప్ వినిపించలేదు. హెడ్‌ఫోన్‌లు ఉంటే, మొదలుపెట్టేటప్పుడు ఒకదాన్ని మైక్ దగ్గరకు తీసుకురండి: ఒకసారి చేస్తే చాలు."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "మైక్‌కు బీప్ వినిపించలేదు. హెడ్‌ఫోన్‌లు ఉంటే, మొదలుపెట్టేటప్పుడు ఒకదాన్ని మైక్ దగ్గరకు తీసుకురండి: ఒకసారి చేస్తే చాలు.",
+"Apuntes": "గమనికలు",
+"Apuntar aquí": "ఇక్కడ రాయి",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "వినండి, సరిచేయాల్సింది వినిపిస్తే «ఇక్కడ రాయి» తాకండి.",
+"Guardar": "భద్రపరచు"
 });

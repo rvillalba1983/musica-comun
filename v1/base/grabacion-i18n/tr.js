@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Eşitleme sesi",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Senin çaldığını altyapıyla eşitlemek için başta ve sonda kısa bir an duyulur. Kayıtta kalmaz.",
 "Cuadrado con el pitido": "Sesle eşitlendi",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon sesi duymadı. Kulaklık kullanıyorsan başlarken birini mikrofona yaklaştır: bir kez yapman yeterli."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon sesi duymadı. Kulaklık kullanıyorsan başlarken birini mikrofona yaklaştır: bir kez yapman yeterli.",
+"Apuntes": "Notlar",
+"Apuntar aquí": "Buraya not al",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Dinle ve düzeltilecek bir şey duyunca «Buraya not al»a dokun.",
+"Guardar": "Kaydet"
 });

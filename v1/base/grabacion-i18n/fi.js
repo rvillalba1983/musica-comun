@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Äänimerkki tahdistukseen",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Soi hetken alussa ja lopussa, jotta oma osuutesi osuu yhteen taustan kanssa. Se ei jää äänitteeseen.",
 "Cuadrado con el pitido": "Tahdistettu äänimerkillä",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofoni ei kuullut äänimerkkiä. Jos käytät kuulokkeita, vie toinen lähelle mikrofonia aloittaessasi: yksi kerta riittää."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofoni ei kuullut äänimerkkiä. Jos käytät kuulokkeita, vie toinen lähelle mikrofonia aloittaessasi: yksi kerta riittää.",
+"Apuntes": "Muistiinpanot",
+"Apuntar aquí": "Kirjaa tähän",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Kuuntele ja napauta ”Kirjaa tähän”, kun kuulet korjattavaa.",
+"Guardar": "Tallenna"
 });

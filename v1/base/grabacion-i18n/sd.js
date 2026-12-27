@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ملائڻ لاءِ بيپ",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "هي شروع ۽ آخر ۾ گهڙي کن وڄي ٿي ته جيئن توهان جو حصو بنيادي موسيقي سان ملي وڃي. هي رڪارڊنگ ۾ نه ٿي رهي.",
 "Cuadrado con el pitido": "بيپ سان ملايو ويو",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "مائيڪ بيپ نه ٻڌي. هيڊفون هجن ته شروع ڪرڻ وقت هڪ کي مائيڪ جي ويجهو آڻيو: هڪ ڀيرو ڪرڻ ڪافي آهي."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "مائيڪ بيپ نه ٻڌي. هيڊفون هجن ته شروع ڪرڻ وقت هڪ کي مائيڪ جي ويجهو آڻيو: هڪ ڀيرو ڪرڻ ڪافي آهي.",
+"Apuntes": "نوٽ",
+"Apuntar aquí": "هتي لکو",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "ٻڌو ۽ سڌارڻ لائق ٻڌو ته «هتي لکو» ڇهو.",
+"Guardar": "محفوظ ڪريو"
 });

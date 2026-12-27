@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ချိန်ညှိရန် အသံ",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "သင့်အပိုင်းကို နောက်ခံတေးနှင့် ကိုက်ညီစေရန် အစနှင့် အဆုံးတွင် ခဏမြည်သည်။ အသံဖမ်းထဲတွင် မကျန်ပါ။",
 "Cuadrado con el pitido": "အသံဖြင့် ချိန်ညှိပြီး",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "မိုက်က ထိုအသံကို မကြားပါ။ နားကြပ်သုံးလျှင် စတင်ချိန်တွင် တစ်ဖက်ကို မိုက်အနီးသို့ ကပ်ပါ။ တစ်ကြိမ်လုပ်ရုံဖြင့် လုံလောက်သည်။"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "မိုက်က ထိုအသံကို မကြားပါ။ နားကြပ်သုံးလျှင် စတင်ချိန်တွင် တစ်ဖက်ကို မိုက်အနီးသို့ ကပ်ပါ။ တစ်ကြိမ်လုပ်ရုံဖြင့် လုံလောက်သည်။",
+"Apuntes": "မှတ်စုများ",
+"Apuntar aquí": "ဤနေရာတွင် မှတ်ပါ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "နားထောင်ပြီး ပြင်စရာ ကြားလျှင် «ဤနေရာတွင် မှတ်ပါ» ကို ထိပါ။",
+"Guardar": "သိမ်းပါ"
 });

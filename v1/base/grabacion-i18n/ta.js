@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "பொருத்துவதற்கான பீப்",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "உங்கள் பகுதியை அடிப்படை இசையுடன் பொருத்த, தொடக்கத்திலும் முடிவிலும் ஒரு கணம் ஒலிக்கும். பதிவில் இது இருக்காது.",
 "Cuadrado con el pitido": "பீப் மூலம் பொருத்தப்பட்டது",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "மைக் பீப்பைக் கேட்கவில்லை. ஹெட்ஃபோன் இருந்தால், தொடங்கும்போது ஒன்றை மைக் அருகே கொண்டு வாருங்கள்: ஒரு முறை செய்தால் போதும்."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "மைக் பீப்பைக் கேட்கவில்லை. ஹெட்ஃபோன் இருந்தால், தொடங்கும்போது ஒன்றை மைக் அருகே கொண்டு வாருங்கள்: ஒரு முறை செய்தால் போதும்.",
+"Apuntes": "குறிப்புகள்",
+"Apuntar aquí": "இங்கே குறி",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "கேளுங்கள், சரிசெய்ய வேண்டியது கேட்டால் «இங்கே குறி» தொடுங்கள்.",
+"Guardar": "சேமி"
 });

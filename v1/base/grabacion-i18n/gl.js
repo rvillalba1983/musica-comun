@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Asubío para cadrar",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Soa un momento ao comezar e ao rematar para cadrar o teu coa base. Non queda na gravación.",
 "Cuadrado con el pitido": "Cadrado co asubío",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "O micro non oíu o asubío. Con auriculares, achega un ao micro ao comezar: abonda con facelo unha vez."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "O micro non oíu o asubío. Con auriculares, achega un ao micro ao comezar: abonda con facelo unha vez.",
+"Apuntes": "Apuntamentos",
+"Apuntar aquí": "Apuntar aquí",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Escoita e toca «Apuntar aquí» cando oias algo que arranxar.",
+"Guardar": "Gardar"
 });

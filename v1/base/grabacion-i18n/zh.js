@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "对齐提示音",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "开始和结束时各响一下，用来把你的部分与伴奏对齐。录音里不会保留。",
 "Cuadrado con el pitido": "已用提示音对齐",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "麦克风没有听到提示音。使用耳机时，请在开始时把一侧靠近麦克风：做一次就够了。"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "麦克风没有听到提示音。使用耳机时，请在开始时把一侧靠近麦克风：做一次就够了。",
+"Apuntes": "笔记",
+"Apuntar aquí": "记在这里",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "听到需要改的地方就点“记在这里”。",
+"Guardar": "保存"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Sora pikeun nyaluyukeun",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Disada sakeudeung di awal jeung di ahir pikeun nyaluyukeun bagian anjeun jeung musik dasar. Henteu tinggal dina rekaman.",
 "Cuadrado con el pitido": "Disaluyukeun ku sora",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikropon teu ngadéngé sorana. Mun maké headphone, deukeutkeun salah sahijina kana mikropon nalika ngamimitian: cukup sakali."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikropon teu ngadéngé sorana. Mun maké headphone, deukeutkeun salah sahijina kana mikropon nalika ngamimitian: cukup sakali.",
+"Apuntes": "Catetan",
+"Apuntar aquí": "Catet di dieu",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Dangukeun teras toél «Catet di dieu» nalika kadéngé anu kedah dibenerkeun.",
+"Guardar": "Simpen"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Ƙarar daidaitawa",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Tana yin sauti na ɗan lokaci a farko da a ƙarshe don daidaita naka ɓangaren da kiɗan tushe. Ba ta zama a cikin rikodin.",
 "Cuadrado con el pitido": "An daidaita da ƙarar",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Makirufo bai ji ƙarar ba. Idan kana da belun kunne, matso da ɗaya kusa da makirufo lokacin farawa: sau ɗaya ya isa."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Makirufo bai ji ƙarar ba. Idan kana da belun kunne, matso da ɗaya kusa da makirufo lokacin farawa: sau ɗaya ya isa.",
+"Apuntes": "Bayanai",
+"Apuntar aquí": "Rubuta nan",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Saurara ka taɓa «Rubuta nan» idan ka ji abin da za a gyara.",
+"Guardar": "Ajiye"
 });

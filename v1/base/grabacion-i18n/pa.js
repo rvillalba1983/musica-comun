@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ਮਿਲਾਉਣ ਲਈ ਬੀਪ",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ਇਹ ਸ਼ੁਰੂ ਅਤੇ ਅੰਤ ਵਿੱਚ ਪਲ ਭਰ ਵੱਜਦੀ ਹੈ ਤਾਂ ਜੋ ਤੁਹਾਡਾ ਹਿੱਸਾ ਅਧਾਰ ਸੰਗੀਤ ਨਾਲ ਮਿਲ ਜਾਵੇ। ਇਹ ਰਿਕਾਰਡਿੰਗ ਵਿੱਚ ਨਹੀਂ ਰਹਿੰਦੀ।",
 "Cuadrado con el pitido": "ਬੀਪ ਨਾਲ ਮਿਲਾਇਆ ਗਿਆ",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ਮਾਈਕ ਨੇ ਬੀਪ ਨਹੀਂ ਸੁਣੀ। ਹੈੱਡਫ਼ੋਨ ਹੋਣ ਤਾਂ ਸ਼ੁਰੂ ਕਰਨ ਵੇਲੇ ਇੱਕ ਨੂੰ ਮਾਈਕ ਦੇ ਨੇੜੇ ਲਿਆਓ: ਇੱਕ ਵਾਰ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ।"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ਮਾਈਕ ਨੇ ਬੀਪ ਨਹੀਂ ਸੁਣੀ। ਹੈੱਡਫ਼ੋਨ ਹੋਣ ਤਾਂ ਸ਼ੁਰੂ ਕਰਨ ਵੇਲੇ ਇੱਕ ਨੂੰ ਮਾਈਕ ਦੇ ਨੇੜੇ ਲਿਆਓ: ਇੱਕ ਵਾਰ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ।",
+"Apuntes": "ਨੋਟ",
+"Apuntar aquí": "ਇੱਥੇ ਲਿਖੋ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "ਸੁਣੋ ਅਤੇ ਸੁਧਾਰਨ ਵਾਲਾ ਸੁਣੇ ਤਾਂ «ਇੱਥੇ ਲਿਖੋ» ਛੂਹੋ।",
+"Guardar": "ਸਾਂਭੋ"
 });

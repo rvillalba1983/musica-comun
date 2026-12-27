@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "صفارة للمزامنة",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "تُسمع لحظة في البداية وفي النهاية لمطابقة ما تؤديه مع الأساس. لا تبقى في التسجيل.",
 "Cuadrado con el pitido": "تمت المزامنة بالصفارة",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "لم يسمع الميكروفون الصفارة. مع سماعات الرأس، قرّب إحداهما من الميكروفون عند البدء: تكفي مرة واحدة."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "لم يسمع الميكروفون الصفارة. مع سماعات الرأس، قرّب إحداهما من الميكروفون عند البدء: تكفي مرة واحدة.",
+"Apuntes": "ملاحظات",
+"Apuntar aquí": "دوّن هنا",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "استمع والمس «دوّن هنا» حين تسمع ما يجب إصلاحه.",
+"Guardar": "حفظ"
 });

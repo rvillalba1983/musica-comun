@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Sípszó az igazításhoz",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Az elején és a végén szól egy pillanatra, hogy a te részed illeszkedjen az alaphoz. Nem marad benne a felvételben.",
 "Cuadrado con el pitido": "Igazítva a sípszóval",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "A mikrofon nem hallotta a sípszót. Fejhallgatóval tartsd az egyik felét a mikrofonhoz induláskor: elég egyszer megtenni."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "A mikrofon nem hallotta a sípszót. Fejhallgatóval tartsd az egyik felét a mikrofonhoz induláskor: elég egyszer megtenni.",
+"Apuntes": "Jegyzetek",
+"Apuntar aquí": "Jegyzet itt",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Hallgasd, és koppints a „Jegyzet itt” gombra, ha javítandót hallasz.",
+"Guardar": "Mentés"
 });

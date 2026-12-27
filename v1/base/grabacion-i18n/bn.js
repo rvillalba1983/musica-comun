@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "মেলানোর বিপ",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "আপনার অংশকে মূল সঙ্গীতের সঙ্গে মেলাতে এটি শুরুতে ও শেষে এক মুহূর্ত বাজে। এটি রেকর্ডিংয়ে থাকে না।",
 "Cuadrado con el pitido": "বিপ দিয়ে মেলানো হয়েছে",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "মাইক বিপটি শুনতে পায়নি। হেডফোন থাকলে শুরু করার সময় একটি মাইকের কাছে আনুন: একবার করলেই যথেষ্ট।"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "মাইক বিপটি শুনতে পায়নি। হেডফোন থাকলে শুরু করার সময় একটি মাইকের কাছে আনুন: একবার করলেই যথেষ্ট।",
+"Apuntes": "নোট",
+"Apuntar aquí": "এখানে লিখুন",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "শুনুন, ঠিক করার মতো কিছু শুনলে «এখানে লিখুন» ছোঁন।",
+"Guardar": "সংরক্ষণ"
 });

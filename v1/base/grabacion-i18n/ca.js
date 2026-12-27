@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Xiulet per quadrar",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sona un moment en començar i en acabar per quadrar la teva part amb la base. No queda a l'enregistrament.",
 "Cuadrado con el pitido": "Quadrat amb el xiulet",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "El micro no ha sentit el xiulet. Amb auriculars, acosta'n un al micro en començar: n'hi ha prou de fer-ho una vegada."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "El micro no ha sentit el xiulet. Amb auriculars, acosta'n un al micro en començar: n'hi ha prou de fer-ho una vegada.",
+"Apuntes": "Apunts",
+"Apuntar aquí": "Apunta aquí",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Escolta i toca «Apunta aquí» quan sentis alguna cosa per arreglar.",
+"Guardar": "Desa"
 });

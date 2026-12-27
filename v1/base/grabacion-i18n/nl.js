@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Piep om gelijk te zetten",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Klinkt even aan het begin en aan het eind om jouw partij gelijk te zetten met de basis. Hij blijft niet in de opname.",
 "Cuadrado con el pitido": "Gelijkgezet met de piep",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "De microfoon heeft de piep niet gehoord. Houd met een koptelefoon één kant bij de microfoon als je begint: één keer is genoeg."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "De microfoon heeft de piep niet gehoord. Houd met een koptelefoon één kant bij de microfoon als je begint: één keer is genoeg.",
+"Apuntes": "Aantekeningen",
+"Apuntar aquí": "Hier noteren",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Luister en tik op ‘Hier noteren’ als je iets hoort dat beter moet.",
+"Guardar": "Opslaan"
 });

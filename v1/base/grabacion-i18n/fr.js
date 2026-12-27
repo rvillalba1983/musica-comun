@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Bip de synchronisation",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Il sonne un instant au début et à la fin pour caler votre partie sur la base. Il ne reste pas dans l'enregistrement.",
 "Cuadrado con el pitido": "Synchronisé avec le bip",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Le micro n'a pas entendu le bip. Avec un casque, approchez un écouteur du micro au début : une seule fois suffit."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Le micro n'a pas entendu le bip. Avec un casque, approchez un écouteur du micro au début : une seule fois suffit.",
+"Apuntes": "Notes",
+"Apuntar aquí": "Noter ce moment",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Écoutez et touchez « Noter ce moment » quand vous entendez quelque chose à corriger.",
+"Guardar": "Enregistrer"
 });

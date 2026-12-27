@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Pip for synkronisering",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Høres et øyeblikk i starten og på slutten for å få din del til å passe med grunnsporet. Det blir ikke med i opptaket.",
 "Cuadrado con el pitido": "Synkronisert med pipet",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonen hørte ikke pipet. Med hodetelefoner holder du den ene nær mikrofonen når du starter: én gang er nok."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonen hørte ikke pipet. Med hodetelefoner holder du den ene nær mikrofonen når du starter: én gang er nok.",
+"Apuntes": "Notater",
+"Apuntar aquí": "Noter her",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Lytt og trykk på «Noter her» når du hører noe som må fikses.",
+"Guardar": "Lagre"
 });

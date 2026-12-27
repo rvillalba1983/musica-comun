@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "بوق هماهنگ‌سازی",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "در آغاز و پایان لحظه‌ای پخش می‌شود تا بخش شما با موسیقی زمینه هماهنگ شود. در فایل ضبط‌شده نمی‌ماند.",
 "Cuadrado con el pitido": "با بوق هماهنگ شد",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "میکروفون بوق را نشنید. اگر هدفون دارید، هنگام شروع یکی را به میکروفون نزدیک کنید: یک بار کافی است."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "میکروفون بوق را نشنید. اگر هدفون دارید، هنگام شروع یکی را به میکروفون نزدیک کنید: یک بار کافی است.",
+"Apuntes": "یادداشت‌ها",
+"Apuntar aquí": "اینجا یادداشت کن",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "گوش دهید و وقتی چیزی برای اصلاح شنیدید «اینجا یادداشت کن» را لمس کنید.",
+"Guardar": "ذخیره"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Ohùn fún ìbáramu",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ó máa ń dún fún ìgbà díẹ̀ ní ìbẹ̀rẹ̀ àti ní ìparí láti mú apá tìrẹ bá orin ìpìlẹ̀ mu. Kì í wà nínú ìgbàsílẹ̀.",
 "Cuadrado con el pitido": "A ti mú un bára mu pẹ̀lú ohùn",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Gbohùngbohùn kò gbọ́ ohùn náà. Bí o bá ń lo agbọ́rọ̀sọ etí, gbé ọ̀kan sún mọ́ gbohùngbohùn nígbà tí o bá ń bẹ̀rẹ̀: ẹ̀ẹ̀kan ti tó."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Gbohùngbohùn kò gbọ́ ohùn náà. Bí o bá ń lo agbọ́rọ̀sọ etí, gbé ọ̀kan sún mọ́ gbohùngbohùn nígbà tí o bá ń bẹ̀rẹ̀: ẹ̀ẹ̀kan ti tó.",
+"Apuntes": "Àkọsílẹ̀",
+"Apuntar aquí": "Kọ síbí",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Gbọ́ kí o tẹ «Kọ síbí» tí o bá gbọ́ ohun tó nílò àtúnṣe.",
+"Guardar": "Fipamọ́"
 });

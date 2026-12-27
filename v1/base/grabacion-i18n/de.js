@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Ton zum Abgleichen",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Er erklingt kurz am Anfang und am Ende, um deinen Part an die Begleitung anzupassen. In der Aufnahme bleibt er nicht.",
 "Cuadrado con el pitido": "Mit dem Ton abgeglichen",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Das Mikrofon hat den Ton nicht gehört. Halte bei Kopfhörern zu Beginn eine Seite ans Mikrofon: einmal genügt."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Das Mikrofon hat den Ton nicht gehört. Halte bei Kopfhörern zu Beginn eine Seite ans Mikrofon: einmal genügt.",
+"Apuntes": "Notizen",
+"Apuntar aquí": "Diesen Moment notieren",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Hör zu und tippe auf „Diesen Moment notieren“, wenn du etwas zu verbessern hörst.",
+"Guardar": "Speichern"
 });
