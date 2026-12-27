@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Cambiado
+- Plantillas del kit (`opensource/github/workflows/`): checkout v7, upload-artifact v7, dependency-review v5 y CodeQL v4, como ya propone Dependabot en cada repo.
 - Textos del compás para el escenario y de los apuntes en las grabaciones, traducidos a todos los idiomas.
 
 ### Seguridad
