@@ -990,6 +990,7 @@
     const rotulos = () => ul.querySelectorAll('.gr-oir').forEach(rotular);
     const quitar = () => { puesta = null; callar(); rotulos(); };
     // apuntes con su minuto (datos.apuntes = [{t, texto}]): «2:14, el bajo entra tarde»
+    const cajas = new Map();
     let abierta = null;                      // grabación con los apuntes a la vista
     const apuntesDe = m => ((m.datos && Array.isArray(m.datos.apuntes) && m.datos.apuntes) || []).filter(x => x && typeof x.texto === 'string' && isFinite(x.t)).map(x => ({ t: Math.max(0, Number(x.t)), texto: x.texto })).sort((x, y) => x.t - y.t);
     async function poner(id, desde) {
@@ -1059,6 +1060,19 @@
         };
         li.querySelector('.gr-apu').onclick = () => { abierta = abierta === m.id ? null : m.id; pintar().then(() => { const b = [...ul.querySelectorAll('.gr-apu')][l.indexOf(m)]; if (b) b.focus(); }); };
         if (abierta === m.id) li.appendChild(cajaApuntes(m, a0));
+        // botones de la app: op.extras = [{texto, si(m), abrir(m, caja, {oir(seg)})}]. La caja queda abierta al volver a pintar
+        (op.extras || []).forEach((x, i) => {
+          if (x.si && !x.si(m)) return;
+          const b = document.createElement('button'), k = m.id + ' ' + i;
+          b.type = 'button'; b.className = 'gr-extra'; b.textContent = x.texto; b.setAttribute('aria-expanded', cajas.has(k));
+          b.onclick = () => {
+            if (cajas.has(k)) { cajas.get(k).remove(); cajas.delete(k); }
+            else { const c = document.createElement('div'); c.className = 'gr-ap'; cajas.set(k, c); li.appendChild(c); x.abrir(m, c, { oir: seg => poner(m.id, seg) }); }
+            b.setAttribute('aria-expanded', cajas.has(k));
+          };
+          li.querySelector('.gr-comp').before(b);
+          if (cajas.has(k)) li.appendChild(cajas.get(k));
+        });
         ul.appendChild(li);
       });
       if (a0 && a0.foco) { const i = ul.querySelector('.gr-ap-nuevo input'); if (i) i.focus(); }

@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Metrónomos: un enlace de compás o de secuencia, o un marcaje o un sonido subido a la web, podía llevar código que se ejecutaba en el aparato de quien lo abría o lo veía. `marcajes-propios.js`, `secuencia.js` y `grabador.js` limpian o escapan lo que llega de fuera, y `copia.js` revisa ids y volúmenes al recuperar una copia.
 
 ### Añadido
+- `Pulso.curva()`: el tempo a lo largo de una grabación; y botones propios de cada app en «Mis grabaciones».
 - `Partituras.poner(id, paginas)`, para las que llegan con una canción.
 - `utilidades/compases.js`: marcajes y sonidos de los metrónomos para usarlos desde otra app, también sin conexión.
 - «Mis grabaciones»: apuntes con su minuto en cada grabación, y escuchar desde ahí.

@@ -11,6 +11,9 @@
  *   beat0     segundo del primer pulso contando desde el principio del archivo;  uno: el primero en el que ya hay música
  *   claridad  por debajo de 1,6 el resultado es dudoso
  *   fijo      si el tempo no cambia;  desvio: cuánto se separa la música del pulso (segundos, media cuadrática)
+ *
+ * window.Pulso.curva(buffer, {cerca}) -> Promise<null | [{t, bpm, claro}]>   el tempo cada 2 s, para ver si alguien corre o se
+ *   frena. cerca: el tempo de la canción (se busca a ±18 %);  claro: 0..1, por debajo de 0,12 no hay un pulso que seguir
  */
 (function () {
   'use strict';
@@ -184,5 +187,51 @@
     return { bpm, beat0, claridad: mejor / (media / cnt), uno: beat0 + Math.max(0, k) * T, fijo: desvio < 0.022, desvio };
   }
 
-  window.Pulso = { analizar };
+  // El tempo a lo largo de una grabación tocada sin claqueta. En ventanas de 8 s se mide cuánto se repite la música a cada
+  // tempo posible (uno, dos, tres y cuatro pulsos después) y se elige el camino más claro que no dé saltos entre ventanas.
+  async function curva(buf, o) {
+    o = o || {};
+    const nv = await novedad(buf);
+    if (!nv) return null;
+    const { env, fps, frames } = nv, W = Math.round(8 * fps), P = Math.round(2 * fps);
+    if (frames < W + P) return null;
+    let centro = o.cerca;
+    if (!centro) { const g = await analizar(buf); if (!g) return null; centro = g.bpm; }
+    const PASO = 0.004, K = 45, bpms = Array.from({ length: 2 * K + 1 }, (x, i) => centro * Math.exp((i - K) * PASO));      // ±18 %
+    const notas = [], claro = [];
+    for (let v = 0; v * P + W <= frames; v++) {
+      const a = v * P, x = new Float32Array(W); let media = 0;
+      for (let i = 0; i < W; i++) media += env[a + i];
+      media /= W;
+      for (let i = 0; i < W; i++) x[i] = env[a + i] - media;
+      const lMax = Math.min(W - 2, Math.ceil(4 * 60 * fps / bpms[0]) + 2), ac = new Float32Array(lMax + 2);
+      let e0 = 0; for (let i = 0; i < W; i++) e0 += x[i] * x[i];
+      for (let l = Math.floor(60 * fps / bpms[2 * K]) - 2; l <= lMax; l++) { let s = 0; for (let i = 0; i + l < W; i++) s += x[i] * x[i + l]; ac[l] = e0 > 0 ? s / e0 * W / (W - l) : 0; }
+      const n = bpms.map(b => { let s = 0; for (let k = 1; k <= 4; k++) { const l = k * 60 * fps / b, i = Math.floor(l), f = l - i; if (i + 1 < ac.length) s += ac[i] * (1 - f) + ac[i + 1] * f; } return s / 4; });
+      notas.push(n);
+      claro.push(Math.max(...n));
+      if (v % 20 === 19) await pausa();
+    }
+    // el mejor camino (Viterbi): cambiar de tempo entre ventanas cuesta
+    const N1 = bpms.length, de = [], cuesta = d => 0.004 * d * d;
+    let mejor = notas[0].slice();
+    for (let v = 1; v < notas.length; v++) {
+      const sig = new Array(N1), por = new Int16Array(N1);
+      for (let i = 0; i < N1; i++) {
+        let m = -Infinity;
+        for (let j = Math.max(0, i - 10); j <= Math.min(N1 - 1, i + 10); j++) { const c = mejor[j] - cuesta(i - j); if (c > m) { m = c; por[i] = j; } }
+        sig[i] = m + notas[v][i];
+      }
+      de.push(por); mejor = sig;
+    }
+    let i = mejor.indexOf(Math.max(...mejor));
+    const camino = [i];
+    for (let v = de.length - 1; v >= 0; v--) camino.unshift(i = de[v][i]);
+    return camino.map((c, v) => {
+      const n = notas[v], a = n[c - 1], b = n[c], d = n[c + 1], den = a - 2 * b + d, fino = den < 0 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - d) / den)) : 0;
+      return { t: (v * P + W / 2) / fps, bpm: centro * Math.exp((c - K + (isFinite(fino) ? fino : 0)) * PASO), claro: claro[v] };
+    });
+  }
+
+  window.Pulso = { analizar, curva };
 })();
