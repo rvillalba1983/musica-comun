@@ -614,16 +614,17 @@
 
   // ---------- escuchar ----------
   let oido = null;
-  function oir(pcm, sr, alFin) {
+  function oir(pcm, sr, alFin, desde) {
     callar();
     const AC = window.AudioContext || window.webkitAudioContext;
     const ac = new AC();
     const b = ac.createBuffer(1, pcm.length, sr);
     b.getChannelData(0).set(pcm);
     const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination);
-    const yo = { ac, s, alFin };
+    desde = Math.max(0, Math.min(desde || 0, pcm.length / sr - 0.05));
+    const yo = { ac, s, alFin, segundos: () => Math.min(pcm.length / sr, desde + ac.currentTime) };
     s.onended = () => { if (oido === yo) callar(); };
-    s.start(); oido = yo;
+    s.start(0, desde); oido = yo;
     return yo;
   }
   function callar() {
@@ -679,6 +680,12 @@
   .gr-lista .gr-acc button{min-height:38px;padding:5px 12px;font-size:.9rem}
   .gr-lista .gr-nueva{justify-self:start;background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
   .gr-lista .gr-acc .gr-encima{background:var(--almagra,var(--rojo,#b33));border-color:var(--almagra,var(--rojo,#b33));color:#fff}
+  .gr-lista .gr-ap{display:grid;gap:8px;border-top:1px solid var(--linea,var(--raya,#ddd));padding-top:8px}
+  .gr-lista .gr-ap li{border:0;padding:0;background:none;display:flex;align-items:center;gap:8px}
+  .gr-lista .gr-ap-t{flex:1;overflow-wrap:anywhere}
+  .gr-lista .gr-ap button{min-height:38px;padding:5px 12px;font-size:.9rem;justify-self:start}
+  .gr-lista .gr-ap-nuevo{display:flex;align-items:center;gap:8px}.gr-lista .gr-ap-nuevo[hidden]{display:none}
+  .gr-lista .gr-ap-nuevo input{flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--linea,var(--borde,#ccc));background:#fff;color:#222}
   .gr-lista .gr-vacia{margin:0;color:var(--polvo,var(--tinta-2,#666))}
   .gr-lista .gr-comparar{justify-self:start}
   .gr-lista .gr-abrir{display:inline-flex;align-items:center;justify-self:start;gap:6px}
@@ -982,7 +989,10 @@
     const rotular = b => { b.textContent = puesta && b.dataset.id === puesta.id ? '■ ' + tr('Parar') : '▶ ' + tr('Escuchar'); };
     const rotulos = () => ul.querySelectorAll('.gr-oir').forEach(rotular);
     const quitar = () => { puesta = null; callar(); rotulos(); };
-    async function poner(id) {
+    // apuntes con su minuto (datos.apuntes = [{t, texto}]): «2:14, el bajo entra tarde»
+    let abierta = null;                      // grabación con los apuntes a la vista
+    const apuntesDe = m => ((m.datos && Array.isArray(m.datos.apuntes) && m.datos.apuntes) || []).filter(x => x && typeof x.texto === 'string' && isFinite(x.t)).map(x => ({ t: Math.max(0, Number(x.t)), texto: x.texto })).sort((x, y) => x.t - y.t);
+    async function poner(id, desde) {
       quitar();
       const yo = puesta = { id }; rotulos();
       const acabada = () => { if (puesta === yo) { puesta = null; rotulos(); } };
@@ -990,7 +1000,7 @@
         const t = await biblioteca.cargar(id);
         if (puesta !== yo) return;                             // se paró o se eligió otra mientras cargaba
         if (!t || !caja.isConnected) { acabada(); return; }
-        oir(t.pcm, t.sr, acabada);
+        yo.oido = oir(t.pcm, t.sr, acabada, desde);
       } catch (e) { acabada(); error(e); }
     }
     async function pintar() {
@@ -1003,6 +1013,8 @@
         try { await comparar(videos); const dl = caja.closest('dialog'); if (dl) dl.close(); } catch (e) { error(e); }
         btnV.disabled = false;
       };
+      // si se estaba escribiendo un apunte, sigue ahí al volver a pintar
+      const e0 = ul.querySelector('.gr-ap-nuevo'), a0 = e0 && { t: e0.dataset.t, x: e0.querySelector('input').value, foco: e0.contains(document.activeElement) };
       ul.innerHTML = '';
       l.forEach(m => {
         const li = document.createElement('li');
@@ -1010,6 +1022,7 @@
           <button type="button" class="gr-oir">▶ ${tr('Escuchar')}</button>
           ${conVideo.includes(m.id) ? `<button type="button" class="gr-ver">🎥 ${tr('Vídeo')}</button>` : ''}
           <button type="button" class="gr-encima">🎙 ${tr('Grabar encima')}</button>
+          <button type="button" class="gr-apu" aria-expanded="${abierta === m.id}">✎ ${tr('Apuntes')}${apuntesDe(m).length ? ' (' + apuntesDe(m).length + ')' : ''}</button>
           <button type="button" class="gr-comp">⤴ ${tr('Compartir')}</button>
           <button type="button" class="gr-del" aria-label="${tr('Borrar')}">🗑</button></div>`;
         li.querySelector('b').textContent = m.nombre;
@@ -1044,8 +1057,33 @@
           if (puesta && puesta.id === m.id) quitar();
           biblioteca.borrar(m.id);
         };
+        li.querySelector('.gr-apu').onclick = () => { abierta = abierta === m.id ? null : m.id; pintar().then(() => { const b = [...ul.querySelectorAll('.gr-apu')][l.indexOf(m)]; if (b) b.focus(); }); };
+        if (abierta === m.id) li.appendChild(cajaApuntes(m, a0));
         ul.appendChild(li);
       });
+      if (a0 && a0.foco) { const i = ul.querySelector('.gr-ap-nuevo input'); if (i) i.focus(); }
+    }
+    function cajaApuntes(m, a0) {
+      const d = document.createElement('div'), l = apuntesDe(m);
+      d.className = 'gr-ap';
+      d.innerHTML = `<ul>${l.map((x, i) => `<li><button type="button" class="gr-ir" data-i="${i}">▶ <span translate="no">${mmss(x.t)}</span></button><span class="gr-ap-t" translate="no"></span><button type="button" class="gr-ap-x" data-i="${i}" aria-label="${tr('Borrar')}">×</button></li>`).join('')}</ul>
+        ${l.length ? '' : `<p class="gr-nota">${tr('Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.')}</p>`}
+        <button type="button" class="gr-ap-mas">✎ ${tr('Apuntar aquí')}</button>
+        <div class="gr-ap-nuevo" hidden><b translate="no"></b><input type="text" maxlength="200" autocomplete="off" aria-label="${tr('Apuntes')}"><button type="button">${tr('Guardar')}</button></div>`;
+      d.querySelectorAll('.gr-ap-t').forEach((e, i) => { e.textContent = l[i].texto; });
+      const nuevo = d.querySelector('.gr-ap-nuevo'), txt = nuevo.querySelector('input');
+      const escribir = t => { nuevo.dataset.t = t; nuevo.querySelector('b').textContent = mmss(t); nuevo.hidden = false; };
+      const poner1 = ls => biblioteca.anotar(m.id, { apuntes: ls }).catch(error);
+      const guardar = () => { const x = txt.value.replace(/\s+/g, ' ').trim(); txt.value = ''; nuevo.hidden = true; if (x) poner1(l.concat({ t: Number(nuevo.dataset.t), texto: x })); };
+      if (a0 && a0.t != null) { escribir(Number(a0.t)); txt.value = a0.x; if (!a0.x && !a0.foco) nuevo.hidden = true; }
+      d.querySelector('.gr-ap-mas').onclick = () => {
+        escribir(puesta && puesta.id === m.id && puesta.oido ? Math.floor(puesta.oido.segundos()) : 0); txt.focus();
+      };
+      nuevo.querySelector('button').onclick = guardar;
+      txt.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); guardar(); } };
+      d.querySelectorAll('.gr-ir').forEach(b => { b.onclick = () => poner(m.id, Math.max(0, l[b.dataset.i].t - 2)); });      // dos segundos antes, para oírlo venir
+      d.querySelectorAll('.gr-ap-x').forEach(b => { b.onclick = () => poner1(l.filter((x, i) => i !== Number(b.dataset.i))); });
+      return d;
     }
     caja.querySelector('input[type=file]').onchange = async e => {
       const f = e.target.files && e.target.files[0]; e.target.value = '';

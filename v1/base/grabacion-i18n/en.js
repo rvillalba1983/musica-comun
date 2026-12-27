@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Sync beep",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "It sounds briefly at the start and at the end to line up your part with the backing. It is not kept in the recording.",
 "Cuadrado con el pitido": "Synced with the beep",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "The mic didn't hear the beep. With headphones, hold one near the mic when you start: doing it once is enough."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "The mic didn't hear the beep. With headphones, hold one near the mic when you start: doing it once is enough.",
+"Apuntes": "Notes",
+"Apuntar aquí": "Note this moment",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Listen and tap “Note this moment” when you hear something to fix.",
+"Guardar": "Save"
 });
