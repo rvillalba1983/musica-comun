@@ -2,7 +2,7 @@
 
 Todo lo que se configuró a mano fuera del código (Supabase, Google, GitHub Pages) para que se pueda rehacer desde cero. **Aquí no hay claves ni secretos**, y no debe haberlos nunca: la única clave que está en el código es la clave pública `anon` de Supabase (en `v1/metronomo/nube.js` y `v1/base/metricas.js`), que está hecha para ir en el navegador; lo que cada uno puede hacer lo deciden las reglas (RLS) de la base de datos. La clave `service_role` y la contraseña de la base de datos no se guardan en ningún repo.
 
-Última revisión: 20-dic-2026.
+Última revisión: 27-dic-2026.
 
 ## 1. Las apps y sus webs
 
@@ -12,17 +12,17 @@ Todo lo que se configuró a mano fuera del código (Supabase, Google, GitHub Pag
 | Metrónomo latino | `metronomo-latino` | https://rvillalba1983.github.io/metronomo-latino/ | Igual, `web = 'latino'` |
 | Metrónomo de canción de autor | `metronomo-cancion-autor` | https://rvillalba1983.github.io/metronomo-cancion-autor/ | Igual, `web = 'autor'` |
 | Metrónomo de estilos | `metronomo-estilos` | https://rvillalba1983.github.io/metronomo-estilos/ | Igual, `web = 'estilos'` |
-| Afina | `afina` | https://rvillalba1983.github.io/afina/ | Solo métricas (sin login) |
-| Practica | `practica` | https://rvillalba1983.github.io/practica/ | Solo métricas (sin login) |
-| Directo | `directo` | https://rvillalba1983.github.io/directo/ | Solo métricas (sin login) |
-| Aprende | `aprende` | https://rvillalba1983.github.io/aprende/ | Solo métricas (sin login) |
+| Afina | `afina` | https://rvillalba1983.github.io/afina/ | Sin login: métricas, enlaces cortos y avisos |
+| Practica | `practica` | https://rvillalba1983.github.io/practica/ | Sin login: métricas, enlaces cortos y avisos |
+| Directo | `directo` | https://rvillalba1983.github.io/directo/ | Sin login: métricas, enlaces cortos y avisos |
+| Aprende | `aprende` | https://rvillalba1983.github.io/aprende/ | Sin login: métricas, enlaces cortos y avisos |
 | Código común | `musica-comun` | https://rvillalba1983.github.io/musica-comun/ | Página de métricas de Lito (`/musica-comun/metricas/`, con login) |
 
-Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/metricas.js`.
+Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/metricas.js`. Todas usan también los enlaces cortos (al compartir un enlace muy largo) y los avisos para practicar (si la persona los activa), sin login.
 
 ## 2. GitHub Pages
 
-- Cada repo es público y se publica con **Settings → Pages → Deploy from a branch → `main` / (root)**. No hay GitHub Actions ni secretos de repositorio.
+- Cada repo es público y se publica con **Settings → Pages → Deploy from a branch → `main` / (root)**. No hace falta ningún GitHub Action ni secreto para publicar. Los Actions de cada repo (CI, licencias, seguridad y SBOM) solo comprueban.
 - Pages lo activa Lito a mano desde la web de GitHub (la API de Pages no está permitida desde las sesiones de Claude).
 - Las webs cargan el código común con rutas absolutas `/musica-comun/v1/…`: todas viven en el mismo dominio `rvillalba1983.github.io`, así que **musica-comun tiene que estar publicado** para que funcione cualquier app.
 - Al estar en el mismo dominio, comparten `localStorage`: cada app usa su prefijo (`MusicaApp.prefijo` en su `js/config.js`) y sus cachés del service worker con prefijo propio.
@@ -35,7 +35,8 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
 - **Storage:** bucket público `jaleos` (lo crea `jaleos.sql`): solo `audio/wav`, máximo 256 000 bytes. Cada usuario sube en su carpeta `<su id>/<instrumento>/archivo.wav`.
 - **Administrador:** tabla `metronomo_admins` con una fila, la cuenta de Google de Lito (`jaleos.sql` mete al usuario más antiguo del proyecto). El administrador no tiene límites, puede borrar lo de todos y es el único que ve las métricas.
 - **Límites:** 200 usuarios; borrado de quien lleve 1 mes sin entrar; por usuario y web, 2 audios por sonido (jaleos/coros: 2 por frase), 20 marcajes y 20 secuencias; audios de 250 KB.
-- **Enlaces cortos** (20-dic, `supabase/enlaces-cortos.sql`, **pendiente de ejecutar por Lito**): tabla `enlaces_cortos` y funciones `enlace_crear` / `enlace_leer`, sin login. Cuando un enlace con datos pasa de 2000 caracteres (o de 1200 para el código QR), `v1/base/enlaces.js` guarda la dirección y comparte `/<app>/?e=<código de 8 letras>`; al abrirla, la app salta a la dirección entera. Solo la dirección (nunca audio, ni cuenta, ni IP); la tabla no se puede leer ni listar, solo abrir un código. Límites: 100 000 caracteres por enlace, 300 nuevos por hora entre todos y 20 000 en total; se borra lo que lleva un año sin abrirse. Mientras no se ejecute el SQL, las apps comparten el enlace largo como siempre (no falla nada).
+- **Enlaces cortos** (20-dic, `supabase/enlaces-cortos.sql`, **ejecutado el 20-dic**): tabla `enlaces_cortos` y funciones `enlace_crear` / `enlace_leer`, sin login. Cuando un enlace con datos pasa de 2000 caracteres (o de 1200 para el código QR), `v1/base/enlaces.js` guarda la dirección y comparte `/<app>/?e=<código de 8 letras>`; al abrirla, la app salta a la dirección entera. Solo la dirección (nunca audio, ni cuenta, ni IP); la tabla no se puede leer ni listar, solo abrir un código. Límites: 100 000 caracteres por enlace, 300 nuevos por hora entre todos y 20 000 en total; se borra lo que lleva un año sin abrirse. Si el servidor no responde, las apps comparten el enlace largo.
+- **Personas con cuenta y asiduos** (`supabase/metricas-personas.sql`, **ejecutado el 27-dic**): tabla `metronomo_accesos` (un apunte por persona y día) y función `metricas_personas`, que solo puede usar el administrador; se ven en la página de métricas y no se cruzan con las métricas anónimas.
 - **Avisos para practicar** (**activado el 22-dic**): notificaciones aunque la app esté cerrada (`v1/base/avisos.js`, en «Mi práctica»). Si no está montado, las apps solo ofrecen el recordatorio en el calendario. Se monta una vez, sin poner ninguna clave a mano:
   1. **Edge Functions → Deploy a new function → Via Editor**: nombre `avisos-practica`, borrar el código de ejemplo que trae el editor, pegar entero [`supabase/functions/avisos-practica/index.ts`](../supabase/functions/avisos-practica/index.ts) y publicar. «Verify JWT» se queda activado.
   2. **SQL Editor**: ejecutar [`supabase/avisos.sql`](../supabase/avisos.sql). Activa `pg_net` y crea la tarea `avisos-practica` (cada 5 minutos).
