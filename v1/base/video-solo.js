@@ -10,7 +10,7 @@
  *     Para seguir usando la app mientras (Directo): mini y en (camara.js); ctx y fuente (AudioNode): lo que suena en la app, que se
  *     mezcla con el micro; alGrabar(segundos): ha empezado; alGuardar(id | null, error): no sale el panel, se guarda solo
  *     (null: era demasiado corto). nombre y datos pueden ser funciones: se miran al empezar a grabar. v.parar() lo para
- *   lista({titulo, nota, filtro(m)})   ventana con los vídeos que cumplan el filtro, y «Comparar vídeos» si hay dos o más
+ *   lista({titulo, nota, filtro(m), extras})   ventana con los vídeos que cumplan el filtro, y «Comparar vídeos» si hay dos o más
  */
 (function () {
   'use strict';
@@ -108,7 +108,7 @@
     d.querySelector('h2').textContent = o.titulo;
     d.querySelector('button').textContent = window.I18N ? I18N.t('Listo') : 'Listo';
     d.addEventListener('close', () => G.callar());
-    G.lista(d.querySelector('div'), { filtro: o.filtro, nota: o.nota, texto: o.texto });
+    G.lista(d.querySelector('div'), { filtro: o.filtro, nota: o.nota, texto: o.texto, extras: o.extras });
   }
 
   window.VideoSolo = { disponible, preparar, grabar, lista };
