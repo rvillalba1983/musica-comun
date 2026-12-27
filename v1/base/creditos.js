@@ -67,6 +67,21 @@
     palmaClara: 'Palmas', palmaSorda: 'Palmas', cajonBajo: 'Cajón', cajonAgudo: 'Cajón', nudillo: 'Golpe en madera'
   };
 
+  // Directo toca los compases de los metrónomos con sus sonidos (compases.js), sin cargar sus archivos en la página
+  const DE_LOS_METRONOMOS = [
+      { autor: "kbeezy88", instrumento: "palmaClara", licencia: 'CC0 1.0', titulo: "Flamenco_Claps_A-01.wav", url: "https://freesound.org/people/kbeezy88/sounds/507247/" },
+      { autor: "kbeezy88", instrumento: "palmaClara", licencia: 'CC0 1.0', titulo: "Flamenco_Claps_A-03.wav", url: "https://freesound.org/people/kbeezy88/sounds/507245/" },
+      { autor: "kbeezy88", instrumento: "palmaClara", licencia: 'CC0 1.0', titulo: "Flamenco_Claps_A-05.wav", url: "https://freesound.org/people/kbeezy88/sounds/507248/" },
+      { autor: "kbeezy88", instrumento: "palmaSorda", licencia: 'CC0 1.0', titulo: "Flamenco_Clap_A-04.wav", url: "https://freesound.org/people/kbeezy88/sounds/507244/" },
+      { autor: "kbeezy88", instrumento: "palmaSorda", licencia: 'CC0 1.0', titulo: "Flamenco_Claps_A-02.wav", url: "https://freesound.org/people/kbeezy88/sounds/507246/" },
+      { autor: "MirandaViscous", instrumento: "cajonBajo", licencia: 'CC0 1.0', titulo: "Cajon Bass Druim  02.wav", url: "https://freesound.org/people/MirandaViscous/sounds/642476/" },
+      { autor: "bikesnbassboi", instrumento: "cajonBajo", licencia: 'CC0 1.0', titulo: "cajonbass.wav", url: "https://freesound.org/people/bikesnbassboi/sounds/517523/" },
+      { autor: "MirandaViscous", instrumento: "cajonAgudo", licencia: 'CC0 1.0', titulo: "Cajon Snare 02.wav", url: "https://freesound.org/people/MirandaViscous/sounds/642477/" },
+      { autor: "bikesnbassboi", instrumento: "cajonAgudo", licencia: 'CC0 1.0', titulo: "cajonsnare.wav", url: "https://freesound.org/people/bikesnbassboi/sounds/517522/" },
+      { autor: "NoisyRedFox", instrumento: "nudillo", licencia: 'CC0 1.0', titulo: "SingleKnock_Wood", url: "https://freesound.org/people/NoisyRedFox/sounds/742356/" },
+      { autor: "UberBosser", instrumento: "nudillo", licencia: 'CC0 1.0', titulo: "knock.wav", url: "https://freesound.org/people/UberBosser/sounds/421585/" }
+  ];
+
   // Cada entrada: [grupo, nombre, para qué, licencia (clave de LIC o texto), enlace, apps (omitido = todas)]
   function lista() {
     const L = [];
@@ -84,7 +99,7 @@
       L.push(['Voces', 'Microsoft Azure · ' + VOCES[lv], 'Voz que cuenta en este idioma (generada y guardada en la app)', '',
         'https://learn.microsoft.com/azure/ai-services/speech-service/language-support', met]);
     // Percusión: lo que trae la propia web en js/sonidos-reales.js
-    const sr = window.FlamencoSonidosReales && window.FlamencoSonidosReales.creditos;
+    const sr = APP === 'directo' ? DE_LOS_METRONOMOS : window.FlamencoSonidosReales && window.FlamencoSonidosReales.creditos;
     if (sr && sr.length) {
       const porAutor = {};
       sr.forEach(c => {
