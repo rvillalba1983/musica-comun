@@ -8,7 +8,8 @@
 <link rel="icon" href="/metronomo-flamenco/img/iconos/icono-192.png">
 <!--
   Métricas de uso de todas las apps (14-dic). Solo las ve el administrador: los datos salen de la función
-  metricas_resumen de Supabase (supabase/metricas.sql), que comprueba es_admin_metronomo().
+  metricas_resumen de Supabase (supabase/metricas.sql), que comprueba es_admin_metronomo(). Las personas con cuenta y
+  los asiduos salen de metricas_personas (supabase/metricas-personas.sql).
   Las recoge /musica-comun/v1/base/metricas.js, que carga sello.js en cada app.
 -->
 <style>
@@ -59,6 +60,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
 .mio{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mio button{border:1px solid var(--linea);background:var(--carta);border-radius:999px;padding:6px 14px;cursor:pointer}
 .tabla-ancha{overflow-x:auto}
+#personas td+td{white-space:nowrap}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -102,6 +104,12 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   <h2>Por app</h2>
   <div class="tabla-ancha"><table id="tablaApps"></table></div>
   <p class="nota">Toca una app para ver solo sus números y sus herramientas.</p>
+
+  <h2>Personas con cuenta</h2>
+  <div id="personas"></div>
+
+  <h2>Asiduos</h2>
+  <div id="asiduos"></div>
 
   <h2 id="tHerr">Herramientas</h2>
   <div id="herramientas"></div>
@@ -211,6 +219,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   }
 
   // ---------- datos ----------
+  let personas = null, falloPersonas = '';
   let periodo = '30', medida = 'usuarios', app = '*', datos = null;
   function rango() {
     const [a, b, c] = rango0();
@@ -226,7 +235,15 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
   async function cargar() {
     const [desde, hasta, por] = rango();
     $('fichas').innerHTML = '<p class="nota">Cargando…</p>';
-    const r = await sb.rpc('metricas_resumen', { p_desde: desde, p_hasta: hasta, p_por: por });
+    const pide = periodo;
+    const [r, rp] = await Promise.all([
+      sb.rpc('metricas_resumen', { p_desde: desde, p_hasta: hasta, p_por: por }),
+      sb.rpc('metricas_personas', { p_desde: desde, p_hasta: hasta })
+    ]);
+    if (pide !== periodo) return;   // mientras llegaba se eligió otro periodo
+    personas = rp.error ? null : rp.data;
+    falloPersonas = !rp.error ? '' : /PGRST202|42883/.test(rp.error.code || '')
+      ? 'Falta ejecutar supabase/metricas-personas.sql en Supabase.' : 'No se ha podido leer: ' + rp.error.message;
     if (r.error) {
       const falta = /metricas_resumen|function|404/i.test(r.error.message + r.error.code);
       $('fichas').innerHTML = '<p class="nota">' + (falta ? 'Falta ejecutar supabase/metricas.sql en Supabase.' : 'No se han podido leer las métricas: ' + esc(r.error.message)) + '</p>';
@@ -255,6 +272,7 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
     $('porQue').textContent = (app === '*' ? 'Todas las apps' : nombreApp(app)) + (por === 'mes' ? ', por mes' : ', por día');
     grafico(por, desde, hasta);
     tablaApps();
+    verPersonas();
     herramientas();
   }
 
@@ -320,6 +338,28 @@ td .reparto{display:block;height:4px;border-radius:2px;background:var(--serie);m
       (filas.length ? filas.map(t => fila(t, nombreApp(t.app), 'pulsable' + (t.app === app ? ' total' : ''))).join('') : '<tr><td colspan="6">Aún no hay datos en este periodo.</td></tr>') +
       (filas.length > 1 ? fila(tot, 'Todas (sin repetir usuarios)', 'pulsable total') : '');
     $('tablaApps').querySelectorAll('tr.pulsable').forEach(tr => tr.onclick = () => { app = tr.dataset.app; $('app').value = app; pintar(); });
+  }
+
+  // ---------- personas con cuenta y asiduos ----------
+  const fecha = d => { const [y, m, n] = d.split('-').map(Number); return n + ' ' + MESES[m - 1] + (y === new Date().getFullYear() ? '' : ' ' + y); };
+  function verPersonas() {
+    if (!personas) { $('personas').innerHTML = $('asiduos').innerHTML = '<p class="nota">' + esc(falloPersonas) + '</p>'; return; }
+    const c = personas.cuentas;
+    $('personas').innerHTML = '<div class="fichas">' + [
+      ['Han entrado', num(c.entraron), 'en este periodo'],
+      ['Nuevas', num(c.nuevas), 'se dieron de alta en este periodo'],
+      ['Asiduas', num(c.asiduas), '4 días o más en los últimos 30'],
+      ['Cuentas ahora', num(c.total), 'de 200 como máximo']
+    ].map(f => `<div class="ficha"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('') + '</div>' +
+      (personas.lista.length ? '<div class="tabla-ancha"><table><tr><th>Persona</th><th>Días (últimos 30)</th><th>Última vez</th><th>Desde</th></tr>' +
+        personas.lista.map(p => `<tr><td>${esc(p.nombre || 'Sin nombre')}${p.dias >= 4 ? ' <span class="nota">· asidua</span>' : ''}</td><td>${num(p.dias)}</td><td>${fecha(p.ultimo)}</td><td>${fecha(p.alta)}</td></tr>`).join('') + '</table></div>' : '') +
+      '<p class="nota">Entrar con cuenta es opcional y solo existe en los cuatro metrónomos; tu cuenta no se cuenta aquí. Los días se apuntan desde que se activó esta parte: de antes solo se sabe el alta y la última vez. Quien pasa un mes sin entrar se borra.</p>';
+    const filas = personas.navegadores.filter(n => app === '*' || n.app === app || n.app === '*')
+      .sort((a, b) => (a.app === '*') - (b.app === '*') || (b.d4 + b.d10) - (a.d4 + a.d10) || b.usuarios - a.usuarios);
+    $('asiduos').innerHTML = (filas.length ? '<div class="tabla-ancha"><table><tr><th>App</th><th>Asiduos</th><th>1 día</th><th>2-3 días</th><th>4-9 días</th><th>10 o más</th></tr>' +
+      filas.map(n => `<tr class="${n.app === '*' ? 'total' : ''}"><td>${n.app === '*' ? 'Todas (sin repetir)' : esc(nombreApp(n.app))}</td><td>${num(n.d4 + n.d10)}</td><td>${num(n.d1)}</td><td>${num(n.d2)}</td><td>${num(n.d4)}</td><td>${num(n.d10)}</td></tr>`).join('') + '</table></div>'
+      : '<p class="nota">Aún no hay datos.</p>') +
+      '<p class="nota">Todos los usuarios, con cuenta o sin ella, según los días distintos que han usado la app en los últimos 30. Asiduo = 4 días o más. Son navegadores anónimos: no se sabe quiénes son.</p>';
   }
 
   function herramientas() {
