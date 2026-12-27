@@ -30,6 +30,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - Botón «Volver arriba», siempre visible, como pieza común (`v1/base/volver-arriba.js`); lo usa Aprende.
 
 ### Corregido
+- `utilidades/acordes.js`: los acordes con texto delante («Intro: Am G F», «Break x2 | Am | G |») también se transportan y suenan al tocarlos.
 - Rider técnico y programa de audición: el título y la cabecera ya no se montan sobre el plano o la primera actuación (chocaban con la clase `cab` de `cabecera.js`).
 - «Mis grabaciones»: el botón dice «Parar» mientras suena, también si la lista se actualiza o la grabación tarda en cargar; «Compartir» y «Grabar encima» paran lo que esté sonando.
 - Metrónomos con el móvil tumbado: el compás vuelve a ir a la izquierda y los mandos a la derecha, y el círculo cabe en la pantalla.
