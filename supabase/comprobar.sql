@@ -10,6 +10,7 @@ with esperado(tipo, nombre) as (values
   ('tabla', 'jaleos'), ('tabla', 'metronomo_admins'), ('tabla', 'metronomo_marcajes'),
   ('tabla', 'metronomo_secuencias'), ('tabla', 'metronomo_usuarios'), ('tabla', 'metricas_uso'),
   ('tabla', 'enlaces_cortos'), ('tabla', 'avisos_practica'), ('tabla', 'avisos_clave'),
+  ('tabla', 'metronomo_accesos'),
   ('función', 'es_admin_metronomo()'), ('función', 'metronomo_admin_ids()'),
   ('función', 'metronomo_entrar(text)'), ('función', 'metronomo_es_usuario()'),
   ('función', 'metronomo_mis_cuentas(text)'), ('función', 'metronomo_limite_audios()'),
@@ -17,6 +18,7 @@ with esperado(tipo, nombre) as (values
   ('función', 'metronomo_limpiar_inactivos()'), ('función', 'metronomo_solo_nombre_pila()'),
   ('función', 'metronomo_solo_nombre_pila_usuario()'), ('función', 'metronomo_borrar_mis_datos()'),
   ('función', 'metricas_sumar(uuid,text,jsonb)'), ('función', 'metricas_resumen(date,date,text)'),
+  ('función', 'metricas_personas(date,date)'), ('función', 'metronomo_apuntar_acceso()'),
   ('función', 'enlace_crear(text)'), ('función', 'enlace_leer(text)'),
   ('función', 'avisos_siguiente(smallint[],time without time zone,text,timestamp with time zone)'), ('función', 'avisos_publica()'),
   ('función', 'avisos_poner(text,text,smallint[],text,text)'), ('función', 'avisos_quitar(text)'), ('función', 'avisos_tomar(integer)'),
@@ -32,10 +34,10 @@ with esperado(tipo, nombre) as (values
   ('trigger', 'jaleos · metronomo_limite_audios'), ('trigger', 'jaleos · metronomo_nombre_pila'),
   ('trigger', 'metronomo_marcajes · metronomo_limite_marcajes'), ('trigger', 'metronomo_marcajes · metronomo_nombre_pila'),
   ('trigger', 'metronomo_secuencias · metronomo_limite_secuencias'), ('trigger', 'metronomo_secuencias · metronomo_nombre_pila'),
-  ('trigger', 'metronomo_usuarios · metronomo_nombre_pila'),
+  ('trigger', 'metronomo_usuarios · metronomo_nombre_pila'), ('trigger', 'metronomo_usuarios · metronomo_apuntar_acceso'),
   ('restricción', 'jaleos_web_ok'), ('restricción', 'marcajes_web_ok'), ('restricción', 'secuencias_web_ok'),
   ('índice', 'metronomo_secuencias_autor_web_nombre'), ('índice', 'jaleos_web'), ('índice', 'metronomo_marcajes_web'),
-  ('índice', 'metricas_uso_visitante'), ('índice', 'enlaces_cortos_uso'), ('índice', 'enlaces_cortos_creado'),
+  ('índice', 'metricas_uso_visitante'), ('índice', 'metronomo_accesos_dia'), ('índice', 'enlaces_cortos_uso'), ('índice', 'enlaces_cortos_creado'),
   ('índice', 'avisos_practica_proximo'), ('índice', 'avisos_practica_creado'),
   ('bucket', 'jaleos'),
   ('tarea', 'metronomo-limpiar-inactivos'), ('tarea', 'avisos-practica')
@@ -58,7 +60,7 @@ hay(tipo, nombre) as (
   select 'restricción', conname::text from pg_constraint where conname like '%web_ok'
   union all
   select 'índice', indexname::text from pg_indexes where schemaname = 'public'
-   and indexname in ('metronomo_secuencias_autor_web_nombre', 'jaleos_web', 'metronomo_marcajes_web', 'metricas_uso_visitante',
+   and indexname in ('metronomo_secuencias_autor_web_nombre', 'jaleos_web', 'metronomo_marcajes_web', 'metricas_uso_visitante', 'metronomo_accesos_dia',
                      'enlaces_cortos_uso', 'enlaces_cortos_creado', 'avisos_practica_proximo', 'avisos_practica_creado', 'metronomo_secuencias_autor_nombre')
   union all
   select 'bucket', id::text from storage.buckets where id = 'jaleos'
