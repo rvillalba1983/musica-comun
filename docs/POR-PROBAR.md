@@ -322,3 +322,8 @@ Medido con 130 grabaciones reales de guitarra acústica con los acordes anotados
 - [ ] Grabar una guitarra española con el micrófono del móvil, rasgueada y arpegiada, y contar los acordes bien.
 - [ ] Ver si con rasgueo flamenco (rasgueados rápidos, golpes en la tapa) aguanta: no se ha medido.
 - [ ] Oír la grabación y los acordes a la vez en un móvil: que entren juntos.
+
+## Actualización sola tras 10 días (`v1/base/sw-base.js` y `pwa.js`, 27-12-2026)
+
+Se probó en las 8 apps en Chromium, adelantando la fecha guardada: con internet, sin internet, con la red lenta y con un archivo que falla.
+- [ ] iPhone y Android con la app instalada: que tras más de 10 días sin entrar abra bien y con lo último.
