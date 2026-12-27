@@ -10,7 +10,7 @@
  * window.Partituras:
  *   listo                Promise: ya se sabe qué ids tienen hojas
  *   hay(id)              -> bool, sin esperar
- *   leer(id), borrar(id)
+ *   leer(id), borrar(id), poner(id, paginas)   poner: cambia las que haya por estas (las que llegan con una canción)
  *   editor(caja, {id, nota, clase, alCambiar(numero, nombre)})   añadir, girar, ordenar y quitar. clase: la de los botones de la app;
  *                        nombre: el del archivo añadido, sin extensión. Devuelve {parar()}, para cuando se borra su dueño
  *   tira(cuerpo, caja, id, {zoom, alMover(pagina, total)})   -> Promise<visor | null>. cuerpo: lo que se desplaza; caja: dentro
@@ -340,5 +340,5 @@
     };
   }
 
-  window.Partituras = { listo, hay: id => ids.has(id), leer, borrar, editor, tira };
+  window.Partituras = { listo, hay: id => ids.has(id), leer, borrar, poner: (id, paginas) => guardar({ id, paginas: paginas.slice(0, MAX) }), editor, tira };
 })();
