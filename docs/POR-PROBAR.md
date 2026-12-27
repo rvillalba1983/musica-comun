@@ -3,6 +3,8 @@
 Lo que se ha publicado probándolo solo en local (Chromium de escritorio, con tamaño de móvil, micrófono y datos simulados).
 Al añadir una función, apuntar aquí lo que no se haya podido probar; al probarla en un aparato de verdad, quitarla de la lista.
 
+**23-12-2026:** Lito revisó las apps en su móvil y no encontró problemas. Lo que sigue apuntado con fecha anterior son casos concretos que esa revisión no detalló (iPhone, Bluetooth, MIDI, impresora, tomas largas…). Lo del 27-12-2026 es posterior: está sin probar en aparatos.
+
 ## Descargar audio (metrónomos, `v1/metronomo/exportar.js`, 21-12-2026)
 - [ ] Móvil Android: cuánto tarda en crear 5 y 10 minutos y si aguanta la memoria.
 - [ ] iPhone (Safari y app instalada): que se cree el archivo y que «Guardar» y «Compartir» funcionen.
@@ -95,8 +97,8 @@ Se comprobó que los 312 se eligen, se ven y cuadran con el compás; el sonido s
 - [ ] Con la pantalla bloqueada, con Bluetooth, con secuencias y contando en voz alta.
 
 ## Recordatorio para practicar (`v1/base/avisos.js`, 22-12-2026)
-- [x] Activar el servidor en Supabase (22-12-2026): la función responde y ha creado su clave. Los envíos solo se han probado simulando los servicios de Google, Apple y Mozilla: ningún aviso ha viajado todavía de verdad.
-- [ ] Android: activar el aviso, cerrar la app y que llegue a su hora (puede tardar hasta 5 minutos, y algo más con ahorro de batería).
+- [x] Activar el servidor en Supabase y recibir un aviso en el móvil de Lito (22-12-2026).
+- [ ] Android: cuánto tarda en llegar con ahorro de batería (en principio, hasta 5 minutos).
 - [ ] iPhone: solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Que lo pida, que llegue y que al tocarlo abra la app.
 - [ ] «Google Calendar» y «Otro calendario» en un móvil: que el evento salga con sus días y su hora y que avise. En iPhone con la app instalada, que el archivo .ics se pueda abrir.
 
@@ -187,6 +189,7 @@ Se probó en Chromium con pantalla de móvil y de ordenador: turnos, horas, arra
 - [ ] Imprimir el programa y el guion, y guardarlos en PDF desde el móvil.
 - [ ] Usarlo un profesor en una audición: si 1 minuto entre turnos es buen punto de partida y si las horas se parecen a las reales: lo eligió Claude.
 - [ ] Que en iPhone, con las apps instaladas, el cuaderno y la audición se rellenen en la misma app (cada una guarda sus datos aparte).
+
 ## Directo: rider y plano de escenario (`v1/utilidades/plano.js` y `rider.js`, 22-12-2026)
 Se probó en Chromium con pantalla de móvil (toques simulados) y de ordenador, en los 62 idiomas, y pasando el concierto por enlace de un navegador a otro.
 - [ ] En un móvil de verdad (Android y iPhone): arrastrar los dibujos con el dedo sin que se mueva la página, y escribir con el teclado abierto.
@@ -246,10 +249,6 @@ Se probó en Chromium con micrófono simulado: imagen y sonido a menos de 15 ms 
 - [ ] Descargar el MIDI y abrirlo en MuseScore, TuxGuitar o GarageBand (la estructura se comprobó con un lector propio).
 - [ ] «Enviar a Directo» desde el móvil, y ver la tablatura en el escenario. Transportar la canción en Directo mueve los acordes, no la tablatura.
 
-## Traducciones
-- [ ] Las lecciones nuevas de Aprende (21-dic) están en los 62 idiomas. Los otros 60 los tradujo Claude desde el inglés (chino tradicional convertido desde el simplificado), sin revisar por nativos; en cada idioma solo se abrió una lección antes de publicar. Lo menos fiable son los idiomas pequeños.
-- [ ] Los textos nuevos de estas funciones están en 61 idiomas escritos por Claude, sin revisar por hablantes nativos.
-
 ## Pitido para cuadrar las grabaciones (`v1/base/eco.js` y `grabacion.js`, 22-12-2026)
 Se probó con simulaciones y en Chromium con un micrófono simulado (altavoz con retraso, ruido y voz a la vez).
 - [ ] Móvil Android e iPhone, por el altavoz: que el panel diga «✓ Cuadrado con el pitido» y que lo tocado cuadre con el metrónomo (los 4 metrónomos, «Grabar encima» y Practica).
@@ -298,7 +297,8 @@ Se probó en Chromium con cámara y micrófono simulados: dos canciones seguidas
 - [ ] Cuánto tarda en prepararse un vídeo de varios minutos: ahora se vuelve a codificar siempre, también sin metrónomo (en ordenador, 1 minuto de 1080p tardó unos 19 s).
 - [ ] La imagen del plano de escenario, enviada por WhatsApp.
 
-- 22-dic: botón «Volver arriba» (Aprende): tocarlo en un móvil real y ver que no estorba a ningún control.
+## Aprende: «Volver arriba» (`v1/base/volver-arriba.js`, 22-12-2026)
+- [ ] Botón «Volver arriba» (Aprende): tocarlo en un móvil real y ver que no estorba a ningún control.
 
 ## Micrófono en iPhone después de sonar (`v1/base/micro.js`, 23-12-2026)
 Se probó en Chromium simulando la sesión de audio de Safari (sin iPhone).
@@ -310,11 +310,6 @@ Se probaron en Chromium a tamaño de móvil, con los retos jugados enteros.
 - [ ] De oído y con guitarra: que el trémolo rápido suene a trémolo y que se note cuándo cojea.
 - [ ] Afinar de verdad en Sol abierto, Re abierto, DADGAD y 6ª en Re, y tocar encima de cada rueda.
 - [ ] «La melodía ya está en la letra» (solo en español): escribir versos propios y ver si acierta con las sílabas fuertes y si la melodía se puede cantar.
-
-## Practica: traducciones de «Pasar a notas» (23-12-2026)
-
-Los 77 textos están en los 60 idiomas y se comprobó en Chromium a 360 px que no quedan en inglés ni se sale la pantalla.
-- [ ] Ningún hablante nativo los ha revisado; los idiomas con pocos recursos (amárico, birmano, oriya, pastún, sindhi, hausa, yoruba, igbo, zulú, bhojpuri, maithili) son los de más riesgo.
 
 ## Practica: acordes de una guitarra en «Pasar a notas» (`v1/utilidades/acordes-audio.js`, 23-12-2026)
 
