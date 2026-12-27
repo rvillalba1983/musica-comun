@@ -10,7 +10,7 @@
  * Acordes.html(cifrado, n)         -> HTML del cifrado transportado n semitonos, con los acordes pulsables
  * Acordes.transportarTexto(t, n)   -> el texto con todos los acordes subidos n semitonos (mismas columnas)
  * Acordes.tono(pc, menor)          -> HTML «<b>La</b> <span>menor</span>»
- * Formatos: acordes encima de la letra (líneas solo de acordes) y ChordPro ([Am]letra, {title: …}, {soc}…).
+ * Formatos: acordes encima de la letra (líneas solo de acordes, o con texto delante: «Intro: Am G») y ChordPro ([Am]letra, {title: …}, {soc}…).
  */
 window.Acordes = (function () {
   'use strict';
@@ -134,6 +134,19 @@ window.Acordes = (function () {
     return n > 0;
   }
 
+  // Acordes con texto delante: «Intro: Am G F» o «Break x2 | Am | G |». Devuelve la columna donde empiezan los acordes, o 0.
+  // Un «Parte: B» suelto no cuenta: es el nombre de la parte, no un acorde.
+  function trasTexto(l) {
+    if (/\[[^\]]+\]/.test(l)) return 0;
+    const dos = l.match(/^[^|:]*[^\s|:][^|:]*:\s+(?=\S)/);
+    if (dos) {
+      const resto = l.slice(dos[0].length).trim();
+      if (esLineaDeAcordes(resto) && !/^[A-D]$/.test(resto)) return dos[0].length;
+    }
+    const barra = l.indexOf('|');
+    return barra > 0 && l.slice(barra).split(/\s+/).some(t => leer(t)) ? barra : 0;
+  }
+
   const TAB = /^\s*[A-Ga-g]?[#b♯♭]?\s*\|[-\d|hpbrx~()\/\\. ]*-{2}[-\d|hpbrx~()\/\\. ]*$/i;   // un renglón de tablatura: e|--3--0--|
   function lineas(txt) {
     const out = [];
@@ -148,6 +161,8 @@ window.Acordes = (function () {
         return;            // {title}, {key}, {eoc}… no se pintan
       }
       if (!l.trim()) { out.push({ tipo: 'vacia' }); return; }
+      const desde = !TAB.test(l) && !esLineaDeAcordes(l) ? trasTexto(l) : 0;
+      if (desde) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, ''), desde }); return; }
       if (SECCION.test(l) && l.trim().split(/\s+/).length <= 4) { out.push({ tipo: 'seccion', texto: l.trim().replace(/^\[|\]?\s*:?\s*$|\]$/g, '') }); return; }
       if (TAB.test(l)) { out.push({ tipo: 'tab', texto: l.replace(/\s+$/, '') }); return; }
       if (esLineaDeAcordes(l)) { out.push({ tipo: 'acordes', texto: l.replace(/\s+$/, '') }); return; }
@@ -172,10 +187,13 @@ window.Acordes = (function () {
   }
 
   // Sube los acordes de una línea de acordes manteniendo las columnas (si uno crece, empuja al siguiente)
-  function lineaTranspuesta(l, n, comoTexto, bm) {
-    let out = '';
+  // desde: hasta esa columna es texto y se deja como está
+  function lineaTranspuesta(l, n, comoTexto, bm, desde) {
+    desde = desde || 0;
+    let out = l.slice(0, desde).replace(/\s+$/, '');
+    if (out && !comoTexto) out = '\u0002' + out + '\u0003';
     const partes = [];
-    l.replace(/\S+/g, (t, i) => { partes.push([t, i]); return t; });
+    l.slice(desde).replace(/\S+/g, (t, i) => { partes.push([t, i + desde]); return t; });
     partes.forEach(([t, i]) => {
       const pre = t.match(/^\(/) ? '(' : '', post = t.match(/\)$/) && !leer(t) ? ')' : '';
       const nucleo = t.slice(pre.length, t.length - post.length);
@@ -202,7 +220,7 @@ window.Acordes = (function () {
       if (l.tipo === 'nota') return `<div class="l nota-l">${esc(l.texto)}</div>`;
       if (l.tipo === 'tab') return `<div class="l tab" dir="ltr">${esc(l.texto)}</div>`;
       if (l.tipo === 'acordes') {
-        const t = esc(lineaTranspuesta(l.texto, n, false, bm)).replace(/\u0000([^\u0001]*)\u0001/g, (_, a) => {
+        const t = esc(lineaTranspuesta(l.texto, n, false, bm, l.desde)).replace(/\u0002([^\u0003]*)\u0003/, '<span class="relleno">$1</span>').replace(/\u0000([^\u0001]*)\u0001/g, (_, a) => {
           const p = a.match(/^(\(?)(.*?)(\)?)$/);
           const x = leer(a) ? a : p[2];
           return leer(x) ? (a === x ? `<b class="ac" data-ac="${x}">${x}</b>` : `${p[1]}<b class="ac" data-ac="${x}">${x}</b>${p[3]}`) : `<span class="relleno">${a}</span>`;
@@ -223,7 +241,10 @@ window.Acordes = (function () {
       if (/^\s*\{.*\}\s*$/.test(l)) {
         return l.replace(/^(\s*\{\s*key\s*:\s*)(.*?)(\s*\}\s*)$/i, (m, a, k, b) => { const x = leer(k); return x ? a + escribir(x, n, bm) + b : m; });
       }
+      if (TAB.test(l)) return l;
       if (esLineaDeAcordes(l)) return lineaTranspuesta(l, n, true, bm);
+      const desde = trasTexto(l);
+      if (desde) return lineaTranspuesta(l, n, true, bm, desde);
       return l.replace(/\[([^\]]+)\]/g, (m, a) => { const x = leer(a); return x ? '[' + escribir(x, n, bm) + ']' : m; });
     }).join('\n');
   }
@@ -231,7 +252,7 @@ window.Acordes = (function () {
   function acordesDe(txt) {
     const set = [];
     lineas(txt).forEach(l => {
-      if (l.tipo === 'acordes') l.texto.split(/\s+/).forEach(t => { const a = leer(t) || leer(t.replace(/^\(|\)$/g, '')); if (a) set.push(a); });
+      if (l.tipo === 'acordes') l.texto.slice(l.desde || 0).split(/\s+/).forEach(t => { const a = leer(t) || leer(t.replace(/^\(|\)$/g, '')); if (a) set.push(a); });
       else if (l.tipo === 'letra') l.segmentos.forEach(s => { const a = s.acorde && leer(s.acorde); if (a) set.push(a); });
     });
     return set;
