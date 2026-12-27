@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Mlio wa kulinganisha",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Husikika kwa muda mfupi mwanzoni na mwishoni ili kulinganisha sehemu yako na muziki wa msingi. Haubaki kwenye rekodi.",
 "Cuadrado con el pitido": "Imelinganishwa kwa mlio",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Maikrofoni haikusikia mlio. Ukiwa na vipokea sauti vya kichwani, sogeza kimoja karibu na maikrofoni unapoanza: mara moja inatosha."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Maikrofoni haikusikia mlio. Ukiwa na vipokea sauti vya kichwani, sogeza kimoja karibu na maikrofoni unapoanza: mara moja inatosha.",
+"Apuntes": "Maelezo",
+"Apuntar aquí": "Andika hapa",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Sikiliza na uguse «Andika hapa» unaposikia cha kurekebisha.",
+"Guardar": "Hifadhi"
 });

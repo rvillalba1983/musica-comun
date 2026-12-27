@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "タイミング合わせの音",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "最初と最後に一瞬鳴り、あなたの演奏を伴奏に合わせます。録音には残りません。",
 "Cuadrado con el pitido": "合図の音で合わせました",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "マイクが合図の音を拾えませんでした。ヘッドホンの場合は、開始時に片方をマイクに近づけてください。一度だけで十分です。"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "マイクが合図の音を拾えませんでした。ヘッドホンの場合は、開始時に片方をマイクに近づけてください。一度だけで十分です。",
+"Apuntes": "メモ",
+"Apuntar aquí": "ここをメモ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "聴きながら、直す点があれば「ここをメモ」をタップ。",
+"Guardar": "保存"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Сигнал для синхронізації",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Звучить на мить на початку і в кінці, щоб сумістити вашу партію з основою. У записі він не залишається.",
 "Cuadrado con el pitido": "Синхронізовано за сигналом",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Мікрофон не почув сигнал. У навушниках піднесіть один із них до мікрофона на початку: достатньо зробити це один раз."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Мікрофон не почув сигнал. У навушниках піднесіть один із них до мікрофона на початку: достатньо зробити це один раз.",
+"Apuntes": "Нотатки",
+"Apuntar aquí": "Позначити тут",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Слухайте й торкайтеся «Позначити тут», коли почуєте, що виправити.",
+"Guardar": "Зберегти"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Bunyi untuk menyelaraskan",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Berbunyi seketika pada permulaan dan penghujung untuk menyelaraskan bahagian anda dengan muzik asas. Ia tidak kekal dalam rakaman.",
 "Cuadrado con el pitido": "Diselaraskan dengan bunyi",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon tidak mendengar bunyi itu. Jika memakai fon kepala, dekatkan sebelah pada mikrofon semasa bermula: cukup sekali sahaja."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon tidak mendengar bunyi itu. Jika memakai fon kepala, dekatkan sebelah pada mikrofon semasa bermula: cukup sekali sahaja.",
+"Apuntes": "Nota",
+"Apuntar aquí": "Catat di sini",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Dengar dan ketik «Catat di sini» apabila ada yang perlu dibaiki.",
+"Guardar": "Simpan"
 });

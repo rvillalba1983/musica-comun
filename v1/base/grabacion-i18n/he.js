@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "צפצוף לסנכרון",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "נשמע לרגע בהתחלה ובסוף כדי להתאים את החלק שלך לבסיס. הוא לא נשאר בהקלטה.",
 "Cuadrado con el pitido": "סונכרן בעזרת הצפצוף",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "המיקרופון לא שמע את הצפצוף. עם אוזניות, יש לקרב אחת מהן למיקרופון בהתחלה: מספיק פעם אחת."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "המיקרופון לא שמע את הצפצוף. עם אוזניות, יש לקרב אחת מהן למיקרופון בהתחלה: מספיק פעם אחת.",
+"Apuntes": "הערות",
+"Apuntar aquí": "לרשום כאן",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "האזינו וגעו ב«לרשום כאן» כשתשמעו משהו לתקן.",
+"Guardar": "שמירה"
 });

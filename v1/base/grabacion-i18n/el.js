@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Ήχος συγχρονισμού",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ακούγεται για λίγο στην αρχή και στο τέλος για να ταιριάξει το μέρος σου με τη βάση. Δεν μένει στην ηχογράφηση.",
 "Cuadrado con el pitido": "Συγχρονίστηκε με τον ήχο",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Το μικρόφωνο δεν άκουσε τον ήχο. Με ακουστικά, πλησίασε το ένα στο μικρόφωνο όταν ξεκινάς: αρκεί μία φορά."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Το μικρόφωνο δεν άκουσε τον ήχο. Με ακουστικά, πλησίασε το ένα στο μικρόφωνο όταν ξεκινάς: αρκεί μία φορά.",
+"Apuntes": "Σημειώσεις",
+"Apuntar aquí": "Σημείωση εδώ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Άκου και πάτα «Σημείωση εδώ» όταν ακούσεις κάτι προς διόρθωση.",
+"Guardar": "Αποθήκευση"
 });

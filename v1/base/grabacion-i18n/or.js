@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ମେଳାଇବା ପାଇଁ ବିପ୍",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ଆପଣଙ୍କ ଅଂଶକୁ ମୂଳ ସଙ୍ଗୀତ ସହ ମେଳାଇବା ପାଇଁ ଏହା ଆରମ୍ଭରେ ଓ ଶେଷରେ କ୍ଷଣକ ପାଇଁ ବାଜେ। ଏହା ରେକର୍ଡିଂରେ ରହେ ନାହିଁ।",
 "Cuadrado con el pitido": "ବିପ୍ ଦ୍ୱାରା ମେଳାଗଲା",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ମାଇକ୍ ବିପ୍ ଶୁଣିପାରିଲା ନାହିଁ। ହେଡଫୋନ୍ ଥିଲେ ଆରମ୍ଭ କଲାବେଳେ ଗୋଟିଏକୁ ମାଇକ୍ ପାଖକୁ ଆଣନ୍ତୁ: ଥରେ କଲେ ଯଥେଷ୍ଟ।"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ମାଇକ୍ ବିପ୍ ଶୁଣିପାରିଲା ନାହିଁ। ହେଡଫୋନ୍ ଥିଲେ ଆରମ୍ଭ କଲାବେଳେ ଗୋଟିଏକୁ ମାଇକ୍ ପାଖକୁ ଆଣନ୍ତୁ: ଥରେ କଲେ ଯଥେଷ୍ଟ।",
+"Apuntes": "ଟିପ୍ପଣୀ",
+"Apuntar aquí": "ଏଠାରେ ଲେଖନ୍ତୁ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "ଶୁଣନ୍ତୁ, ସୁଧାରିବା ଶୁଣିଲେ «ଏଠାରେ ଲେଖନ୍ତୁ» ଛୁଅନ୍ତୁ।",
+"Guardar": "ସଞ୍ଚୟ"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ഒത്തുചേർക്കാനുള്ള ബീപ്",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "നിങ്ങളുടെ ഭാഗം അടിസ്ഥാന സംഗീതവുമായി ഒത്തുചേർക്കാൻ ഇത് തുടക്കത്തിലും ഒടുക്കത്തിലും ഒരു നിമിഷം മുഴങ്ങും. റെക്കോർഡിങ്ങിൽ ഇത് ഉണ്ടാകില്ല.",
 "Cuadrado con el pitido": "ബീപ് ഉപയോഗിച്ച് ഒത്തുചേർത്തു",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "മൈക്ക് ബീപ് കേട്ടില്ല. ഹെഡ്‌ഫോൺ ഉണ്ടെങ്കിൽ, തുടങ്ങുമ്പോൾ ഒന്ന് മൈക്കിനടുത്തേക്ക് കൊണ്ടുവരിക: ഒരിക്കൽ ചെയ്താൽ മതി."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "മൈക്ക് ബീപ് കേട്ടില്ല. ഹെഡ്‌ഫോൺ ഉണ്ടെങ്കിൽ, തുടങ്ങുമ്പോൾ ഒന്ന് മൈക്കിനടുത്തേക്ക് കൊണ്ടുവരിക: ഒരിക്കൽ ചെയ്താൽ മതി.",
+"Apuntes": "കുറിപ്പുകൾ",
+"Apuntar aquí": "ഇവിടെ കുറിക്കുക",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "കേൾക്കുക, ശരിയാക്കേണ്ടത് കേൾക്കുമ്പോൾ «ഇവിടെ കുറിക്കുക» തൊടുക.",
+"Guardar": "സൂക്ഷിക്കുക"
 });

@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Uyğunlaşdırma siqnalı",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sənin ifanı əsasla uyğunlaşdırmaq üçün əvvəldə və sonda bir anlıq səslənir. Yazıda qalmır.",
 "Cuadrado con el pitido": "Siqnalla uyğunlaşdırıldı",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon siqnalı eşitmədi. Qulaqlıqla başlayanda birini mikrofona yaxınlaşdır: bir dəfə etmək kifayətdir."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon siqnalı eşitmədi. Qulaqlıqla başlayanda birini mikrofona yaxınlaşdır: bir dəfə etmək kifayətdir.",
+"Apuntes": "Qeydlər",
+"Apuntar aquí": "Bura qeyd et",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Dinləyin və düzəliş ediləsi bir şey eşidəndə «Bura qeyd et»ə toxunun.",
+"Guardar": "Saxla"
 });

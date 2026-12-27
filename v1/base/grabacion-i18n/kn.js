@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ಹೊಂದಿಸಲು ಬೀಪ್",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "ನಿಮ್ಮ ಭಾಗವನ್ನು ಮೂಲ ಸಂಗೀತದೊಂದಿಗೆ ಹೊಂದಿಸಲು ಇದು ಆರಂಭದಲ್ಲಿ ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ಕ್ಷಣಕಾಲ ಕೇಳಿಸುತ್ತದೆ. ಇದು ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಉಳಿಯುವುದಿಲ್ಲ.",
 "Cuadrado con el pitido": "ಬೀಪ್‌ನಿಂದ ಹೊಂದಿಸಲಾಗಿದೆ",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ಮೈಕ್‌ಗೆ ಬೀಪ್ ಕೇಳಿಸಲಿಲ್ಲ. ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ಆರಂಭಿಸುವಾಗ ಒಂದನ್ನು ಮೈಕ್ ಹತ್ತಿರ ತನ್ನಿ: ಒಮ್ಮೆ ಮಾಡಿದರೆ ಸಾಕು."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ಮೈಕ್‌ಗೆ ಬೀಪ್ ಕೇಳಿಸಲಿಲ್ಲ. ಹೆಡ್‌ಫೋನ್ ಇದ್ದರೆ, ಆರಂಭಿಸುವಾಗ ಒಂದನ್ನು ಮೈಕ್ ಹತ್ತಿರ ತನ್ನಿ: ಒಮ್ಮೆ ಮಾಡಿದರೆ ಸಾಕು.",
+"Apuntes": "ಟಿಪ್ಪಣಿಗಳು",
+"Apuntar aquí": "ಇಲ್ಲಿ ಬರೆಯಿರಿ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "ಕೇಳಿ, ತಿದ್ದಬೇಕಾದದ್ದು ಕೇಳಿಸಿದಾಗ «ಇಲ್ಲಿ ಬರೆಯಿರಿ» ಮುಟ್ಟಿ.",
+"Guardar": "ಉಳಿಸಿ"
 });

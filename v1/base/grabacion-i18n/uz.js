@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Moslash signali",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Sizning ijrongizni asos bilan moslash uchun boshida va oxirida bir lahza yangraydi. Yozuvda qolmaydi.",
 "Cuadrado con el pitido": "Signal bilan moslandi",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon signalni eshitmadi. Quloqchin bilan boshlaganda bittasini mikrofonga yaqinlashtiring: bir marta qilish kifoya."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon signalni eshitmadi. Quloqchin bilan boshlaganda bittasini mikrofonga yaqinlashtiring: bir marta qilish kifoya.",
+"Apuntes": "Qaydlar",
+"Apuntar aquí": "Shu yerga yozish",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Tinglang va tuzatadigan narsa eshitsangiz «Shu yerga yozish»ni bosing.",
+"Guardar": "Saqlash"
 });

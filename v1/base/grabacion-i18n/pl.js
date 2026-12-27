@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Sygnał do synchronizacji",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Rozlega się na chwilę na początku i na końcu, aby dopasować twoją partię do podkładu. Nie zostaje w nagraniu.",
 "Cuadrado con el pitido": "Zsynchronizowano sygnałem",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon nie usłyszał sygnału. Jeśli masz słuchawki, na początku zbliż jedną do mikrofonu: wystarczy raz."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofon nie usłyszał sygnału. Jeśli masz słuchawki, na początku zbliż jedną do mikrofonu: wystarczy raz.",
+"Apuntes": "Notatki",
+"Apuntar aquí": "Zapisz tutaj",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Słuchaj i dotknij „Zapisz tutaj”, gdy usłyszysz coś do poprawy.",
+"Guardar": "Zapisz"
 });

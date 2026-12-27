@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "ለማመሳሰል የሚሰማ ድምፅ",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "የእርስዎን ክፍል ከመሠረታዊው ሙዚቃ ጋር ለማመሳሰል በመጀመሪያና በመጨረሻ ለአፍታ ይሰማል። በቅጂው ውስጥ አይቀርም።",
 "Cuadrado con el pitido": "በድምፁ ተመሳስሏል",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ማይክሮፎኑ ድምፁን አልሰማም። የጆሮ ማዳመጫ ካለዎት ሲጀምሩ አንዱን ወደ ማይክሮፎኑ ያቅርቡ፦ አንድ ጊዜ ማድረግ በቂ ነው።"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "ማይክሮፎኑ ድምፁን አልሰማም። የጆሮ ማዳመጫ ካለዎት ሲጀምሩ አንዱን ወደ ማይክሮፎኑ ያቅርቡ፦ አንድ ጊዜ ማድረግ በቂ ነው።",
+"Apuntes": "ማስታወሻዎች",
+"Apuntar aquí": "እዚህ ማስታወሻ ያዝ",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "አዳምጥና የሚስተካከል ነገር ስትሰማ «እዚህ ማስታወሻ ያዝ» ንካ።",
+"Guardar": "አስቀምጥ"
 });

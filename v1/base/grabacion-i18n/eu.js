@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Sinkronizatzeko txistua",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Une batez entzuten da hasieran eta amaieran, zurea oinarriarekin bat etortzeko. Ez da grabazioan geratzen.",
 "Cuadrado con el pitido": "Txistuarekin sinkronizatuta",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonoak ez du txistua entzun. Entzungailuekin, hurbildu bat mikrofonora hastean: behin egitea nahikoa da."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Mikrofonoak ez du txistua entzun. Entzungailuekin, hurbildu bat mikrofonora hastean: behin egitea nahikoa da.",
+"Apuntes": "Oharrak",
+"Apuntar aquí": "Apuntatu hemen",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Entzun eta ukitu «Apuntatu hemen» konpondu beharreko zerbait entzutean.",
+"Guardar": "Gorde"
 });

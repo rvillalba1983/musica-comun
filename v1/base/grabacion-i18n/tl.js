@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Tunog para sa pagtutugma",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Tumutunog saglit sa simula at sa dulo para itugma ang bahagi mo sa saliw. Hindi ito naiiwan sa recording.",
 "Cuadrado con el pitido": "Naitugma gamit ang tunog",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Hindi narinig ng mikropono ang tunog. Kung naka-headphone, ilapit ang isa sa mikropono sa pagsisimula: sapat na ang isang beses."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Hindi narinig ng mikropono ang tunog. Kung naka-headphone, ilapit ang isa sa mikropono sa pagsisimula: sapat na ang isang beses.",
+"Apuntes": "Mga tala",
+"Apuntar aquí": "Itala rito",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Makinig at pindutin ang «Itala rito» kapag may narinig na dapat ayusin.",
+"Guardar": "I-save"
 });

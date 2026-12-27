@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "Ụda maka nhazi",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "Ọ na-ada nwa oge na mmalite na na njedebe iji hazie akụkụ gị ka ya na egwu ntọala daba. Ọ naghị adị na ndekọ ahụ.",
 "Cuadrado con el pitido": "Ejirila ụda hazie ya",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Igwe okwu anụghị ụda ahụ. Ọ bụrụ na i ji ekweisi, bute otu nso igwe okwu mgbe ị na-amalite: otu ugboro zuru ezu."
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "Igwe okwu anụghị ụda ahụ. Ọ bụrụ na i ji ekweisi, bute otu nso igwe okwu mgbe ị na-amalite: otu ugboro zuru ezu.",
+"Apuntes": "Ndetu",
+"Apuntar aquí": "Dee ebe a",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "Gee ma pịa «Dee ebe a» mgbe ị nụrụ ihe a ga-edozi.",
+"Guardar": "Chekwaa"
 });

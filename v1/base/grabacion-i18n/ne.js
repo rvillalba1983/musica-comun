@@ -58,5 +58,9 @@ window.I18N && I18N.add({
 "Pitido para cuadrar": "मिलाउने बिप",
 "Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.": "तपाईंको भागलाई आधार सङ्गीतसँग मिलाउन सुरु र अन्त्यमा एकछिन बज्छ। रेकर्डिङमा रहँदैन।",
 "Cuadrado con el pitido": "बिपले मिलाइयो",
-"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "माइकले बिप सुनेन। हेडफोन छ भने सुरु गर्दा एउटा माइकको नजिक ल्याउनुहोस्: एक पटक गरे पुग्छ।"
+"El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.": "माइकले बिप सुनेन। हेडफोन छ भने सुरु गर्दा एउटा माइकको नजिक ल्याउनुहोस्: एक पटक गरे पुग्छ।",
+"Apuntes": "टिप्पणी",
+"Apuntar aquí": "यहाँ टिप्नुहोस्",
+"Escucha y toca «Apuntar aquí» cuando oigas algo que arreglar.": "सुन्नुहोस् र सच्याउने कुरा सुनेपछि «यहाँ टिप्नुहोस्» छुनुहोस्।",
+"Guardar": "सुरक्षित गर्नुहोस्"
 });
