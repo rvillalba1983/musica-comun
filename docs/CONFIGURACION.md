@@ -23,6 +23,7 @@ Las métricas llegan a todas las apps solas: `v1/base/sello.js` carga `v1/base/m
 ## 2. GitHub Pages
 
 - Cada repo es público y se publica con **Settings → Pages → Deploy from a branch → `main` / (root)**. No hace falta ningún GitHub Action ni secreto para publicar. Los Actions de cada repo (CI, licencias, seguridad y SBOM) solo comprueban.
+- **Seguridad** (activado el 27-dic en github.com/settings/security_analysis, para toda la cuenta): alertas y arreglos de Dependabot, grafo de dependencias, y búsqueda y bloqueo de secretos. Con el grafo activo, un PR que añada una dependencia con una vulnerabilidad grave sale en rojo (`security.yml`).
 - Pages lo activa Lito a mano desde la web de GitHub (la API de Pages no está permitida desde las sesiones de Claude).
 - Las webs cargan el código común con rutas absolutas `/musica-comun/v1/…`: todas viven en el mismo dominio `rvillalba1983.github.io`, así que **musica-comun tiene que estar publicado** para que funcione cualquier app.
 - Al estar en el mismo dominio, comparten `localStorage`: cada app usa su prefijo (`MusicaApp.prefijo` en su `js/config.js`) y sus cachés del service worker con prefijo propio.
